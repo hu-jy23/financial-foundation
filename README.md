@@ -7,7 +7,7 @@
 | `graph/` | 现行正式图谱，275个节点 | [制作入口](graph/00_start/README.md) |
 | `materials/` | 教材、机构材料及华尔街见闻本地库 | [材料目录](materials/README.md) |
 | `workspaces/` | 独立制作与流程试验，尚未接入的成品 | [工作区目录](workspaces/README.md) |
-| `tests/` | 评测题目、答案、评分和固定图谱快照 | [评测入口](tests/README.md) |
+| `tests/` | 图谱与目录检查脚本 | [说明](tests/README.md) |
 | `reports/` | 对外报告及编译源文件 | [报告入口](reports/README.md) |
 | `docs/` | 文件管理约定及阶段进度 | [目录约定](docs/FILE_LAYOUT.md) |
 
