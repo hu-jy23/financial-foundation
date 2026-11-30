@@ -11,6 +11,8 @@ def main():
  files=[];known={str(ROOT)}
  for parent,dirs,names in os.walk(ROOT,followlinks=False):
   dirs[:]=[x for x in dirs if x not in {'.git','__pycache__'}]
+  if Path(parent)==ROOT/'workspaces/website':
+   dirs[:]=[x for x in dirs if x not in {'node_modules','dist','public','artifacts','playwright-report'}]
   known.add(parent);known.update(str(Path(parent)/x) for x in names)
   files.extend(Path(parent)/x for x in names)
  issues=[];checked=0;external_cache={}
