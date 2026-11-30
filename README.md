@@ -16,3 +16,5 @@ Step2首批30篇已接入正式`graph/`：194个对象、81个机制。新增35�
 使用Git保存版本，不再复制整份项目生成v6、v7等工作目录。需要同时打开不同分支时使用`git worktree`。
 
 [Wallstreet Scaling执行报告](workspaces/wallstreetcn_scaling/报告.html)展示从三篇扩至30篇的正式采用结果及逐篇增量。
+
+[网站启动与发布](workspaces/website/README.md)：源码统一在本仓库维护，读取现行graph与materials。
