@@ -1,0 +1,69 @@
+{
+  "article_id": 3738385,
+  "title": "华创张瑜：人民币汇率弹性释放不是坏事",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3738385",
+  "new_nodes": [],
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/人民币与离岸人民币.md",
+      "id": "C-FX-02",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "人民币与离岸人民币",
+      "why": "补收付/结售汇口径及2025年1月弹性与企业结汇选择的历史入口"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/汇率中间价与跨境宏观审慎.md",
+      "id": "C-CHINA-10",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "汇率中间价与跨境宏观审慎",
+      "why": "补模型残差与实际政策操作的区分，保存2025年1月3日判断及中间价观察点"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断.md",
+      "id": "E-WS-3738385",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断",
+      "why": "展开美元冲击、企业付款/结汇选择及国内政策空间，保存三类预期与原窗口"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3738385.md",
+      "id": "S-WS-3738385",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "人民币汇率弹性释放：来源与图表核读",
+      "why": "7张图片13子图、统计口径、隐波区间和调查数值及实际补核范围"
+    }
+  ],
+  "images_personally_viewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.safe.gov.cn/safe/2024/1216/25498.html",
+      "scope": "数据及名词说明，统计差异；未读货物贸易底表"
+    },
+    {
+      "url": "https://www.safe.gov.cn/shanghai/2025/0110/2210.html",
+      "scope": "2024-10-22发布会基本交易解释和意愿率段落，非全篇核验"
+    },
+    {
+      "url": "https://jr.jl.gov.cn/jrzx/jrdt/jgdt/202501/t20250110_3353850.html",
+      "scope": "所载四季度例会全文，未取得人民银行原页面"
+    }
+  ],
+  "proposal_md": "proposal.md"
+}

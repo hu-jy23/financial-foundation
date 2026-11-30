@@ -1,0 +1,39 @@
+{
+  "article_id": 3785000,
+  "verdict": "revise_local",
+  "reviewer": "/root/top63_audit_3785000",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "medium",
+      "category": "error",
+      "location": "drafts/10_concepts/标普500与等权指数.md#earnings-basis，首段“公司收入增速、净利润及每股盈利还受成本、税息和股数影响”",
+      "evidence": "这句把三个量并列施加同一组因素，读成成本、所得税、利息和股数直接决定营收增速；股数还被施加到净利润。Event#operating已正确区分收入扣除成本/税息形成利润，再除以相应股数形成EPS。概念页压缩后丢失了这层区别。",
+      "requested_change": "局部改为“从营收到净利润还受成本、利息和税等因素影响；从净利润到每股盈利还取决于相应股数。因此，营收增速不能直接替代EPS增速。”保留该段的中位数、合计值与市值加权回报区别及案例入口。无需扩写、改Event或增加节点。"
+    }
+  ],
+  "retain": [
+    "围绕季度营收—EPS—惊喜/指引—预期修订—财报一日价格反应组织，避免把标题延展为长期GDP命题；正面解释与竞争路径清楚。",
+    "图1八季度逐值正确，Q3/Q4共识标记与中位数/合计值/市值权重分开；图2pp和同经过日限制保留。",
+    "图3的R3K、1FY、T4W/12WMA及无EPS线正确；没有从比率下行直接推出净下调或成本贡献。",
+    "图4保留分组均值与一日窗口，不把风险偏好、科技子组或注意力延迟反应写成图中证明；18.4倍不反推ERP。",
+    "旧标普正文全部非空段落保留，包括本批Gundlach历史、旧作者/全部原来源及2026-11-16较晚证据；新增归属有记录。",
+    "原判断没有明确目标/期限时如实保存；2026-11-18检验设计单独署时，没有回填后来结果。"
+  ],
+  "checks": {
+    "original": "通读article.md与metadata.json；署名张雅琦，2026-11-02T20:06:57+08:00，4图，无HTML表格。",
+    "images_personally_viewed": [
+      "figure_001.png 663×508：八季度2.8/4.6/5.8/6.0/7.4/7.2/7.0/6.4%，Bottom-up consensus位于Q3/Q4。",
+      "figure_002.png 698×487：累计EPS增长惊喜、单位pp；Q3约第12日，Q1/Q2约30日，前两季末端仅图示近似位置。",
+      "figure_003.png 916×580：R3K；1FY Revenue Revision Ratio (T4W)、12WMA、Average，缺比率公式与EPS序列。",
+      "figure_004.png 926×606：SPX个股Post-EPS Perf. (1D)；Beat/InLine/Miss，最新季度蓝柱略正、红柱较负，未给样本数/调整方法/科技子组。"
+    ],
+    "delivery_and_ids": "3稿与delivery、decisions批准范围相符，YAML id/type/title一致；0新增节点。",
+    "old_content": "base逐段比对，所有旧正文非空段落原样保留，旧来源与作者保留，evidence_as_of仍为2026-11-16。contribution_editor标本次编辑，旧贡献在正文保留署名。",
+    "local_links": "按未来graph相对位置检查34个本地MD/材料/图片链接，优先本篇draft，再overlay/graph；路径及引用锚点无缺失。",
+    "source_boundary": "高盛/Jefferies原报告、FactSet/Bloomberg底稿未取得，稿件如实标记；未将转载图文当成独立多源验证。",
+    "opening_scope": "Event同比仍正一句承接“中位数公司”，且下段明确与指数合计值区分，未列强制返修。"
+  },
+  "cross_article_requests": []
+}

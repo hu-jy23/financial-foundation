@@ -1,0 +1,113 @@
+{
+  "article_id": 3758157,
+  "title": "华尔街看中国互联网：存在独特的投资机会，拥抱AI和游戏，回避电商",
+  "summary": "新增纳斯达克金龙中国指数HXC；腾讯、阿里各补2025年10月机构判断，完整事件解释AI/游戏/即时零售现金回收与估值差异。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/纳斯达克金龙中国指数.md",
+      "id": "C-WS-3758157-HXC",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "纳斯达克金龙中国指数",
+      "parent_ids": [],
+      "why": "补足美国上市中国企业这一具体证券篮子，区分经济暴露、上市市场、指数与跟踪产品；承载与恒科/NDX的比较及自身历史。",
+      "draft_path": "../../overlay/10_concepts/纳斯达克金龙中国指数.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/腾讯.md",
+      "id": "C-TECH-30",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "腾讯",
+      "why": "在历史位置补2025年10月美银对选择性AI投入、游戏现金流及相对估值的判断和事件入口，保持2026年实际资料。",
+      "draft_path": "../../overlay/10_concepts/腾讯.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/阿里巴巴.md",
+      "id": "C-TECH-31",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "阿里巴巴",
+      "why": "补2025年10月云增长机会与即时零售利润消耗并存的机构判断，保留原有后续结果和完整经营解释。",
+      "draft_path": "../../overlay/10_concepts/阿里巴巴.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/中国互联网的赛道分化与估值折让：2025年10月美银判断.md",
+      "id": "E-WS-3758157",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "中国互联网的赛道分化与估值折让：2025年10月美银判断",
+      "why": "完整解释AI应用、游戏与即时零售不同的付款、竞争和投入回收，并保存相对估值与2026盈利判断。",
+      "draft_path": "../../overlay/30_events/markets/中国互联网的赛道分化与估值折让：2025年10月美银判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3758157.md",
+      "id": "S-WS-3758157",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "中国互联网赛道分化：来源与图表核读",
+      "why": "保存6图直达及5张分析图核读、完整估值柱表、口径冲突和实际外部核读范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3758157.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "HXC身份、修正市值、上市/经营暴露与估值口径",
+      "path": "10_concepts/纳斯达克金龙中国指数.md"
+    },
+    {
+      "knowledge": "腾讯和阿里在2025年的机构判断",
+      "paths": [
+        "10_concepts/腾讯.md",
+        "10_concepts/阿里巴巴.md"
+      ]
+    },
+    {
+      "knowledge": "AI应用和游戏的付款、成本及旧业务转化",
+      "path": "30_events/markets/中国互联网的赛道分化与估值折让：2025年10月美银判断.md#ai-games"
+    },
+    {
+      "knowledge": "即时零售竞争、骑手活动代理和2026盈利分歧",
+      "path": "30_events/markets/中国互联网的赛道分化与估值折让：2025年10月美银判断.md#retail"
+    },
+    {
+      "knowledge": "相对估值、盈利修订与期限区别",
+      "path": "30_events/markets/中国互联网的赛道分化与估值折让：2025年10月美银判断.md#valuation"
+    },
+    {
+      "knowledge": "6图、20柱与实际核读",
+      "path": "40_sources/S-WS-3758157.md"
+    }
+  ],
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "analytical_images": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_images": [
+      6
+    ],
+    "bofa_original_report": false,
+    "bloomberg_questmobile_raw": false
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

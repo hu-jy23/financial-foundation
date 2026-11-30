@@ -1,0 +1,99 @@
+{
+  "article_id": 3773787,
+  "title": "存储缺口为什么难补？大摩：无尘室不足+光刻机产能受限，想扩也扩不了",
+  "new_nodes": 1,
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Sandisk.md",
+      "id": "C-WS-3773787-SNDK",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Sandisk",
+      "parent_ids": [
+        "C-TECH-06"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "NAND存储的具体经营主体，承载云/边缘/消费需求组合以及与铠侠共同研发制造、供给份额和固定成本责任；继承母页NAND/SSD解释，不继承为HBM厂商。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/Micron.md",
+      "id": "C-TECH-29",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "Micron",
+      "why": "补2026年6月3日大摩对供给滞后、价格与穿越周期估值的短历史，保留后来公司年报及既有现金流/合同解释。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/HBM与存储芯片.md",
+      "id": "C-TECH-06",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "HBM与存储芯片",
+      "why": "短补2026年6月关于无尘室/设备/爬坡的供给预期与Sandisk具体主体入口，保持CPX及较晚技术史。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/存储供给滞后、价格与盈利预测：2026年6月大摩判断.md",
+      "id": "E-WS-3773787",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "存储供给滞后、价格与盈利预测：2026年6月大摩判断",
+      "why": "完整维护晶圆资源到合格比特、产品组合与议价、现金开支及折旧、周期盈利与估值的条件联系及原预测期限。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3773787.md",
+      "id": "S-WS-3773787",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "存储供给与盈利预测：来源及图表核读",
+      "why": "保存三张分析图、两表逐项数值及算术/期间疑点、广告定位与定向一手补核的真实范围。"
+    }
+  ],
+  "core_knowledge": [
+    "HBM属于DRAM；NAND/SSD不由同一条EUV约束自动决定",
+    "建设、设备安装与爬坡/良率分别约束合格比特供给，产品切换可压缩普通DRAM供给",
+    "价格、比特、组合共同进入收入，长协增强可见度但合同责任/交付与需求兑现分别判断",
+    "现金资本支出、在建工程、资产原值和折旧影响利润与现金的时点不同",
+    "目标价格使用穿越周期盈利，不等于CY2027预测EPS；FY/CY、单季/全年和百分点/相对百分比各自保留"
+  ],
+  "figures": [
+    {
+      "figure": 1,
+      "finding": "Gross PPE资产类别堆积，标58bn/97bn；标题FY27而横轴及后箭头到F4Q28E。原值不是净值/现金capex/折旧，图纵轴没给币种单位，箭头自行写bn。A/E分实际预测。"
+    },
+    {
+      "figure": 2,
+      "finding": "Micron F3Q26E、CY2027E两期。F3 EPS20.01旧19.15(+4%)，CY27 113.85旧76.87(+48%)；新闻把4%接CY26错误。收入13,643旧新一致、共识34,270，单位未给，不消掉内部疑点。毛利82.2/81.6差0.6pp，Change1%相对舍入。"
+    },
+    {
+      "figure": 3,
+      "finding": "Sandisk CY26/CY27 EPS161.07/208.11，旧143.41/167.23，12%/24%；收入38078/48278，旧23156/24865，64%/94%；毛利83.9/86.0，旧82.4/83.3，差1.5/2.7pp，不写2/3pp。无收入币种单位标注。"
+    },
+    {
+      "figure": 4,
+      "finding": "追风会员推广图，不作为经济证据；Source提供原件入口。"
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.sec.gov/Archives/edgar/data/2023554/000162828026029401/sndk-20260403.htm",
+      "read": "4/3季报Note1公司业务/分拆说明、Note10 Flash Ventures供给/成本/资本承诺与厂房预付、Item1A长协风险及MD&A Operational Update，未通读财报或合同附件。"
+    },
+    {
+      "url": "https://www.sandisk.com/company/newsroom/press-releases/2026/2026-01-29-kioxia-and-sandisk-extend-yokkaichi-joint-venture-agreement-through-2034",
+      "read": "1/29公告合作延长、制造服务/供货可用性付款、双方身份；不采用其行业规模预测。"
+    },
+    {
+      "url": "https://www.asml.com/en/products/euv-lithography-systems",
+      "read": "EUV/DUV共同使用、复杂层图形化定义段，非6月机台供给底表；已有ASML页更详细内容引用。"
+    }
+  ],
+  "source_scope": "已通读原文、metadata，亲看全部4图，读取最新HBM/Micron/CPX overlay、ASML/设备正式页与current_index/decisions。未取得摩根士丹利原报告、D&A模型、台湾调研、铠侠投资者日全文、对应LTA合同及供需底表。",
+  "draft_author": "/root/top63_author_3773787",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

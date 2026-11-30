@@ -1,0 +1,108 @@
+{
+  "article_id": 3743062,
+  "title": "新债王：金价有望冲向4000美元，美国今年衰退可能性高达60%",
+  "summary": "新增0节点；黄金补4000美元目标的原期限，标普等权补集中配置早期判断；完整事件展开利率期限、信用相对回报、国际头寸与非美配置，Source保存6图和关键口径。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/黄金.md",
+      "id": "C-ASSET-GOLD",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "黄金",
+      "why": "补2025年3月Gundlach4000美元判断，保留未承诺2025年兑现的期限，以及官方持有需求的解释；其他历史不变。",
+      "draft_path": "../../overlay/10_concepts/黄金.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/标普500与等权指数.md",
+      "id": "C-WS-3783332-SP500",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "标普500与等权指数",
+      "why": "补2025年3月从集中度转向等权配置的具名历史，前五大与七巨头口径不混；完整国际配置观点由事件承载。",
+      "draft_path": "../../overlay/10_concepts/标普500与等权指数.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md",
+      "id": "E-WS-3743062",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "美国集中配置的转向判断：2025年3月Gundlach展望",
+      "why": "完整连接黄金、衰退、不同期限利率与非美配置；解释净头寸与交易、信用利差与绝对回报的区别。",
+      "draft_path": "../../overlay/30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md",
+      "node_ids": [
+        "C-ASSET-GOLD",
+        "C-WS-3783332-SP500",
+        "C-ASSET-UST",
+        "C-IR-CURVE",
+        "C-IR-TERM",
+        "C-IR-POLICY",
+        "C-RATE-08",
+        "C-EXPECT-05",
+        "C-CREDIT-SPREAD",
+        "C-BOND-06",
+        "C-FX-07",
+        "C-FX-13"
+      ],
+      "related_mechanism_ids": [
+        "R-IR-CURVE-SHAPE",
+        "R-GOLD-03",
+        "R-GOLD-REALRATES",
+        "R-ASSET-STOCKBOND"
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3743062.md",
+      "id": "S-WS-3743062",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Gundlach2025年3月展望：来源与图表核读",
+      "why": "6图直达、关键数值及图文错位、翻译疑点、定向一手核读与实际范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3743062.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "黄金目标及官方需求解释",
+      "paths": [
+        "10_concepts/黄金.md#gundlach-202503",
+        "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md#gold"
+      ]
+    },
+    {
+      "knowledge": "市值集中、等权及国际股票比较",
+      "paths": [
+        "10_concepts/标普500与等权指数.md#gundlach-202503",
+        "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md#equity"
+      ]
+    },
+    {
+      "knowledge": "衰退主观概率、曲线与期货期限",
+      "path": "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md#rates"
+    },
+    {
+      "knowledge": "近期与下一次衰退长端判断",
+      "path": "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md#duration"
+    },
+    {
+      "knowledge": "信用利差、绝对收益及融资成本",
+      "path": "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md#credit"
+    },
+    {
+      "knowledge": "国际头寸、资金流和估值变化",
+      "paths": [
+        "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md#equity",
+        "40_sources/S-WS-3743062.md#iip"
+      ]
+    },
+    {
+      "knowledge": "全部图表及转译问题",
+      "path": "40_sources/S-WS-3743062.md#figures"
+    }
+  ],
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

@@ -1,0 +1,65 @@
+{
+  "article_id": 3757166,
+  "title": "美银基金经理调查：美股配置8个月来首次转为超配，超半数认为AI存在泡沫",
+  "summary": "0新节点，修改FMS的10月历史，新增事件与四图Source。解释泡沫担忧、相对配置和黄金拥挤认知为何可以并存，保留问卷与真实交易的距离。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/美银全球基金经理调查FMS.md",
+      "id": "C-WS-3755704-FMS",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "美银全球基金经理调查FMS",
+      "why": "保留完整9月定义与历史，补10月风险担忧和配置并存的短历史，重点纠正问题身份与拥挤认知/真实持仓区别。",
+      "draft_path": "../../overlay/10_concepts/美银全球基金经理调查FMS.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/泡沫担忧与风险配置并存：2025年10月美银基金经理调查.md",
+      "id": "E-WS-3757166",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "泡沫担忧与风险配置并存：2025年10月美银基金经理调查",
+      "why": "解释估值担忧、相对配置及保护需求如何并存，黄金拥挤认知与自报权重的不同，保存当时判断与可区分的后补检验。",
+      "draft_path": "../../overlay/30_events/markets/泡沫担忧与风险配置并存：2025年10月美银基金经理调查.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3757166.md",
+      "id": "S-WS-3757166",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "美银2025年10月调查：来源与四图核读",
+      "why": "保存4图、题目/分母/日期/数值、首次以来与since June冲突及实际核读边界。",
+      "draft_path": "../../overlay/40_sources/S-WS-3757166.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "AI泡沫问题、担忧与相对配置/受托约束",
+      "paths": [
+        "10_concepts/美银全球基金经理调查FMS.md",
+        "30_events/markets/泡沫担忧与风险配置并存：2025年10月美银基金经理调查.md"
+      ]
+    },
+    {
+      "knowledge": "拥挤认知与自报黄金持有、均值分母、共同退出条件",
+      "path": "30_events/markets/泡沫担忧与风险配置并存：2025年10月美银基金经理调查.md"
+    },
+    {
+      "knowledge": "4图、明确表值和正文关键数、实际阅读范围",
+      "path": "40_sources/S-WS-3757166.md"
+    }
+  ],
+  "revision": {
+    "author": "/root/top63_author_3757166",
+    "date": "2026-11-18",
+    "independent_reviewer": "/root/top63_audit_3757166",
+    "verdict": "pass",
+    "addressed_audit_issues": [],
+    "body_modified_after_review": false,
+    "summary": "已读独立审阅，无必须返修项；通过三稿保持。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

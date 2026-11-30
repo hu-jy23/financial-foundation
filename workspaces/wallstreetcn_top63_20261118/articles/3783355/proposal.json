@@ -1,0 +1,92 @@
+{
+  "article_id": "3783355",
+  "title": "“只剩一笔交易”的美股牛市",
+  "new_nodes": 0,
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/标普500与等权指数.md",
+      "id": "C-WS-3783332-SP500",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "标普500与等权指数",
+      "why": "补负β比例与新高减新低两种广度观察的含义，再留10月11日短历史入口；不重复既有贡献权重解释及3785000的营收/EPS补充。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/低净敞口与AI集中风险：2026年10月高盛判断.md",
+      "id": "E-WS-3783355",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "低净敞口与AI集中风险：2026年10月高盛判断",
+      "why": "集中解释低净、高总、主题集中的并存，盈利—投入—融资—交易退出的条件联系及竞争解释，保存原主体与期限。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783355.md",
+      "id": "S-WS-3783355",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "单一AI主题分析：来源与四图核读",
+      "why": "保存四图口径、原文数字与推断问题、底层报告未取得范围及OFR定义补读。"
+    }
+  ],
+  "core_knowledge": [
+    "市值加权回报、广度、盈利增长贡献、基金持仓集中分别衡量不同对象",
+    "多空组合的净敞口为相减、总敞口为绝对值相加；低净敞口可与高主题风险并存，需说明名义额/Delta/β等方法",
+    "AI客户投入转成芯片供应商订单和盈利，同时消耗客户现金或融资；支出增速见顶与投入水平下降不同",
+    "日度倍数基金价格变化可触发再平衡，AUM本身不能计算卖单",
+    "债券价格与收益率方向、对冲目的与方向预测的区别"
+  ],
+  "graph_comparison": {
+    "read_latest": [
+      "C-WS-3783332-SP500",
+      "C-S2-SOX",
+      "C-TECH-03",
+      "C-S2-LEVERAGED-ETF",
+      "R-S2-LETF-REBALANCE",
+      "R-ASSET-STOCKBOND"
+    ],
+    "no_update": [
+      "SOX、云页已有更完整历史及经营解释，本篇只引用",
+      "不为泛化AI集中/拥挤再立关系或主题父概念",
+      "3785000已获准补营收中位数/指数EPS和回报口径，此处不重复"
+    ]
+  },
+  "figures": [
+    {
+      "figure": 1,
+      "read": "亲看原图",
+      "finding": "3个月日回报负β成分比例约45%；另一条1年周回报比例约20%，估计窗口与频率不同。负β和相关性同号，但不是45%股票累计下跌或AI占比。图未披露成分处理和回归底稿。"
+    },
+    {
+      "figure": 2,
+      "read": "亲看原图",
+      "finding": "自8月27日起SP500 +1.28%，ex-AI -5.19%；图注as of Oct8，来源ZeroHedge/Goldman。图是同日起累计回报，未展示文字所说滚动30日差距。exAI名单和再加权法缺失，不能倒推AI贡献。"
+    },
+    {
+      "figure": 3,
+      "read": "亲看原图",
+      "finding": "Q3 2026预期EPS增长：能源122%、科技64%、指数28%、中位数9%；指数共识截至Oct9，中位数来自Oct2，两信息日不同。图没有68%前10公司贡献表。"
+    },
+    {
+      "figure": 4,
+      "read": "亲看原图",
+      "finding": "SP500的52周新高数减新低数，末端-37；下图SPX末值7722.72，与正文7765不同。它不支持前10盈利贡献68%或capex116%。"
+    }
+  ],
+  "source_scope": "全文、metadata、全部4图已读。OFR Hedge Fund Monitor图3定义段及SEC FormPF FAQ入口已打开；OFR只支持一般gross/NAV定义，不能替代Prime Book专有口径。高盛原客户报告、Prime Book、exAI成分底稿、财报贡献表、逐ETF规则均未取得；报道的拍卖/政策/信用数字没有作为独立核实事实。",
+  "primary_sources": [
+    {
+      "url": "https://www.financialresearch.gov/hedge-fund-monitor/categories/size/chart-3/",
+      "read": "Gross assets, net assets, and gross notional exposure定义段，2026-11-18后补，不采用实时数据"
+    },
+    {
+      "url": "https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/form-pf-faq",
+      "read": "入口与披露框架说明；未据此认定高盛计算法"
+    }
+  ],
+  "draft_author": "/root/top63_author_3783355",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

@@ -1,0 +1,37 @@
+{
+  "article_id": 3777611,
+  "reviewer": "/root/top63_audit_3777611",
+  "reviewed_on": "2026-11-18",
+  "verdict": "pass",
+  "issues": [],
+  "retain": [
+    "技术动量、实际新增买盘、空头回补与宏观机会成本分别解释，低多头仓位和负偏斜没有被当作逼空充分证据。",
+    "4张完整原图已重新亲看：RSI45.6295/38.9321、价格和均线末值相符，未补猜频率与回看期；图4的20Aug2026晚于7月22日的信息冲突已在正文与来源隔离。",
+    "看涨价差的腿、净支付、到期损益上限及未知合约条件准确；CME偏斜、OIC价差、Fidelity RSI定义经独立读取支持，未把一般方法充作原图底层方法。",
+    "实际利率同期限、组合保护和现金约束解释成立；UBS与未具名观点有归属，政策概率及反弹期限没有补造。",
+    "黄金旧稿所有非空正文行、原作者、全部来源及2026-11-04证据截止保留；75个本地链接和锚点可达。"
+  ],
+  "cross_article_requests": [],
+  "checks": {
+    "source_read": true,
+    "metadata_read": true,
+    "figures_viewed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "draft_files_read": 3,
+    "local_links_checked": 75,
+    "local_link_issues": [],
+    "original_body_preserved": true,
+    "original_author_preserved": true,
+    "original_source_ids_preserved": true,
+    "evidence_cutoff_preserved": true,
+    "primary_definition_pages_independently_read": [
+      "CME Introduction to CVOL Skew",
+      "OIC Bull Call Spread",
+      "Fidelity Relative Strength Index"
+    ]
+  }
+}

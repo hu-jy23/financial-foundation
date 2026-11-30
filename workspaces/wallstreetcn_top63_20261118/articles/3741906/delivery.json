@@ -1,0 +1,73 @@
+{
+  "article_id": 3741906,
+  "title": "港股科技估值重估，还有多少空间？",
+  "summary": "新建0节点；修改恒指恒科、ERP两页较早历史；新建2025年2月两套估值参照event与15图source。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/恒生指数与恒生科技指数.md",
+      "id": "C-ASIA-11",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "恒生指数与恒生科技指数",
+      "why": "补2025年2月估值重构历史，区分AI样本、指数与成交分位；保护2026年内容",
+      "draft_path": "../../overlay/10_concepts/恒生指数与恒生科技指数.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/股权风险溢价ERP.md",
+      "id": "C-EQ-ERP",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "股权风险溢价ERP",
+      "why": "补2025年2月恒指E/P减十年美债收益率代理案例，不重写现有原理",
+      "draft_path": "../../overlay/10_concepts/股权风险溢价ERP.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/港股AI估值重构的两种参照：2025年2月.md",
+      "id": "E-WS-3741906",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "港股AI估值重构的两种参照：2025年2月",
+      "why": "完整保存两套估值参照、现金流联系、数值及带归属预期",
+      "draft_path": "../../overlay/30_events/markets/港股AI估值重构的两种参照：2025年2月.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3741906.md",
+      "id": "S-WS-3741906",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "港股科技估值重估，还有多少空间？：来源与图表核读",
+      "why": "登记15张原图、完整数表、口径与重算和实际阅读边界",
+      "draft_path": "../../overlay/40_sources/S-WS-3741906.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "AI经营期待、收入到股东现金流、美国与历史两套估值参照、带归属预期",
+      "path": "30_events/markets/港股AI估值重构的两种参照：2025年2月.md"
+    },
+    {
+      "knowledge": "恒指恒科、AI样本与交易分位的较早历史",
+      "path": "10_concepts/恒生指数与恒生科技指数.md"
+    },
+    {
+      "knowledge": "港股E/P减美债代理与风险补偿的区别",
+      "path": "10_concepts/股权风险溢价ERP.md"
+    },
+    {
+      "knowledge": "完整四地估值表、重算、全部15图和实际核读边界",
+      "path": "40_sources/S-WS-3741906.md"
+    }
+  ],
+  "author_agent": "/root/top63_author_3741906",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified",
+  "new_graph_nodes": 0,
+  "images_read": 15,
+  "base_file": "workspaces/wallstreetcn_top63_20261118/articles/3741906/base.json",
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

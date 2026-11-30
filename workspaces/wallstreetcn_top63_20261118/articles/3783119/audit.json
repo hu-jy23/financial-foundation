@@ -1,0 +1,63 @@
+{
+  "article_id": 3783119,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3783119",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "采购、交付、成本、营运资金至股东现金的解释充分，与利率来源、折现和融资共同阅读，未将同向走势升级为利率失效。",
+    "原周期表、增速分组、原文阈值和财年指引分别处理；重要图文差异集中Source，没有改写原表以闭合平均。",
+    "SOX仅补10月7日早期历史；月底类比、韩国比较、SOXX边界、原作者来源及11月13日制度截止均保留。",
+    "原2027周期判断和四季度催化保留机构归属；后补检验有区分度，没有倒填后来实现值。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 3,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotional_images": [],
+    "cycle_table": "7轮低点、6轮高点、先后符号及所列涨幅逐项对图；原平均行亦核对",
+    "cycle_recalculations": {
+      "low_leads_sum": 16,
+      "low_leads_mean": 2.2857142857142856,
+      "high_leads_sum": -36,
+      "high_leads_mean": -6,
+      "sox_returns_sum": 723,
+      "sox_returns_mean": 103.28571428571429,
+      "nasdaq_returns_sum": 1542,
+      "nasdaq_returns_mean": 220.28571428571428,
+      "completed_six_sox_mean": 97.5,
+      "completed_six_nasdaq_mean": 191.66666666666666
+    },
+    "growth_groups": "10个分桶及右侧10个均值逐项相符；原图未定义增长指标，正文未猜为营收/利润；未转录被遮挡的全部210历史格",
+    "figure_identity": "图1归一指数与右轴收益率，无纳指线；图3为销售同比与对数SOX；图5各项计划/潜在/目标状态保留",
+    "primary_reads": [
+      {
+        "url": "https://investor.nvidia.com/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf",
+        "scope": "独立打开16页官方托管逐字稿，实际核PDF第3页管理层展望文字层；未通读全份或声称视觉核PDF",
+        "finding": "FY2028约70%为供给受限展望，客户预测指向翻倍并非第二套可交付指引"
+      },
+      {
+        "url": "https://www.nvidia.com/gtc/dc/conference-schedule/",
+        "scope": "独立核页面日期与工作坊/会议结构，未重建10月7日存档",
+        "finding": "11月30日工作坊、12月1—3日会议展览，与稿件一致"
+      }
+    ],
+    "local_links_and_fragments_checked": 38,
+    "association_id_references_checked": 8,
+    "link_or_id_issues": [],
+    "old_sox_protection": {
+      "draft_author": "preserved",
+      "source_ids": "all_preserved",
+      "evidence_as_of": "2026-11-13 retained",
+      "old_body": "除已批准的来源覆盖句更新，其余旧非空正文逐行保留；本批3784841贡献共同署名"
+    },
+    "forecast_time_boundaries": "原10月7日/四季度至12月初/2027Q3条件判断与11月18日研究设计分开；未采后来结果"
+  },
+  "cross_article_requests": []
+}

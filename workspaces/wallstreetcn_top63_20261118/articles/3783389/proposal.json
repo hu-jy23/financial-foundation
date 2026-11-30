@@ -1,0 +1,83 @@
+{
+  "article_id": 3783389,
+  "rank": 53,
+  "title": "中欧经贸谈判点评：全面贸易冲突风险下降",
+  "author": "/root/top63_author_3783389",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified",
+  "published_at": "2026-10-12T08:07:47+08:00",
+  "read_scope": [
+    "article.md全文",
+    "metadata.json全文",
+    "4张完整原图",
+    "相关正式graph及本批关税overlay/current_index/decisions",
+    "中文商务部成果解读/联合声明转载/晚于文章的10月12日答问"
+  ],
+  "images_viewed": [
+    1,
+    2,
+    3,
+    4
+  ],
+  "new_nodes": 0,
+  "files": [
+    {
+      "operation": "new",
+      "path": "30_events/policy/中欧汽车贸易安排与出口许可磋商：2026年10月.md",
+      "id": "E-WS-3783389",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "中欧汽车贸易安排与出口许可磋商：2026年10月",
+      "why": "完整维护车型替代、数量基准、生产地与许可过程及当时判断"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783389.md",
+      "id": "S-WS-3783389",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "中欧经贸磋商：来源与四图核读",
+      "why": "四图及真实补核范围、口径冲突与原始数值"
+    },
+    {
+      "operation": "update",
+      "path": "20_mechanisms/关税的跨境成本分担.md",
+      "id": "R-GEOPOLITICS-02",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "关税的跨境成本分担",
+      "why": "逻辑3短补2026年10月车型替代/生产地案例，保护1930及全部旧段落"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/出口管制与技术限制.md",
+      "id": "C-GLOBAL-09",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "出口管制与技术限制",
+      "why": "补中欧10月许可便利化短历史，不把磋商当撤销管制"
+    }
+  ],
+  "knowledge": [
+    "BEV/HEV/PHEV及产品覆盖",
+    "反补贴税/价格承诺",
+    "数量安排/VER与WTO",
+    "品牌/原产地/欧盟进口/西欧注册",
+    "混动出口暴露与海外产能",
+    "稀土/两用物项许可便利化",
+    "商务部/欧委会/成员国角色",
+    "最惠国降税与采购市场准入",
+    "欧盟贸易工具的当时判断"
+  ],
+  "core_explanation": "政策产品范围改变车型相对成本与出口选择，替代将摩擦扩展到混动车；数量基准、实施细则和生产地决定经营影响；许可便利化经等待和真实交付影响供应链，原作者风险下降判断须经后续执行更新。",
+  "graph_comparison": "复用R-GEOPOLITICS-02逻辑3、C-GLOBAL-09；不新增通用关税/汽车/机构节点，不用ECB代替欧委会。",
+  "critical_checks": [
+    "图3蓝线BEV而正文HEV，18.6%分类冲突不修猜",
+    "50%相对no-change预测基准非较当前实际减半",
+    "2026-10-12 12:57官方答问晚于08:07文章，单列后补",
+    "2.25亿欧元是转引估算，中文联合声明仅探讨降税可能性",
+    "4图分母/地理范围/半年与全年不可混用",
+    "1986日本类比未核不作事实"
+  ],
+  "proposal_md": "proposal.md"
+}

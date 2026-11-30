@@ -1,0 +1,24 @@
+{
+  "article_id": 3783119,
+  "files": 3,
+  "new_nodes": 0,
+  "local_links_checked": 38,
+  "event_images_embedded": 4,
+  "source_figure_links": 5,
+  "broken_links_or_metadata": [],
+  "base_matches_latest_overlay_at_check": true,
+  "removed_base_lines": [
+    "updated: 2026-11-18",
+    "source_ids: [S-WS-3784053, S-WS-3784841]",
+    "contribution_editor: /root/top63_author_3784841",
+    "contribution_date: 2026-11-18",
+    "[S-WS-3784053](../40_sources/S-WS-3784053.md#sox)记录Nasdaq概览及方法书的实际阅读范围，以及文章与图8。原稿的制度定义核读截至2026-11-13，市场历史为2026-10-20材料；本轮另补前述10月底记录，未接入此后市场结果。"
+  ],
+  "cycle_arithmetic": {
+    "low_lead_mean": 2.2857142857142856,
+    "high_lead_mean": -6.0,
+    "sox_gain_mean": 103.28571428571429,
+    "nasdaq_gain_mean": 220.28571428571428
+  },
+  "status": "pass"
+}

@@ -1,0 +1,96 @@
+{
+  "article_id": 3755704,
+  "title": "美银九月基金经理调查：投资者情绪升至七个月高点，最担心“第二波通胀”",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3755704",
+  "publication_date": "2025-09-16T21:07:26+08:00",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/美银全球基金经理调查FMS.md",
+      "id": "C-WS-3755704-FMS",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "美银全球基金经理调查FMS",
+      "parent_ids": [],
+      "why": "具体、持续发布的金融调查产品；统一解释预期、现金比例、净超配、拥挤认知和综合情绪，并连续维护月度历史，避免将回答直接读为资金流。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/乐观增长与通胀担忧并存：2025年9月美银基金经理调查.md",
+      "id": "E-WS-3755704",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "乐观增长与通胀担忧并存：2025年9月美银基金经理调查",
+      "why": "完整承接增长、降息、仓位与通胀/制度风险的条件联系，保留受访者判断和Hartnett推断的区别。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3755704.md",
+      "id": "S-WS-3755704",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "美银2025年9月基金经理调查：来源与图表核读",
+      "why": "6图直达、全部采用格与算术、双轴及问卷口径、会议日期校正和实际一手阅读范围。"
+    }
+  ],
+  "new_nodes": [
+    {
+      "operation": "new",
+      "path": "10_concepts/美银全球基金经理调查FMS.md",
+      "id": "C-WS-3755704-FMS",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "美银全球基金经理调查FMS",
+      "parent_ids": [],
+      "why": "具体、持续发布的金融调查产品；统一解释预期、现金比例、净超配、拥挤认知和综合情绪，并连续维护月度历史，避免将回答直接读为资金流。"
+    }
+  ],
+  "read_scope": {
+    "article": "full",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "original_september_report": false,
+    "respondent_microdata": false
+  },
+  "reuse_ids": [
+    "C-SECTOR-03",
+    "C-EXPECT-05",
+    "C-POL-CREDIBILITY",
+    "C-IR-POLICY",
+    "C-IR-TERM",
+    "C-INF-INFLATION",
+    "C-WS-3783332-SP500",
+    "R-ASSET-STOCKBOND",
+    "R-POL-CURVE"
+  ],
+  "key_checks": [
+    "图3AAII资产比例与FMS净超配双轴不可比",
+    "图4四次及以上30+10+7=47%，全部显示项合98%",
+    "图2三情景合95%，硬着陆5→10并非所有悲观判断减少",
+    "图5尾部风险与图6拥挤交易均为问答占比，不是实际概率或持有权重",
+    "综合情绪按增长、现金、股票配置构成，不是三个独立验证",
+    "官方2024-08-09公告列明2025-09-16—17会议，原文起始日误述"
+  ],
+  "primary_read_scope": [
+    {
+      "url": "https://business.bofa.com/en-us/content/global-research-about.html",
+      "scope": "Reports中的FMS月度产品身份与Flow Show区别；动态页约400不替换本文165"
+    },
+    {
+      "url": "https://www.aaii.com/journal/article/asset-allocation",
+      "scope": "2011-04文章Asset Allocation Survey段；在线月度会员持仓与回答均值；非2025底表"
+    },
+    {
+      "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm",
+      "scope": "2024-08-09发布、列2025/2026暂定会议日历，核2025年9月16—17日；未采用后来会议结果"
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "article_id": 3782975,
+  "reviewer": "/root/top63_audit_3782975",
+  "reviewed_on": "2026-11-18",
+  "verdict": "pass",
+  "issues": [],
+  "retain": [
+    "MOVE作为具体指数独立维护，期权一个月与国债2/5/10/30年两重期限分开；2019公告和当前开发者简介差异保留，不补猜权重或方法变更。",
+    "事件完整解释AI盈利预期与买盘、生产率和财政税基/付息，再比较增长失望下短率下降与长端风险补偿上升的竞争方向。",
+    "四原图均亲看：图1 MOVE/VIX双轴，图2 1/MOVE，图3短长子指标范围，图4日期图例18与红注约15差异准确处理。",
+    "TLT价格与收益率方向、买高执行价put卖低执行价put的标准熊市结构及原文做空措辞歧义正确；未替报道补造实际交易腿。",
+    "具名判断、没有明确截止的尾部情景和11月18日后补检验分开；报道拍卖/产品/债务等未核信息没有冒称已核。"
+  ],
+  "checks": {
+    "source_text_and_metadata_read": true,
+    "figures_viewed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "drafts_read": 3,
+    "new_nodes": 1,
+    "local_links_checked": 29,
+    "local_link_issues": [],
+    "delivery_yaml_consistent": true,
+    "existing_pages_modified": 0,
+    "independent_primary_read": [
+      "ICE 2019-10-16收购公告PDF第1页文字",
+      "ICE开发者MOVE产品概述",
+      "OCC/OIC Bear Put Spread定义、到期盈亏、波动率与时间价值段"
+    ]
+  },
+  "cross_article_requests": []
+}

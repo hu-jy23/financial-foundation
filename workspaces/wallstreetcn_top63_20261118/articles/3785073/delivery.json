@@ -1,0 +1,75 @@
+{
+  "article_id": 3785073,
+  "title": "报告：红果用户数量超越豆包，移动互联网用户加速流向短剧和AI",
+  "summary": "新增0节点；豆包补2026年9月规模与使用深度分化，完整事件解释总时长深化/行业再分配、单App渠道去重与跨产品覆盖、广告及推理成本回收，Source保存五图与图文错位。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/豆包App.md",
+      "id": "C-WS-3758159-DOUBAO",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "豆包App",
+      "parent_ids": [
+        "C-TECH-03"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "补2026年9月规模增长与人均使用深度分化，清楚区分2025季度月均与2026单月/渠道口径。",
+      "draft_path": "../../overlay/10_concepts/豆包App.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/短剧时长扩张与AI使用分化：2026年秋季移动互联网观察.md",
+      "id": "E-WS-3785073",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "短剧时长扩张与AI使用分化：2026年秋季移动互联网观察",
+      "why": "完整保存总时长增长和行业再分配、母子应用覆盖、AI规模与强度、内容供给与现金回收的解释及竞争条件。",
+      "draft_path": "../../overlay/30_events/markets/短剧时长扩张与AI使用分化：2026年秋季移动互联网观察.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3785073.md",
+      "id": "S-WS-3785073",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "2026年秋季移动互联网：来源与图表核读",
+      "why": "五图入口及完整采用表、图文错位、单月和季度同比口径、QuestMobile定向原页核读及未核范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3785073.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "全网人数、人均时长和行业增量贡献；画像与消费能力",
+      "path": "30_events/markets/短剧时长扩张与AI使用分化：2026年秋季移动互联网观察.md#time"
+    },
+    {
+      "knowledge": "红果身份、母子App导流、全渠道去重、集团覆盖",
+      "path": "30_events/markets/短剧时长扩张与AI使用分化：2026年秋季移动互联网观察.md#coverage"
+    },
+    {
+      "knowledge": "广告/内容成本、AI供给与付费回收、游戏完整体验及原预期",
+      "path": "30_events/markets/短剧时长扩张与AI使用分化：2026年秋季移动互联网观察.md"
+    },
+    {
+      "knowledge": "豆包单月规模与深度分化，旧2025季度口径保留",
+      "paths": [
+        "10_concepts/豆包App.md#history-202609",
+        "30_events/markets/短剧时长扩张与AI使用分化：2026年秋季移动互联网观察.md#ai"
+      ]
+    },
+    {
+      "knowledge": "五图、图文错位、采用表、核读与未核范围",
+      "path": "40_sources/S-WS-3785073.md"
+    }
+  ],
+  "author": "/root/top63_author_3785073",
+  "review_status": "adopted",
+  "responses": [
+    {
+      "issue_id": "A1",
+      "action": "事件与Source两处明确为“海外短剧付费应用前十名中，中国厂商占九席”，保留原作者转述及本轮未核原始样本范围；其余正文不改。"
+    }
+  ],
+  "reviewed_by": "/root"
+}

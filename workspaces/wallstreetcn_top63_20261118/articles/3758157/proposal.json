@@ -1,0 +1,117 @@
+{
+  "article_id": 3758157,
+  "title": "华尔街看中国互联网：存在独特的投资机会，拥抱AI和游戏，回避电商",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3758157",
+  "publication_date": "2025-10-29T15:09:35+08:00",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/纳斯达克金龙中国指数.md",
+      "id": "C-WS-3758157-HXC",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "纳斯达克金龙中国指数",
+      "parent_ids": [],
+      "why": "补足美国上市中国企业这一具体证券篮子，区分经济暴露、上市市场、指数与跟踪产品；承载与恒科/NDX的比较及自身历史。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/腾讯.md",
+      "id": "C-TECH-30",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "腾讯",
+      "why": "在历史位置补2025年10月美银对选择性AI投入、游戏现金流及相对估值的判断和事件入口，保持2026年实际资料。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/阿里巴巴.md",
+      "id": "C-TECH-31",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "阿里巴巴",
+      "why": "补2025年10月云增长机会与即时零售利润消耗并存的机构判断，保留原有后续结果和完整经营解释。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/中国互联网的赛道分化与估值折让：2025年10月美银判断.md",
+      "id": "E-WS-3758157",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "中国互联网的赛道分化与估值折让：2025年10月美银判断",
+      "why": "完整解释AI应用、游戏与即时零售不同的付款、竞争和投入回收，并保存相对估值与2026盈利判断。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3758157.md",
+      "id": "S-WS-3758157",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "中国互联网赛道分化：来源与图表核读",
+      "why": "保存6图直达及5张分析图核读、完整估值柱表、口径冲突和实际外部核读范围。"
+    }
+  ],
+  "new_nodes": [
+    {
+      "operation": "new",
+      "path": "10_concepts/纳斯达克金龙中国指数.md",
+      "id": "C-WS-3758157-HXC",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "纳斯达克金龙中国指数",
+      "parent_ids": [],
+      "why": "补足美国上市中国企业这一具体证券篮子，区分经济暴露、上市市场、指数与跟踪产品；承载与恒科/NDX的比较及自身历史。"
+    }
+  ],
+  "reuse_ids": [
+    "C-TECH-03",
+    "C-ASIA-11",
+    "C-WS-3784306-NDX",
+    "C-EQ-ERP",
+    "R-TECH-12",
+    "R-TECH-03"
+  ],
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "analytical_images": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_images": [
+      6
+    ],
+    "bofa_original_report": false,
+    "bloomberg_questmobile_raw": false
+  },
+  "primary_read_scope": [
+    {
+      "url": "https://indexes.nasdaqomx.com/Index/Overview/HXC",
+      "scope": "指数描述、USD、基期、跟踪产品；动态2026页面，不用当前成分数重建2025。"
+    },
+    {
+      "url": "https://indexes.nasdaqomx.com/docs/methodology_HXC.pdf",
+      "scope": "2026版本P1—3资格/修正市值/季度调整及P6变更表；不是2025完整历史版本，12月拟生效条目不当11月已生效。"
+    }
+  ],
+  "key_checks": [
+    "图3是骑手App使用与启动次数，不是EPS预测修订图",
+    "正文16/20/28/33倍为12个月远期，图5为FY26且阿里及阿里健康FY27，图5BM7P为30倍",
+    "图2非GAAP经营利润混不同业务范围，2025E及以后为估计，无精确数据标签",
+    "腾讯相对阿里溢价低≠腾讯绝对低估，盈利预测下修可使同价PE上升",
+    "板块+50%和17倍未完整披露篮子，不指定为HXC或恒科"
+  ],
+  "proposal_md": "proposal.md"
+}

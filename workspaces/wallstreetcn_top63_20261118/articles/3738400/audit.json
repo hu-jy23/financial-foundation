@@ -1,0 +1,63 @@
+{
+  "article_id": 3738400,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3738400",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "事件围绕品牌竞争、渠道先付款后零售回款与库存成本、车型供给过渡展开，原作者及公司同期归因可区分。",
+    "进口月数与含香港交付、区域与国家、未完整年度的边界准确；没有将差额解释为库存。",
+    "Macan图与Taycan文字错位、配置与竞品测试的区别清楚；限量911和历史市场增长保留有用材料。",
+    "0新节点符合裁决，重要基本知识在事件充分解释，未以缺父项代替价值判断。",
+    "原作者未来两年渠道窗口与2026-11-18检验设计分开，无后来实现数据回填。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "delivered_files_read": 2,
+    "adopted_tables": "11月度数、5地区与全球对照、8款限量911、3市场端点及CAGR逐项核对",
+    "recalculations": {
+      "imports_jan_sep": 40398,
+      "imports_jan_nov": 48105,
+      "regional_2024_sum": 226026,
+      "china_share_percent": 19.148239583056817,
+      "china_yoy_percent": -28.75485612695068,
+      "market_cagr_percent": [
+        23.174128641595626,
+        13.13041201492331,
+        8.034384946947949
+      ]
+    },
+    "primary_checks": [
+      {
+        "url": "https://newsroom.porsche.com/en/2024/company/porsche-deliveries-2024-first-nine-months-37502.html",
+        "scope": "2024-10-11公告主文、地区表及车型段",
+        "result": "地区与全球数、车型换代及公司归因相符"
+      },
+      {
+        "url": "https://newsroom.porsche.com/en/2024/products/porsche-the-all-electric-macan-35086.html",
+        "scope": "2024-01-25发布开篇及PPE电池技术段",
+        "result": "Macan、100/95kWh与800V语境相符"
+      },
+      {
+        "url": "https://investorrelations.porsche.com/~/media/Files/P/porsche-ir/results-and-presentations-de/financial-reports-and-presentation/2024/q3/quartalsmitteilung-q3-2024-de.pdf",
+        "scope": "文字层印刷6页地区/车型表及交付与集团销量脚注",
+        "result": "交付到终端、含香港/北美不含墨西哥及集团销量口径相符；截图cache miss，未视觉核看原PDF"
+      }
+    ],
+    "local_links_checked": 18,
+    "link_issues": [],
+    "formal_graph_modified": false
+  },
+  "cross_article_requests": []
+}

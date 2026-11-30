@@ -1,0 +1,88 @@
+{
+  "article_id": 3785069,
+  "title": "美国中选“最可能剧本”，将是美股“最危险剧本”？",
+  "summary": "新增0节点；国会页补调查与立法门槛，事件保存选前四情景及AI现金流、财政分歧和政策执行链，来源集中4图与制度核读。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/美国国会与行政部门.md",
+      "id": "C-GLOBAL-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "美国国会与行政部门",
+      "why": "局部补充两院通过、总统否决及两院各三分之二推翻否决的门槛，并解释委员会调查与改变税收法律的不同路径；补2026年11月3日选前短历史，保留原有预算过程、作者和2025年历史。",
+      "draft_path": "../../overlay/10_concepts/美国国会与行政部门.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md",
+      "id": "E-WS-3785069",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "国会控制权、AI监管与财政分歧：2026年11月选前判断",
+      "why": "沿情景概率—制度权限—企业税后现金流及贴现条件组织选前争议，区分调查、立法、财政、关税和战争拨款渠道；保存预测主体、原期限及竞争解释。",
+      "draft_path": "../../overlay/30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md",
+      "node_ids": [
+        "C-GLOBAL-03",
+        "C-EXPECT-05",
+        "C-TECH-04",
+        "C-TECH-05",
+        "C-COMMOD-03"
+      ],
+      "related_mechanism_ids": [
+        "R-FISCAL-LONGYIELD",
+        "R-GEOPOLITICS-02"
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3785069.md",
+      "id": "S-WS-3785069",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "美国中期选举与市场情景：来源与图表核读",
+      "why": "保存4图、四种情景逐行数值、民调和历史窗口，以及二次图表出处、未取得原报告和一手制度补核范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3785069.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "调查权、通常否决与表决分母",
+      "path": "10_concepts/美国国会与行政部门.md#oversight-and-veto"
+    },
+    {
+      "knowledge": "四情景概率、条件回报与定价",
+      "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md#scenarios"
+    },
+    {
+      "knowledge": "AI调查、税收时点与项目回报",
+      "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md#ai"
+    },
+    {
+      "knowledge": "GS/JPM财政假设及长债传导",
+      "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md#fiscal"
+    },
+    {
+      "knowledge": "关税权限、伊朗资金与2027油价",
+      "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md#tariffs-oil"
+    },
+    {
+      "knowledge": "民调、提前票和历史样本",
+      "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md#evidence"
+    },
+    {
+      "knowledge": "原期限及后补区分性检验",
+      "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md#checks"
+    },
+    {
+      "knowledge": "4图及一手制度补核",
+      "path": "40_sources/S-WS-3785069.md"
+    }
+  ],
+  "review_status": "adopted",
+  "reviewed_by": "/root",
+  "revision_notes": [
+    "A1：图1横轴更正为2025年7月至2026年10月及末端，未给确切末端观测日。",
+    "新事件与来源status统一step2_draft；其余已通过正文保持。"
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "article_id": 3784381,
+  "title": "从“稳赚不赔”到“两害相权”，AI投资逻辑彻底变了！",
+  "status": "approved_full_drafts",
+  "author": "/root/top63_author_3784381",
+  "publication_date": "2026-10-24T19:38:17+08:00",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/云服务与超大规模云厂商.md",
+      "id": "C-TECH-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "云服务与超大规模云厂商",
+      "why": "补2026-10-23野村对加速支出与减速需求信号的条件取舍，复用既有现金流解释，保留10月26/29日较晚材料"
+    },
+    {
+      "operation": "update",
+      "path": "20_mechanisms/CTA趋势跟随的价格反馈.md",
+      "id": "R-MARKET-09",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "CTA趋势跟随的价格反馈",
+      "why": "逻辑1补全球债券/短率空头回补与快慢信号分化实例，保留模型目标与实际订单区别"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/AI资本开支取舍与跨资产减仓：2026年10月野村判断.md",
+      "id": "E-WS-3784381",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "AI资本开支取舍与跨资产减仓：2026年10月野村判断",
+      "why": "完整解释现金支付和需求预期怎样进入持仓减缩、债券回补及企稳条件，按主体和期限保存原判断"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3784381.md",
+      "id": "S-WS-3784381",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "AI投资叙事与跨资产减仓：来源与图表核读",
+      "why": "5图可达、采用表和CTA单位/波动图/期权日期/Gamma口径核读及一手补核范围"
+    }
+  ],
+  "new_nodes": [],
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotional_images": [
+      5
+    ],
+    "underlying_nomura_report": false,
+    "wechat_fulltext": false
+  },
+  "primary_read_scope": [
+    {
+      "url": "https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/",
+      "scope": "2023-09-08主文Gamma定义/多空对冲方向、成交与净暴露区别；未采用其历史市场影响估计认定2026状态"
+    },
+    {
+      "url": "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/overview/",
+      "scope": "2026-11-18动态页基金身份及目标基准、全球美国上市证券范围；未采用较晚行情/持仓回填10月"
+    }
+  ],
+  "key_checks": [
+    "图3为条件实现波动率不是成交量，现货-实现波动比较也非直接测得现货-隐波相关系数",
+    "图4为客户盘中Gamma高低范围，14.0bn/100分位不识别净多空；客户卖方和中介长Gamma主体分清",
+    "期权到期写2025年3/4月早于2026-10报道，未查原件不改2027",
+    "图2两情景总计-86.0/-85.6/+519.6/+590.6，单位未明确不擅按美元十亿认证图注500亿美元",
+    "47/26/6包含不同阈值超限，不能相加为不同配对数或正态概率",
+    "10/24不是四季度末；保留年末风险预算解释归野村，不把日历错误当事实",
+    "云页已有后于10/23的10/26和10/29记录，各按公开日保留"
+  ]
+}

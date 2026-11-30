@@ -1,0 +1,66 @@
+{
+  "article_id": 3738385,
+  "verdict": "revise",
+  "reviewer": "/root/top63_audit_3738385",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "high",
+      "category": "error",
+      "location": "drafts/30_events/markets/人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断.md:13（YAML node_ids末项）",
+      "evidence": "末项被写成 C-../../../materials/wallstreetcn/SourcePost/华创张瑜：人民币汇率弹性释放不是坏事/assets/-GOLD，目录不存在该ID；对应黄金节点的稳定ID是C-ASSET-GOLD。该错由主agent先定位，本次独立全稿扫描确认。",
+      "requested_change": "仅把该项恢复为C-ASSET-GOLD；再以current_index检查本篇全部node_ids/related_mechanism_ids及残留占位符。保留已核通过的正文、图片链接和旧页贡献。"
+    }
+  ],
+  "retain": [
+    "政策空间与出口收入到实际结汇的参与者、付款及预期反馈解释完整，旧概念只补口径与历史入口。",
+    "净结汇率公式冲突、累计流量与存量、12mMA、黄金比价、IV期限及概率、机构调查各自含义清楚。",
+    "原作者2025年判断、后来转载的事后核读与本库2026-11-18检验分开；旧页2026历史及2025-01-13政策均保留。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "subfigures": 13,
+    "delivered_files_read": 4,
+    "survey_adopted_cells": 24,
+    "numeric_checks": [
+      "24格调查摘要与图表12逐格相符；Capital Economics/TD Securities个体值对应正确。",
+      "-17.0%-(-13.1%)=-3.9个百分点；7.6/7.31-1约3.97%。",
+      "6%×sqrt(1/4)=3%；7.31中心的一倍7.0907—7.5293、两倍6.8714—7.7486；一年5.85%范围6.8824—7.7376。",
+      "7.20×1.02=7.344；5078累计差额不可由12mMA末点直接读取或与8259存款相加。"
+    ],
+    "local_links_checked": 77,
+    "link_issues": [],
+    "metadata_issues": 1,
+    "placeholder_scan": "仅上述一处损坏ID；其他稿未发现同类占位符破坏。",
+    "old_body_deleted_lines": 0,
+    "old_author_sources_and_evidence_dates": "preserved",
+    "primary_check": [
+      {
+        "url": "https://www.safe.gov.cn/safe/2024/1216/25498.html",
+        "read_scope": "2024-12-16发布数据与名词解释，重点银行结售汇及代客涉外收付款定义；未重取货物贸易底表。",
+        "result": "统计范围与转换/收付时点区分支持稿件。"
+      },
+      {
+        "url": "https://www.safe.gov.cn/shanghai/2025/0110/2210.html",
+        "read_scope": "所载2024-10-22发布会10:02:07定义与意愿率段，未核全部发布数据。",
+        "result": "结汇/售汇和意愿率的用途解释相符；转载日期保留。"
+      },
+      {
+        "url": "https://jr.jl.gov.cn/jrzx/jrdt/jgdt/202501/t20250110_3353850.html",
+        "read_scope": "所载四季度例会全文，重点2024-12-27会议日期及汇率政策段。",
+        "result": "防单边预期及超调表述相符；2025-01-10为转载时间。"
+      }
+    ]
+  },
+  "cross_article_requests": []
+}

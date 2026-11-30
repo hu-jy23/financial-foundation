@@ -1,0 +1,133 @@
+{
+  "article_id": 3755680,
+  "title": "SemiAnalysis详解英伟达新芯片“Rubin CPX”：彻底改变推理架构，重塑行业路线图",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3755680",
+  "publication_date": "2025-09-16T20:28:29+08:00",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Rubin CPX.md",
+      "id": "C-WS-3755680-CPX",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Rubin CPX",
+      "parent_ids": [
+        "C-TECH-02"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "具体预填充加速器承载资源特化与内存/系统采购的观察，继承GPU通用解释，保存公布配置与商业落地历史。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/HBM与存储芯片.md",
+      "id": "C-TECH-06",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "HBM与存储芯片",
+      "why": "补2025年CPX采用GDDR7引出的系统支出份额与内存总量区别的短历史入口，保持较晚制造/价格证据。"
+    },
+    {
+      "operation": "update",
+      "path": "20_mechanisms/模型效率、推理成本与总算力需求.md",
+      "id": "R-TECH-03",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "模型效率、推理成本与总算力需求",
+      "why": "逻辑1补缓存跨设备传输、队列和预填充/解码配比的通用经济过程及2025短历史，不重复已有需求反弹逻辑。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md",
+      "id": "E-WS-3755680",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "Rubin CPX的分离推理选择与内存需求争议：2025年9月",
+      "why": "完整连接请求阶段、设备与机架选择、单位成本、付费需求、内存供应商与竞争路线的原时点分析。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3755680.md",
+      "id": "S-WS-3755680",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Rubin CPX分离推理：来源与图表核读",
+      "why": "保存6图直达、芯片封装/机架和资源口径、图文冲突、定向一手核读与未核范围。"
+    }
+  ],
+  "new_nodes": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Rubin CPX.md",
+      "id": "C-WS-3755680-CPX",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Rubin CPX",
+      "parent_ids": [
+        "C-TECH-02"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "具体预填充加速器承载资源特化与内存/系统采购的观察，继承GPU通用解释，保存公布配置与商业落地历史。"
+    }
+  ],
+  "reuse_ids": [
+    "C-TECH-01",
+    "C-TECH-02",
+    "C-TECH-03",
+    "C-TECH-06",
+    "C-TECH-08",
+    "C-TECH-10",
+    "C-TECH-11",
+    "C-TECH-17",
+    "C-TECH-18",
+    "C-TECH-27",
+    "C-TECH-28",
+    "C-TECH-29",
+    "R-TECH-03"
+  ],
+  "read_scope": {
+    "original_article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "analytical_images": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_images": [
+      6
+    ],
+    "original_semianalysis_full_report": false,
+    "wechat_fulltext": false
+  },
+  "primary_read_scope": [
+    {
+      "url": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference",
+      "dated": "2025-09-09",
+      "scope": "产品身份、配置、软件支持、Availability与收入/投资声明；未读发布视频。"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models/",
+      "dated": "2025-03-18",
+      "scope": "定向核分离服务、Planner、KV路由及NIXL传输正文；不采用其性能宣传，不宣称复现实验。"
+    }
+  ],
+  "key_checks": [
+    "图5到16384且仅内存带宽利用率，不能核正文32k后FLOPS100%或0.90美元每小时",
+    "官方30PFLOPS NVFP4与SemiAnalysis20PFLOPS dense不强行转换",
+    "50倍为token收入对投资的发布方情景，不是净利润ROI",
+    "单片/双片封装与机架计算裸片数分开",
+    "128GB小于R200的288GB，不采用无参照的更大容量",
+    "每美元HBM份额与总量、供应商收入及利润分开",
+    "2026年底可用和2027追赶为原时点预期，无后补实现结果"
+  ]
+}

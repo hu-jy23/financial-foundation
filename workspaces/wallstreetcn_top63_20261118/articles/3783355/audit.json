@@ -1,0 +1,38 @@
+{
+  "article_id": 3783355,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3783355",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "名义净/总、β与Delta调整分别说明，100/90算例未认定为真实持仓；低名义净没有被解释为低方向风险。",
+    "以云厂商付款和回收、供应商交付及盈利、融资与估值、退出约束串联解释，经营联系与共同持仓分开。",
+    "四图的对象、窗口和单位清楚，45%负β、6.47个百分点累计差、不同日期的EPS预测、−37新高减新低未混用。",
+    "六分之一/85%冲突、空利率工具与对冲目的、vega计量均具体处理；原主体及期限与11月18日后补检验分开。",
+    "标普页只补两种广度观测及10月11日历史；旧正文、3785000营收段、原作者/来源及较晚资料截止均保留。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 3,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "promotional_images": [],
+    "figure_1": "浅线3个月日回报负β约45%，深线1年周回报约20%；不是累计下跌占比。",
+    "figure_2": "自8月27日起+1.28%与−5.19%，差6.47pp；图注Oct8，未展示滚动30日序列。",
+    "figure_3": "Q3预期EPS能源122%、科技64%、SP50028%、中位数9%；指数Oct9/中位数Oct2。",
+    "figure_4": "52周新高减新低−37与SPX7722.72；没有68%盈利贡献数据，也不对应正文7765。",
+    "primary_read": {
+      "url": "https://www.financialresearch.gov/hedge-fund-monitor/categories/size/chart-3/",
+      "scope": "独立读取定义段；区分表内gross/net assets及表内外多空绝对额gross notional exposure，未用动态规模或认定Prime Book口径。"
+    },
+    "local_links_and_fragments_checked": 40,
+    "link_or_id_issues": [],
+    "old_body_protection": "base所有旧非空正文行保留，原draft_author及全部source_ids保留，evidence_as_of2026-11-16保持；3785000营收/EPS增量在当前base及稿内均保留。",
+    "prediction_boundaries": "下一段5%无补造截止日；Q3、随后三个季度、12月、2027年、11月3日和年底窗口分别保存，未回填后来结果。"
+  },
+  "cross_article_requests": []
+}

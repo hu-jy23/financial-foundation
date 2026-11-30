@@ -1,0 +1,42 @@
+{
+  "article_id": 3784841,
+  "files": 4,
+  "images_personally_viewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "embedded_images": 3,
+  "local_links_checked": 64,
+  "old_files": {
+    "10_concepts/费城半导体指数SOX.md": {
+      "old_nonempty_lines_preserved": false,
+      "old_evidence_as_of": "2026-11-13",
+      "new_evidence_as_of": "2026-11-13",
+      "old_nonempty_lines_preserved_except_approved_A1": true
+    },
+    "10_concepts/SK hynix.md": {
+      "old_nonempty_lines_preserved": true,
+      "old_evidence_as_of": "2026-10-28",
+      "new_evidence_as_of": "2026-10-30"
+    }
+  },
+  "issues": [],
+  "passed": true,
+  "approved_old_line_changes": [
+    {
+      "issue_id": "A1",
+      "file": "10_concepts/费城半导体指数SOX.md",
+      "old": "[S-WS-3784053](../40_sources/S-WS-3784053.md#sox)记录Nasdaq概览及方法书的实际阅读范围，以及文章与图8。本页制度定义核至2026-11-13，历史观察只覆盖该篇10月文章；未接入后续市场结果。",
+      "new": "[S-WS-3784053](../40_sources/S-WS-3784053.md#sox)记录Nasdaq概览及方法书的实际阅读范围，以及文章与图8。原稿的制度定义核读截至2026-11-13，市场历史为2026-10-20材料；本轮另补前述10月底记录，未接入此后市场结果。"
+    }
+  ],
+  "revision_checks": {
+    "A1_coverage_statement_updated": true,
+    "SOX_evidence_as_of_preserved": true,
+    "local_links_unchanged": true,
+    "other_three_drafts_unchanged": true
+  }
+}

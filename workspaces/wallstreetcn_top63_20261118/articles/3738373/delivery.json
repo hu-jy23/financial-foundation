@@ -1,0 +1,109 @@
+{
+  "article_id": "3738373",
+  "title": "我去了趟杭州，没想到租金下滑的这么厉害",
+  "summary": "新增住房租赁根概念，完整保存杭州租金观察及三类竞争解释；房地产旧页仅补入口，Source集中19图与数值校勘。",
+  "files": [
+    {
+      "operation": "new",
+      "entry_kind": "concept",
+      "type": "concept",
+      "id": "C-WS-3738373-RENTAL-HOUSING",
+      "title": "住房租赁",
+      "path": "10_concepts/住房租赁.md",
+      "parent_ids": [],
+      "why": "补足普通住房租赁这一可持续维护的基本对象；租户付款、业主出租收入与空置、居住服务与所有权、售转租是同一对象的不同侧面。现有房地产综合页不承担完整租赁解释。",
+      "draft_path": "../../overlay/10_concepts/住房租赁.md"
+    },
+    {
+      "operation": "update",
+      "entry_kind": "concept",
+      "type": "concept",
+      "id": "C-SECTOR-06",
+      "title": "房地产开发与物业",
+      "path": "10_concepts/房地产开发与物业.md",
+      "why": "仅补住房租赁对象入口，以及2024年杭州租金与交付/销售并非同一现金流变化的短历史定位；保留较晚材料和原有作者。",
+      "draft_path": "../../overlay/10_concepts/房地产开发与物业.md",
+      "parent_ids": []
+    },
+    {
+      "operation": "new",
+      "entry_kind": "event",
+      "type": "analysis_note",
+      "id": "E-WS-3738373",
+      "title": "杭州2024年租金下行：房源转换、空置与需求解释",
+      "path": "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md",
+      "why": "保存截至2025年1月4日可见的局部走访、两套城市序列、作者供需解释与条件判断。",
+      "draft_path": "../../overlay/30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md",
+      "parent_ids": []
+    },
+    {
+      "operation": "new",
+      "entry_kind": "source",
+      "type": "source_note",
+      "id": "S-WS-3738373",
+      "title": "杭州租赁走访与图表核读",
+      "path": "40_sources/S-WS-3738373.md",
+      "why": "保存19图入口、口径校勘、24板块逐项值和实际核读范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3738373.md",
+      "parent_ids": []
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "住房租赁、租户/业主/中介、挂牌/签约/收缴、空置",
+      "role": "基础对象及收入形成过程",
+      "operation": "new",
+      "path": "10_concepts/住房租赁.md"
+    },
+    {
+      "knowledge": "售转租、新交付进入出租的条件、局部需求与房源替代",
+      "role": "解释本次供需变化的过程，不另注册泛供需关系",
+      "operation": "new",
+      "paths": [
+        "10_concepts/住房租赁.md",
+        "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md"
+      ]
+    },
+    {
+      "knowledge": "保障性租赁住房",
+      "role": "可能改变部分合资格租户选择集合的制度性供应",
+      "operation": "new",
+      "path": "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md"
+    },
+    {
+      "knowledge": "杭州及十五家园、林司后、杨柳郡、丽晶国际、奥体相关小区",
+      "role": "地区与样本主体，不注册城市/小区子概念",
+      "operation": "new",
+      "path": "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md"
+    },
+    {
+      "knowledge": "房地产融资与住房按揭、租买比较",
+      "role": "已有基础复用，不重复制作",
+      "operation": "reuse",
+      "path": "10_concepts/房地产融资与住房按揭.md"
+    },
+    {
+      "knowledge": "房地产预售与保交楼",
+      "role": "区分交付、可出租与实际出租",
+      "operation": "reuse",
+      "path": "10_concepts/房地产预售与保交楼.md"
+    },
+    {
+      "knowledge": "REITs与基础设施资产",
+      "role": "区别租赁经营资产与持有资产的金融载体",
+      "operation": "reuse",
+      "path": "10_concepts/REITs与基础设施资产.md"
+    },
+    {
+      "knowledge": "房地产开发的现金流循环",
+      "role": "开发销售现金链已有解释，与存量业主租赁现金流对照",
+      "operation": "reuse",
+      "path": "20_mechanisms/房地产开发的现金流循环.md"
+    }
+  ],
+  "author": "/root/top63_author_3738373",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified",
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

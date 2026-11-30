@@ -1,0 +1,68 @@
+{
+  "article_id": 3783881,
+  "verdict": "local_revision",
+  "reviewer": "/root/top63_audit_3783881",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "low",
+      "category": "clarity",
+      "location": "20_mechanisms/政策利率的LPR传导渠道.md：logic-1、logic-2开头的“时间段”",
+      "evidence": "逻辑1仍称本组详细证据覆盖至2025年5月、信息边界2026-01-15；逻辑2称观测覆盖至2026-01-15。两组后文均已新增截至2026-10-19的机构情景，与未限定为旧稿的范围说明不一致。",
+      "requested_change": "仅局部更新两处范围句，明确原有制度/数据核读区间保持，另新增2026-10-19中金情景；不要把该情景写成已完成后续政策实施核验。"
+    }
+  ],
+  "optional_suggestions": [
+    {
+      "id": "O1",
+      "category": "clarity",
+      "location": "同页两条“详细逻辑”的本次新增段尾",
+      "evidence": "逻辑1段尾再次转述“2026年10月中金…资金先宽、LPR未必下调”，随后时间线和预期又完整写同一判断；逻辑2详解尾的“中金2026年10月的情景强调…”与其新增时间线也重复。",
+      "requested_change": "可删减详解里这两处机构判断的重复转述，保留通用资金/合同/息差过程、事件链接，以及所属时间线和有署时的预期、后补检验。不要求重写或削去解释。"
+    }
+  ],
+  "retain": [
+    "资金供给、成交资金成本、贷款基准及资产负债重置的中间过程清楚；LPR存量与市场基准合同区分准确。",
+    "银行资本页补ΔEVE与资本承受量的基本解释，未把压力损失比率当作国债资本扣减或统一禁止买债。中国15%附件未取得与国际标准读取边界表述诚实。",
+    "事件将中国政策/财政久期主线和美国AI信用解释并列保存；主体、原期限、后补检验与竞争解释明确。",
+    "8图采用口径与原图相符，全部原图可达；旧两页正文逐行保留、原作者和全部旧来源均保留。"
+  ],
+  "checks": {
+    "article_and_metadata": "full_read",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "image_5_enlarged": "亲看放大原图，国有A—F、股份A—H；无精确标签，未猜个体数值",
+    "delivered_files_read": 4,
+    "new_nodes": 0,
+    "approved_scope": "4文件，与decisions一致",
+    "numbers": "原文关键操作/DR/国债/周市场/通胀/CDS逐项对照；图4四格11.8、10.7、2.4、3.7核图，3.7−2.4=1.3，10.7+3.7=14.4与正文14.1差异已保留；美债长短变化−9bp支持牛平方向",
+    "primary_sources": [
+      {
+        "url": "https://jrj.sh.gov.cn/YWTBZCCX166/20180531/0031-151940.html",
+        "scope": "2018指引第3、17—23、36—38、42—45条，定义/计量/内部资本与风险缓释符合稿；未读取附件6或认证2026全部现行实施状态"
+      },
+      {
+        "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/srp/31/inforce/2019-12-15/published/2019-12-15",
+        "scope": "2019版SRP31.82—31.87，15%异常关注及进一步评估符合稿"
+      }
+    ],
+    "local_links_checked": 85,
+    "link_issues": [],
+    "old_pages": {
+      "body_lines_in_original_order": true,
+      "draft_authors_preserved": true,
+      "all_old_source_ids_preserved": true
+    },
+    "time_boundaries": "没有把10月20日报价、后续换锚消息或较晚AI报价回填到10月19日上午；唯一范围句问题见A1"
+  },
+  "cross_article_requests": []
+}

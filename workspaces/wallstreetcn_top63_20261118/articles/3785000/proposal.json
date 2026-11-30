@@ -1,0 +1,73 @@
+{
+  "article_id": "3785000",
+  "title": "企业盈利增长加速时代终结，美股牛市立足的磐石正在动摇",
+  "new_nodes": 0,
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/标普500与等权指数.md",
+      "id": "C-WS-3783332-SP500",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "标普500与等权指数",
+      "why": "局部补营收中位数、指数合计营收/EPS与市值加权回报的区别，并留2026年11月2日财报季案例入口；保留本批其他贡献及较晚证据。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/营收减速、盈利惊喜与财报定价：2026年三季度.md",
+      "id": "E-WS-3785000",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "营收减速、盈利惊喜与财报定价：2026年三季度",
+      "why": "解释经营增长、已预期的业绩和新增指引如何共同进入定价，保存报道争议和四图的不同测量对象。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3785000.md",
+      "id": "S-WS-3785000",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "三季度盈利减速分析：来源与四图核读",
+      "why": "集中完整营收表、全部四图和图文差异，标注转述与未取得的底层方法。"
+    }
+  ],
+  "core_knowledge": [
+    "营收额、同比增长率、增长加速是不同层次；中位数公司不等于指数合计",
+    "EPS增长累计惊喜以百分点表达，财报季比较须匹配经过交易日及已披露样本",
+    "管理层指引、分析师预测修正与已实现盈利分别说明不同信息",
+    "财报后价格同时回应当期业绩与未来指引，Beat/Miss分组不识别单一风险偏好冲击",
+    "营收转成净利润及每股盈利依赖成本、利息、税与股数；本篇未提供归因数据"
+  ],
+  "graph_comparison": {
+    "reuse": [
+      "C-WS-3783332-SP500",
+      "C-TECH-03",
+      "C-EQ-ERP"
+    ],
+    "mechanism_not_updated": "R-MARKET-11解释注意力、传播和延迟；本篇只有一日分组平均反应，缺少注意力、延迟或旧闻识别，不扩大其职责。"
+  },
+  "figures": [
+    {
+      "figure": 1,
+      "fact": "2025Q1—2026Q4中位数公司同比营收增长；2026Q3/Q4在bottom-up consensus箭头范围",
+      "caution": "未完成季度不能写成全体已实现；非指数合计营收/EPS或真实增速"
+    },
+    {
+      "figure": 2,
+      "fact": "累计S&P500 EPS增长惊喜，单位pp；Q3只到约第12交易日，Q1/Q2到30日",
+      "caution": "同经过日比较；原方法未提供，不能叫做单纯EPS超预期百分比"
+    },
+    {
+      "figure": 3,
+      "fact": "R3K的1FY Revenue Revision Ratio (T4W)、12WMA及Average",
+      "caution": "非SPX、非固定日历2026；没有EPS线或成本控制归因；ratio定义未给"
+    },
+    {
+      "figure": 4,
+      "fact": "SPX个股财报后1日Beat/InLine/Miss平均表现",
+      "caution": "不是季度收益或指数整体；无大科技分组、样本量或异常回报方法"
+    }
+  ],
+  "source_scope": "全文、metadata、4图均已核；高盛/Jefferies原报告及FactSet底层未取得。不引用后续财报结果。",
+  "draft_author": "/root/top63_author_3785000"
+}

@@ -1,0 +1,99 @@
+{
+  "article_id": 3775072,
+  "title": "油价跌回“伊战前水平”，市场反应过度了吗？",
+  "new_nodes": 0,
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/原油与Brent／WTI.md",
+      "id": "C-COMMOD-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "原油与Brent/WTI",
+      "why": "在2026年6月补基准/交付与价格下跌历史入口，完整分析归事件；保护10月EIA预测和全部旧来源。"
+    },
+    {
+      "operation": "update",
+      "path": "20_mechanisms/库存与便利收益、期货曲线.md",
+      "id": "R-COMMODITY-03",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "库存与便利收益、期货曲线",
+      "why": "逻辑2短补库存总量下降与地区/具体月份相对宽松可以并存的6月案例，明确Dubai 2—3月差及可达供应；同步时间范围，旧逻辑与研究完整保留。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/原油复流预期、运输瓶颈与地区月差：2026年6月判断.md",
+      "id": "E-WS-3775072",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "原油复流预期、运输瓶颈与地区月差：2026年6月判断",
+      "why": "完整解释协议消息怎样进入定价、船舶保险和运费怎样约束到岸供给、炼厂减产/替代采购与库存如何使不同地区曲线分化，保存具名分歧与原期限。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3775072.md",
+      "id": "S-WS-3775072",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "原油复流与价格分歧：来源及四图核读",
+      "why": "四图、价格/流量/库存口径及原文主体和时点差异，IEA公开库存数据及CME定义实际读取范围。"
+    }
+  ],
+  "core_knowledge": [
+    "价格反映可交付供应与需求的预期，公告先改变未来缺口判断，装船、保险和到岸另需时间",
+    "全球观察库存减少含原油和成品油，存量变化需指定期间；库存下降可以与未来供应恢复预期并存",
+    "区域供需、炼厂加工和此前替代货源改变相邻月份价值，Dubai第2减第3月价差不是全球全部期限结构",
+    "租船费、战争风险保险、航程与付款决定炼厂实际可用原料成本，原油基准价格下跌不保证到岸成本同比例下降",
+    "未来交割合约报价含持有成本与风险补偿，2031年3月70美元不能读成实现价格的确定时间表"
+  ],
+  "graph_comparison": {
+    "read_latest": [
+      "C-COMMOD-03",
+      "C-COMMOD-14",
+      "R-COMMODITY-03",
+      "R-OIL-SHOCK"
+    ],
+    "reuse_without_update": [
+      "战略储备已充分解释库存、释放速率及回补；本篇引用，不重复更新",
+      "原油供给冲击已充分解释可达供应及宏观传播；本篇主要是价格与复流速度分歧，不机械补CPI分支",
+      "VLCC/航运保险/DatedBrent/Dubai均先在情境解释；现页和事件足够承载本篇增量，不按每个基准/机构新增节点"
+    ]
+  },
+  "figures": [
+    {
+      "figure": 1,
+      "read": "亲看完整原图",
+      "finding": "Dated Brent77.305；Brent Futs 1M78.150；Dated−M1为−0.845，非同基准M1−M2，不能推全球现货短缺程度。图无精确末日时分；与76.54盘中和79.85收盘分别保留。"
+    },
+    {
+      "figure": 2,
+      "read": "亲看完整原图",
+      "finding": "@CL 30Min，Crude Oil Continuous Contract [Aug26]；WTI类CL图而非Brent，Aug26是合约标签，不是实际8月观察；200DMA线标近74但未给日均线输入/算法。"
+    },
+    {
+      "figure": 3,
+      "read": "亲看完整原图",
+      "finding": "绿色Middle Eastern Gulf−China(R1)末0.193M，红色Generic 1st CL Future(L1)约75.36（轴标75.38），双轴不同量纲；绿线未明币种/每航次或每日计价，不能写成已核19.3万美元/日。"
+    },
+    {
+      "figure": 4,
+      "read": "亲看完整原图",
+      "finding": "Dubai第2月减第3月价差，美元/桶，末端略负、无精确数值，历史自2020至2026；不是Brent远曲线，也没有2031年3月70美元序列。"
+    }
+  ],
+  "source_scope": "已通读原文metadata并亲看4图，核对相关正式页、current_index及decisions，无相关新overlay。补读IEA Oil Market Report June2026公开Highlights和New Deal段、CME Contango/Backwardation/Convergence定义段；未读取IEA订阅全文/逐国底表、Bloomberg/Argus/Kpler/高盛原报告、14点备忘录原件、制裁实施文件、租船fixture或保险条款。",
+  "primary_sources": [
+    {
+      "url": "https://www.iea.org/reports/oil-market-report-june-2026",
+      "read": "2026-06-17版公开Highlights与New Deal；仅采用全球观察库存减少3.8mb/d及原油2.4/成品1.4分项，公开文签署时点与新闻另行比较。未读订阅全文。"
+    },
+    {
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-base-metals/what-is-contango-and-backwardation",
+      "read": "Contango、Backwardation、Convergence全部文字，制度定义补读，不冒称原油曲线历史样本。"
+    }
+  ],
+  "draft_author": "/root/top63_author_3775072",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

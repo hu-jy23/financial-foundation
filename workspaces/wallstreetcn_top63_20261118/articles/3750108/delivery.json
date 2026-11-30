@@ -1,0 +1,79 @@
+{
+  "article_id": 3750108,
+  "title": "Circle看空报告来了！摩根大通：盈利模式“剪刀差”吞噬利润，再给10%“情绪溢价”也只值80美元",
+  "summary": "新增Circle子概念，稳定币补6月短史，新增完整事件及四图Source；1新节点4文件。解释余额/利率、渠道留存与支付转型，保留原判断期限。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Circle.md",
+      "id": "C-WS-3750108-CIRCLE",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Circle",
+      "parent_ids": [
+        "C-CRYPTO-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "稳定币具体经营主体，持续观察储备收入、流通余额、分销合作与支付网络怎样进入公司利润和现金，不把代币面值与股票价值混同。",
+      "draft_path": "../../overlay/10_concepts/Circle.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/稳定币.md",
+      "id": "C-CRYPTO-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "稳定币",
+      "why": "短补2025年6月发行人商业模式争议及Circle入口，储备收益与持有人权利分开，保留2026条款与全部旧材料。",
+      "draft_path": "../../overlay/10_concepts/稳定币.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/Circle储备收益、分销成本与支付转型：2025年6月摩根大通判断.md",
+      "id": "E-WS-3750108",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "Circle储备收益、分销成本与支付转型：2025年6月摩根大通判断",
+      "why": "完整维护余额与利率、分销激励/渠道组合、经营收益与估值、支付流量/所需余额的条件联系及原预期。",
+      "draft_path": "../../overlay/30_events/markets/Circle储备收益、分销成本与支付转型：2025年6月摩根大通判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3750108.md",
+      "id": "S-WS-3750108",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Circle看空分析：来源与四图核读",
+      "why": "四图明确数据、RLDC代理口径、金额/比例/日期差异、2025 S1定向核读与未取得原研报范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3750108.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "公司/发行子公司/持币权利、渠道经营与观察用途",
+      "paths": [
+        "10_concepts/Circle.md",
+        "10_concepts/稳定币.md"
+      ]
+    },
+    {
+      "knowledge": "储备收入、渠道分成、RLDC/利润、估值与支付转型的完整解释及当时预期",
+      "path": "30_events/markets/Circle储备收益、分销成本与支付转型：2025年6月摩根大通判断.md"
+    },
+    {
+      "knowledge": "全部4图、关键数值口径、公司披露/发布日期/信息边界及未核范围",
+      "path": "40_sources/S-WS-3750108.md"
+    }
+  ],
+  "revision": {
+    "author": "/root/top63_author_3750108",
+    "date": "2026-11-18",
+    "reviewer": "/root/top63_audit_3750108",
+    "addressed_audit_issues": [
+      "A1"
+    ],
+    "summary": "Source Coinbase费用行将银行改为渠道伙伴；保留费用发生额与现金实收时点区别，其余三稿和所有数字不变。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

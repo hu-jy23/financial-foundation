@@ -1,0 +1,116 @@
+{
+  "article_id": 3758159,
+  "title": "豆包月活首超DeepSeek登顶，即梦、可灵、智谱、Kimi集体下滑，“AI+医疗”异军突起",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3758159",
+  "publication_date": "2025-10-29T14:54:10+08:00",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/豆包App.md",
+      "id": "C-WS-3758159-DOUBAO",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "豆包App",
+      "parent_ids": [
+        "C-TECH-03"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "具体产品承载字节生态分发、通用助手与垂直任务的结合，观察消费者采用如何变为持续付费或其他业务回报；只继承云服务的托管应用交付层。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/MiniMax.md",
+      "id": "C-WS-3785125-MINIMAX",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "MiniMax",
+      "parent_ids": [
+        "C-TECH-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "补2025年三季度具体App下行、智能体转向及当时融资/上市计划的历史入口，区别单一App与集团业务，保护2026年已维护资料。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/AI应用流量分化与付费选择：2025年三季度.md",
+      "id": "E-WS-3758159",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "AI应用流量分化与付费选择：2025年三季度",
+      "why": "完整解释生态分发、任务留存、推理成本、收费与场景季节性，保存同期数据、作者争论及检验。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3758159.md",
+      "id": "S-WS-3758159",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "2025年三季度AI应用价值榜：来源与图表核读",
+      "why": "保存6图、设备/月均口径、采用数表、环比/同比冲突与训练成本范围、实际定向一手核读。"
+    }
+  ],
+  "new_nodes": [
+    {
+      "operation": "new",
+      "path": "10_concepts/豆包App.md",
+      "id": "C-WS-3758159-DOUBAO",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "豆包App",
+      "parent_ids": [
+        "C-TECH-03"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "具体产品承载字节生态分发、通用助手与垂直任务的结合，观察消费者采用如何变为持续付费或其他业务回报；只继承云服务的托管应用交付层。"
+    }
+  ],
+  "read_scope": {
+    "article": "full",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "underlying_database": false
+  },
+  "reuse_ids": [
+    "C-TECH-03",
+    "C-WS-3785125-MINIMAX",
+    "C-TECH-30",
+    "R-TECH-03",
+    "R-TECH-12"
+  ],
+  "key_checks": [
+    "季度月平均而非9月单月或季度去重；按设备而非自然人去重",
+    "下载用户月内去重且跨月可重复；下载不等于新增留存或付费",
+    "88.4%缺样本分母、跨App去重；不能相加解释独立人数份额",
+    "讯飞晓医24.7%/13.4%原文称同比而图4/2明确环比",
+    "MiniMax单一App与星野、API及公司收入不同",
+    "MiniMax-M1 534700美元为RL租赁成本，不能与DeepSeek-V3全正式训练费用直接排优劣",
+    "季度季节性/9月底付费变化不足解释整个季度下降",
+    "增长榜至少10万门槛，未上榜不等于没有用户或业务"
+  ],
+  "primary_read_scope": [
+    {
+      "url": "https://arxiv.org/html/2506.13585v1",
+      "scope": "摘要与第1节，核534700美元为RL阶段；未通读论文或复现实验"
+    },
+    {
+      "url": "https://github.com/MiniMax-AI/MiniMax-M1",
+      "scope": "README模型概览，模型继承Text01及RL用途"
+    },
+    {
+      "url": "https://medium.com/@kimi_moonshot/meet-ok-computer-the-agent-mode-in-kimi-2fb0dbf05ce0",
+      "scope": "2025-10-16官方作者主文产品描述及未来计划；无独立成本或付费数据"
+    },
+    {
+      "url": "https://www.nbd.com.cn/articles/2025-10-29/4116242.html",
+      "scope": "定向核作者/日期和相同关键段，未将原站追加图像全部作为本轮亲读；原文为同一分析非独立证据"
+    }
+  ]
+}

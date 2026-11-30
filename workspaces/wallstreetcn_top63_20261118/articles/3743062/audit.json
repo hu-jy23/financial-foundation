@@ -1,0 +1,69 @@
+{
+  "article_id": 3743062,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3743062",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "配置主线将主观衰退判断、不同期限利率、信用相对回报和非美/黄金选择连接；未替原作者补成完整预测模型。",
+    "4000美元未自设2025截止；60%与曲线信号、期货隐含量分清，原判断与后补检验分别署时。",
+    "NIIP头寸和净交易/估值、全收益比值和绝对回报、前五大和七巨头准确区分。",
+    "两旧页仅补短历史；完整背景归事件，逐图核读和转译疑点归Source。原作者、来源及较晚资料保留。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "delivered_files_read": 4,
+    "figure_checks": [
+      "图1WTI/10年收益率67与4.32%；双轴与日期脚注已核",
+      "图2当前2s10s33bp、12个月均线−4.9bp，非期货图",
+      "图3基于期货未来12个月4.50/3.61与−0.895个百分点；89/89.5bp显示精度差保留",
+      "图4仅前五大、2025年1月约28%，未支持七巨头近半",
+      "图5为2024Q3对外资产37.9/负债61.5/净额−23.6万亿",
+      "图6标普500/MSCI Europe美元全收益比值6.39，非PE或绝对收益"
+    ],
+    "primary_sources_read": [
+      {
+        "url": "https://doubleline.com/markets-insights/gundlach-macro-outlook-not-in-my-neighborhood/",
+        "scope": "官方3/11摘要主文至19:15和CIO身份；未看完整录像",
+        "result": "4000未保证当年、60%具名主观判断、利率指标归属相符"
+      },
+      {
+        "url": "https://www.bea.gov/sites/default/files/2024-12/intinv324-fax.pdf",
+        "scope": "原2024-12-27一页PDF全文文字层",
+        "result": "37.86/61.46/−23.60；第三季净金融交易−4795亿美元、其他变化−5772亿美元，非累计流入"
+      },
+      {
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20250129a.htm",
+        "scope": "2025-01-29声明正文及利率段",
+        "result": "4.25%—4.50%区间相符；未补后来决议"
+      }
+    ],
+    "local_links_checked": 89,
+    "association_ids_checked": 16,
+    "link_issues": [],
+    "old_content": {
+      "10_concepts/黄金.md": {
+        "old_nonempty_lines": 124,
+        "all_preserved_in_order": true,
+        "original_author_sources_cutoff": "preserved",
+        "batch_gold_standard_addition": "preserved"
+      },
+      "10_concepts/标普500与等权指数.md": {
+        "old_nonempty_lines": 22,
+        "all_preserved_in_order": true,
+        "original_author_sources_cutoff": "preserved"
+      }
+    },
+    "new_node_approval": "0 new nodes, matches decisions.json",
+    "forecast_boundaries": "原年度、近期、下一次衰退与未定期黄金目标分开，未倒填后来结果"
+  },
+  "cross_article_requests": []
+}

@@ -1,0 +1,242 @@
+{
+  "article_id": 3745300,
+  "title": "1930年贸易战之殇",
+  "status": "proposal_waiting_decision",
+  "author": "/root/top63_author_3745300",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified",
+  "source_time": "2025-04-16T09:37:26+08:00",
+  "source_attribution": "华尔街见闻鲍奕龙转述广发证券刘晨明、郑恺等",
+  "material_path": "materials/wallstreetcn/SourcePost/1930年贸易战之殇/article.md",
+  "material_read": {
+    "article": "full",
+    "metadata": "full",
+    "image_occurrences": 22,
+    "distinct_assets": 21,
+    "all_images_personally_viewed": true,
+    "duplicate_occurrence": {
+      "18": "assets/figure_016.png"
+    }
+  },
+  "registry_check": {
+    "formal_graph_nodes": 275,
+    "overlay_files": 0,
+    "decisions_at_check": "articles={}, new_nodes={}",
+    "related_formal_ids": [
+      "C-ASSET-GOLD",
+      "C-INF-INFLATION",
+      "C-IR-REAL",
+      "C-CREDIT-15",
+      "R-GEOPOLITICS-02",
+      "R-DEBT-DEFLATION",
+      "R-BANKING-05",
+      "R-GOLD-REALRATES"
+    ]
+  },
+  "entries": [
+    {
+      "operation": "new",
+      "entry_kind": "concept",
+      "type": "concept",
+      "id": "C-WS-3745300-GOLDSTANDARD",
+      "title": "金本位制度",
+      "path": "10_concepts/金本位制度.md",
+      "parent_ids": [],
+      "why": "现图黄金页只有1971年制度史入口；需要独立说明固定含金量、兑换承诺、黄金准备及货币政策约束。其身份为货币制度，与黄金资产是关联关系。"
+    },
+    {
+      "operation": "update",
+      "entry_kind": "relation",
+      "type": "mechanism",
+      "id": "R-GEOPOLITICS-02",
+      "title": "关税的跨境成本分担",
+      "path": "20_mechanisms/关税的跨境成本分担.md",
+      "why": "已有从价税、有效税率分母和报复机制；补从量税在通缩中自动提高从价等值税率，以及1930年案例的多因果边界。保留较晚2018—2026证据。"
+    },
+    {
+      "operation": "update",
+      "entry_kind": "concept",
+      "type": "concept",
+      "id": "C-ASSET-GOLD",
+      "title": "黄金",
+      "path": "10_concepts/黄金.md",
+      "why": "历史段补1933—1934兑换安排变化入口；说明固定金平价时期的名义金价、购买力和现代市场金价回报有不同含义，具体过程由新制度页及事件维护。"
+    },
+    {
+      "operation": "update",
+      "entry_kind": "relation",
+      "type": "mechanism",
+      "id": "R-DEBT-DEFLATION",
+      "title": "债务通缩",
+      "path": "20_mechanisms/债务通缩.md",
+      "why": "在历史位置补1930年代需求与价格共同收缩时的债务反馈案例和事件入口；只作短例，不重写已有充分解释，亦不推翻既存跨国研究对通缩泛化的限制。"
+    },
+    {
+      "operation": "new",
+      "entry_kind": "event",
+      "type": "analysis_note",
+      "id": "E-WS-3745300",
+      "title": "1930年关税升级与大萧条：2025年4月的历史比较",
+      "path": "30_events/policy/1930年关税升级与大萧条：2025年4月的历史比较.md",
+      "why": "完整承接原文历史归因、制度差异、当时市场预期与资产比较；1930历史、2025研究判断、本库2026后补检验分别署时。"
+    },
+    {
+      "operation": "new",
+      "entry_kind": "source",
+      "type": "source_note",
+      "id": "S-WS-3745300",
+      "title": "1930年贸易战之殇：来源与图表核读",
+      "path": "40_sources/S-WS-3745300.md",
+      "why": "22处图片直达索引、逐表校勘、时间错位、图文与口径问题、外部核读范围统一维护。"
+    }
+  ],
+  "figures": [
+    {
+      "occurrence": 1,
+      "subject": "关税两种分母",
+      "check": "1929应税40.1%、全部13.5%；1932应税59.1%、1933全部19.8%；应税进口占比变动。"
+    },
+    {
+      "occurrence": 2,
+      "subject": "道指与政策时间线",
+      "check": "图中罗斯福上任1932-03-04、退出金本位1932-04-19的年份错位；须读作1933年并区分政策分阶段。"
+    },
+    {
+      "occurrence": 3,
+      "subject": "四组宏观图",
+      "check": "年频GDP、贸易、失业与M1，不能当1929年8月至1933年3月的同频端点；增长序列与图11不同。"
+    },
+    {
+      "occurrence": 4,
+      "subject": "衰退期间资产比较",
+      "check": "1929.8—1933.3；黄金27.6%未交代系列/币种且与官方平价时段不协调；美元实为美元兑英镑。"
+    },
+    {
+      "occurrence": 5,
+      "subject": "衰退期间行业比较",
+      "check": "烟草-27.6%、娱乐-94.3%等；未说明样本及股息回报口径，不据此列今日必然避险行业。"
+    },
+    {
+      "occurrence": 6,
+      "subject": "两轮政策利率比较",
+      "check": "双时间轴，现代4.5%称贴现率，设施不明；不可自动等同联邦基金目标。"
+    },
+    {
+      "occurrence": 7,
+      "subject": "2025政策表",
+      "check": "截至2025-04-10的历史政策快照；中国145%是简化叠加，豁免/原税/适用商品尚未逐行补查。"
+    },
+    {
+      "occurrence": 8,
+      "subject": "长期平均税率",
+      "check": "1932年19.6%、与图1年份不同；2025年11.5%与22.4%来自不同机构假设，不能合为一率。"
+    },
+    {
+      "occurrence": 9,
+      "subject": "关税与法案时间",
+      "check": "扩展图1；参议院1930-03-24初次通过与6月13日最终法案程序须区分。"
+    },
+    {
+      "occurrence": 10,
+      "subject": "1929暴跌日收益",
+      "check": "Black Monday/Tuesday分别错标10月29/30，实际10月28/29；展示14根不等于连续14交易日，原价序列未复算。"
+    },
+    {
+      "occurrence": 11,
+      "subject": "年度宏观全表",
+      "check": "1929—1936；1929到1933名义GDP-45%、消费-41%、投资-87%、出口-67%为年端近似；事后实利率=贴现率减当年CPI。"
+    },
+    {
+      "occurrence": 12,
+      "subject": "重复宏观四图",
+      "check": "与图3同组指标；年频/峰谷月频及实际GDP序列差异待原底层。"
+    },
+    {
+      "occurrence": 13,
+      "subject": "贴现率与国债利率",
+      "check": "利率下降与通缩后事后实利率升高可共存；1931保汇兑的紧缩需与一般衰退降息分开。"
+    },
+    {
+      "occurrence": 14,
+      "subject": "重复政策时间线",
+      "check": "同图2的罗斯福日期错位；原图保留，解释中使用机构核实的1933日期。"
+    },
+    {
+      "occurrence": 15,
+      "subject": "重复资产比较",
+      "check": "同图4，黄金+27.6%不写成已核美元金价回报，债券总回报方法未披露。"
+    },
+    {
+      "occurrence": 16,
+      "subject": "熊市行业",
+      "check": "图题1929.9—1932.8；烟草-29.9%、娱乐-93.7%；与上文资产标题错位。"
+    },
+    {
+      "occurrence": 17,
+      "subject": "熊市资产",
+      "check": "图题1929.9—1932.8，正文称截至1932-07-08；美元/英镑+38.5%、黄金+0.3%，窗口与图15不同。"
+    },
+    {
+      "occurrence": 18,
+      "subject": "重复图16",
+      "check": "metadata及文件核对为同一figure_016.png；不能漏读或算作独立新图。"
+    },
+    {
+      "occurrence": 19,
+      "subject": "道指事件时间叠图",
+      "check": "特朗普上任T=2025.03.04错误；罗斯福又错标1932；不得据此做严格冲击效果比较。"
+    },
+    {
+      "occurrence": 20,
+      "subject": "GDP历史比较",
+      "check": "标题名义GDP，历史5.7/-8.5/-6.4/-12.9匹配图11实际GDP列，2025虚线包含当时预测；只记录内部冲突，未擅改原系列。"
+    },
+    {
+      "occurrence": 21,
+      "subject": "重复两轮政策利率",
+      "check": "同图6，不能从双轴同形推断相同政策空间。"
+    },
+    {
+      "occurrence": 22,
+      "subject": "进出口与GDP",
+      "check": "现代毛贸易/GDP较高、净出口为负；毛流量比率不等于增加值暴露或全球供应链风险测度。"
+    }
+  ],
+  "external_checks": [
+    {
+      "url": "https://www.federalreservehistory.org/essays/roosevelts-gold-program",
+      "read_scope": "核读正文制度与1933—1934政策段；未追读所列论文。",
+      "use": "20.67美元平价、40%券钞黄金覆盖、国内外黄金流失、1933年4月20日公告及后续阶段。"
+    },
+    {
+      "url": "https://www.federalreservehistory.org/essays/gold-reserve-act",
+      "read_scope": "核读正文法案日期及兑换/平价段。",
+      "use": "1934-01-30法案与35美元新平价；不得将重估收益倒放1933年3月之前。"
+    },
+    {
+      "url": "https://www.senate.gov/artandhistory/history/minute/Senate_Passes_Smoot_Hawley_Tariff.htm",
+      "read_scope": "核读正文。",
+      "use": "1930年6月最终程序、6月17日签署与立法/报复背景；未查原法条每个税目。"
+    },
+    {
+      "url": "https://www.inaugural.senate.gov/37th-inaugural-ceremonies/",
+      "read_scope": "核读就职日期与宣誓段。",
+      "use": "罗斯福1933-03-04就职。"
+    },
+    {
+      "url": "https://www.whitehouse.gov/remarks/2025/01/the-inaugural-address/",
+      "read_scope": "核读标题、日期及开头；未分析全篇演说。",
+      "use": "特朗普2025-01-20就职，校对原文3月说法。"
+    },
+    {
+      "url": "https://www.nber.org/papers/w5509",
+      "read_scope": "只读搜索返回的官方摘要，网页和PDF均403。",
+      "use": "识别立法关税、通缩与贸易数量不同渠道；全文成品若未取得原文，不引用4—8%等模型估计作为已核结果。"
+    },
+    {
+      "url": "https://www.nber.org/research/data/us-business-cycle-expansions-and-contractions",
+      "read_scope": "仅官方搜索摘要；页面403。",
+      "use": "1929年8月到1933年3月是月度周期窗口；原文年表另记频率，不宣称重读NBER全表。"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "article_id": 3763484,
+  "verdict": "revise_local",
+  "reviewer": "/root/top63_audit_3763484",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "low",
+      "category": "scope",
+      "location": "30_events/markets/Claude任务使用、工作重组与生产率推算：2026年1月.md#macro；40_sources/S-WS-3763484.md生产率口径",
+      "evidence": "Anthropic主报告Chapter 4的aggregate productivity节首段明确写US labor productivity growth，随后重算1.8→1.2/1.0个百分点，并以美国历史增长率比较。稿中的未来十年/额外百分点/非实现结果处理正确，但主情景只泛称宏观生产率，未正面标明美国范围。",
+      "requested_change": "事件宏观段首次介绍情景时明确“美国劳动生产率增速”；Source相应口径同步。保留当前条件、单位和非实测边界，无需增加模型或重写其余解释。",
+      "source": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report"
+    }
+  ],
+  "retain": [
+    "任务→职业→人机流程→人工复核返工及模型付款→合格产出成本→定价需求与岗位变化的经济过程完整，不删减为方法限制清单。",
+    "两套教育代理区分清楚；覆盖任务及其预测教育不推成使用者学历或实际失业。",
+    "19小时明确线性外推，API/Claude.ai/独立评测的记录与任务选择差异准确；不作协作因果10倍推断。",
+    "五图重要单位、样本数和数值逐图相符；国家工作用途p=.131未被写成显著关系。",
+    "原R-TECH-03仅逻辑2局部实增，旧CPX逻辑1、11月模型公司历史、原作者/贡献作者/来源和2026-11-04截止完整保留。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "analytical_images": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "cover_images": [
+      1
+    ],
+    "delivered_files_read": 3,
+    "base_and_decision_read": true,
+    "numeric_checks": {
+      "fig2": "Claude.ai约12年任务9倍、16年12倍；非用户学历，成功率为模型评估",
+      "fig3": "951/727任务，20分箱，图示0—8h；API 3.5h图内，Claude.ai19h图外线性外推",
+      "fig4": "工作r=.142/R²=.020/p=.131；课程−.542/.293/p<.001；个人.681/.463/p<.001；GDP分母为工作年龄人口",
+      "fig5": "任务数18429/3169、就业加权预测教育均值13.2/14.4年",
+      "macro": "未来十年每年额外1.8/1.2/1.0个百分点的条件情景，A1补足美国范围"
+    },
+    "local_links_checked": 50,
+    "link_issues": [],
+    "known_association_ids": "引用ID均存在现行目录，交付YAML与delivery相符",
+    "old_page_protection": {
+      "old_nonempty_body_lines_removed": 0,
+      "logic_1_body_unchanged": true,
+      "logic_3_body_unchanged": true,
+      "old_source_ids_retained": true,
+      "original_author_preserved": true,
+      "contribution_editor_preserved": true,
+      "evidence_as_of_preserved": true,
+      "logic_groups_preserved": true
+    },
+    "primary_sources_read": [
+      {
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
+        "scope": "HTML导言、交互分类及抽样脚注、分类器及相关方法、任务时长、有效覆盖、教育预测、生产率汇总及相应脚注；按本篇问题定向阅读，未通读所有附录或取得底层数据。"
+      },
+      {
+        "url": "https://www.anthropic.com/research/economic-index-primitives",
+        "scope": "配套摘要相关主文；与主报告来自同一机构，不作为独立验证。"
+      }
+    ],
+    "not_independently_verified": [
+      "METR原始评测全流程",
+      "企业实际成本、就业及工资结果",
+      "宏观模型重算及底层对话数据"
+    ]
+  },
+  "cross_article_requests": []
+}

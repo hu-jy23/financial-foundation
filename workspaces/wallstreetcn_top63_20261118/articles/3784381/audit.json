@@ -1,0 +1,64 @@
+{
+  "article_id": 3784381,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3784381",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "资本支出、客户回款和融资的取舍，经过多空两腿退出、CTA快慢回补再到条件企稳，主体与过程解释完整。",
+    "Gamma以中介自身总净暴露及Delta对冲为条件，客户交易流与存量、范围与净符号分清；不把原到期错误修成猜测年份。",
+    "云页仅短历史，CTA仅逻辑1有实质增量并同步美债关联和时间范围，完整论证归事件、详细表格归Source。",
+    "旧作者、所有原来源和较晚云资料保留；CTA原关联句与时间范围扩展合理，其他旧非空正文保留。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 4,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_images": [
+      5
+    ],
+    "figure_1_cells_checked": 24,
+    "figure_2_total_values_checked": 8,
+    "figure_2_combined_totals": [
+      -86.0,
+      -85.6,
+      519.6,
+      590.6
+    ],
+    "figure_3": {
+      "NDX": [
+        13.5,
+        25.1,
+        0.5
+      ],
+      "SMH": [
+        25.6,
+        44.2,
+        0.6
+      ],
+      "measurement": "up/down-day realized volatility, not volume"
+    },
+    "figure_4": "customer intraday high-to-low gamma range, 10d mean14.0bn/100percentile; does not identify net direction",
+    "local_link_occurrences_checked": 77,
+    "local_link_issues": [],
+    "association_id_occurrences_checked": 19,
+    "old_author_sources_evidence": "preserved; only necessary association/time-range text expanded",
+    "primary_read": [
+      {
+        "url": "https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/",
+        "scope": "What Is Gamma Hedging及High Volume≠High Risk正文，核净Gamma方向和交易/敞口区别；未采用其2023实证数值解释2026"
+      },
+      {
+        "url": "https://www.vaneck.com/us/en/investments/semiconductor-etf-smh/overview/",
+        "scope": "产品名称、Why SMH及目标基准段，核MVIS US Listed Semiconductor25；未采用动态行情或持仓回填原时点"
+      }
+    ]
+  },
+  "cross_article_requests": []
+}

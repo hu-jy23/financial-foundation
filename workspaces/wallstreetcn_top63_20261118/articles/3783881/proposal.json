@@ -1,0 +1,98 @@
+{
+  "article_id": 3783881,
+  "title": "如何看待降息预期走强？",
+  "publication_date": "2026-10-19T09:13:52+08:00",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3783881",
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "original_wechat_fulltext": false,
+    "Wind_bottom_data": false,
+    "individual_bank_pillar3_underlying": false
+  },
+  "new_nodes": [],
+  "files": [
+    {
+      "operation": "update",
+      "path": "20_mechanisms/政策利率的LPR传导渠道.md",
+      "id": "R-CHINA-02",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "政策利率的LPR传导渠道",
+      "why": "补市场资金中枢下移与LPR合同重定价分离这一2026年10月机构情景；两组逻辑各自保存历史、条件预期和事件入口。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/银行资本与杠杆率.md",
+      "id": "C-CREDIT-02",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "银行资本与杠杆率",
+      "why": "补银行账簿利率冲击经济价值损失相对一级资本的观测口径，区别期间NIM、当期会计损失及RWA资本比率，说明15%为异常风险关注参照。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/policy/资金宽松为何未必带来LPR下调：2026年10月中金判断.md",
+      "id": "E-WS-3783881",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "资金宽松为何未必带来LPR下调：2026年10月中金判断",
+      "why": "连续保存中国操作方式、银行收入与久期约束、财政展望，以及同周美国通胀与AI融资解释。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783881.md",
+      "id": "S-WS-3783881",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "如何看待降息预期走强？：来源与图表核读",
+      "why": "8图入口及标题/分母/预测差异，定向监管核读和实际未核范围。"
+    }
+  ],
+  "reuse_ids": [
+    "C-CHINA-07",
+    "C-CHINA-08",
+    "C-CHINA-09",
+    "C-CREDIT-04",
+    "C-BOND-03",
+    "C-BOND-04",
+    "C-S2-COREWEAVE",
+    "C-EXPECT-05",
+    "R-ASSET-STOCKBOND",
+    "R-BANKING-02",
+    "R-FISCAL-LONGYIELD"
+  ],
+  "key_checks": [
+    "图1为以100为不变参考的加息预期指数，非0—100概率，算法未披露",
+    "图2图注称历史新低，正文仅年内新低，2026单年图不能证明历史新低",
+    "图4分段合计14.4万亿元与正文14.1万亿元不一致，两个数字分别保留",
+    "图5匿名国有大行A—F/股份行A—H，未标精确值，不猜银行身份",
+    "15%参照不等于资本充足率/实际损失/一越线禁购",
+    "LPR不动仅保护采用该基准且加点无变化的合同，市场利率基准贷款仍可能重置",
+    "隔夜大量操作额不等净投放，不将每日流量简单累加",
+    "CoreWeave CDS突破1000bp未给期限报价来源，存为作者转述，不换算违约概率",
+    "美国数据及官员讲话脚注缺完整出处，周度股债变化不能识别AI融资独立因果"
+  ],
+  "primary_checks": [
+    {
+      "url": "https://jrj.sh.gov.cn/YWTBZCCX166/20180531/0031-151940.html",
+      "scope": "定向核第3、17—23、36—38、42—45条；附件doc web不支持/直取403，未读附件6的15%原条"
+    },
+    {
+      "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/srp/31/inforce/2019-12-15/published/2019-12-15",
+      "scope": "SRP31.82—31.87；最大ΔEVE/一级资本15%异常关注测试与后续评估，不直接当中国现行法条"
+    }
+  ],
+  "proposal_md": "proposal.md"
+}

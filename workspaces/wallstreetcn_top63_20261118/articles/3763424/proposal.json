@@ -1,0 +1,58 @@
+{
+  "article_id": 3763424,
+  "title": "12月结汇数据分析",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3763424",
+  "new_nodes": [],
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/人民币与离岸人民币.md",
+      "id": "C-FX-02",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "人民币与离岸人民币",
+      "why": "按2025年12月/2026年1月位置补集中结汇、购汇下降及双边/篮子约束的短历史，复用本批已有收付与兑换解释"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/年末集中结汇与人民币升值反馈：2026年1月判断.md",
+      "id": "E-WS-3763424",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "年末集中结汇与人民币升值反馈：2026年1月判断",
+      "why": "解释贸易收入经企业收款、留存与兑换安排转成当期卖汇，保留季节性/预期反馈、资金流与篮子约束的竞争解释"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3763424.md",
+      "id": "S-WS-3763424",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "12月结汇数据分析：来源与五图核读",
+      "why": "保留全部五图定位、核心分项和率的数值、图文差异及SAFE/CFETS实际补核范围"
+    }
+  ],
+  "images_personally_viewed": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.safe.gov.cn/safe/2026/0115/27034.html",
+      "scope": "已读数据及所有名词说明；总银行结售汇与代客口径分开，未读分项Excel"
+    },
+    {
+      "url": "https://www.safe.gov.cn/shanghai/2025/0110/2210.html",
+      "scope": "已读结售汇意愿率、交易说明及货物贸易统计口径问答，未据2024年发布会验证2025年分项"
+    },
+    {
+      "url": "中国货币网中汇交公告〔2025〕60号，2025-12-31网页",
+      "scope": "已读正文、CFETS2026全部权重及BIS/SDR说明；韩元权重8.4557506297%、日元8.1182351858%，以2024贸易数据调整"
+    }
+  ],
+  "proposal_md": "proposal.md"
+}

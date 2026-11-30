@@ -1,0 +1,47 @@
+{
+  "article_id": 3783165,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3783165",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "按盈利倍数与股东现金、债务付款和变现、久期买方、建设时滞及政策层级展开，实际参与者和资金过程充分；具名观点没有被排成同一买入共识。",
+    "5图真实身份、AI Big10成员和不同分母、现金流样本及政策指标观察日边界准确，未由坐标终点认定未来数据。",
+    "Galaxy运营LP综合亏损、Heatmap登记选民的附近项目问卷分别归属；未用公司损益替个人策略或用问卷替许可结果。",
+    "仅Event/Source与批准范围一致；已有云、养老金和挤出机制能够承载基础，通过有意义的引用复用，无需凑新增节点。",
+    "原主体期限和2026-11-18后补检验分开，竞争解释具可区分的观察，未倒填后来结果。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 2,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "direct_figure_labels_checked": {
+      "local_attitude_labels": 19,
+      "concentration_peaks": 6,
+      "GS_statistics": 5
+    },
+    "arithmetic": "Aug25/May26显示项各合100，Feb26合99；Aug26未标强支持不由余数冒充原图，已读原发布页给4及75总反对。",
+    "primary_sources": [
+      {
+        "url": "https://heatmap.news/daily/data-center-opposition-poll-collapse",
+        "scope": "独立读2026-08-19主文及方法；2045名登记选民、8/8—13、text-to-web、误差±2.3个百分点，4%强支持/75%总反对；未核微观样本及各地许可。"
+      },
+      {
+        "url": "https://investor.galaxy.com/static-files/badc49b9-f4c1-48b7-9fe2-67aa5612c3c2",
+        "scope": "独立读PDF2页主体说明及PDF72—73页年度综合亏损文字层，确认运营LP 2018约272.7百万美元；未通读102页或视觉核表，未复算全部会计桥接。"
+      }
+    ],
+    "local_link_occurrences_checked": 24,
+    "local_unique_targets": 23,
+    "association_refs_checked": 9,
+    "link_or_id_issues": [],
+    "scope": "2新文件、0节点、0旧页更新，与decisions一致；base为空合理。"
+  },
+  "cross_article_requests": []
+}

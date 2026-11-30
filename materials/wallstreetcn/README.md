@@ -2,9 +2,9 @@
 
 本轮已保存206篇正文及770处正文插图，全部取得；图片文件769份，同篇重复引用共用文件。图片化的表格按原图保留。
 
-打开[index.html](index.html)浏览和筛选文章；[CATALOG.md](CATALOG.md)提供文字目录；[按图片数量排序](按图片数量排序.md)供本轮scaling选文。[采集方案](维护/PROPOSAL.md)记录抽样、格式选择和采集标准。[制作纲领](维护/ARTICLE_AUTHORING_CHARTER.md)说明通用制作思想；[AI CDS阅读草案](维护/SOURCE_TO_GRAPH_PLAN.md)保留具体分析示例。选文清单、采集脚本、检索数据库和检查记录集中放在`维护/`。
+打开[index.html](index.html)浏览和筛选文章；[CATALOG.md](CATALOG.md)提供文字目录；[按图片数量排序（彩色筛选版）](按图片数量排序.html)区分已接入graph、已制作待整合与未制作，可按状态筛选；另有[Markdown清单](按图片数量排序.md)。[采集方案](维护/PROPOSAL.md)记录抽样、格式选择和采集标准。[制作纲领](维护/ARTICLE_AUTHORING_CHARTER.md)说明通用制作思想；[AI CDS阅读草案](维护/SOURCE_TO_GRAPH_PLAN.md)保留具体分析示例。选文清单、采集脚本、检索数据库和检查记录集中放在`维护/`。
 
-[三篇成品阅读报告](../../workspaces/step2_articles/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html)展示独立工作图中的新增、更新正文；[制作归属](../../workspaces/step2_articles/%E5%88%B6%E4%BD%9C%E8%AF%B4%E6%98%8E.md)说明各页职责，尚未整合main。
+[三篇成品阅读报告](../../workspaces/step2_articles/%E9%98%85%E8%AF%BB%E6%8A%A5%E5%91%8A.html)展示已接入正式graph的新增、更新正文；[制作归属](../../workspaces/step2_articles/%E5%88%B6%E4%BD%9C%E8%AF%B4%E6%98%8E.md)说明各页职责。首批30篇已接入正式graph，见[完整报告](../../workspaces/wallstreetcn_scaling/报告.html)。 前63篇中余下33篇已完成制作与审阅，尚未接入graph，见[本批报告](../../workspaces/wallstreetcn_top63_20261118/报告.html)。
 
 每篇存放于`SourcePost/<文章标题>/`，ID保留在元数据中。Windows不支持的文件名字符替换为对应全角字符。
 

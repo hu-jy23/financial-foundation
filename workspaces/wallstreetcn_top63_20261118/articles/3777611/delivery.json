@@ -1,0 +1,68 @@
+{
+  "article_id": 3777611,
+  "title": "重挫之后逼近“超卖”，黄金见底了吗？",
+  "summary": "修改黄金页1处历史，新增1篇事件和1份Source；0新节点。区分价格动量、新配置资金、空头回补和实际利率条件，隔开图4晚于页面日期的冲突。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/黄金.md",
+      "id": "C-ASSET-GOLD",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "黄金",
+      "why": "按2026年7月22日位置补短历史：技术反弹、持仓与宏观条件是不同证据；完整分析归事件，保护较晚二季度发布与Tether等全部贡献。",
+      "draft_path": "../../overlay/10_concepts/黄金.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/gold/黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断.md",
+      "id": "E-WS-3777611",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断",
+      "why": "解释价格动量、保险报价、实际买盘及机会成本怎样分别支持或削弱反弹判断，保存报道观点和时间边界。",
+      "draft_path": "../../overlay/30_events/gold/黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3777611.md",
+      "id": "S-WS-3777611",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "黄金超卖与反弹判断：来源及四图核读",
+      "why": "保存全部图、RSI数值和参数缺口、图4晚于页面日期的冲突及一手定义补核范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3777611.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "技术信号与持仓、空头回补条件",
+      "paths": [
+        "10_concepts/黄金.md",
+        "30_events/gold/黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断.md"
+      ]
+    },
+    {
+      "knowledge": "期权相对报价、看涨价差到期支付与期限条件",
+      "path": "30_events/gold/黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断.md"
+    },
+    {
+      "knowledge": "实际机会成本与组合保护的不同作用、原预测归属及检验",
+      "path": "30_events/gold/黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断.md"
+    },
+    {
+      "knowledge": "全部4图、信息时点及真实补核范围",
+      "path": "40_sources/S-WS-3777611.md"
+    }
+  ],
+  "revision": {
+    "author": "/root/top63_author_3777611",
+    "date": "2026-11-18",
+    "reviewer": "/root/top63_audit_3777611",
+    "verdict": "pass",
+    "addressed_audit_issues": [],
+    "scope": "已读独立审阅，0必修；三份正文保持原稿，无正文修改。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

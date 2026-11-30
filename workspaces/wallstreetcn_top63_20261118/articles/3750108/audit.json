@@ -1,0 +1,48 @@
+{
+  "article_id": 3750108,
+  "reviewer": "/root/top63_audit_3750108",
+  "reviewed_on": "2026-11-18",
+  "verdict": "revise_local",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "local",
+      "category": "error",
+      "location": "drafts/40_sources/S-WS-3750108.md，报道关键量与校读，2024 Coinbase费用行",
+      "evidence": "这一行核对的是Coinbase分销费用，却写“费用披露不等于银行当期实收现金逐笔明细”。Coinbase在本篇是分销合作伙伴，非这里应指的银行。",
+      "requested_change": "将“银行”改为“合作伙伴”或“渠道伙伴”，保留费用发生额与现金实收不能直接等同的意思；其余数字与正文不改。"
+    }
+  ],
+  "retain": [
+    "Circle作为稳定币领域具体主体的归属与观察用途；集团、发行实体、代币持有人和股东权利分别解释。",
+    "余额与收益率、净分配基数和渠道组合、RLDC与运营利润的过程完整；支付平均余额与年度流量及可收费收入分开。",
+    "四图数值和标的身份准确；10美元/10%、IPO定价与交易日、2025立法阶段及现存CPN页访问边界均已处理。",
+    "稳定币全部旧非空正文、原作者、旧SourceID和Tether贡献、2026-11-04证据截止保留。"
+  ],
+  "cross_article_requests": [],
+  "checks": {
+    "original_article_and_metadata": "read",
+    "figures_visually_read": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "drafts_fully_read": 4,
+    "local_links_checked": 58,
+    "local_link_issues": [],
+    "new_node_parent": "C-CRYPTO-03 / concrete_subject",
+    "primary_read_scope": [
+      "2025-06-02 S-1/A MD&A payment base/issuer retention/分配三步、Coinbase费用及汇总损益表",
+      "2025-06-04 IPO公告定价与拟交易日期",
+      "CPN现存上线页正文及CTS说明；未恢复初版或读全部规则",
+      "2025-06-17参院68—30通过S1582记录"
+    ],
+    "not_claimed": [
+      "摩根大通完整报告与模型",
+      "全部分销合同附件",
+      "2025最初CPN法律条款",
+      "后来股价、盈利和法律结果"
+    ]
+  }
+}

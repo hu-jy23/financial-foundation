@@ -1,0 +1,69 @@
+{
+  "article_id": 3749420,
+  "title": "桥水谈美国经济：衰退风险降低，但增长阻力仍大",
+  "summary": "更新财政页6月19日短历史，新增完整事件与来源记录，0新节点。解释消费资金与前置、财政支持和融资压力的先后及部门差异。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/财政赤字与初级赤字.md",
+      "id": "C-FISCAL-DEFICIT",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "财政赤字与初级赤字",
+      "why": "保留既有预算与融资解释及6月10日大摩分析，仅补6月19日桥水对财政支持收入与私人融资受压的历史入口。",
+      "draft_path": "../../overlay/10_concepts/财政赤字与初级赤字.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/消费减速与财政—私人接力：2025年6月桥水判断.md",
+      "id": "E-WS-3749420",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "消费减速与财政—私人接力：2025年6月桥水判断",
+      "why": "完整解释尾部风险与增长中枢、消费资金来源/提前购买、财政付款和融资时滞、私人部门差异及原时点预期。",
+      "draft_path": "../../overlay/30_events/markets/消费减速与财政—私人接力：2025年6月桥水判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3749420.md",
+      "id": "S-WS-3749420",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "桥水美国增长与部门接力：来源及四图核读",
+      "why": "保存四图与基期/同比/移动均值/借贷口径，实际外部核读及原始报告未取得范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3749420.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "尾部风险与增长中枢、图1研究指标",
+      "path": "30_events/markets/消费减速与财政—私人接力：2025年6月桥水判断.md"
+    },
+    {
+      "knowledge": "收入、信用、资产动用和提前消费；商品基期变化与服务/卡同比",
+      "path": "30_events/markets/消费减速与财政—私人接力：2025年6月桥水判断.md"
+    },
+    {
+      "knowledge": "财政支持收入、借贷/政策压力和私人部门承受力",
+      "paths": [
+        "10_concepts/财政赤字与初级赤字.md",
+        "30_events/markets/消费减速与财政—私人接力：2025年6月桥水判断.md"
+      ]
+    },
+    {
+      "knowledge": "全部4图、口径和一手定义真实读取范围",
+      "path": "40_sources/S-WS-3749420.md"
+    }
+  ],
+  "revision": {
+    "author": "/root/top63_author_3749420",
+    "date": "2026-11-18",
+    "reviewer": "/root/top63_audit_3749420",
+    "verdict": "pass",
+    "addressed_audit_issues": [],
+    "body_modified_after_review": false,
+    "summary": "已读独立审阅，0必须返修项；三份通过正文保持。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

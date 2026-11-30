@@ -1,0 +1,153 @@
+{
+  "article_id": 3758157,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3758157",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "HXC作为具体证券篮子独立维护；美国上市、中国经营暴露、权重、指数/产品及估值统计分别说明。",
+    "AI、游戏与即时零售沿付款、投入、竞争和现金回收展开；旧公司页仅补短历史，完整分析归事件。",
+    "骑手使用代理不当作EPS证据，滚动远期与财年估值及不同业务分部保持区别。",
+    "当时美银判断、2026年制度补核和本库后补检验署时清楚，未倒填后来结果。",
+    "腾讯、阿里原作者、所有旧正文与来源及较晚证据截止完整保留。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "analytical_images": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_images": [
+      6
+    ],
+    "delivered_files_read": 5,
+    "figure_5_bar_values_checked": 20,
+    "figure_5_expected_pairs": [
+      [
+        "Alibaba Health",
+        31
+      ],
+      [
+        "BM7P Index",
+        30
+      ],
+      [
+        "JD Health",
+        30
+      ],
+      [
+        "Bilibili",
+        27
+      ],
+      [
+        "NDX Index",
+        26
+      ],
+      [
+        "Tencent Music",
+        23
+      ],
+      [
+        "Meituan",
+        22
+      ],
+      [
+        "HSTECH Index",
+        19
+      ],
+      [
+        "Tencent",
+        19
+      ],
+      [
+        "KE Holdings",
+        18
+      ],
+      [
+        "Kanzhun",
+        18
+      ],
+      [
+        "Alibaba",
+        18
+      ],
+      [
+        "Trip.com",
+        17
+      ],
+      [
+        "NetEase",
+        16
+      ],
+      [
+        "Baidu",
+        15
+      ],
+      [
+        "HXC Index",
+        15
+      ],
+      [
+        "MXCN Index",
+        13
+      ],
+      [
+        "Kuaishou",
+        12
+      ],
+      [
+        "Pinduoduo",
+        11
+      ],
+      [
+        "JD.com",
+        9
+      ]
+    ],
+    "figure_5_scope": "2025-10-24 FY26 PE，Alibaba及Alibaba Health用FY27；与正文12个月滚动PE分别保留。",
+    "figure_3_scope": "周频DAU/启动次数趋势；题头2025Q3众包DAU4.4/2.1mn、启动1.8/0.8bn，不当EPS修订或成交订单。",
+    "primary_checks": [
+      {
+        "url": "https://indexes.nasdaqomx.com/Index/Overview/HXC",
+        "read_scope": "官方指数描述、USD及产品入口；当前成分/点位不回填2025",
+        "result": "支持修正市值与美国上市/中国业务联系"
+      },
+      {
+        "url": "https://indexes.nasdaqomx.com/docs/methodology_HXC.pdf",
+        "read_scope": "2026版印刷1—3页及第6页变更表文字层；页面截图请求Cache miss，未声称视觉核读PDF原表",
+        "result": "资格、季度选样/再平衡、8%/4%及2026-07/12变更时点与稿相符；未复核全部历史名单"
+      }
+    ],
+    "local_references_checked": 68,
+    "local_link_issues": [],
+    "associated_ids": "有效；本篇新HXC按decisions批准ID核对",
+    "old_protection": {
+      "10_concepts/腾讯.md": {
+        "all_old_nonempty_body_lines_retained": true,
+        "original_author_retained": true,
+        "all_source_ids_retained": true,
+        "evidence_as_of_retained": "2026-08-12"
+      },
+      "10_concepts/阿里巴巴.md": {
+        "all_old_nonempty_body_lines_retained": true,
+        "original_author_retained": true,
+        "all_source_ids_retained": true,
+        "evidence_as_of_retained": "2026-08-20"
+      }
+    },
+    "new_node_approval": "新增HXC根概念1个，符合decisions；无额外注册。",
+    "reading_limits": "未取得美银原始完整报告、Bloomberg/QuestMobile底表、微信全文及2025 HXC完整历史名单；稿中已准确声明。"
+  },
+  "cross_article_requests": []
+}

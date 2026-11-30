@@ -1,0 +1,26 @@
+{
+  "article_id": 3753499,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3753499",
+  "reviewed_on": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "SFISF独立身份及换券、抵押融资、用途和实际购股的责任链完整；与回购增持再贷款的借款主体分别处理。",
+    "股票支持、存款统计、经营盈利与住房支付约束形成连贯解释；原作者总量/结构判断保留归属，后补识别没有冒认已验证因果。",
+    "四GIF首中末视觉核读准确：图2双右轴/不同企业集合，图3日本名义GDP与盈利注释区别，图4中国事后混合期限代理与家庭按揭成本分开。",
+    "工具公告及央行2024Q3/Q4相关段独立核读相符，5000额度、500/550操作和0.20%/20家没有混成实际入市净额；M1公告日期及构成相符。",
+    "实际利率旧美元历史/十个来源与证券旧作者/其他篇贡献/2026-01-15覆盖均保留；实际利率覆盖文字与已过时缺口随中国新增同步。"
+  ],
+  "cross_article_requests": [],
+  "checks": {
+    "draft_files_read": 5,
+    "figures_read": 4,
+    "gif_frames": "各首、中、末，135/148/151/147帧原图",
+    "local_links_checked": 71,
+    "local_link_issues": [],
+    "base_matches_current": true,
+    "identity_yaml_consistent": true,
+    "old_authors_and_source_ids_preserved": true,
+    "primary_scope": "证监会2024-10-18两工具通知、央行2024Q3印刷11—12页SFISF相关段/2024Q4印刷11—13页相关段及专栏2、湖南政府转载M1公告全文；未独立通读央行报告或工具合同/后续全版本。"
+  }
+}

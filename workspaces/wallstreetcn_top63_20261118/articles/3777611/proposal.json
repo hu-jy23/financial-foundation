@@ -1,0 +1,91 @@
+{
+  "article_id": 3777611,
+  "title": "重挫之后逼近“超卖”，黄金见底了吗？",
+  "new_nodes": 0,
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/黄金.md",
+      "id": "C-ASSET-GOLD",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "黄金",
+      "why": "按2026年7月22日位置补短历史：技术反弹、持仓与宏观条件是不同证据；完整分析归事件，保护较晚二季度发布与Tether等全部贡献。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/gold/黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断.md",
+      "id": "E-WS-3777611",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断",
+      "why": "解释价格动量、保险报价、实际买盘及机会成本怎样分别支持或削弱反弹判断，保存报道观点和时间边界。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3777611.md",
+      "id": "S-WS-3777611",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "黄金超卖与反弹判断：来源及四图核读",
+      "why": "保存全部图、RSI数值和参数缺口、图4晚于页面日期的冲突及一手定义补核范围。"
+    }
+  ],
+  "core_knowledge": [
+    "RSI反映同资产过去涨跌幅的相对强弱，超卖与低估、卖方库存出清、未来涨价分别判断",
+    "低多头仓位没有证明空头存量大；逼空须有空方买回及资金/风险约束",
+    "三个月25Delta call skew是相对期权报价，不能读作已实现净保护买盘、真实概率或期权权利金倍数",
+    "看涨价差以卖出较高执行价call补贴较低执行价call，成本减少但上涨收益封顶",
+    "名义利率与预期通胀的同期限比较改变实际机会成本；避险价值另受组合冲击及现金约束影响"
+  ],
+  "graph_comparison": {
+    "read_latest": [
+      "C-ASSET-GOLD",
+      "C-VOL-IVRV",
+      "R-DERIVATIVES-07",
+      "R-GOLD-REALRATES"
+    ],
+    "reuse": [
+      "实际利率和黄金机会成本既有解释充分；事件以情景复用",
+      "偏斜机制已有符号、供给/需求/风险补偿区分，此篇引用",
+      "CTA只承接条件性趋势买入，不从图形猜其阈值或订单",
+      "不注册RSI、楔形、黄金call spread为独立新节点"
+    ]
+  },
+  "figure_findings": [
+    {
+      "figure": 1,
+      "finding": "右侧Gold末4066.1900，RSI末45.6295；图未显示参数与频率，不宣称14日；常见30/70带可见。"
+    },
+    {
+      "figure": 2,
+      "finding": "Gold末4069.1200，黄色均线末4493.7899，价格仍在其下；黄色线在图中无参数标识，200日仅报道解释；绿线为画出的趋势/楔形不含自动交易阈值。"
+    },
+    {
+      "figure": 3,
+      "finding": "Gold末4067.7900，RSI38.9321，仍高于30线；报道称周线逼近超卖，不等于已落入超卖。频率/回看期未显示。"
+    },
+    {
+      "figure": 4,
+      "finding": "Gold Call Skew，图例3M25%DeltaCallSkew与GoldLondonPMFix。右上20Aug2026晚于7/22页面日期；末偏斜略负，无精确报价，不能充当7/22已知市场快照，也不能拿右轴金价直接证实同期前3图。"
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-cvol/introduction-to-cvol-skew",
+      "read": "网页27—38行风险逆转定义与看涨IV减看跌IV例；CVOL方法不同，不声称此图采用CME序列"
+    },
+    {
+      "url": "https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread",
+      "read": "Description、Example、MaxLoss/MaxGain、Breakeven、Volatility和TimeDecay，支持看涨价差到期支付与净成本说明，黄金实际期权类型未给，不假定欧式行权"
+    },
+    {
+      "url": "https://www.fidelity.com/viewpoints/active-investor/how-to-use-RSI",
+      "read": "RSI定义、30/70常用参考及持续超卖说明；不回填原图未知回看期"
+    }
+  ],
+  "source_scope": "已读原文、metadata并亲看4图，读取最新黄金overlay/现图相关IV与两机制/current_index及decisions。未取得UBS原始报告、技术策略完整稿、CME历史FedWatch、CFTC分主体仓位、实物需求原表和7月22日期权报价。原文新主席与工作组的新闻说法不作为本次核实制度事实。",
+  "draft_author": "/root/top63_author_3777611",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

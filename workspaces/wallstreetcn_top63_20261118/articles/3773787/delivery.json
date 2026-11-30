@@ -1,0 +1,96 @@
+{
+  "article_id": 3773787,
+  "title": "存储缺口为什么难补？大摩：无尘室不足+光刻机产能受限，想扩也扩不了",
+  "summary": "新增Sandisk子概念，更新Micron/HBM的6月历史；新增完整供给—价格—盈利分析及Source，5文件、1新节点。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Sandisk.md",
+      "id": "C-WS-3773787-SNDK",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Sandisk",
+      "parent_ids": [
+        "C-TECH-06"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "NAND存储的具体经营主体，承载云/边缘/消费需求组合以及与铠侠共同研发制造、供给份额和固定成本责任；继承母页NAND/SSD解释，不继承为HBM厂商。",
+      "draft_path": "../../overlay/10_concepts/Sandisk.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/Micron.md",
+      "id": "C-TECH-29",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "Micron",
+      "why": "补2026年6月3日大摩对供给滞后、价格与穿越周期估值的短历史，保留后来公司年报及既有现金流/合同解释。",
+      "draft_path": "../../overlay/10_concepts/Micron.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/HBM与存储芯片.md",
+      "id": "C-TECH-06",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "HBM与存储芯片",
+      "why": "短补2026年6月关于无尘室/设备/爬坡的供给预期与Sandisk具体主体入口，保持CPX及较晚技术史。",
+      "draft_path": "../../overlay/10_concepts/HBM与存储芯片.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/存储供给滞后、价格与盈利预测：2026年6月大摩判断.md",
+      "id": "E-WS-3773787",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "存储供给滞后、价格与盈利预测：2026年6月大摩判断",
+      "why": "完整维护晶圆资源到合格比特、产品组合与议价、现金开支及折旧、周期盈利与估值的条件联系及原预测期限。",
+      "draft_path": "../../overlay/30_events/markets/存储供给滞后、价格与盈利预测：2026年6月大摩判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3773787.md",
+      "id": "S-WS-3773787",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "存储供给与盈利预测：来源及图表核读",
+      "why": "保存三张分析图、两表逐项数值及算术/期间疑点、广告定位与定向一手补核的真实范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3773787.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "NAND主体身份、合作供给/成本及观察用途",
+      "path": "10_concepts/Sandisk.md"
+    },
+    {
+      "knowledge": "建设、设备、合格比特供给与HBM资源取舍",
+      "paths": [
+        "10_concepts/HBM与存储芯片.md",
+        "30_events/markets/存储供给滞后、价格与盈利预测：2026年6月大摩判断.md"
+      ]
+    },
+    {
+      "knowledge": "价格/组合、长协、PPE/Capex/折旧/现金及估值持续期",
+      "paths": [
+        "10_concepts/Micron.md",
+        "30_events/markets/存储供给滞后、价格与盈利预测：2026年6月大摩判断.md"
+      ]
+    },
+    {
+      "knowledge": "三分析图、逐行表格、期间单位及一手补核边界",
+      "path": "40_sources/S-WS-3773787.md"
+    }
+  ],
+  "revision": {
+    "author": "/root/top63_author_3773787",
+    "date": "2026-11-18",
+    "reviewer": "/root/top63_audit_3773787",
+    "addressed_audit_issues": [
+      "A1"
+    ],
+    "scope": "仅改Source图3表后货币标记说明：收入与EPS均带美元符号，收入数量级仍未列；其余四稿与Source其余内容保持。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

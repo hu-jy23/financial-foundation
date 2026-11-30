@@ -13,6 +13,8 @@ def main():
   dirs[:]=[x for x in dirs if x not in {'.git','__pycache__'}]
   if Path(parent)==ROOT/'workspaces/website':
    dirs[:]=[x for x in dirs if x not in {'node_modules','dist','public','artifacts','playwright-report'}]
+  if Path(parent)==ROOT/'workspaces/wallstreetcn_top63_20261118':
+   dirs[:]=[x for x in dirs if x!='overlay']
   known.add(parent);known.update(str(Path(parent)/x) for x in names)
   files.extend(Path(parent)/x for x in names)
  issues=[];checked=0;external_cache={}

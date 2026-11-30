@@ -1,0 +1,73 @@
+{
+  "article_id": 3738400,
+  "title": "下跌34%，保时捷在中国怎么了？",
+  "summary": "新增事件与Source各1份，0新节点；解释保时捷竞争、车型换代和渠道压力，分清进口与交付数量，保留保价缩量及恢复规模两种路线。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md",
+      "id": "E-WS-3738400",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "保时捷2024年中国销量下滑：竞争、换代与渠道压力",
+      "why": "解释品牌竞争、车型过渡和渠道付款/库存压力；保存当时保价与扩量的选择及不同数量口径",
+      "draft_path": "../../overlay/30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3738400.md",
+      "id": "S-WS-3738400",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "保时捷中国销量下滑：来源与图表核读",
+      "why": "9图入口、月度及地区完整采用表、重算与一手材料实际核读范围",
+      "draft_path": "../../overlay/40_sources/S-WS-3738400.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "保时捷、主要车系、豪华品牌溢价与新能源替代",
+      "role": "具体主体及作者竞争解释，充分保存于事件",
+      "operation": "new",
+      "path": "30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md"
+    },
+    {
+      "knowledge": "经销商进货付款、零售回款、库存融资、厂家补贴与缩减网点",
+      "role": "说明压力在渠道与厂家间如何分担，具体契约未取得",
+      "operation": "new",
+      "path": "30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md"
+    },
+    {
+      "knowledge": "车型换代、可供货量与区域需求的竞争解释",
+      "role": "保存公司同期归因与区分解释所需的观察",
+      "operation": "new",
+      "path": "30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md"
+    },
+    {
+      "knowledge": "进口销量、交付客户、集团销量、地区分母与不完整年度",
+      "role": "解释统计环节差别，明细与数值重算集中Source",
+      "operation": "new",
+      "paths": [
+        "30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md",
+        "40_sources/S-WS-3738400.md"
+      ]
+    },
+    {
+      "knowledge": "限量911、其他地区历史增长及规模/保价路线",
+      "role": "理解战略选择及原作者条件预期",
+      "operation": "new",
+      "path": "30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md"
+    },
+    {
+      "knowledge": "Tesla直营汽车业务的单位经济性",
+      "role": "已有比较解释复用，不修改旧页或补写其2025结果",
+      "operation": "reuse",
+      "path": "10_concepts/Tesla.md"
+    }
+  ],
+  "author": "/root/top63_author_3738400",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified",
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

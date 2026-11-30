@@ -1,0 +1,80 @@
+{
+  "article_id": 3738400,
+  "title": "下跌34%，保时捷在中国怎么了？",
+  "status": "proposal_pending",
+  "publication_date": "2025-01-05T14:05:27+08:00",
+  "author": "/root/top63_author_3738400",
+  "source_authors": [
+    "陶烟烟",
+    "芝能汽车"
+  ],
+  "page_editor": "卜淑情",
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "wechat_original_fulltext": false,
+    "original_slide_deck": false,
+    "dealer_contracts": false
+  },
+  "new_nodes": [],
+  "files": [
+    {
+      "operation": "new",
+      "path": "30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md",
+      "id": "E-WS-3738400",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "保时捷2024年中国销量下滑：竞争、换代与渠道压力",
+      "why": "解释品牌竞争、车型过渡和渠道付款/库存压力；保存当时保价与扩量的选择及不同数量口径"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3738400.md",
+      "id": "S-WS-3738400",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "保时捷中国销量下滑：来源与图表核读",
+      "why": "9图入口、月度及地区完整采用表、重算与一手材料实际核读范围"
+    }
+  ],
+  "reuse_ids": [
+    "C-TECH-24"
+  ],
+  "primary_sources": [
+    {
+      "url": "https://newsroom.porsche.com/en/2024/company/porsche-deliveries-2024-first-nine-months-37502.html",
+      "scope": "2024-10-11交付公告全文主要叙述及地区表"
+    },
+    {
+      "url": "https://investorrelations.porsche.com/~/media/Files/P/porsche-ir/results-and-presentations-de/financial-reports-and-presentation/2024/q3/quartalsmitteilung-q3-2024-de.pdf",
+      "scope": "文字层印刷6页交付定义、地区和车型表，及印刷5页中国市场段；未亲看原PDF图像，未通读财报"
+    },
+    {
+      "url": "https://newsroom.porsche.com/en/2024/products/porsche-the-all-electric-macan-35086.html",
+      "scope": "2024-01-25产品发布开篇、PSM及电池/PPE/800V技术段；未核中国版本及全部网页"
+    }
+  ],
+  "key_checks": [
+    "图3进口销量与图2含香港交付不同，不能拼接成销量加速",
+    "月度11项合计48105，9项40398与交付43280不同",
+    "图1末期仅前11月，不能当2024全年数",
+    "公司地区表将德国与其他欧洲拆列",
+    "图4—7对应Macan电动产品，原文在Taycan讨论附近插图",
+    "图9为2010—2023历史增长示例，不是2025目标",
+    "154到100为原文报道的未来计划，未核执行",
+    "无独立渠道合同/库存与同价位竞品试验，不把作者归因当已识别原因"
+  ],
+  "proposal_md": "proposal.md",
+  "notes": "推荐完整事件及来源2份，0新节点0旧页更新；不勉强为保时捷安排不合适父项，也不因父项缺失自动否决独立主体。"
+}

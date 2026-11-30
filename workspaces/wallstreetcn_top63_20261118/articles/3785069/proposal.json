@@ -1,0 +1,84 @@
+{
+  "article_id": 3785069,
+  "title": "美国中选“最可能剧本”，将是美股“最危险剧本”？",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3785069",
+  "publication_date": "2026-11-03T15:32:17+08:00",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/美国国会与行政部门.md",
+      "id": "C-GLOBAL-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "美国国会与行政部门",
+      "why": "局部补充两院通过、总统否决及两院各三分之二推翻否决的门槛，并解释委员会调查与改变税收法律的不同路径；补2026年11月3日选前短历史，保留原有预算过程、作者和2025年历史。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md",
+      "id": "E-WS-3785069",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "国会控制权、AI监管与财政分歧：2026年11月选前判断",
+      "why": "沿情景概率—制度权限—企业税后现金流及贴现条件组织选前争议，区分调查、立法、财政、关税和战争拨款渠道；保存预测主体、原期限及竞争解释。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3785069.md",
+      "id": "S-WS-3785069",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "美国中期选举与市场情景：来源与图表核读",
+      "why": "保存4图、四种情景逐行数值、民调和历史窗口，以及二次图表出处、未取得原报告和一手制度补核范围。"
+    }
+  ],
+  "new_nodes": [],
+  "reuse_ids": [
+    "C-GLOBAL-03",
+    "C-EXPECT-05",
+    "R-FISCAL-LONGYIELD",
+    "R-GEOPOLITICS-02",
+    "C-TECH-04",
+    "C-TECH-05",
+    "C-ASSET-UST"
+  ],
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "promotional_images": [],
+    "underlying_jpm_report": false,
+    "underlying_gs_report": false,
+    "prediction_contract_rules": false
+  },
+  "primary_read_scope": [
+    {
+      "url": "https://lucas.house.gov/how-a-bill-becomes-law",
+      "scope": "官方议员办公室的立法流程全文，重点两院一致文本、总统环节及两院三分之二推翻否决；不据此概括所有特殊议事规则。"
+    },
+    {
+      "url": "https://www.congress.gov/crs_external_products/IF/PDF/IF10015/IF10015.6.pdf",
+      "scope": "CRS 2024-12-03版PDF第1—2页：委员会受授权的监督调查、有效立法目的、权限和信息取得限制。"
+    },
+    {
+      "url": "https://www.supremecourt.gov/opinions/25pdf/24-1287_4gcj.pdf",
+      "scope": "2026-02-20判决syllabus的PDF第1—2页；仅采用IEEPA未授权总统征收关税这一裁判结论，没有通读170页意见和异议。"
+    }
+  ],
+  "key_checks": [
+    "66/26/7/1为互斥四情景、合计100%；蓝潮SPX条件区间−0.25%至+0.50%，不是必跌，反应期限未给。",
+    "图1为GS/Kalshi/Polymarket线图，图2是ZeroHedge依据JPM/Bloomberg的二次整理；不冒称取得原研究或统一概率模型。",
+    "图2的JPM蓝潮赤字下降与正文GS恢复开支有不同方向，保留各自假设、主体与期限。",
+    "2027年850亿美元额外支出含550亿Medicaid与180亿营养援助；500亿ACA补贴为每年估计，不能直接宣布2027净赤字增加1350亿。",
+    "图3图示实际/预测分界及加权口径不完整；2027 Sec301为预测，不能当已生效税率。",
+    "图4除正文AI2%外不从无数值标签的条形精读整数比例；与CNBC/Fox不同问题和样本分开。",
+    "1950年以来选后一年与1990年以来6/9/12月是不同历史窗口，平均数与胜率不等于政治因果或2026确定性。",
+    "原文的内阁代理、Fed与法院任命绝对化表达暂不采用，只保留参院确认门槛的新闻判断；不以后来选举结果回填。"
+  ]
+}

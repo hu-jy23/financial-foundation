@@ -1,0 +1,37 @@
+{
+  "article_id": 3749420,
+  "reviewer": "/root/top63_audit_3749420",
+  "reviewed_at": "2026-11-18",
+  "verdict": "pass",
+  "issues": [],
+  "retain": [
+    "用衰退左尾与增长中枢、市场价格和活动统计的区别解释原文主问题，未补造概率或增长目标。",
+    "消费资金来源、提前购买与更广服务疲弱分别解释；财政付款、收入支持、国债承接与政策条件的先后以及固定利率/新按揭/内部资金主体差异展开充分。",
+    "图1领先点/无关税情景与实测分开；图2商品基期累计变化、服务同比及末端回升准确；图3信用卡样本与移动平均未偷换PCE；图4借贷分母和倒序轴处理准确。",
+    "原主体未来一年、若法案通过则明年初支持的条件保留；2026年11月后补识别没有填入后来立法或市场结果。",
+    "财政页仅增加6月19日短历史，基线全部旧非空正文、原作者及旧SourceID完整保留，6月10日大摩提案段未动；3文件0新节点符合批准范围。"
+  ],
+  "checks": {
+    "read_original_article": true,
+    "read_metadata": true,
+    "viewed_original_figures": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "drafts_read": 3,
+    "local_links_checked": 53,
+    "local_link_issues": 0,
+    "old_nonempty_body_lines_preserved": true,
+    "original_author_preserved": true,
+    "old_source_ids_preserved": true,
+    "new_nodes": 0,
+    "independent_primary_read": [
+      "BEA 2025-05-30历史PDF第1—3页：名义PCE月增0.2%、实际0.1%和下一次6月27日发布。",
+      "桥水2023-09-06官方正文的收入、借款、资产/储蓄使用与企业内部资金段。"
+    ]
+  },
+  "source_scope": "重新通读原文/metadata并亲看4原图，通读本篇三稿与base/批准清单及相关机制；独立核读BEA历史版和桥水2023一般框架。未取得桥水2025原报告、领先指标方法、卡样本、借贷底表，未重核保留财政页全部旧外部来源。",
+  "cross_article_requests": []
+}

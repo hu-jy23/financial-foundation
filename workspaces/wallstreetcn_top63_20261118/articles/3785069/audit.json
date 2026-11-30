@@ -1,0 +1,98 @@
+{
+  "article_id": 3785069,
+  "verdict": "revise_local",
+  "reviewer": "/root/top63_audit_3785069",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "low",
+      "category": "error",
+      "location": "drafts/40_sources/S-WS-3785069.md#figures，图1横轴说明",
+      "evidence": "原图横轴依次为Jul-25、Oct-25、Jan-26、Apr-26、Jul-26、Oct-26；稿件写“横轴从7月25日到10月及末端”，把月份—年份标签误读为月日，遗漏跨年。",
+      "requested_change": "改为“横轴从2025年7月延伸至2026年10月及末端；图未注明末端确切观测日”，保留不同机构、时点及边际概率的现有说明。仅需改Source此句。"
+    }
+  ],
+  "retain": [
+    "国会页只加调查与通常否决门槛、短历史和来源；全部旧正文、旧署名、2025年预算史及10月28日条件推演保留。",
+    "事件以权限—AI税后现金流—财政及融资为解释主线；折旧扣除的税款时点与会计折旧/采购付款区分，调查和新税法的检验可区分。",
+    "四行情景及SPX区间逐格正确；66%保留为结果权重，蓝潮含正回报，未擅补持有窗口；图1与图2出处分开。",
+    "JPM与GS财政方向差异、850亿与730亿分项、ACA年度金额、2027WTI及历史收益样本窗口均保留边界。",
+    "监督与通常否决、IEEPA判决采用定向一手核读；代理任命与战争权限绝对说法未升格为制度结论。"
+  ],
+  "checks": {
+    "original": "通读article.md与metadata.json；发表2026-11-03T15:32:17+08:00，署名许超；4图全部为正文图片。",
+    "images_personally_viewed": [
+      "figure_001.png 1024×700：逐一检查图例、时间轴和机构署名；发现A1。",
+      "figure_002.png 813×984：四情景逐行核对众参院组合、权重、SPX区间、长端方向及来源脚注。",
+      "figure_003.png 717×477：2025—2027时间轴、GS Forecast、Sec301及Unconstitutional标注。",
+      "figure_004.png 819×399：11类议题、横轴刻度与无精确柱标签；生活成本最高、腐败其次、AI最短。"
+    ],
+    "figure_2_rows": [
+      {
+        "house": "D",
+        "senate": "D",
+        "probability_pct": 66,
+        "spx_pct": [
+          -0.25,
+          0.5
+        ],
+        "long_end": "slight decline on lower deficit spending"
+      },
+      {
+        "house": "D",
+        "senate": "R",
+        "probability_pct": 26,
+        "spx_pct": [
+          0.5,
+          1.0
+        ],
+        "long_end": "potential decline"
+      },
+      {
+        "house": "R",
+        "senate": "R",
+        "probability_pct": 7,
+        "spx_pct": [
+          1.0,
+          1.25
+        ],
+        "long_end": "higher on continued elevated deficit spending"
+      },
+      {
+        "house": "R",
+        "senate": "D",
+        "probability_pct": 1,
+        "spx_pct": [
+          0.25,
+          0.75
+        ],
+        "long_end": "no call from JPM"
+      }
+    ],
+    "arithmetic": {
+      "joint_total_pct": 100,
+      "D_house_marginal_pct": 92,
+      "D_senate_marginal_pct": 67,
+      "Medicaid_plus_nutrition_100million_USD": 730
+    },
+    "economic_explanation": "通过。AI调查应对成本与风险补偿、税收扣除时点/运营成本/转嫁和扩建、财政现金支出至融资期限及久期承接均有解释；未仅列限制。",
+    "time_and_forecasts": "通过。原选前判断与2026-11-18后补检验分开；未采入后来选举结果。未知SPX期限保留未知；年度/2027/3—12个月各自保留。",
+    "old_content": "base.json对照：旧正文全部非空行均原样保留，原draft_author/model/reviewed_by及3个原source_ids保留；仅新增制度段、选前短史、来源及editor。未重核旧页全部2025来源，不据此追认旧事实。",
+    "delivery_and_ids": "3份完整稿与delivery、批准的3文件相符；YAML id/type一致；5个node_ids和2个related_mechanism_ids均找到对应现行页。0新增节点。",
+    "local_links": "按未来graph路径解析，优先本篇draft再overlay/graph；本篇3稿所有本地MD/材料/图片路径与显式锚点均可达。",
+    "primary_reading_scope": [
+      "House Frank Lucas How a Bill Becomes Law：阅读立法流程正文全部13步骤；不核动态委员会数量。",
+      "CRS RS22654固定2015-02-25版：摘要及PDF第4—6页相关段；实际投票者三分之二且各院有法定人数。",
+      "CRS IF10015固定2024-12-03版：PDF第1—2页，含授权、管辖、立法目的、宪法与取得信息限制。",
+      "SCOTUS Learning Resources/V.O.S. 2026-02-20：syllabus PDF第1—2页；仅核IEEPA不授权征收关税的裁判结论，未通读170页意见或裁判未来301合法性。"
+    ],
+    "not_verified": [
+      "JPM/GS原始报告及Bloomberg、Kalshi、Polymarket底层合约方法",
+      "历史股指全样本、完整民调问卷和州级底表、全部关税税目/征收状态",
+      "全部代理任命例外和战争权力执行争议",
+      "后来选举结果及政策实际实现"
+    ]
+  },
+  "cross_article_requests": []
+}

@@ -1,0 +1,70 @@
+{
+  "article_id": "3783355",
+  "title": "“只剩一笔交易”的美股牛市",
+  "summary": "0新节点；修改标普500页的两种广度观察和10月11日历史，新增1篇事件、1份来源，解释低净/高总/主题集中、投入融资与退出条件。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/标普500与等权指数.md",
+      "id": "C-WS-3783332-SP500",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "标普500与等权指数",
+      "why": "补负β比例与新高减新低两种广度观察的含义，再留10月11日短历史入口；不重复既有贡献权重解释及3785000的营收/EPS补充。",
+      "draft_path": "../../overlay/10_concepts/标普500与等权指数.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/低净敞口与AI集中风险：2026年10月高盛判断.md",
+      "id": "E-WS-3783355",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "低净敞口与AI集中风险：2026年10月高盛判断",
+      "why": "集中解释低净、高总、主题集中的并存，盈利—投入—融资—交易退出的条件联系及竞争解释，保存原主体与期限。",
+      "draft_path": "../../overlay/30_events/markets/低净敞口与AI集中风险：2026年10月高盛判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783355.md",
+      "id": "S-WS-3783355",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "单一AI主题分析：来源与四图核读",
+      "why": "保存四图口径、原文数字与推断问题、底层报告未取得范围及OFR定义补读。",
+      "draft_path": "../../overlay/40_sources/S-WS-3783355.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "负β比例、新高减新低、成分回报与市值加权的关系",
+      "paths": [
+        "10_concepts/标普500与等权指数.md",
+        "30_events/markets/低净敞口与AI集中风险：2026年10月高盛判断.md"
+      ]
+    },
+    {
+      "knowledge": "名义净/总、β/Delta、主题风险和交易退出的区别",
+      "path": "30_events/markets/低净敞口与AI集中风险：2026年10月高盛判断.md"
+    },
+    {
+      "knowledge": "客户投入—供应商盈利—融资约束、经营与共同信息竞争解释，以及原有预期期限",
+      "path": "30_events/markets/低净敞口与AI集中风险：2026年10月高盛判断.md"
+    },
+    {
+      "knowledge": "4图、重要数字、图文冲突与原报告/底层数据缺口",
+      "path": "40_sources/S-WS-3783355.md"
+    }
+  ],
+  "review": {
+    "verdict": "pass",
+    "reviewer": "/root/top63_audit_3783355",
+    "reviewed_at": "2026-11-18",
+    "required_issues": 0,
+    "author_confirmation": "/root/top63_author_3783355",
+    "confirmed_at": "2026-11-18",
+    "body_modified_after_review": false,
+    "response": "revision.md"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

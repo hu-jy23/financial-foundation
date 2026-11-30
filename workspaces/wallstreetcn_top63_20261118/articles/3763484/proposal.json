@@ -1,0 +1,111 @@
+{
+  "article_id": 3763484,
+  "title": "Anthropic刚发布了一份「AI抢饭碗报告」：学历越高越「被抢」",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3763484",
+  "publication_date": "2026-01-16T20:51:27+08:00",
+  "files": [
+    {
+      "operation": "update",
+      "path": "20_mechanisms/模型效率、推理成本与总算力需求.md",
+      "id": "R-TECH-03",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "模型效率、推理成本与总算力需求",
+      "why": "在逻辑2短补业务采用的成本传导：人工时间、复核返工与模型付款共同决定每项合格产出的成本；补2026年1月报告历史入口，现有较晚证据和其他作者段落保留。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/Claude任务使用、工作重组与生产率推算：2026年1月.md",
+      "id": "E-WS-3763484",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "Claude任务使用、工作重组与生产率推算：2026年1月",
+      "why": "主维护这期报告的样本、任务使用、工作流程、任务教育分布、生产率条件与当时推断；以图2和图5支撑主解释，图3呈现任务长度测量。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3763484.md",
+      "id": "S-WS-3763484",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Anthropic经济指数2026年1月报告：来源与图表核读",
+      "why": "逐图保存5张原图、统计单位与核读边界；定位Anthropic一手方法和报道推断差异。"
+    }
+  ],
+  "new_nodes": [],
+  "reuse_ids": [
+    "C-TECH-01",
+    "C-TECH-03",
+    "R-TECH-03"
+  ],
+  "read_scope": {
+    "original_article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "analytical_images": [
+      2,
+      3,
+      4,
+      5
+    ],
+    "cover_images": [
+      1
+    ],
+    "primary_sources": [
+      {
+        "url": "https://www.anthropic.com/research/anthropic-economic-index-january-2026-report",
+        "scope": "HTML导言、Chapter 2的方法与任务长度/复杂度、跨国用途相关图及定义、Chapter 4任务覆盖/教育预测/生产率与脚注；未通读Chapter 1、全部附录或下载原始数据。"
+      },
+      {
+        "url": "https://www.anthropic.com/research/economic-index-primitives",
+        "scope": "官方配套摘要正文；与主报告同一研究方，非独立验证。"
+      }
+    ],
+    "not_read": [
+      "官方PDF全文",
+      "底层对话数据或分类器逐条结果",
+      "METR论文与原始评测全流程",
+      "后来实际就业、工资或公司经营数据"
+    ]
+  },
+  "coverage": [
+    {
+      "knowledge": "任务、职业及辅助/自动化",
+      "path": "30_events/markets/Claude任务使用、工作重组与生产率推算：2026年1月.md",
+      "increment": "用工作分解解释哪些环节省时、哪些仍由人完成，再看整项服务交付。"
+    },
+    {
+      "knowledge": "Claude.ai/API渠道和使用记录",
+      "path": "30_events/markets/Claude任务使用、工作重组与生产率推算：2026年1月.md",
+      "increment": "100万对话与100万API输入输出对的样本和分母，分类估计与真实结果测量的区别。"
+    },
+    {
+      "knowledge": "生产率与业务采用成本",
+      "paths": [
+        "20_mechanisms/模型效率、推理成本与总算力需求.md",
+        "30_events/markets/Claude任务使用、工作重组与生产率推算：2026年1月.md"
+      ],
+      "increment": "劳动时间节省经过复核、部署、模型付费及剩余任务约束，才可能改变合格产出成本和需求；跨任务互补决定全流程节省。"
+    },
+    {
+      "knowledge": "教育年限、有效任务覆盖与职业重组",
+      "path": "30_events/markets/Claude任务使用、工作重组与生产率推算：2026年1月.md",
+      "increment": "两种教育估计的不同方法；去掉覆盖任务的职业任务组合反事实，不能直接推出就业与工资结果。"
+    },
+    {
+      "knowledge": "任务长度拟合、国家用途与宏观情景数字",
+      "paths": [
+        "30_events/markets/Claude任务使用、工作重组与生产率推算：2026年1月.md",
+        "40_sources/S-WS-3763484.md"
+      ],
+      "increment": "19小时外推、工作用途相关性不显著、未来十年年度额外百分点的单位及条件。"
+    }
+  ]
+}

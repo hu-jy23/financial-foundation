@@ -1,0 +1,117 @@
+{
+  "article_id": 3784841,
+  "title": "圣诞行情、还是2000年泡沫重演？华尔街两大历史剧本正面交锋",
+  "summary": "新增0节点；SOX补SOXX基准与份额边界，SK hynix补美国ADR身份及7月上市/10月判断；事件保存季节性、2000类比、出清与财报反应的条件分歧，后补检验统一已公告拆股口径。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/费城半导体指数SOX.md",
+      "id": "C-S2-SOX",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "费城半导体指数SOX",
+      "why": "补SOX与SOXX不同基准/单位的必要辨析及2026年10月历史模拟短入口，保护较晚证据",
+      "draft_path": "../../overlay/10_concepts/费城半导体指数SOX.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/SK hynix.md",
+      "id": "C-TECH-28",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "SK hynix",
+      "why": "补SKHY美国ADR与普通股1:10身份、2026年7月上市历史及10月技术判断，解释180美元对应证券",
+      "draft_path": "../../overlay/10_concepts/SK hynix.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md",
+      "id": "E-WS-3784841",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "季节性上涨与出清不足的分歧：2026年10月美股判断",
+      "why": "完整保存两类历史参照、持仓/对冲/财报反应解释及原时点条件预测；后补检验处理已公告拆股",
+      "draft_path": "../../overlay/30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3784841.md",
+      "id": "S-WS-3784841",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "圣诞行情与2000年模拟：来源与图表核读",
+      "why": "5图、重要数字/图文矛盾及SOXX拆股/基准、SKHY身份和成交比实际核读范围",
+      "draft_path": "../../overlay/40_sources/S-WS-3784841.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "季节性均值、中期选举样本与买方条件",
+      "path": "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md#seasonal"
+    },
+    {
+      "knowledge": "SOX与SOXX身份、不同基准/单位及历史参照",
+      "paths": [
+        "10_concepts/费城半导体指数SOX.md#soxx-boundary",
+        "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md#analogy"
+      ]
+    },
+    {
+      "knowledge": "SOXX已公告拆股计划与原预测口径",
+      "paths": [
+        "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md#analogy",
+        "40_sources/S-WS-3784841.md#soxx"
+      ]
+    },
+    {
+      "knowledge": "SKHY ADR与普通股身份、交易时间及美元价位",
+      "paths": [
+        "10_concepts/SK hynix.md#adr-2026",
+        "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md#earnings"
+      ]
+    },
+    {
+      "knowledge": "持仓出清、经理退出、RSI与期权成交/美元delta",
+      "path": "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md#clearing"
+    },
+    {
+      "knowledge": "财报相对预期与后续承接、微软/谷歌原文矛盾",
+      "paths": [
+        "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md#earnings",
+        "40_sources/S-WS-3784841.md#numbers"
+      ]
+    },
+    {
+      "knowledge": "原期限及可区分解释的后补检验",
+      "path": "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md#checks"
+    },
+    {
+      "knowledge": "五原图、采用值与一手实读范围",
+      "path": "40_sources/S-WS-3784841.md#figures"
+    }
+  ],
+  "author": "/root/top63_author_3784841",
+  "review_status": "adopted",
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "original_DB_BTIG_full_reports": false
+  },
+  "responses": [
+    {
+      "issue_id": "A1",
+      "change": "SOX来源末段明确原稿制度核读至2026-11-13、市场历史为10月20日；本轮另录10月底分析，保留原链接及未采后来结果边界。",
+      "files": [
+        "10_concepts/费城半导体指数SOX.md"
+      ]
+    }
+  ],
+  "reviewed_by": "/root"
+}

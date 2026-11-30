@@ -1,0 +1,54 @@
+{
+  "article_id": 3758159,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3758159",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "豆包App的具体产品身份、云服务SaaS交付层继承与观察用途明确；没有把集团、模型API和App使用混成同一指标。",
+    "事件完整展开分发、反复完成任务、推理资源与付款方，区分内部导流、范围经济和网络效应，并保留场景、季节性与主动收费的竞争解释。",
+    "季度月均/设备去重/下载用户、88.4%分母和讯飞晓医同比环比差异处理正确；采用规模与变化值均与原图或正文相符。",
+    "MiniMax-M1租赁费限定强化学习阶段，未将它与V3不同范围训练费用作总研发成本比较；企业App与集团其他业务区别清楚。",
+    "旧MiniMax全部非空正文、原作者、原来源、2026-11-04资料截止和较晚身份保留；原判断与2026-11-18后补检验分开。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 4,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "image_scope": "本地6张数据图，未将每经原站额外配图列为亲看；无本地推广图",
+    "scale_table_values_checked": 40,
+    "adopted_change_values_checked": 32,
+    "recalculations_checked": [
+      "Kimi活跃−29.4628%",
+      "元宝活跃23.5604%",
+      "元宝下载40.9393%",
+      "豆包下载15.6207%",
+      "DeepSeek下载−7.9109%",
+      "豆包爱学活跃−5.6863%"
+    ],
+    "local_links_and_anchors_checked": 35,
+    "link_issues": [],
+    "yaml_ids_types_and_associations": "checked against delivery, current_index and approved new IDs in decisions",
+    "old_body_author_sources_and_evidence": "preserved",
+    "primary_read_scope": [
+      {
+        "url": "https://arxiv.org/html/2506.13585v1",
+        "scope": "本审打开摘要及导论，核MiniMax-Text-01基础、512 H800、三周RL及534700美元租赁费；未通读实验或复算成本"
+      },
+      {
+        "url": "https://medium.com/@kimi_moonshot/meet-ok-computer-the-agent-mode-in-kimi-2fb0dbf05ce0",
+        "scope": "本审打开2025-10-16主文及末尾计划，核更多推理、工具、token与任务形式；没有独立付费/成本数据"
+      }
+    ],
+    "underlying_data_or_financial_accounts": "not obtained; drafts state boundary",
+    "forecast_boundaries": "原报道主体及未给期限保留；后补检验不冒充后来结果"
+  },
+  "cross_article_requests": []
+}

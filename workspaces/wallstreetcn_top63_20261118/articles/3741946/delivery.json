@@ -1,0 +1,68 @@
+{
+  "article_id": 3741946,
+  "title": "新一轮钢铁供给侧改革能否全面开启？",
+  "summary": "更新铁矿石与钢铁页短2月历史，新增完整事件与Source，3文件0新节点。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/铁矿石与钢铁.md",
+      "id": "C-COMMOD-08",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "铁矿石与钢铁",
+      "why": "补2025年2月压产预期与吨钢价差的短历史，保护2026统计与展望；完整制度、利润与预期归事件。",
+      "draft_path": "../../overlay/10_concepts/铁矿石与钢铁.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/钢铁压产预期、原料成本与利润分化：2025年2月东海判断.md",
+      "id": "E-WS-3741946",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "钢铁压产预期、原料成本与利润分化：2025年2月东海判断",
+      "why": "完整解释政策评价与产能/产量约束、钢材及原料的不同价格路径、吨钢毛利与总利润、当时预测及竞争解释。",
+      "draft_path": "../../overlay/30_events/markets/钢铁压产预期、原料成本与利润分化：2025年2月东海判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3741946.md",
+      "id": "S-WS-3741946",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "钢铁供给侧改革讨论：来源及四图核读",
+      "why": "保存4原图、表3逐项比较与正式条款差异、暂停置换日期、利润分母和实际补核范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3741946.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "规范评价/产能项目与实际减产，以及政策时间差异",
+      "paths": [
+        "30_events/markets/钢铁压产预期、原料成本与利润分化：2025年2月东海判断.md",
+        "40_sources/S-WS-3741946.md"
+      ]
+    },
+    {
+      "knowledge": "终端需求、原料耗用与吨钢价差/总利润条件",
+      "paths": [
+        "10_concepts/铁矿石与钢铁.md",
+        "30_events/markets/钢铁压产预期、原料成本与利润分化：2025年2月东海判断.md"
+      ]
+    },
+    {
+      "knowledge": "4图、正式条款、预测歧义与真实已读范围",
+      "path": "40_sources/S-WS-3741946.md"
+    }
+  ],
+  "revision": {
+    "audit_verdict": "revise_local",
+    "reviewer": "/root/top63_audit_3741946",
+    "confirmed_on": "2026-11-18",
+    "addressed_issue_ids": [
+      "A1"
+    ],
+    "summary": "钢铁短史“下述2026版统计”改“本页2026版统计”，仅修指代，其余正文保持。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

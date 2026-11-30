@@ -1,0 +1,86 @@
+{
+  "article_id": 3758159,
+  "title": "豆包月活首超DeepSeek登顶，即梦、可灵、智谱、Kimi集体下滑，“AI+医疗”异军突起",
+  "summary": "新增豆包App子概念，补MiniMax2025年早期历史；完整事件解释分发、任务、服务成本和收费选择，Source保存6图及关键核读。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/豆包App.md",
+      "id": "C-WS-3758159-DOUBAO",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "豆包App",
+      "parent_ids": [
+        "C-TECH-03"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "具体产品承载字节生态分发、通用助手与垂直任务的结合，观察消费者采用如何变为持续付费或其他业务回报；只继承云服务的托管应用交付层。",
+      "draft_path": "../../overlay/10_concepts/豆包App.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/MiniMax.md",
+      "id": "C-WS-3785125-MINIMAX",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "MiniMax",
+      "parent_ids": [
+        "C-TECH-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "补2025年三季度具体App下行、智能体转向及当时融资/上市计划的历史入口，区别单一App与集团业务，保护2026年已维护资料。",
+      "draft_path": "../../overlay/10_concepts/MiniMax.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/AI应用流量分化与付费选择：2025年三季度.md",
+      "id": "E-WS-3758159",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "AI应用流量分化与付费选择：2025年三季度",
+      "why": "完整解释生态分发、任务留存、推理成本、收费与场景季节性，保存同期数据、作者争论及检验。",
+      "draft_path": "../../overlay/30_events/markets/AI应用流量分化与付费选择：2025年三季度.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3758159.md",
+      "id": "S-WS-3758159",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "2025年三季度AI应用价值榜：来源与图表核读",
+      "why": "保存6图、设备/月均口径、采用数表、环比/同比冲突与训练成本范围、实际定向一手核读。",
+      "draft_path": "../../overlay/40_sources/S-WS-3758159.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "豆包App身份、托管交付、生态安排及C端采用的金融观察用途",
+      "path": "10_concepts/豆包App.md"
+    },
+    {
+      "knowledge": "头部比较、月均活跃/下载、内部导流与任务、成本收费及各场景差异",
+      "path": "30_events/markets/AI应用流量分化与付费选择：2025年三季度.md"
+    },
+    {
+      "knowledge": "MiniMax单一App与集团业务、星野及2025早期计划",
+      "paths": [
+        "10_concepts/MiniMax.md",
+        "30_events/markets/AI应用流量分化与付费选择：2025年三季度.md#cost-payment"
+      ]
+    },
+    {
+      "knowledge": "6图、表格口径、环比同比、训练成本阶段及实际一手补核",
+      "path": "40_sources/S-WS-3758159.md"
+    },
+    {
+      "knowledge": "网络效应/分发/补贴辨析、模型效率与推理使用",
+      "paths": [
+        "20_mechanisms/平台网络效应.md#logic-4",
+        "20_mechanisms/模型效率、推理成本与总算力需求.md#logic-2"
+      ]
+    }
+  ],
+  "review_status": "adopted",
+  "author": "/root/top63_author_3758159",
+  "reviewed_by": "/root"
+}

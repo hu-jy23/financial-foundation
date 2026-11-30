@@ -1,0 +1,108 @@
+{
+  "article_id": 3750108,
+  "title": "Circle看空报告来了！摩根大通：盈利模式“剪刀差”吞噬利润，再给10%“情绪溢价”也只值80美元",
+  "new_nodes": 1,
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Circle.md",
+      "id": "C-WS-3750108-CIRCLE",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Circle",
+      "parent_ids": [
+        "C-CRYPTO-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "稳定币具体经营主体，持续观察储备收入、流通余额、分销合作与支付网络怎样进入公司利润和现金，不把代币面值与股票价值混同。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/稳定币.md",
+      "id": "C-CRYPTO-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "稳定币",
+      "why": "短补2025年6月发行人商业模式争议及Circle入口，储备收益与持有人权利分开，保留2026条款与全部旧材料。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/Circle储备收益、分销成本与支付转型：2025年6月摩根大通判断.md",
+      "id": "E-WS-3750108",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "Circle储备收益、分销成本与支付转型：2025年6月摩根大通判断",
+      "why": "完整维护余额与利率、分销激励/渠道组合、经营收益与估值、支付流量/所需余额的条件联系及原预期。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3750108.md",
+      "id": "S-WS-3750108",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Circle看空分析：来源与四图核读",
+      "why": "四图明确数据、RLDC代理口径、金额/比例/日期差异、2025 S1定向核读与未取得原研报范围。"
+    }
+  ],
+  "core_knowledge": [
+    "Circle集团、实际发行子公司、USDC持有人和Coinbase分销方分别承担不同权利义务",
+    "给定余额与组合下储备收入随收益率变动；分销费用同时受收入和流通所在渠道影响，不能把收入减少全当利润减少",
+    "RLDC margin是收入减分销交易及其他直接成本后的研究代理，仍需支付运营/税等，不是净利率",
+    "目标价1.56*45+10美元=80.2，固定10美元和10%溢价不可混为一谈",
+    "年度支付额与维持支付的平均存量余额不同：1T/5bn=200倍年周转，收费收入还取决于收费额/率和成本"
+  ],
+  "graph_comparison": {
+    "read_latest": [
+      "C-CRYPTO-03",
+      "C-WS-3785124-TETHER",
+      "R-CRYPTO-02",
+      "C-GLOBAL-13"
+    ],
+    "reuse_without_update": [
+      "稳定币页已充分解释USDC发行赎回和持有人权利，暂不另立USDC重复页",
+      "CPN是Circle产品/转型支线，此次公司节与事件完整解释，不按产品名称再立页",
+      "短券需求机制已有资金来源/穿透组合与净需求，本文不从USDC规模直接推美债净需求",
+      "国际支付页已有报文/结算/端到端资金区别，引用处理稳定币版SWIFT的类比"
+    ]
+  },
+  "figure_findings": [
+    {
+      "figure": 1,
+      "finding": "31美元IPO定价、截至6/27末180约482%；图6/17参院GENIUS节点。6/4是定价公告，拟6/5开盘；不能把6/4发行价当市场开盘。"
+    },
+    {
+      "figure": 2,
+      "finding": "2024/25E/26E/27E RLDC约39/36/34/34%；分销及transaction+other costs treated COGS，RLDC近似gross margin，非净利润率。柱含COIN on/off platform、其他第三方、other成本，不逐像素硬录金额。"
+    },
+    {
+      "figure": 3,
+      "finding": "聚合储备收益率2022/23/24为1.47/4.67/4.95%，25E/26E/27E为3.99/3.14/3.00%；cash/fund柱是收益率而非资产配置份额。"
+    },
+    {
+      "figure": 4,
+      "finding": "B2B large17.2、mid-small10.4、ecommerce10.0，合37.6；C2B3.1/C2C1.8/B2C1.7，六项44.2T，中心44T为舍入。图无明确年度，不能独立证明新闻2023年37T。"
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001876042/4e110da0-5359-47fd-8fb3-063f72279572.pdf",
+      "read": "2025-06-02 S1/A第四修订版，PDF18—19页发行主体、40页汇总损益、106—107及112—113页储备/分销、164—165页合作段、281页2024损益表；文字层定向读取，未通读全本或合同附件。"
+    },
+    {
+      "url": "https://www.circle.com/pressroom/circle-announces-pricing-of-upsized-initial-public-offering",
+      "read": "2025-06-04定价公告实质全文，31美元与拟6/5 NYSE开始交易；未据该公告宣称6/5实际执行。"
+    },
+    {
+      "url": "https://www.circle.com/blog/circle-payments-network-cpn-mainnet-is-here-advancing-mainstream-stablecoin-payments-globally",
+      "read": "2025-05-21发布正文/OFI/BFI/技术服务方角色及页内说明，未读白皮书/CPN规则。"
+    },
+    {
+      "url": "https://www.dailypress.senate.gov/tuesday-june-17-2025/",
+      "read": "6/17参院通过S1582的68比30记录，未展开后来立法结果或现行法规。"
+    }
+  ],
+  "source_scope": "已通读原文metadata并亲看全部4图；查本批index/decisions及最新Tether与稳定币/短券/支付页。定向读取2025 S1/A、IPO定价与CPN发布、参院当日记录；未取得摩根大通报告及模型、全部合作协议、六月末储备和支付营收面板、2025年当时全部法律。",
+  "draft_author": "/root/top63_author_3750108",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

@@ -1,0 +1,35 @@
+{
+  "article_id": 3757166,
+  "reviewer": "/root/top63_audit_3757166",
+  "reviewed_at": "2026-11-18",
+  "verdict": "pass",
+  "issues": [],
+  "retain": [
+    "54%按原图AI股票泡沫问题处理；Yes54与No38合92，未知项未补。",
+    "事件用相对基准、投资授权与期限解释担忧和持有可并存，同时保留聚合问卷不能识别个人联合作用的边界。",
+    "黄金拥挤认知43%、近零自身配置39%和全体/持有者均值分别解释；低自报权重未用来否定整个市场拥挤。",
+    "图2三组问项、图3六项97及since June、图4US Tech100 Cash定位准确；9月黄金25至43为18pp、七巨头42至39为-3pp，不按行号混淆银行和欧股。",
+    "FMS旧正文非空行全部保留，原作者和旧SourceID保留，证据覆盖由9月推进至10月；0新节点/3文件与批准范围一致。",
+    "原调查日期、报道日期、新闻归属与2026年11月18日后补检验清楚，后续识别具有具体竞争解释。"
+  ],
+  "checks": {
+    "read_original_article": true,
+    "read_metadata": true,
+    "viewed_original_figures": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "drafts_read": 3,
+    "local_links_checked": 33,
+    "local_link_issues": 0,
+    "base_equals_current_overlay": true,
+    "old_nonempty_body_lines_preserved": true,
+    "original_author_preserved": true,
+    "old_source_ids_preserved": true,
+    "new_nodes": 0
+  },
+  "source_scope": "重新通读本地原文、metadata并亲看四张原图，核对九月Source与本篇FMS基线/批准清单。未取得十月美银完整报告或问卷，不把转载问项之外的样本、权重、真实交易当已核；本次未重核九月全部外部来源。",
+  "cross_article_requests": []
+}

@@ -1,0 +1,90 @@
+{
+  "article_id": 3741946,
+  "title": "新一轮钢铁供给侧改革能否全面开启？",
+  "new_nodes": 0,
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/铁矿石与钢铁.md",
+      "id": "C-COMMOD-08",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "铁矿石与钢铁",
+      "why": "补2025年2月压产预期与吨钢价差的短历史，保护2026统计与展望；完整制度、利润与预期归事件。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/钢铁压产预期、原料成本与利润分化：2025年2月东海判断.md",
+      "id": "E-WS-3741946",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "钢铁压产预期、原料成本与利润分化：2025年2月东海判断",
+      "why": "完整解释政策评价与产能/产量约束、钢材及原料的不同价格路径、吨钢毛利与总利润、当时预测及竞争解释。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3741946.md",
+      "id": "S-WS-3741946",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "钢铁供给侧改革讨论：来源及四图核读",
+      "why": "保存4原图、表3逐项比较与正式条款差异、暂停置换日期、利润分母和实际补核范围。"
+    }
+  ],
+  "core_knowledge": [
+    "产能是能力、产量是期间输出，暂停新置换方案公示公告与当期减产不同",
+    "规范条件自愿评价不自动给每厂粗钢吨位配额；环保/能耗/碳成本须各自规则",
+    "长流程吨钢收入减按耗用系数计价的矿石/焦炭等成本，钢价弱而矿价更弱仍可能改善价差",
+    "吨钢毛利、会计净利润与行业总利润不同，减量与固定成本可能抵消单位改善",
+    "新闻的300—400元/吨目标口径不充分，不静默改成确定增量"
+  ],
+  "graph_comparison": {
+    "read_latest": [
+      "C-COMMOD-08",
+      "C-COMMOD-05",
+      "C-COMMOD-16",
+      "R-COMMODITY-08"
+    ],
+    "reuse_without_update": [
+      "煤炭与焦煤引用炼焦煤/焦炭及路线解释；本篇没有新原煤制度，不再改该页",
+      "碳排放页引用成本机制，2025年2月作者预期与后来扩围/配额各自信息集分开",
+      "矿业投资机制现页限铜，不为这篇一般价差过程强拓或新建普通供需关系"
+    ]
+  },
+  "figure_findings": [
+    {
+      "figure": 1,
+      "finding": "股票现价/涨幅截图，7行盛德鑫泰35.91/16.48等；无完整时点/交易状态，不核定全部涨停。"
+    },
+    {
+      "figure": 2,
+      "finding": "黑色金属冶炼及压延行业利润总额，亿元，2001年至2024附近；无逐点精确标签，不能以曲线恢复各年。291.9/272.9来自正文。"
+    },
+    {
+      "figure": 3,
+      "finding": "2015版与2025版规范条件8维比较，非两轮供给改革因果比较；图写2026年底超低排放，正式第5条为2026年起；智能制造成熟度措辞及六项引领归规范评价，未核2015原文不能认证整列。"
+    },
+    {
+      "figure": 4,
+      "finding": "左图长流程螺纹/热卷毛利元每吨，右图钢铁指数/沪综指/螺纹主力三线双轴；未给成本算法/时点/期货连续规则，毛利非净利，指数与期货共变非必然收益。"
+    }
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.miit.gov.cn/zwgk/zcwj/wjfb/tz/art/2024/art_d7c08f39ee1143e2a81643a0103d298d.html",
+      "read": "全文，8/20成文、8/22发布、8/23起暂停公示公告新方案；不读取2026后来修订结果作为当时证据。"
+    },
+    {
+      "url": "https://wap.miit.gov.cn/jgsj/ycls/wjfb/art/2025/art_109c34f8a9e44452aedab2db7904ad59.html",
+      "read": "公告正文与附件入口，1/24成文、2/8发布。"
+    },
+    {
+      "url": "https://www.miit.gov.cn/cms_files/filemanager/1226211233/attach/202410/88f7146998cf4cf4bfbfe68e110bc890.pdf",
+      "read": "正式2025版PDF印刷1—8页正文第1—25条，另定位印刷9—10页基础评价指标；未通读余下引领评分细表和申请模板。"
+    }
+  ],
+  "source_scope": "已读repo必读说明及相关模板/形成原则，通读原文metadata并亲看全4图；查current_index/decisions及相关正式页，无钢铁overlay。未取得东海2/24原研报、Mysteel/IFIND底表、2015规范原文、贸易1146万吨模型和完整吨钢毛利算法；未加入2月后政策/行情结果。",
+  "draft_author": "/root/top63_author_3741946",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

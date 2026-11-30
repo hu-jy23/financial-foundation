@@ -1,0 +1,60 @@
+{
+  "article_id": 3763424,
+  "title": "12月结汇数据分析",
+  "summary": "新增事件与Source，更新人民币页的2025年末集中结汇历史；0新节点。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/人民币与离岸人民币.md",
+      "id": "C-FX-02",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "人民币与离岸人民币",
+      "why": "按2025年12月/2026年1月位置补集中结汇、购汇下降及双边/篮子约束的短历史，复用本批已有收付与兑换解释",
+      "draft_path": "../../overlay/10_concepts/人民币与离岸人民币.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/年末集中结汇与人民币升值反馈：2026年1月判断.md",
+      "id": "E-WS-3763424",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "年末集中结汇与人民币升值反馈：2026年1月判断",
+      "why": "解释贸易收入经企业收款、留存与兑换安排转成当期卖汇，保留季节性/预期反馈、资金流与篮子约束的竞争解释",
+      "draft_path": "../../overlay/30_events/markets/年末集中结汇与人民币升值反馈：2026年1月判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3763424.md",
+      "id": "S-WS-3763424",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "12月结汇数据分析：来源与五图核读",
+      "why": "保留全部五图定位、核心分项和率的数值、图文差异及SAFE/CFETS实际补核范围",
+      "draft_path": "../../overlay/40_sources/S-WS-3763424.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "出口收入经持有/付款/兑换安排形成当期卖汇；年末人民币支出与升值预期的反馈",
+      "path": "30_events/markets/年末集中结汇与人民币升值反馈：2026年1月判断.md"
+    },
+    {
+      "knowledge": "2025年12月集中结汇与2026年1月人民币判断",
+      "paths": [
+        "10_concepts/人民币与离岸人民币.md",
+        "30_events/markets/年末集中结汇与人民币升值反馈：2026年1月判断.md"
+      ]
+    },
+    {
+      "knowledge": "统计口径、五图、图文差异及CFETS权重官方核读",
+      "path": "40_sources/S-WS-3763424.md"
+    },
+    {
+      "knowledge": "韩国股汇背离作为比较，分主体资金归因仍属原作者转述",
+      "path": "30_events/markets/年末集中结汇与人民币升值反馈：2026年1月判断.md"
+    }
+  ],
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

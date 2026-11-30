@@ -1,0 +1,73 @@
+{
+  "article_id": 3783119,
+  "title": "为何美债收益率、纳指同步新高？广发刘晨明：产业周期大幅降速才是科技股牛熊“分水岭”",
+  "summary": "新增0节点；SOX补10月7日产业判断，事件展开经营现金与折现/融资条件，Source集中周期表、增速水平与降幅差别及财年核读。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/费城半导体指数SOX.md",
+      "id": "C-S2-SOX",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "费城半导体指数SOX",
+      "why": "补2026-10-07广发以行业销售与盈利抵消利率压力的较早历史，保持既有韩美比较、月底类比及11/13方法核读；完整样本和条件归事件。",
+      "draft_path": "../../overlay/10_concepts/费城半导体指数SOX.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/半导体景气与利率压力的条件比较：2026年10月广发判断.md",
+      "id": "E-WS-3783119",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "半导体景气与利率压力的条件比较：2026年10月广发判断",
+      "why": "沿预期现金流、折现与融资解释股指和收益率同升，保存行业周期、增速阈值及四季度催化的原判断与后补检验。",
+      "draft_path": "../../overlay/30_events/markets/半导体景气与利率压力的条件比较：2026年10月广发判断.md",
+      "node_ids": [
+        "C-S2-SOX",
+        "C-ASSET-UST",
+        "C-IR-REAL",
+        "C-EQ-ERP",
+        "C-TECH-17",
+        "C-TECH-25"
+      ],
+      "related_mechanism_ids": [
+        "R-ASSET-STOCKBOND",
+        "R-TECH-03"
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783119.md",
+      "id": "S-WS-3783119",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "半导体产业周期与利率：来源与图表核读",
+      "why": "5图直达、周期表采用数/平均差异、增速水平与降幅冲突及一手财年指引补核范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3783119.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "SOX的产业与利率历史",
+      "path": "10_concepts/费城半导体指数SOX.md#industry-20261007"
+    },
+    {
+      "knowledge": "现金流、利率来源及债券价格的区别",
+      "path": "30_events/markets/半导体景气与利率压力的条件比较：2026年10月广发判断.md#pricing"
+    },
+    {
+      "knowledge": "销售周期、高点先后与增速阈值",
+      "path": "30_events/markets/半导体景气与利率压力的条件比较：2026年10月广发判断.md#cycle"
+    },
+    {
+      "knowledge": "四季度催化、原预期与检验",
+      "path": "30_events/markets/半导体景气与利率压力的条件比较：2026年10月广发判断.md#checks"
+    },
+    {
+      "knowledge": "周期/增速/官方指引的详细核读",
+      "path": "40_sources/S-WS-3783119.md"
+    }
+  ],
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

@@ -1,0 +1,116 @@
+{
+  "article_id": 3784381,
+  "title": "从“稳赚不赔”到“两害相权”，AI投资逻辑彻底变了！",
+  "summary": "新增1事件和1Source；云页补10月23日短历史，CTA逻辑1补国债平空及快慢信号案例；0新节点。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/云服务与超大规模云厂商.md",
+      "id": "C-TECH-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "云服务与超大规模云厂商",
+      "why": "补2026-10-23野村对加速支出与减速需求信号的条件取舍，复用既有现金流解释，保留10月26/29日较晚材料",
+      "draft_path": "../../overlay/10_concepts/云服务与超大规模云厂商.md"
+    },
+    {
+      "operation": "update",
+      "path": "20_mechanisms/CTA趋势跟随的价格反馈.md",
+      "id": "R-MARKET-09",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "CTA趋势跟随的价格反馈",
+      "why": "逻辑1补全球债券/短率空头回补与快慢信号分化实例，保留模型目标与实际订单区别",
+      "draft_path": "../../overlay/20_mechanisms/CTA趋势跟随的价格反馈.md",
+      "node_ids": [
+        "C-FLOW-11",
+        "C-ASSET-UST"
+      ],
+      "logic_groups": [
+        {
+          "anchor": "logic-1",
+          "node_ids": [
+            "C-FLOW-11",
+            "C-ASSET-UST"
+          ],
+          "related_mechanism_ids": []
+        },
+        {
+          "anchor": "logic-2",
+          "node_ids": [
+            "C-FLOW-11"
+          ],
+          "related_mechanism_ids": []
+        }
+      ],
+      "related_mechanism_ids": []
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/AI资本开支取舍与跨资产减仓：2026年10月野村判断.md",
+      "id": "E-WS-3784381",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "AI资本开支取舍与跨资产减仓：2026年10月野村判断",
+      "why": "完整解释现金支付和需求预期怎样进入持仓减缩、债券回补及企稳条件，按主体和期限保存原判断",
+      "draft_path": "../../overlay/30_events/markets/AI资本开支取舍与跨资产减仓：2026年10月野村判断.md",
+      "node_ids": [
+        "C-TECH-03",
+        "C-TECH-19",
+        "C-TECH-20",
+        "C-TECH-21",
+        "C-TECH-22",
+        "C-FLOW-11",
+        "C-ASSET-UST",
+        "C-VOL-IVRV",
+        "C-DERIV-04",
+        "C-FLOW-10",
+        "C-LIQ-MARKET",
+        "C-S2-COREWEAVE",
+        "C-TECH-29"
+      ],
+      "related_mechanism_ids": [
+        "R-MARKET-09",
+        "R-ASSET-STOCKBOND",
+        "R-DERIVATIVES-03",
+        "R-DERIVATIVES-06"
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3784381.md",
+      "id": "S-WS-3784381",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "AI投资叙事与跨资产减仓：来源与图表核读",
+      "why": "5图可达、采用表和CTA单位/波动图/期权日期/Gamma口径核读及一手补核范围",
+      "draft_path": "../../overlay/40_sources/S-WS-3784381.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "云厂商先投资后回款，支出加速与减速的条件取舍",
+      "paths": [
+        "10_concepts/云服务与超大规模云厂商.md",
+        "30_events/markets/AI资本开支取舍与跨资产减仓：2026年10月野村判断.md"
+      ]
+    },
+    {
+      "knowledge": "CTA国债平空、快慢窗口与名义目标执行边界",
+      "paths": [
+        "20_mechanisms/CTA趋势跟随的价格反馈.md",
+        "30_events/markets/AI资本开支取舍与跨资产减仓：2026年10月野村判断.md"
+      ]
+    },
+    {
+      "knowledge": "多空退出、股债联动、实现波动、期权资金主体及净Gamma企稳条件",
+      "path": "30_events/markets/AI资本开支取舍与跨资产减仓：2026年10月野村判断.md"
+    },
+    {
+      "knowledge": "五图、24格配对表现、CTA总计、实现波动、Gamma范围及原件矛盾和一手补核",
+      "path": "40_sources/S-WS-3784381.md"
+    }
+  ],
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

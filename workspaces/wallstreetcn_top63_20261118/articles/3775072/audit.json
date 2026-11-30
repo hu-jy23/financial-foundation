@@ -1,0 +1,29 @@
+{
+  "article_id": 3775072,
+  "reviewer": "/root/top63_audit_3775072",
+  "reviewed_on": "2026-11-18",
+  "verdict": "pass",
+  "issues": [],
+  "retain": [
+    "完整解释公告先改变未来缺口判断，承运、保险与到岸供给另有时间；库存缓冲、炼厂加工及在途替代货使全球去库与局部月差转负可以并存。",
+    "四图标的、轴、期限与单位分别处理；Dated−M1为−0.845，CL Aug26合约标签不当8月结果，0.193M不补币种和计费方式，Dubai为第2月减第3月。",
+    "IEA观察库存3.8mb/d含原油2.4与成品1.4，与17日计划19日签署的原文核读一致；新闻签署日和租船主体冲突均保留。",
+    "高盛7月底、Kpler60天谈判后的条件与Argus速度担忧保留各自归属；2031年远期报价没有改写为确定实现路径。",
+    "两旧页原作者与全部旧source_ids保留，原油旧正文非空行全保留；机制仅延长页头和逻辑2时间范围并增加短案例，2020/2021/2024/2025历史完整。"
+  ],
+  "cross_article_requests": [],
+  "checks": {
+    "source_article_metadata_read": true,
+    "all_source_figures_viewed": 4,
+    "draft_documents_read": 4,
+    "independent_primary_read": [
+      "https://www.iea.org/reports/oil-market-report-june-2026 (公开Highlights和New Deal)",
+      "https://www.cmegroup.com/education/courses/introduction-to-base-metals/what-is-contango-and-backwardation (Contango/Backwardation/Convergence)"
+    ],
+    "local_links_and_anchors_checked": 60,
+    "local_link_issues": 0,
+    "delivery_yaml_identity_match": true,
+    "formal_graph_modified": false
+  },
+  "scope": "审本篇4份交付及相对base增量；未重核旧页全部外部来源，未取得协议原件、租船成交单或机构原报告。"
+}

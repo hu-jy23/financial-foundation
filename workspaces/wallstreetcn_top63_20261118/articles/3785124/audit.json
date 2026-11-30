@@ -1,0 +1,90 @@
+{
+  "article_id": 3785124,
+  "verdict": "revise_local",
+  "reviewer": "/root/top63_audit_3785124",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "medium",
+      "category": "attribution",
+      "location": "10_concepts/代币化黄金.md「2026年」；事件tokenized二季度例子；Source「官方二季度公告」段",
+      "evidence": "期末报告只鉴证指定时点；8月3日发行方公告另明确陈述全季储备未变、53,225.02枚从待售库存转为客户持有，足以保留这一具名陈述。现稿事件写“新增客户取得了原库存中的黄金权益”，既没有客户人数证据，又将发行方说明写成本库独立确认的完整交易过程。",
+      "requested_change": "保留库存缓冲解释及发行方直接文字证据，明确“8月3日发行方称……”与两期末净变化相容；将新增客户改为客户持有/已售枚数增加，说明未取得逐笔进出、不能据此识别新增客户人数或独立确认全季交易顺序。相关三处局部统一即可。"
+    },
+    {
+      "id": "A2",
+      "severity": "medium",
+      "category": "error",
+      "location": "40_sources/S-WS-3785124.md「USDT金条：金额与金价重构吨数」第二段",
+      "evidence": "独立读取USDT官方Q3 PDF第8页（内页3）及脚注3，原列毛赎回183,790,989,029、公司持有321,887,842、代币负债183,469,787,261。前两数相减183,469,101,187，比第三项少686,074美元；原文字层未提供额外调节解释。本轮截图未返回可见图像，无法声称视觉复核原PDF。",
+      "requested_change": "保留已读原数字，显式登记这三个原列数未完全相减闭合及差额686,074美元；未取得进一步口径或账簿解释，不能暗示内部对账已完成，也不要猜测原因或直接改原值。"
+    },
+    {
+      "id": "A3",
+      "severity": "low",
+      "category": "clarity",
+      "location": "40_sources/S-WS-3785124.md XAUT官方两期表「总金库估值（美元）」",
+      "evidence": "官方字段是cumulative XAUT market value。Q2托管金707,747.139oz比总铸造707,747.09枚多0.049oz；前者乘4,008.02约2,836,664,688.05美元，而报告2,836,664,492对应后者乘价四舍五入。把代币市值标作全部金库估值混同了字段。",
+      "requested_change": "将该行改为“总铸造代币市值（报告列示）”等准确名称，保留两期原数；必要时一句说明Q2托管重量与代币数量的末位差，不要求扩写。"
+    },
+    {
+      "id": "A4",
+      "severity": "medium",
+      "category": "clarity",
+      "location": "事件reserve首段“赎回规模近稳时”及随后“主要由代币大规模赎回造成”",
+      "evidence": "所采用图表观察的是两个期末流通供应，不提供季度赎回总流量；净供应近稳可以与较大的发行、赎回相互抵消同时发生。现稿将供应净量直接称作赎回规模。",
+      "requested_change": "前句改为流通/净发行规模近稳；后句限定它削弱的是持续净赎回导致资产总量收缩的解释，同时不排除大额申赎互抵。只需局部一两句，不另扩章节。"
+    }
+  ],
+  "retain": [
+    "Tether与代币化黄金两个子项的业务领域/权利层继承清楚；负债、储备配置、托管持有人及三类黄金关系有具体经济联系。",
+    "事件完整解释储备经理选择、客户买入/铸造库存/金库金属、渠道到实际需求及边际成交；未将不同权属池合成集团净买金。",
+    "官方XAUT Q3数量修正原论据有实质价值；原文11月4日与11月18日补核、签署/实际可见性明确区分。",
+    "全部5原图已亲看；图2全部45显示值对应原图、5列金值小计通过，USDT约142.78097吨及采用增速、官方两期数量和变化复算相符。",
+    "PAXG质量标准/兑换路径与实际金库地点分开，现稿无将其断言伦敦或瑞士的残留；XAUT完整直接赎回合同未读状态如实记录。",
+    "107处本地链接/锚点、10项关联ID通过；两旧页全部旧非空正文、原作者及来源保留，黄金并行Gundlach历史由root合并。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 6,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_image": 5,
+    "original_figure2_numeric_cells": 45,
+    "original_figure2_subtotals_checked": 5,
+    "local_links_checked": 107,
+    "association_ids_checked": 10,
+    "link_and_id_issues": [],
+    "old_body_author_sources": "preserved_against_per_article_base",
+    "primary_reading": [
+      {
+        "url": "https://gold.tether.to/docs/reports/attestations/ISAE_3000R_-_Opinion_TGRR_30.06.2026_RC187322026DV0170.pdf",
+        "scope": "文字层BDO结论/指定时点限制，PDF5—7数量、铸造、发行、权属、金条表"
+      },
+      {
+        "url": "https://gold.tether.to/docs/reports/attestations/ISAE_3000R_-_Opinion_TGRR_30.09.2026_RC187322026DV0235.pdf",
+        "scope": "文字层BDO结论/指定时点限制，PDF5—7数量、铸造、发行、权属、金条表"
+      },
+      {
+        "url": "https://assets.ctfassets.net/vyse88cgwfbl/7nQYtcoP9GxIUFSyro2dGK/8d0521470b9e99c8c0831019cabea4ee/ISAE_3000R_-_Opinion_Tether_International_Financial_Figure_30-09-2026.pdf",
+        "scope": "文字层BDO范围/时点、公司与法币代币边界、PDF8脚注3及PDF9实物金/价/间接敞口"
+      },
+      {
+        "url": "https://tether.io/news/tether-gold-holdings-rise-9-5-in-q2-as-demand-for-tokenized-gold-remains-strong-through-market-volatility/",
+        "scope": "2026-08-03主文数量、Q1比较、库存转出及发行人全季未变陈述"
+      },
+      {
+        "url": "https://www.paxos.com/terms-and-conditions/pax-gold-terms-conditions",
+        "scope": "定义、4.2—4.9、11.1—11.5；页首Last Modified 2025-12-12不等于独立取得该日合同快照"
+      }
+    ],
+    "primary_visual_limit": "官方PDF截图调用未返回本轮可见图像，未称视觉核表；直接下载另因网络代理失败。原文章5张本地图已全部亲看。"
+  },
+  "cross_article_requests": []
+}

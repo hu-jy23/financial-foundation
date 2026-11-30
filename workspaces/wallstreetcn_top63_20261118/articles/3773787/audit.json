@@ -1,0 +1,41 @@
+{
+  "article_id": 3773787,
+  "reviewer": "/root/top63_audit_3773787",
+  "reviewed_on": "2026-11-18",
+  "verdict": "revise_local",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "low",
+      "category": "error",
+      "location": "40_sources/S-WS-3773787.md，图3表后第一句",
+      "evidence": "原图3 Revenue的新、旧及共识单元均带$，并非只有EPS带美元符号。现稿写“图未明确收入币种和数量级，EPS单元有美元符号”，遗漏图中明确的收入货币标记。收入数量级确实没有列出。",
+      "requested_change": "局部改为“收入与EPS均带美元符号，但收入未列数量级”；保留数量级缺口及Consensus(%)标题的辨析，其余经济解释无需改写。"
+    }
+  ],
+  "retain": [
+    "供给预算、设备安装、工艺爬坡、良率与合格比特逐步相接；HBM资源取舍与NAND/EUV适用范围分开，未把一般供需过程强立机制。",
+    "Sandisk以NAND具体经营主体继承母项，合资产出份额、固定成本与资本出资责任有Note10支持，能用于持续观察云端需求和合作制造现金负担。",
+    "PPE原值、建设现金付款、在建工程、折旧进入存货再影响利润及自由现金流的时点解释充分，未声称取得或复现大摩D&A模型。",
+    "两表逐行数字与重算准确；4%归F3Q26E、FY/CY及单季全年、相对百分比/百分点均分清；Micron收入13,643对共识34,270疑点、FY27标题对FY28轴和35×29.5差异如实保留。",
+    "原预测主体与各期限、后来材料与6月信息边界及后补检验分别清楚；Micron/HBM全部旧非空正文行、原作者、旧来源与较晚证据保留。"
+  ],
+  "cross_article_requests": [],
+  "checks": {
+    "source_article_metadata_read": true,
+    "all_source_figures_viewed": 4,
+    "analytical_figures": 3,
+    "promotional_figures": 1,
+    "draft_documents_read": 5,
+    "independent_primary_read": [
+      "https://www.sec.gov/Archives/edgar/data/2023554/000162828026029401/sndk-20260403.htm (Note1分拆与身份、Note10 Flash Ventures供给/固定成本/资本及厂房义务)",
+      "https://www.sandisk.com/company/newsroom/press-releases/2026/2026-01-29-kioxia-and-sandisk-extend-yokkaichi-joint-venture-agreement-through-2034 (合作期限和制造服务/供货付款)",
+      "https://www.asml.com/en/products/euv-lithography-systems (EUV复杂层及DUV边界说明)"
+    ],
+    "local_links_and_anchors_checked": 88,
+    "local_link_issues": 0,
+    "delivery_yaml_identity_match": true,
+    "formal_graph_modified": false
+  },
+  "scope": "独立核读本篇原文、metadata、4原图、5稿及相对base增量；核对两表所有采用数值并重算变化。未重核旧页全部外部来源，未取得大摩完整报告、折旧模型、调研和客户合同。"
+}

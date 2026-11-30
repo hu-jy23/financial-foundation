@@ -1,0 +1,92 @@
+{
+  "article_id": 3755680,
+  "verdict": "revise_local",
+  "reviewer": "/root/top63_audit_3755680",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "medium",
+      "category": "structure",
+      "location": "20_mechanisms/模型效率、推理成本与总算力需求.md：总node_ids、logic_groups.logic-1及逻辑1正文关联节点；delivery.json对应关系项",
+      "evidence": "逻辑1已在2025年9月历史和2026年底供货窗口的后补检验中实质讨论Rubin CPX，但三处关联仍只有旧5节点，缺C-WS-3755680-CPX。只按索引读取关系时，该产品与其成本机制的联系会遗漏。",
+      "requested_change": "将已批准的C-WS-3755680-CPX加入关系总node_ids和logic_groups中logic-1.node_ids，逻辑1正文关联节点增加带ID的CPX页链接，并同步delivery.json对应字段。其他逻辑组和仅作背景提及对象保持原有范围，不扩写解释。"
+    }
+  ],
+  "retain": [
+    "预填充/解码、KV缓存、TTFT/TPOT解释清楚；缓存转移、队列及设备配比连接到完整任务成本。",
+    "CPX作为GPU父项下的具体产品成立，HBM份额/总量/供应商利润与现金回收分开。",
+    "20 dense FP4与厂商30 NVFP4不强行统一；50倍收入/投入及图5的16384上限处理准确。",
+    "厂商2026年底可用、SemiAnalysis竞争判断及2026-11-18后补检验各自署时；旧两页正文作者来源和较晚截止保留。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "analytical_images": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_images": [
+      6
+    ],
+    "delivered_files_read": 5,
+    "resource_table": "图1五比例、图2实际采用两列逐项与汇总、图5指标和横轴亲看一致",
+    "recalculations": {
+      "compute_ratio_pct": 60.06006006006006,
+      "bandwidth_ratio_pct": 9.75609756097561,
+      "capacity_ratio_pct": 44.44444444444444,
+      "r200_dense_total": 2397.6,
+      "cpx_dense_total_from_display": 2880,
+      "cpx_dense_total_in_figure": 2877,
+      "bandwidth_totals_TBps": [
+        1476,
+        288
+      ],
+      "capacity_totals_TB": [
+        20.736,
+        18.432
+      ]
+    },
+    "local_links_checked": 91,
+    "embedded_images": 3,
+    "link_issues": [],
+    "known_association_ids": "全部引用ID均存在于现行目录或本篇已批准新节点；A1是实际作用对象漏登，不是无效ID",
+    "old_page_protection": [
+      {
+        "path": "10_concepts/HBM与存储芯片.md",
+        "old_nonempty_body_preserved": true,
+        "original_author_preserved": true,
+        "old_sources_preserved": true,
+        "evidence_as_of_preserved": true
+      },
+      {
+        "path": "20_mechanisms/模型效率、推理成本与总算力需求.md",
+        "old_nonempty_body_preserved": true,
+        "original_author_preserved": true,
+        "old_sources_preserved": true,
+        "evidence_as_of_preserved": true
+      }
+    ],
+    "primary_sources_read": [
+      {
+        "url": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference",
+        "scope": "2025-09-09公告产品、配置、收入情景、软件与Availability主文；未看视频或取得历史快照"
+      },
+      {
+        "url": "https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models/",
+        "scope": "2025-03-18技术主文分离服务、Planner、KV路由/缓存及NIXL相关段落；未复现测试，不采用其30倍宣传为CPX结果"
+      }
+    ]
+  },
+  "cross_article_requests": []
+}

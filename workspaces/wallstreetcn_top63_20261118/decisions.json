@@ -1,0 +1,1519 @@
+{
+  "articles": {
+    "3741906": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/恒生指数与恒生科技指数.md",
+          "id": "C-ASIA-11",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "恒生指数与恒生科技指数",
+          "parent": null,
+          "why": "补2025年2月估值重构历史，区分AI样本、指数与成交分位；保护2026年内容"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/股权风险溢价ERP.md",
+          "id": "C-EQ-ERP",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "股权风险溢价ERP",
+          "parent": null,
+          "why": "补2025年2月恒指E/P减十年美债收益率代理案例，不重写现有原理"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/港股AI估值重构的两种参照：2025年2月.md",
+          "id": "E-WS-3741906",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "港股AI估值重构的两种参照：2025年2月",
+          "parent": null,
+          "why": "完整保存两套估值参照、现金流联系、数值及带归属预期"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3741906.md",
+          "id": "S-WS-3741906",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "港股科技估值重估，还有多少空间？：来源与图表核读",
+          "parent": null,
+          "why": "登记15张原图、完整数表、口径与重算和实际阅读边界"
+        }
+      ],
+      "notes": "沿两种条件参照组织，AI期待接股东现金流；详细跨市场全表归Source，保护较晚历史。"
+    },
+    "3745300": {
+      "decision": "approved",
+      "files": [
+        {
+          "operation": "new",
+          "entry_kind": "concept",
+          "type": "concept",
+          "id": "C-WS-3745300-GOLDSTANDARD",
+          "title": "金本位制度",
+          "path": "10_concepts/金本位制度.md",
+          "parent_ids": [],
+          "why": "现图黄金页只有1971年制度史入口；需要独立说明固定含金量、兑换承诺、黄金准备及货币政策约束。其身份为货币制度，与黄金资产是关联关系。"
+        },
+        {
+          "operation": "update",
+          "entry_kind": "relation",
+          "type": "mechanism",
+          "id": "R-GEOPOLITICS-02",
+          "title": "关税的跨境成本分担",
+          "path": "20_mechanisms/关税的跨境成本分担.md",
+          "why": "已有从价税、有效税率分母和报复机制；补从量税在通缩中自动提高从价等值税率，以及1930年案例的多因果边界。保留较晚2018—2026证据。"
+        },
+        {
+          "operation": "update",
+          "entry_kind": "concept",
+          "type": "concept",
+          "id": "C-ASSET-GOLD",
+          "title": "黄金",
+          "path": "10_concepts/黄金.md",
+          "why": "历史段补1933—1934兑换安排变化入口；说明固定金平价时期的名义金价、购买力和现代市场金价回报有不同含义，具体过程由新制度页及事件维护。"
+        },
+        {
+          "operation": "update",
+          "entry_kind": "relation",
+          "type": "mechanism",
+          "id": "R-DEBT-DEFLATION",
+          "title": "债务通缩",
+          "path": "20_mechanisms/债务通缩.md",
+          "why": "在历史位置补1930年代需求与价格共同收缩时的债务反馈案例和事件入口；只作短例，不重写已有充分解释，亦不推翻既存跨国研究对通缩泛化的限制。"
+        },
+        {
+          "operation": "new",
+          "entry_kind": "event",
+          "type": "analysis_note",
+          "id": "E-WS-3745300",
+          "title": "1930年关税升级与大萧条：2025年4月的历史比较",
+          "path": "30_events/policy/1930年关税升级与大萧条：2025年4月的历史比较.md",
+          "why": "完整承接原文历史归因、制度差异、当时市场预期与资产比较；1930历史、2025研究判断、本库2026后补检验分别署时。"
+        },
+        {
+          "operation": "new",
+          "entry_kind": "source",
+          "type": "source_note",
+          "id": "S-WS-3745300",
+          "title": "1930年贸易战之殇：来源与图表核读",
+          "path": "40_sources/S-WS-3745300.md",
+          "why": "22处图片直达索引、逐表校勘、时间错位、图文与口径问题、外部核读范围统一维护。"
+        }
+      ],
+      "notes": "按提案制作；旧页短入口、事件完整解释、Source详细核读，保留较晚证据。"
+    },
+    "3738373": {
+      "decision": "approved",
+      "files": [
+        {
+          "operation": "new",
+          "entry_kind": "concept",
+          "type": "concept",
+          "id": "C-WS-3738373-RENTAL-HOUSING",
+          "title": "住房租赁",
+          "path": "10_concepts/住房租赁.md",
+          "parent_ids": [],
+          "why": "补足普通住房租赁这一可持续维护的基本对象；租户付款、业主出租收入与空置、居住服务与所有权、售转租是同一对象的不同侧面。现有房地产综合页不承担完整租赁解释。"
+        },
+        {
+          "operation": "update",
+          "entry_kind": "concept",
+          "type": "concept",
+          "id": "C-SECTOR-06",
+          "title": "房地产开发与物业",
+          "path": "10_concepts/房地产开发与物业.md",
+          "why": "仅补住房租赁对象入口，以及2024年杭州租金与交付/销售并非同一现金流变化的短历史定位；保留较晚材料和原有作者。"
+        },
+        {
+          "operation": "new",
+          "entry_kind": "event",
+          "type": "analysis_note",
+          "id": "E-WS-3738373",
+          "title": "杭州2024年租金下行：房源转换、空置与需求解释",
+          "path": "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md",
+          "why": "保存截至2025年1月4日可见的局部走访、两套城市序列、作者供需解释与条件判断。"
+        },
+        {
+          "operation": "new",
+          "entry_kind": "source",
+          "type": "source_note",
+          "id": "S-WS-3738373",
+          "title": "杭州租赁走访与图表核读",
+          "path": "40_sources/S-WS-3738373.md",
+          "why": "保存19图入口、口径校勘、24板块逐项值和实际核读范围。"
+        }
+      ],
+      "notes": "按提案制作；旧页短入口、事件完整解释、Source详细核读，保留较晚证据。"
+    },
+    "3738403": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/红利资产与高股息指数.md",
+          "id": "C-ASIA-05",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "红利资产与高股息指数",
+          "why": "补2025-01-05配置判断和股息筛选与实际换仓的联系；保留旧规则与较晚历史"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/A股开年回调的三种解释：2025年1月广发判断.md",
+          "id": "E-WS-3738403",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "A股开年回调的三种解释：2025年1月广发判断",
+          "why": "完整保存财报窗口、财政盈利预期、红利配置及指数规则争议，保留原预期信息集"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3738403.md",
+          "id": "S-WS-3738403",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "广发2025年1月开年回调分析：来源与图表核读",
+          "why": "原文署名及12图入口、关键表格/图文差异和一手规则补核"
+        }
+      ],
+      "notes": "保留三条经济解释及原时点条件预期；主板规则范围、样本频率与最大涨幅边界写清；不机械扩充其他旧页。"
+    },
+    "3738400": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "new",
+          "path": "30_events/markets/保时捷2024年中国销量下滑：竞争、换代与渠道压力.md",
+          "id": "E-WS-3738400",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "保时捷2024年中国销量下滑：竞争、换代与渠道压力",
+          "why": "解释品牌竞争、车型过渡和渠道付款/库存压力；保存当时保价与扩量的选择及不同数量口径"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3738400.md",
+          "id": "S-WS-3738400",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "保时捷中国销量下滑：来源与图表核读",
+          "why": "9图入口、月度及地区完整采用表、重算与一手材料实际核读范围"
+        }
+      ],
+      "notes": "保留完整竞争/换代/渠道经济过程与主体身份；本篇信息可用于案例，独立公司节点未来按持续解释价值决定，不以缺少现有父项否决。"
+    },
+    "3783881": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "20_mechanisms/政策利率的LPR传导渠道.md",
+          "id": "R-CHINA-02",
+          "type": "mechanism",
+          "entry_kind": "relation",
+          "title": "政策利率的LPR传导渠道",
+          "why": "补市场资金中枢下移与LPR合同重定价分离这一2026年10月机构情景；两组逻辑各自保存历史、条件预期和事件入口。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/银行资本与杠杆率.md",
+          "id": "C-CREDIT-02",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "银行资本与杠杆率",
+          "why": "补银行账簿利率冲击经济价值损失相对一级资本的观测口径，区别期间NIM、当期会计损失及RWA资本比率，说明15%为异常风险关注参照。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/policy/资金宽松为何未必带来LPR下调：2026年10月中金判断.md",
+          "id": "E-WS-3783881",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "资金宽松为何未必带来LPR下调：2026年10月中金判断",
+          "why": "连续保存中国操作方式、银行收入与久期约束、财政展望，以及同周美国通胀与AI融资解释。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3783881.md",
+          "id": "S-WS-3783881",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "如何看待降息预期走强？：来源与图表核读",
+          "why": "8图入口及标题/分母/预测差异，定向监管核读和实际未核范围。"
+        }
+      ],
+      "notes": "按提案4文件，银行资本页仅补经济价值风险观测，不把ΔEVE压力测算当资本扣减；保护较晚10月20日记录，条件预期署时。"
+    },
+    "3738385": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/人民币与离岸人民币.md",
+          "id": "C-FX-02",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "人民币与离岸人民币",
+          "why": "补收付/结售汇口径及2025年1月弹性与企业结汇选择的历史入口"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/汇率中间价与跨境宏观审慎.md",
+          "id": "C-CHINA-10",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "汇率中间价与跨境宏观审慎",
+          "why": "补模型残差与实际政策操作的区分，保存2025年1月3日判断及中间价观察点"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断.md",
+          "id": "E-WS-3738385",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断",
+          "why": "展开美元冲击、企业付款/结汇选择及国内政策空间，保存三类预期与原窗口"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3738385.md",
+          "id": "S-WS-3738385",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "人民币汇率弹性释放：来源与图表核读",
+          "why": "7张图片13子图、统计口径、隐波区间和调查数值及实际补核范围"
+        }
+      ],
+      "notes": "按提案4文件；宏观政策空间和企业收付选择为解释主线，IV基础引用旧页，详细统计冲突及全图归Source，保护2026较晚历史。"
+    },
+    "3758159": {
+      "decision": "approved",
+      "new_nodes": 1,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/豆包App.md",
+          "id": "C-WS-3758159-DOUBAO",
+          "type": "concept",
+          "entry_kind": "subconcept",
+          "title": "豆包App",
+          "parent_ids": [
+            "C-TECH-03"
+          ],
+          "parent_relation": "concrete_product",
+          "why": "具体产品承载字节生态分发、通用助手与垂直任务的结合，观察消费者采用如何变为持续付费或其他业务回报；只继承云服务的托管应用交付层。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/MiniMax.md",
+          "id": "C-WS-3785125-MINIMAX",
+          "type": "concept",
+          "entry_kind": "subconcept",
+          "title": "MiniMax",
+          "parent_ids": [
+            "C-TECH-03"
+          ],
+          "parent_relation": "concrete_subject",
+          "why": "补2025年三季度具体App下行、智能体转向及当时融资/上市计划的历史入口，区别单一App与集团业务，保护2026年已维护资料。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/AI应用流量分化与付费选择：2025年三季度.md",
+          "id": "E-WS-3758159",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "AI应用流量分化与付费选择：2025年三季度",
+          "why": "完整解释生态分发、任务留存、推理成本、收费与场景季节性，保存同期数据、作者争论及检验。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3758159.md",
+          "id": "S-WS-3758159",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "2025年三季度AI应用价值榜：来源与图表核读",
+          "why": "保存6图、设备/月均口径、采用数表、环比/同比冲突与训练成本范围、实际定向一手核读。"
+        }
+      ],
+      "notes": "豆包App是C端托管应用产品，仅继承云服务SaaS交付层；不用超大云厂商公司身份或API收入代替App。保留分发-反复任务-推理成本-付款方经济链。"
+    },
+    "3758157": {
+      "decision": "approved",
+      "new_nodes": 1,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/纳斯达克金龙中国指数.md",
+          "id": "C-WS-3758157-HXC",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "纳斯达克金龙中国指数",
+          "parent_ids": [],
+          "why": "补足美国上市中国企业这一具体证券篮子，区分经济暴露、上市市场、指数与跟踪产品；承载与恒科/NDX的比较及自身历史。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/腾讯.md",
+          "id": "C-TECH-30",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "腾讯",
+          "why": "在历史位置补2025年10月美银对选择性AI投入、游戏现金流及相对估值的判断和事件入口，保持2026年实际资料。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/阿里巴巴.md",
+          "id": "C-TECH-31",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "阿里巴巴",
+          "why": "补2025年10月云增长机会与即时零售利润消耗并存的机构判断，保留原有后续结果和完整经营解释。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/中国互联网的赛道分化与估值折让：2025年10月美银判断.md",
+          "id": "E-WS-3758157",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "中国互联网的赛道分化与估值折让：2025年10月美银判断",
+          "why": "完整解释AI应用、游戏与即时零售不同的付款、竞争和投入回收，并保存相对估值与2026盈利判断。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3758157.md",
+          "id": "S-WS-3758157",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "中国互联网赛道分化：来源与图表核读",
+          "why": "保存6图直达及5张分析图核读、完整估值柱表、口径冲突和实际外部核读范围。"
+        }
+      ],
+      "notes": "补HXC具体证券篮子为根概念，跨市场构成/经营地/上市地差别说明；当期估值与2026事后方法分开。旧公司页短历史，主经济过程归事件。"
+    },
+    "3755704": {
+      "decision": "approved",
+      "new_nodes": 1,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/美银全球基金经理调查FMS.md",
+          "id": "C-WS-3755704-FMS",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "美银全球基金经理调查FMS",
+          "parent_ids": [],
+          "why": "具体、持续发布的金融调查产品；统一解释预期、现金比例、净超配、拥挤认知和综合情绪，并连续维护月度历史，避免将回答直接读为资金流。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/乐观增长与通胀担忧并存：2025年9月美银基金经理调查.md",
+          "id": "E-WS-3755704",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "乐观增长与通胀担忧并存：2025年9月美银基金经理调查",
+          "why": "完整承接增长、降息、仓位与通胀/制度风险的条件联系，保留受访者判断和Hartnett推断的区别。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3755704.md",
+          "id": "S-WS-3755704",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "美银2025年9月基金经理调查：来源与图表核读",
+          "why": "6图直达、全部采用格与算术、双轴及问卷口径、会议日期校正和实际一手阅读范围。"
+        }
+      ],
+      "notes": "FMS具体持续调查对象成立；问卷预期、自报配置、二次情绪和拥挤认知分开。保留组合约束和价格变化竞争解释，十月后文复用稳定ID。"
+    },
+    "3755680": {
+      "decision": "approved",
+      "new_nodes": 1,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/Rubin CPX.md",
+          "id": "C-WS-3755680-CPX",
+          "type": "concept",
+          "entry_kind": "subconcept",
+          "title": "Rubin CPX",
+          "parent_ids": [
+            "C-TECH-02"
+          ],
+          "parent_relation": "concrete_product",
+          "why": "具体预填充加速器承载资源特化与内存/系统采购的观察，继承GPU通用解释，保存公布配置与商业落地历史。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/HBM与存储芯片.md",
+          "id": "C-TECH-06",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "HBM与存储芯片",
+          "why": "补2025年CPX采用GDDR7引出的系统支出份额与内存总量区别的短历史入口，保持较晚制造/价格证据。"
+        },
+        {
+          "operation": "update",
+          "path": "20_mechanisms/模型效率、推理成本与总算力需求.md",
+          "id": "R-TECH-03",
+          "type": "mechanism",
+          "entry_kind": "relation",
+          "title": "模型效率、推理成本与总算力需求",
+          "why": "逻辑1补缓存跨设备传输、队列和预填充/解码配比的通用经济过程及2025短历史，不重复已有需求反弹逻辑。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md",
+          "id": "E-WS-3755680",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "Rubin CPX的分离推理选择与内存需求争议：2025年9月",
+          "why": "完整连接请求阶段、设备与机架选择、单位成本、付费需求、内存供应商与竞争路线的原时点分析。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3755680.md",
+          "id": "S-WS-3755680",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "Rubin CPX分离推理：来源与图表核读",
+          "why": "保存6图直达、芯片封装/机架和资源口径、图文冲突、定向一手核读与未核范围。"
+        }
+      ],
+      "notes": "CPX具体加速器产品成立；预填充/解码分工及缓存转移放旧效率逻辑1，不重复另建机制。任务需求-资源组合-内存网络支出与付费回收为主线，厂商情景不当实得ROI。"
+    },
+    "3743062": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/黄金.md",
+          "id": "C-ASSET-GOLD",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "黄金",
+          "why": "补2025年3月Gundlach4000美元判断，保留未承诺2025年兑现的期限，以及官方持有需求的解释；其他历史不变。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/标普500与等权指数.md",
+          "id": "C-WS-3783332-SP500",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "标普500与等权指数",
+          "why": "补2025年3月从集中度转向等权配置的具名历史，前五大与七巨头口径不混；完整国际配置观点由事件承载。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md",
+          "id": "E-WS-3743062",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "美国集中配置的转向判断：2025年3月Gundlach展望",
+          "why": "完整连接黄金、衰退、不同期限利率与非美配置；解释净头寸与交易、信用利差与绝对回报的区别。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3743062.md",
+          "id": "S-WS-3743062",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "Gundlach2025年3月展望：来源与图表核读",
+          "why": "6图直达、关键数值及图文错位、翻译疑点、定向一手核读与实际范围。"
+        }
+      ],
+      "notes": "按4文件。黄金4000无固定当年截止，近期债券与下一次衰退长期框架分开；NIIP时点头寸与累计流量辨清，转译疑点集中Source。"
+    },
+    "3785124": {
+      "decision": "approved",
+      "new_nodes": 2,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/Tether.md",
+          "id": "C-WS-3785124-TETHER",
+          "type": "concept",
+          "entry_kind": "subconcept",
+          "title": "Tether",
+          "parent_ids": [
+            "C-CRYPTO-03"
+          ],
+          "parent_relation": "concrete_subject",
+          "why": "具体发行经营主体用于持续观察美元代币负债、储备再配置和黄金需求；明确USDT与XAUT法律主体及持有权区别，不把品牌当一张合并资产负债表。"
+        },
+        {
+          "operation": "new",
+          "path": "10_concepts/代币化黄金.md",
+          "id": "C-WS-3785124-TOKENIZED-GOLD",
+          "type": "concept",
+          "entry_kind": "subconcept",
+          "title": "代币化黄金",
+          "parent_ids": [
+            "C-CRYPTO-08"
+          ],
+          "parent_relation": "subtype",
+          "why": "继承RWA的权利、托管、登记和钱包区别，独立解释实物分配黄金代币的单位、铸造库存、客户持有与二级流转，以及这些量怎样对应实物需求。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/黄金.md",
+          "id": "C-ASSET-GOLD",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "黄金",
+          "why": "持有形式表加实物支持黄金代币入口，2026年11月短历史保存私人发行人的两类需求及原总减持论据受补核挑战。保留全部旧历史和较晚贡献。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/稳定币.md",
+          "id": "C-CRYPTO-03",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "稳定币",
+          "why": "短2026年三季度例说明美元负债规模近稳仍能调整黄金配置；链接具体Tether主体，避免将USDT储备黄金等同持币人的黄金所有权。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/Tether黄金配置的两条路径与减持判断：2026年三季度.md",
+          "id": "E-WS-3785124",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "Tether黄金配置的两条路径与减持判断：2026年三季度",
+          "why": "完整展开负债需求、储备配置、代币化黄金铸造库存和市场影响；保存11月4日原判断及11月18日定向补核的新认识，避免以错误XAUT基数认证总卖金。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3785124.md",
+          "id": "S-WS-3785124",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "Tether黄金配置：来源与图表核读",
+          "why": "5图直达、关键数表及重算、官方两期XAUT/USDT报告与权利定向核读、口径差异和时点边界。"
+        }
+      ],
+      "notes": "Tether具体主体继承稳定币业务领域；代币化黄金继承RWA权利/托管/登记层，两个子概念成立。原新闻与11/18补核分清，XAUT基数修正为核心增量，不合并不同权属池认定集团净交易；重构吨数明确假设和方法。"
+    },
+    "3785073": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/豆包App.md",
+          "id": "C-WS-3758159-DOUBAO",
+          "type": "concept",
+          "entry_kind": "subconcept",
+          "title": "豆包App",
+          "parent_ids": [
+            "C-TECH-03"
+          ],
+          "parent_relation": "concrete_product",
+          "why": "补2026年9月规模增长与人均使用深度分化，清楚区分2025季度月均与2026单月/渠道口径。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/短剧时长扩张与AI使用分化：2026年秋季移动互联网观察.md",
+          "id": "E-WS-3785073",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "短剧时长扩张与AI使用分化：2026年秋季移动互联网观察",
+          "why": "完整保存总时长增长和行业再分配、母子应用覆盖、AI规模与强度、内容供给与现金回收的解释及竞争条件。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3785073.md",
+          "id": "S-WS-3785073",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "2026年秋季移动互联网：来源与图表核读",
+          "why": "五图入口及完整采用表、图文错位、单月和季度同比口径、QuestMobile定向原页核读及未核范围。"
+        }
+      ],
+      "notes": "按3文件，红果等具体主体在事件充分解释，区别总时长深化、净增量再分配、跨产品覆盖与付款回收。新合同不是主体注册前提，本篇不为挂产品新造泛母项。"
+    },
+    "3784841": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/费城半导体指数SOX.md",
+          "id": "C-S2-SOX",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "费城半导体指数SOX",
+          "why": "补SOX与SOXX不同基准/单位的必要辨析及2026年10月历史模拟短入口，保护较晚证据"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/SK hynix.md",
+          "id": "C-TECH-28",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "SK hynix",
+          "why": "补SKHY美国ADR与普通股1:10身份、2026年7月上市历史及10月技术判断，解释180美元对应证券"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md",
+          "id": "E-WS-3784841",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "季节性上涨与出清不足的分歧：2026年10月美股判断",
+          "why": "完整保存两类历史参照、持仓/对冲/财报反应解释及原时点条件预测；后补检验处理已公告拆股"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3784841.md",
+          "id": "S-WS-3784841",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "圣诞行情与2000年模拟：来源与图表核读",
+          "why": "5图、重要数字/图文矛盾及SOXX拆股/基准、SKHY身份和成交比实际核读范围"
+        }
+      ],
+      "notes": "按4文件，保留两套条件比较与真实持仓/承接/盈利过程，不注册历史路径拟合。SOX/SOXX、ADR与普通股身份补清，拆股按已公告计划说明，未核执行不称已实现。"
+    },
+    "3784381": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/云服务与超大规模云厂商.md",
+          "id": "C-TECH-03",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "云服务与超大规模云厂商",
+          "why": "补2026-10-23野村对加速支出与减速需求信号的条件取舍，复用既有现金流解释，保留10月26/29日较晚材料"
+        },
+        {
+          "operation": "update",
+          "path": "20_mechanisms/CTA趋势跟随的价格反馈.md",
+          "id": "R-MARKET-09",
+          "type": "mechanism",
+          "entry_kind": "relation",
+          "title": "CTA趋势跟随的价格反馈",
+          "why": "逻辑1补全球债券/短率空头回补与快慢信号分化实例，保留模型目标与实际订单区别"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/AI资本开支取舍与跨资产减仓：2026年10月野村判断.md",
+          "id": "E-WS-3784381",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "AI资本开支取舍与跨资产减仓：2026年10月野村判断",
+          "why": "完整解释现金支付和需求预期怎样进入持仓减缩、债券回补及企稳条件，按主体和期限保存原判断"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3784381.md",
+          "id": "S-WS-3784381",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "AI投资叙事与跨资产减仓：来源与图表核读",
+          "why": "5图可达、采用表和CTA单位/波动图/期权日期/Gamma口径核读及一手补核范围"
+        }
+      ],
+      "notes": "按4文件。云页仅10/23短历史；CTA逻辑1补快慢回补及条件观察并同步范围。Gamma以中介自身净暴露为条件，成交不替代持仓；原到期年份冲突不修猜。"
+    },
+    "3783165": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "new",
+          "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md",
+          "id": "E-WS-3783165",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "AI泡沫争议中的估值、现金回收与退出约束：2026年10月",
+          "why": "将技术采用、盈利倍数、股东现金、长期债务承接与退出时点的不同判断串成完整解释，保存具名主体及原期限。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3783165.md",
+          "id": "S-WS-3783165",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "AI泡沫分歧：来源与图表核读",
+          "why": "保存5图、AI Big10分母与出处、现金流样本和指标时点疑点、原始调查及Galaxy历史损益的实际核读范围。"
+        }
+      ],
+      "notes": "仅Event/Source2文件，按盈利倍数、股东现金回收、支付/退出、债券承接、CapEx滞后拆开争议，不为名人观点新增节点或重复旧云页。"
+    },
+    "3783119": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/费城半导体指数SOX.md",
+          "id": "C-S2-SOX",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "费城半导体指数SOX",
+          "why": "补2026-10-07广发以行业销售与盈利抵消利率压力的较早历史，保持既有韩美比较、月底类比及11/13方法核读；完整样本和条件归事件。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/半导体景气与利率压力的条件比较：2026年10月广发判断.md",
+          "id": "E-WS-3783119",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "半导体景气与利率压力的条件比较：2026年10月广发判断",
+          "why": "沿预期现金流、折现与融资解释股指和收益率同升，保存行业周期、增速阈值及四季度催化的原判断与后补检验。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3783119.md",
+          "id": "S-WS-3783119",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "半导体产业周期与利率：来源与图表核读",
+          "why": "5图直达、周期表采用数/平均差异、增速水平与降幅冲突及一手财年指引补核范围。"
+        }
+      ],
+      "notes": "按3文件；SOX补10/7早期判断，复用NVIDIA已存指引。产业销售-现金流与折现/融资比较充分，历史阈值/平均不升级通用定律或周期时钟。"
+    },
+    "3763484": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "20_mechanisms/模型效率、推理成本与总算力需求.md",
+          "id": "R-TECH-03",
+          "type": "mechanism",
+          "entry_kind": "relation",
+          "title": "模型效率、推理成本与总算力需求",
+          "why": "在逻辑2短补业务采用的成本传导：人工时间、复核返工与模型付款共同决定每项合格产出的成本；补2026年1月报告历史入口，现有较晚证据和其他作者段落保留。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/Claude任务使用、工作重组与生产率推算：2026年1月.md",
+          "id": "E-WS-3763484",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "Claude任务使用、工作重组与生产率推算：2026年1月",
+          "why": "主维护这期报告的样本、任务使用、工作流程、任务教育分布、生产率条件与当时推断；以图2和图5支撑主解释，图3呈现任务长度测量。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3763484.md",
+          "id": "S-WS-3763484",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "Anthropic经济指数2026年1月报告：来源与图表核读",
+          "why": "逐图保存5张原图、统计单位与核读边界；定位Anthropic一手方法和报道推断差异。"
+        }
+      ],
+      "notes": "按3文件。任务与职业、平台采用与全体劳动、两教育指标及外推/成功估计分清。旧效率逻辑2短补同质量产出的人工/模型总成本与互补瓶颈，不复制CES模型或把聚合情景当已实现增长。"
+    },
+    "3763424": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/人民币与离岸人民币.md",
+          "id": "C-FX-02",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "人民币与离岸人民币",
+          "why": "按2025年12月/2026年1月位置补集中结汇、购汇下降及双边/篮子约束的短历史，复用本批已有收付与兑换解释"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/年末集中结汇与人民币升值反馈：2026年1月判断.md",
+          "id": "E-WS-3763424",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "年末集中结汇与人民币升值反馈：2026年1月判断",
+          "why": "解释贸易收入经企业收款、留存与兑换安排转成当期卖汇，保留季节性/预期反馈、资金流与篮子约束的竞争解释"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3763424.md",
+          "id": "S-WS-3763424",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "12月结汇数据分析：来源与五图核读",
+          "why": "保留全部五图定位、核心分项和率的数值、图文差异及SAFE/CFETS实际补核范围"
+        }
+      ],
+      "notes": "按3文件，人民币仅按历史补一段。企业付款/兑换选择与升值反馈是主线；代客与全银行、率分母、统计时点/流量库存分清，篮子和韩元仅条件对照不新建节点。"
+    },
+    "3785069": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/美国国会与行政部门.md",
+          "id": "C-GLOBAL-03",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "美国国会与行政部门",
+          "why": "局部补充两院通过、总统否决及两院各三分之二推翻否决的门槛，并解释委员会调查与改变税收法律的不同路径；补2026年11月3日选前短历史，保留原有预算过程、作者和2025年历史。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/policy/国会控制权、AI监管与财政分歧：2026年11月选前判断.md",
+          "id": "E-WS-3785069",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "国会控制权、AI监管与财政分歧：2026年11月选前判断",
+          "why": "沿情景概率—制度权限—企业税后现金流及贴现条件组织选前争议，区分调查、立法、财政、关税和战争拨款渠道；保存预测主体、原期限及竞争解释。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3785069.md",
+          "id": "S-WS-3785069",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "美国中期选举与市场情景：来源与图表核读",
+          "why": "保存4图、四种情景逐行数值、民调和历史窗口，以及二次图表出处、未取得原报告和一手制度补核范围。"
+        }
+      ],
+      "notes": "按3文件，调查与立法路径分清，66%情景权重非下跌概率，AI税后现金与财政分歧是主线。关税仅已核IEEPA授权结论，不外推所有税种违宪；不回填后选举结果。"
+    },
+    "3785000": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/标普500与等权指数.md",
+          "id": "C-WS-3783332-SP500",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "标普500与等权指数",
+          "why": "局部补营收中位数、指数合计营收/EPS与市值加权回报的区别，并留2026年11月2日财报季案例入口；保留本批其他贡献及较晚证据。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/营收减速、盈利惊喜与财报定价：2026年三季度.md",
+          "id": "E-WS-3785000",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "营收减速、盈利惊喜与财报定价：2026年三季度",
+          "why": "解释经营增长、已预期的业绩和新增指引如何共同进入定价，保存报道争议和四图的不同测量对象。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3785000.md",
+          "id": "S-WS-3785000",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "三季度盈利减速分析：来源与四图核读",
+          "why": "集中完整营收表、全部四图和图文差异，标注转述与未取得的底层方法。"
+        }
+      ],
+      "notes": "按3文件，只处理实际材料的季度营收/盈利惊喜/指引及价格反应，不延伸长期GDP。标普补统计样本与权重区别；不以一天均值证明注意力或延迟反应。"
+    },
+    "3783389": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "new",
+          "path": "30_events/policy/中欧汽车贸易安排与出口许可磋商：2026年10月.md",
+          "id": "E-WS-3783389",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "中欧汽车贸易安排与出口许可磋商：2026年10月",
+          "why": "完整维护车型替代、数量基准、生产地与许可过程及当时判断"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3783389.md",
+          "id": "S-WS-3783389",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "中欧经贸磋商：来源与四图核读",
+          "why": "四图及真实补核范围、口径冲突与原始数值"
+        },
+        {
+          "operation": "update",
+          "path": "20_mechanisms/关税的跨境成本分担.md",
+          "id": "R-GEOPOLITICS-02",
+          "type": "mechanism",
+          "entry_kind": "relation",
+          "title": "关税的跨境成本分担",
+          "why": "逻辑3短补2026年10月车型替代/生产地案例，保护1930及全部旧段落"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/出口管制与技术限制.md",
+          "id": "C-GLOBAL-09",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "出口管制与技术限制",
+          "why": "补中欧10月许可便利化短历史，不把磋商当撤销管制"
+        }
+      ],
+      "notes": "按4文件，产品覆盖-车型选择-数量基准/本地生产-许可交付主线。关税只逻辑3短历史，保护1930增量；官方10/12午间晚于文章的信息明确后补，继续探讨不能当已减税。"
+    },
+    "3783355": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/标普500与等权指数.md",
+          "id": "C-WS-3783332-SP500",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "标普500与等权指数",
+          "why": "补负β比例与新高减新低两种广度观察的含义，再留10月11日短历史入口；不重复既有贡献权重解释及3785000的营收/EPS补充。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/低净敞口与AI集中风险：2026年10月高盛判断.md",
+          "id": "E-WS-3783355",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "低净敞口与AI集中风险：2026年10月高盛判断",
+          "why": "集中解释低净、高总、主题集中的并存，盈利—投入—融资—交易退出的条件联系及竞争解释，保存原主体与期限。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3783355.md",
+          "id": "S-WS-3783355",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "单一AI主题分析：来源与四图核读",
+          "why": "保存四图口径、原文数字与推断问题、底层报告未取得范围及OFR定义补读。"
+        }
+      ],
+      "notes": "按3文件。低净与主题集中分别解释，负beta与下跌比例、新高减新低与盈利贡献分清。保留原时点条件观点，不将经纪商样本外推全市场。"
+    },
+    "3777611": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/黄金.md",
+          "id": "C-ASSET-GOLD",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "黄金",
+          "why": "按2026年7月22日位置补短历史：技术反弹、持仓与宏观条件是不同证据；完整分析归事件，保护较晚二季度发布与Tether等全部贡献。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/gold/黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断.md",
+          "id": "E-WS-3777611",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "黄金反弹的技术信号、持仓条件与实际利率：2026年7月判断",
+          "why": "解释价格动量、保险报价、实际买盘及机会成本怎样分别支持或削弱反弹判断，保存报道观点和时间边界。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3777611.md",
+          "id": "S-WS-3777611",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "黄金超卖与反弹判断：来源及四图核读",
+          "why": "保存全部图、RSI数值和参数缺口、图4晚于页面日期的冲突及一手定义补核范围。"
+        }
+      ],
+      "notes": "按提案范围制作，完整展开经济解释与条件，原时点/图文冲突分清。"
+    },
+    "3782975": {
+      "decision": "approved",
+      "new_nodes": 1,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/MOVE利率波动率指数.md",
+          "id": "C-WS-3782975-MOVE",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "MOVE利率波动率指数",
+          "parent_ids": [],
+          "why": "具体、持续发布的美国利率隐含波动指数，独立解释期限与标的、隐含收益率波动、与VIX/国债收益率的区别及跨市场观察；已有IV页仅充分解释股票VIX，其他页只是零散提及MOVE。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/AI增长叙事与股债风险分化：2026年10月美银判断.md",
+          "id": "E-WS-3782975",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "AI增长叙事与股债风险分化：2026年10月美银判断",
+          "why": "集中解释股票抄底与债券压力并存，增长失望经盈利、政策路径与财政补偿传导的不同方向，保存原判断及期权策略实际方向。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3782975.md",
+          "id": "S-WS-3782975",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "AI叙事与美债防线：来源与四图核读",
+          "why": "保存全部4图、BRI图表范围/注释矛盾、拍卖与GFSI未核范围，以及MOVE、TLT和认沽价差一手补核。"
+        }
+      ],
+      "notes": "按提案范围制作，完整展开经济解释与条件，原时点/图文冲突分清。"
+    },
+    "3775072": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/原油与Brent／WTI.md",
+          "id": "C-COMMOD-03",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "原油与Brent/WTI",
+          "why": "在2026年6月补基准/交付与价格下跌历史入口，完整分析归事件；保护10月EIA预测和全部旧来源。"
+        },
+        {
+          "operation": "update",
+          "path": "20_mechanisms/库存与便利收益、期货曲线.md",
+          "id": "R-COMMODITY-03",
+          "type": "mechanism",
+          "entry_kind": "relation",
+          "title": "库存与便利收益、期货曲线",
+          "why": "逻辑2短补库存总量下降与地区/具体月份相对宽松可以并存的6月案例，明确Dubai 2—3月差及可达供应；同步时间范围，旧逻辑与研究完整保留。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/原油复流预期、运输瓶颈与地区月差：2026年6月判断.md",
+          "id": "E-WS-3775072",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "原油复流预期、运输瓶颈与地区月差：2026年6月判断",
+          "why": "完整解释协议消息怎样进入定价、船舶保险和运费怎样约束到岸供给、炼厂减产/替代采购与库存如何使不同地区曲线分化，保存具名分歧与原期限。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3775072.md",
+          "id": "S-WS-3775072",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "原油复流与价格分歧：来源及四图核读",
+          "why": "四图、价格/流量/库存口径及原文主体和时点差异，IEA公开库存数据及CME定义实际读取范围。"
+        }
+      ],
+      "notes": "按4文件。可达供应与未来缺口判断、油品/区域/期限分别解释，保留原期限及官方时序差异，不称全部制裁已解除。"
+    },
+    "3773787": {
+      "decision": "approved",
+      "new_nodes": 1,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/Sandisk.md",
+          "id": "C-WS-3773787-SNDK",
+          "type": "concept",
+          "entry_kind": "subconcept",
+          "title": "Sandisk",
+          "parent_ids": [
+            "C-TECH-06"
+          ],
+          "parent_relation": "concrete_subject",
+          "why": "NAND存储的具体经营主体，承载云/边缘/消费需求组合以及与铠侠共同研发制造、供给份额和固定成本责任；继承母页NAND/SSD解释，不继承为HBM厂商。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/Micron.md",
+          "id": "C-TECH-29",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "Micron",
+          "why": "补2026年6月3日大摩对供给滞后、价格与穿越周期估值的短历史，保留后来公司年报及既有现金流/合同解释。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/HBM与存储芯片.md",
+          "id": "C-TECH-06",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "HBM与存储芯片",
+          "why": "短补2026年6月关于无尘室/设备/爬坡的供给预期与Sandisk具体主体入口，保持CPX及较晚技术史。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/存储供给滞后、价格与盈利预测：2026年6月大摩判断.md",
+          "id": "E-WS-3773787",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "存储供给滞后、价格与盈利预测：2026年6月大摩判断",
+          "why": "完整维护晶圆资源到合格比特、产品组合与议价、现金开支及折旧、周期盈利与估值的条件联系及原预测期限。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3773787.md",
+          "id": "S-WS-3773787",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "存储供给与盈利预测：来源及图表核读",
+          "why": "保存三张分析图、两表逐项数值及算术/期间疑点、广告定位与定向一手补核的真实范围。"
+        }
+      ],
+      "notes": "按提案。充分解释经济过程，保留旧作者/来源/较晚材料，校勘归Source，原判断期限分别。"
+    },
+    "3757166": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/美银全球基金经理调查FMS.md",
+          "id": "C-WS-3755704-FMS",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "美银全球基金经理调查FMS",
+          "why": "保留完整9月定义与历史，补10月风险担忧和配置并存的短历史，重点纠正问题身份与拥挤认知/真实持仓区别。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/泡沫担忧与风险配置并存：2025年10月美银基金经理调查.md",
+          "id": "E-WS-3757166",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "泡沫担忧与风险配置并存：2025年10月美银基金经理调查",
+          "why": "解释估值担忧、相对配置及保护需求如何并存，黄金拥挤认知与自报权重的不同，保存当时判断与可区分的后补检验。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3757166.md",
+          "id": "S-WS-3757166",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "美银2025年10月调查：来源与四图核读",
+          "why": "保存4图、题目/分母/日期/数值、首次以来与since June冲突及实际核读边界。"
+        }
+      ],
+      "notes": "按提案。充分解释经济过程，保留旧作者/来源/较晚材料，校勘归Source，原判断期限分别。"
+    },
+    "3753499": {
+      "decision": "approved",
+      "new_nodes": 1,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/证券、基金、保险公司互换便利SFISF.md",
+          "id": "C-WS-3753499-SFISF",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "证券、基金、保险公司互换便利SFISF",
+          "parent_ids": [],
+          "why": "现图未解释这一独立支持工具；统一保存券换券、融资用途/费用/抵押、参与主体与风险责任，以及额度/操作/真正增持的不同观察。可持续积累非银融资与股票承接历史，普通关联融资流动性，不勉强设父项。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/实际利率.md",
+          "id": "C-IR-REAL",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "实际利率",
+          "why": "补中国DR007减GDP平减同比作为事后政策代理的含义、期限/主体边界与2025年8月短历史，保留美元/TIPS旧解释及作者。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/证券与资管业.md",
+          "id": "C-SECTOR-03",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "证券与资管业",
+          "why": "补2024资本市场工具通过机构融资/上市公司回购进入股票的短历史入口，区别额度、融资与真实买入，保留其他篇及2026资料。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/股市支持与住房约束的不同传导：2025年8月伍戈判断.md",
+          "id": "E-WS-3753499",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "股市支持与住房约束的不同传导：2025年8月伍戈判断",
+          "why": "完整解释政策改变股票融资与估值、存款指标和企业盈利的距离，住房按揭/收入/交付及实际成本如何影响交易；保存具名原判断和竞争解释。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3753499.md",
+          "id": "S-WS-3753499",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "稳股市与楼市：来源及四图核读",
+          "why": "保留四GIF原图、数据对象/轴/代理和日本类比边界，登记两工具原制度及M1公告定向核读范围。"
+        }
+      ],
+      "notes": "批准SFISF独立工具根概念5文件。条款版本明示，换券/抵押融资/实际买股分开；M1及实际利率代理不替代真实资金流/家庭成本，跨国比较保原判断条件。"
+    },
+    "3750108": {
+      "decision": "approved",
+      "new_nodes": 1,
+      "files": [
+        {
+          "operation": "new",
+          "path": "10_concepts/Circle.md",
+          "id": "C-WS-3750108-CIRCLE",
+          "type": "concept",
+          "entry_kind": "subconcept",
+          "title": "Circle",
+          "parent_ids": [
+            "C-CRYPTO-03"
+          ],
+          "parent_relation": "concrete_subject",
+          "why": "稳定币具体经营主体，持续观察储备收入、流通余额、分销合作与支付网络怎样进入公司利润和现金，不把代币面值与股票价值混同。"
+        },
+        {
+          "operation": "update",
+          "path": "10_concepts/稳定币.md",
+          "id": "C-CRYPTO-03",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "稳定币",
+          "why": "短补2025年6月发行人商业模式争议及Circle入口，储备收益与持有人权利分开，保留2026条款与全部旧材料。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/Circle储备收益、分销成本与支付转型：2025年6月摩根大通判断.md",
+          "id": "E-WS-3750108",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "Circle储备收益、分销成本与支付转型：2025年6月摩根大通判断",
+          "why": "完整维护余额与利率、分销激励/渠道组合、经营收益与估值、支付流量/所需余额的条件联系及原预期。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3750108.md",
+          "id": "S-WS-3750108",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "Circle看空分析：来源与四图核读",
+          "why": "四图明确数据、RLDC代理口径、金额/比例/日期差异、2025 S1定向核读与未取得原研报范围。"
+        }
+      ],
+      "notes": "批准Circle子概念稳定币领域具体主体4文件。分销基数与权益分别、余额和支付流量/目标估值分开，保留2025原立法预期与2026后补信息边界。"
+    },
+    "3749420": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/财政赤字与初级赤字.md",
+          "id": "C-FISCAL-DEFICIT",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "财政赤字与初级赤字",
+          "why": "保留既有预算与融资解释及6月10日大摩分析，仅补6月19日桥水对财政支持收入与私人融资受压的历史入口。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/消费减速与财政—私人接力：2025年6月桥水判断.md",
+          "id": "E-WS-3749420",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "消费减速与财政—私人接力：2025年6月桥水判断",
+          "why": "完整解释尾部风险与增长中枢、消费资金来源/提前购买、财政付款和融资时滞、私人部门差异及原时点预期。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3749420.md",
+          "id": "S-WS-3749420",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "桥水美国增长与部门接力：来源及四图核读",
+          "why": "保存四图与基期/同比/移动均值/借贷口径，实际外部核读及原始报告未取得范围。"
+        }
+      ],
+      "notes": "批准3文件。财政支持/融资价格/付款时滞、消费资金和前置分别解释，图表指标不可当存量率或官方预测，原预期边界保留。"
+    },
+    "3741946": {
+      "decision": "approved",
+      "new_nodes": 0,
+      "files": [
+        {
+          "operation": "update",
+          "path": "10_concepts/铁矿石与钢铁.md",
+          "id": "C-COMMOD-08",
+          "type": "concept",
+          "entry_kind": "concept",
+          "title": "铁矿石与钢铁",
+          "why": "补2025年2月压产预期与吨钢价差的短历史，保护2026统计与展望；完整制度、利润与预期归事件。"
+        },
+        {
+          "operation": "new",
+          "path": "30_events/markets/钢铁压产预期、原料成本与利润分化：2025年2月东海判断.md",
+          "id": "E-WS-3741946",
+          "type": "analysis_note",
+          "entry_kind": "event",
+          "title": "钢铁压产预期、原料成本与利润分化：2025年2月东海判断",
+          "why": "完整解释政策评价与产能/产量约束、钢材及原料的不同价格路径、吨钢毛利与总利润、当时预测及竞争解释。"
+        },
+        {
+          "operation": "new",
+          "path": "40_sources/S-WS-3741946.md",
+          "id": "S-WS-3741946",
+          "type": "source_note",
+          "entry_kind": "source",
+          "title": "钢铁供给侧改革讨论：来源及四图核读",
+          "why": "保存4原图、表3逐项比较与正式条款差异、暂停置换日期、利润分母和实际补核范围。"
+        }
+      ],
+      "notes": "批准3文件。规范评价/置换方案/粗钢实际产量分开；矿石派生需求与单位价差、销量/固定成本总利润完整解释；300—400歧义和正式条款差别清楚保留。"
+    }
+  },
+  "new_nodes": {
+    "C-WS-3745300-GOLDSTANDARD": {
+      "id": "C-WS-3745300-GOLDSTANDARD",
+      "title": "金本位制度",
+      "path": "10_concepts/金本位制度.md",
+      "type": "concept",
+      "entry_kind": "concept",
+      "article_id": 3745300
+    },
+    "C-WS-3738373-RENTAL-HOUSING": {
+      "id": "C-WS-3738373-RENTAL-HOUSING",
+      "title": "住房租赁",
+      "path": "10_concepts/住房租赁.md",
+      "type": "concept",
+      "entry_kind": "concept",
+      "article_id": 3738373
+    },
+    "C-WS-3758159-DOUBAO": {
+      "operation": "new",
+      "path": "10_concepts/豆包App.md",
+      "id": "C-WS-3758159-DOUBAO",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "豆包App",
+      "parent_ids": [
+        "C-TECH-03"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "具体产品承载字节生态分发、通用助手与垂直任务的结合，观察消费者采用如何变为持续付费或其他业务回报；只继承云服务的托管应用交付层。",
+      "article_id": 3758159
+    },
+    "C-WS-3758157-HXC": {
+      "operation": "new",
+      "path": "10_concepts/纳斯达克金龙中国指数.md",
+      "id": "C-WS-3758157-HXC",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "纳斯达克金龙中国指数",
+      "parent_ids": [],
+      "why": "补足美国上市中国企业这一具体证券篮子，区分经济暴露、上市市场、指数与跟踪产品；承载与恒科/NDX的比较及自身历史。",
+      "article_id": 3758157
+    },
+    "C-WS-3755704-FMS": {
+      "operation": "new",
+      "path": "10_concepts/美银全球基金经理调查FMS.md",
+      "id": "C-WS-3755704-FMS",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "美银全球基金经理调查FMS",
+      "parent_ids": [],
+      "why": "具体、持续发布的金融调查产品；统一解释预期、现金比例、净超配、拥挤认知和综合情绪，并连续维护月度历史，避免将回答直接读为资金流。",
+      "article_id": 3755704
+    },
+    "C-WS-3755680-CPX": {
+      "operation": "new",
+      "path": "10_concepts/Rubin CPX.md",
+      "id": "C-WS-3755680-CPX",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Rubin CPX",
+      "parent_ids": [
+        "C-TECH-02"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "具体预填充加速器承载资源特化与内存/系统采购的观察，继承GPU通用解释，保存公布配置与商业落地历史。",
+      "article_id": 3755680
+    },
+    "C-WS-3785124-TETHER": {
+      "operation": "new",
+      "path": "10_concepts/Tether.md",
+      "id": "C-WS-3785124-TETHER",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Tether",
+      "parent_ids": [
+        "C-CRYPTO-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "具体发行经营主体用于持续观察美元代币负债、储备再配置和黄金需求；明确USDT与XAUT法律主体及持有权区别，不把品牌当一张合并资产负债表。",
+      "article_id": 3785124
+    },
+    "C-WS-3785124-TOKENIZED-GOLD": {
+      "operation": "new",
+      "path": "10_concepts/代币化黄金.md",
+      "id": "C-WS-3785124-TOKENIZED-GOLD",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "代币化黄金",
+      "parent_ids": [
+        "C-CRYPTO-08"
+      ],
+      "parent_relation": "subtype",
+      "why": "继承RWA的权利、托管、登记和钱包区别，独立解释实物分配黄金代币的单位、铸造库存、客户持有与二级流转，以及这些量怎样对应实物需求。",
+      "article_id": 3785124
+    },
+    "C-WS-3782975-MOVE": {
+      "operation": "new",
+      "path": "10_concepts/MOVE利率波动率指数.md",
+      "id": "C-WS-3782975-MOVE",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "MOVE利率波动率指数",
+      "parent_ids": [],
+      "why": "具体、持续发布的美国利率隐含波动指数，独立解释期限与标的、隐含收益率波动、与VIX/国债收益率的区别及跨市场观察；已有IV页仅充分解释股票VIX，其他页只是零散提及MOVE。",
+      "article_id": 3782975
+    },
+    "C-WS-3773787-SNDK": {
+      "operation": "new",
+      "path": "10_concepts/Sandisk.md",
+      "id": "C-WS-3773787-SNDK",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Sandisk",
+      "parent_ids": [
+        "C-TECH-06"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "NAND存储的具体经营主体，承载云/边缘/消费需求组合以及与铠侠共同研发制造、供给份额和固定成本责任；继承母页NAND/SSD解释，不继承为HBM厂商。",
+      "article_id": 3773787
+    },
+    "C-WS-3753499-SFISF": {
+      "operation": "new",
+      "path": "10_concepts/证券、基金、保险公司互换便利SFISF.md",
+      "id": "C-WS-3753499-SFISF",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "证券、基金、保险公司互换便利SFISF",
+      "parent_ids": [],
+      "why": "现图未解释这一独立支持工具；统一保存券换券、融资用途/费用/抵押、参与主体与风险责任，以及额度/操作/真正增持的不同观察。可持续积累非银融资与股票承接历史，普通关联融资流动性，不勉强设父项。",
+      "article_id": 3753499
+    },
+    "C-WS-3750108-CIRCLE": {
+      "operation": "new",
+      "path": "10_concepts/Circle.md",
+      "id": "C-WS-3750108-CIRCLE",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Circle",
+      "parent_ids": [
+        "C-CRYPTO-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "稳定币具体经营主体，持续观察储备收入、流通余额、分销合作与支付网络怎样进入公司利润和现金，不把代币面值与股票价值混同。",
+      "article_id": 3750108
+    }
+  }
+}

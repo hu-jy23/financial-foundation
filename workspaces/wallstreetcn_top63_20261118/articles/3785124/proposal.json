@@ -1,0 +1,122 @@
+{
+  "article_id": 3785124,
+  "title": "大买家撤了！“稳定币老大”Tether也开始卖黄金了",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3785124",
+  "publication_date": "2026-11-04T14:38:21+08:00",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Tether.md",
+      "id": "C-WS-3785124-TETHER",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Tether",
+      "parent_ids": [
+        "C-CRYPTO-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "具体发行经营主体用于持续观察美元代币负债、储备再配置和黄金需求；明确USDT与XAUT法律主体及持有权区别，不把品牌当一张合并资产负债表。"
+    },
+    {
+      "operation": "new",
+      "path": "10_concepts/代币化黄金.md",
+      "id": "C-WS-3785124-TOKENIZED-GOLD",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "代币化黄金",
+      "parent_ids": [
+        "C-CRYPTO-08"
+      ],
+      "parent_relation": "subtype",
+      "why": "继承RWA的权利、托管、登记和钱包区别，独立解释实物分配黄金代币的单位、铸造库存、客户持有与二级流转，以及这些量怎样对应实物需求。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/黄金.md",
+      "id": "C-ASSET-GOLD",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "黄金",
+      "why": "持有形式表加实物支持黄金代币入口，2026年11月短历史保存私人发行人的两类需求及原总减持论据受补核挑战。保留全部旧历史和较晚贡献。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/稳定币.md",
+      "id": "C-CRYPTO-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "稳定币",
+      "why": "短2026年三季度例说明美元负债规模近稳仍能调整黄金配置；链接具体Tether主体，避免将USDT储备黄金等同持币人的黄金所有权。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/Tether黄金配置的两条路径与减持判断：2026年三季度.md",
+      "id": "E-WS-3785124",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "Tether黄金配置的两条路径与减持判断：2026年三季度",
+      "why": "完整展开负债需求、储备配置、代币化黄金铸造库存和市场影响；保存11月4日原判断及11月18日定向补核的新认识，避免以错误XAUT基数认证总卖金。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3785124.md",
+      "id": "S-WS-3785124",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Tether黄金配置：来源与图表核读",
+      "why": "5图直达、关键数表及重算、官方两期XAUT/USDT报告与权利定向核读、口径差异和时点边界。"
+    }
+  ],
+  "new_nodes": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Tether.md",
+      "id": "C-WS-3785124-TETHER",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Tether",
+      "parent_ids": [
+        "C-CRYPTO-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "具体发行经营主体用于持续观察美元代币负债、储备再配置和黄金需求；明确USDT与XAUT法律主体及持有权区别，不把品牌当一张合并资产负债表。"
+    },
+    {
+      "operation": "new",
+      "path": "10_concepts/代币化黄金.md",
+      "id": "C-WS-3785124-TOKENIZED-GOLD",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "代币化黄金",
+      "parent_ids": [
+        "C-CRYPTO-08"
+      ],
+      "parent_relation": "subtype",
+      "why": "继承RWA的权利、托管、登记和钱包区别，独立解释实物分配黄金代币的单位、铸造库存、客户持有与二级流转，以及这些量怎样对应实物需求。"
+    }
+  ],
+  "read_scope": {
+    "original_article": "full",
+    "metadata": "full",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_image": 5,
+    "Jefferies_full_report": false,
+    "primary_reports": "USDT2026Q3、XAUT2026Q2/Q3相关正文及表格文字层；PDF截图调用未返回可见图像，未称视觉核表"
+  },
+  "key_checks": [
+    "原图XAUT707747到Q3持平，与官方总铸造827417.63、已售709323.66不合，不能据原图认证两池总减持",
+    "官方Q2/Q3黄金707747.139→827417.630oz；已售612823.66→709323.66，铸造/已售/待售分别比较",
+    "USDT Precious Metals脚注明确全为公司LBMA实物金条；142.781吨为金额除官方金价的本库重构，非直接披露吨数",
+    "图2表内总金值22.026851561bn与图题21.9bn不同；YTD27吨与图1年末到9月约23吨不闭合",
+    "XAUT持有人拥有金条权益，USDT持有人不直接拥有对应黄金；PAXG条款的金条标准不等于实物地点，原文两者都瑞士未经本轮核实",
+    "两池不合成为公司自有资产或总净交易量；未核相关实体/间接敞口重叠，原始账簿与市场买卖未取得",
+    "11月18日补核与原文信息集分开，报告签署日不自动等于原文发表前已公开"
+  ]
+}

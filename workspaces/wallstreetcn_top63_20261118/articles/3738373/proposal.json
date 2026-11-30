@@ -1,0 +1,217 @@
+{
+  "article_id": "3738373",
+  "title": "我去了趟杭州，没想到租金下滑的这么厉害",
+  "author": "/root/top63_author_3738373",
+  "stage": "proposal_waiting_decision",
+  "article_date": "2025-01-04T09:24:29+08:00",
+  "material_path": "materials/wallstreetcn/SourcePost/我去了趟杭州，没想到租金下滑的这么厉害/article.md",
+  "source_url": "https://wallstreetcn.com/articles/3738373",
+  "source_attribution": "真叫卢俊；华尔街见闻页面署名潘凌飞",
+  "read_scope": {
+    "article": "全文已读",
+    "images": "19张原图逐张查看",
+    "graph": "相关正式对象及机制；本次检查时overlay为空",
+    "external": "仅检索政策和保租房相关线索；政策原页超时，未将检索摘要视为原始全文核验"
+  },
+  "files": [
+    {
+      "operation": "new",
+      "entry_kind": "concept",
+      "type": "concept",
+      "id": "C-WS-3738373-RENTAL-HOUSING",
+      "title": "住房租赁",
+      "path": "10_concepts/住房租赁.md",
+      "parent_ids": [],
+      "why": "补足普通住房租赁这一可持续维护的基本对象；租户付款、业主出租收入与空置、居住服务与所有权、售转租是同一对象的不同侧面。现有房地产综合页不承担完整租赁解释。"
+    },
+    {
+      "operation": "update",
+      "entry_kind": "concept",
+      "type": "concept",
+      "id": "C-SECTOR-06",
+      "title": "房地产开发与物业",
+      "path": "10_concepts/房地产开发与物业.md",
+      "why": "仅补住房租赁对象入口，以及2024年杭州租金与交付/销售并非同一现金流变化的短历史定位；保留较晚材料和原有作者。"
+    },
+    {
+      "operation": "new",
+      "entry_kind": "event",
+      "type": "analysis_note",
+      "id": "E-WS-3738373",
+      "title": "杭州2024年租金下行：房源转换、空置与需求解释",
+      "path": "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md",
+      "why": "保存截至2025年1月4日可见的局部走访、两套城市序列、作者供需解释与条件判断。"
+    },
+    {
+      "operation": "new",
+      "entry_kind": "source",
+      "type": "source_note",
+      "id": "S-WS-3738373",
+      "title": "杭州租赁走访与图表核读",
+      "path": "40_sources/S-WS-3738373.md",
+      "why": "保存19图入口、口径校勘、24板块逐项值和实际核读范围。"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "住房租赁、租户/业主/中介、挂牌/签约/收缴、空置",
+      "role": "基础对象及收入形成过程",
+      "operation": "new",
+      "path": "10_concepts/住房租赁.md"
+    },
+    {
+      "knowledge": "售转租、新交付进入出租的条件、局部需求与房源替代",
+      "role": "解释本次供需变化的过程，不另注册泛供需关系",
+      "operation": "new",
+      "paths": [
+        "10_concepts/住房租赁.md",
+        "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md"
+      ]
+    },
+    {
+      "knowledge": "保障性租赁住房",
+      "role": "可能改变部分合资格租户选择集合的制度性供应",
+      "operation": "new",
+      "path": "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md"
+    },
+    {
+      "knowledge": "杭州及十五家园、林司后、杨柳郡、丽晶国际、奥体相关小区",
+      "role": "地区与样本主体，不注册城市/小区子概念",
+      "operation": "new",
+      "path": "30_events/markets/杭州2024年租金下行：房源转换、空置与需求解释.md"
+    },
+    {
+      "knowledge": "房地产融资与住房按揭、租买比较",
+      "role": "已有基础复用，不重复制作",
+      "operation": "reuse",
+      "path": "10_concepts/房地产融资与住房按揭.md"
+    },
+    {
+      "knowledge": "房地产预售与保交楼",
+      "role": "区分交付、可出租与实际出租",
+      "operation": "reuse",
+      "path": "10_concepts/房地产预售与保交楼.md"
+    },
+    {
+      "knowledge": "REITs与基础设施资产",
+      "role": "区别租赁经营资产与持有资产的金融载体",
+      "operation": "reuse",
+      "path": "10_concepts/REITs与基础设施资产.md"
+    },
+    {
+      "knowledge": "房地产开发的现金流循环",
+      "role": "开发销售现金链已有解释，与存量业主租赁现金流对照",
+      "operation": "reuse",
+      "path": "20_mechanisms/房地产开发的现金流循环.md"
+    }
+  ],
+  "figures": [
+    {
+      "number": 1,
+      "subject": "中指研究院城市租金比较",
+      "reading": "杭州5.38%为2024年1—11月累计跌幅，不能称完整全年结果。"
+    },
+    {
+      "number": 2,
+      "subject": "杭州东站照片",
+      "reading": "场景照片，不证明租赁需求总量。"
+    },
+    {
+      "number": 3,
+      "subject": "十五家园照片",
+      "reading": "走访位置背景。"
+    },
+    {
+      "number": 4,
+      "subject": "45平方米房源照片",
+      "reading": "实物背景；与此前50平方米房源不同，不能据总价计算同质租金降幅。"
+    },
+    {
+      "number": 5,
+      "subject": "林司后52平方米挂牌调价表",
+      "reading": "4000→3800→3500元/月，对应2024年11月中旬、12月20日、2025年1月2日；挂牌变化，未显示签约。"
+    },
+    {
+      "number": 6,
+      "subject": "杨柳郡照片",
+      "reading": "小区场景。"
+    },
+    {
+      "number": 7,
+      "subject": "杨柳郡百平三房挂租图",
+      "reading": "12套左右挂牌样本，标注均价7266元/月；原文过去8000以上与现样本非配对。图中约6100元的低柱与文字最低109平方米6800元的范围可能不同，不能擅自消除差异。"
+    },
+    {
+      "number": 8,
+      "subject": "丽晶国际照片",
+      "reading": "商业公寓实景，不等于同一制度与整租住宅样本。"
+    },
+    {
+      "number": 9,
+      "subject": "商业公寓租金变化表",
+      "reading": "丽晶国际13.8%、金沙湖滟澜星座6%、新天地世嘉铭座8%；保留作者走访样本属性。"
+    },
+    {
+      "number": 10,
+      "subject": "奥体大平层租金变化",
+      "reading": "130—140平方米；比较2023年月租与2024年底同户型最低价，臻奥院35%、莱蒙水榭春天13%、旭江华庭21%、创世纪27%，不是区域平均跌幅。"
+    },
+    {
+      "number": 11,
+      "subject": "旭江华庭照片",
+      "reading": "现场背景。"
+    },
+    {
+      "number": 12,
+      "subject": "贝壳年度平均租金",
+      "reading": "2021年52.81、2022年52.33、2023年50.26、2024年1—11月50.25元/平方米；最后一年不完整。"
+    },
+    {
+      "number": 13,
+      "subject": "国信达2024年月度租金",
+      "reading": "1—11月序列，11月48.29元/平方米，与贝壳序列不可直接拼接。"
+    },
+    {
+      "number": 14,
+      "subject": "8区24板块租金同比调研",
+      "reading": "2025年1月1日调研，约90平方米三房、中等楼层装修，全部24项整数等权平均为-13.7917%；原文称-13.7%，底层未四舍五入值未知；均不可当全市加权成交跌幅。"
+    },
+    {
+      "number": 15,
+      "subject": "中介与房东调价聊天",
+      "reading": "表明部分房东存在未租出后调价意愿，不证明全部房源成交降价。"
+    },
+    {
+      "number": 16,
+      "subject": "直播电商增速",
+      "reading": "全国市场规模同比增速，2024Q1仍为正19.1%；增速放缓不等于规模萎缩，也不直接证明杭州就业和租户净流出。"
+    },
+    {
+      "number": 17,
+      "subject": "艮北小区地图",
+      "reading": "新交付项目分布背景，不提供售转租实际套数。"
+    },
+    {
+      "number": 18,
+      "subject": "新房交付套数",
+      "reading": "2021年10.6、2022年13.4、2023年15.5、2024年11.1、2025年预计8.4万套；交付不等于出租新增，2025值是预测。"
+    },
+    {
+      "number": 19,
+      "subject": "95后人才吸引力城市排名",
+      "reading": "杭州第五；吸引力指标不能替代2024净流入、住房租赁需求或未来租金预测。"
+    }
+  ],
+  "counts": {
+    "new_concepts": 1,
+    "new_subconcepts": 0,
+    "new_relations": 0,
+    "new_subrelations": 0,
+    "updated_nodes": 1,
+    "new_events": 1,
+    "new_sources": 1
+  },
+  "decision_needed": "批准住房租赁独立概念，或将其合并为房地产开发与物业的租赁经营小节；两处不重复长篇维护。",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

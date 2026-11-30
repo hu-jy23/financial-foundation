@@ -1,0 +1,45 @@
+{
+  "article_id": 3738403,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3738403",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "财报披露、财政执行到盈利、红利折现三条过程完整；制度事实和作者风险判断分别归属。",
+    "红利旧页仅加必要解释及历史入口；完整争议归事件、逐图核读归Source，0新增节点合理。",
+    "历史频率、相对收益、双轴与最大涨幅边界准确，后补检验具有可区分的竞争解释。",
+    "旧稿原作者、五个来源、所有旧正文和2025-01-23证据截止保留。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "delivered_files_read": 3,
+    "adopted_seasonality_cells": 9,
+    "adopted_relative_return_cells": 3,
+    "maximum_upside_cells": 12,
+    "primary_check": {
+      "url": "https://docs.static.szse.cn/www/lawrules/rule/repeal/rules/W020240430677262007864.pdf",
+      "read_scope": "2024历史规则1.2、5.1.1—5.1.4及5.2.2；本审未通读全书",
+      "result": "主板适用、条件预告及低基数豁免与稿件相符"
+    },
+    "local_links_checked": 54,
+    "link_issues": [],
+    "old_author_sources_and_body": "preserved",
+    "new_node_approval": "0 new nodes, matches decisions.json",
+    "forecast_time_boundaries": "原2025年窗口与2026-11-18检验设计分开，未倒填后来结果"
+  },
+  "cross_article_requests": []
+}

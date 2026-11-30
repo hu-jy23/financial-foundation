@@ -1,0 +1,82 @@
+{
+  "article_id": 3775072,
+  "title": "油价跌回“伊战前水平”，市场反应过度了吗？",
+  "summary": "更新原油对象6月历史和库存曲线逻辑2区域案例，新增完整事件与四图Source；0新节点。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/原油与Brent／WTI.md",
+      "id": "C-COMMOD-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "原油与Brent/WTI",
+      "why": "在2026年6月补基准/交付与价格下跌历史入口，完整分析归事件；保护10月EIA预测和全部旧来源。",
+      "draft_path": "../../overlay/10_concepts/原油与Brent／WTI.md"
+    },
+    {
+      "operation": "update",
+      "path": "20_mechanisms/库存与便利收益、期货曲线.md",
+      "id": "R-COMMODITY-03",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "库存与便利收益、期货曲线",
+      "why": "逻辑2短补库存总量下降与地区/具体月份相对宽松可以并存的6月案例，明确Dubai 2—3月差及可达供应；同步时间范围，旧逻辑与研究完整保留。",
+      "draft_path": "../../overlay/20_mechanisms/库存与便利收益、期货曲线.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/原油复流预期、运输瓶颈与地区月差：2026年6月判断.md",
+      "id": "E-WS-3775072",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "原油复流预期、运输瓶颈与地区月差：2026年6月判断",
+      "why": "完整解释协议消息怎样进入定价、船舶保险和运费怎样约束到岸供给、炼厂减产/替代采购与库存如何使不同地区曲线分化，保存具名分歧与原期限。",
+      "draft_path": "../../overlay/30_events/markets/原油复流预期、运输瓶颈与地区月差：2026年6月判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3775072.md",
+      "id": "S-WS-3775072",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "原油复流与价格分歧：来源及四图核读",
+      "why": "四图、价格/流量/库存口径及原文主体和时点差异，IEA公开库存数据及CME定义实际读取范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3775072.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "协议消息先进入价格、实物恢复受运输和保险约束",
+      "paths": [
+        "30_events/markets/原油复流预期、运输瓶颈与地区月差：2026年6月判断.md",
+        "10_concepts/原油与Brent／WTI.md"
+      ]
+    },
+    {
+      "knowledge": "库存去化与地区月差转负、炼厂加工/替代在途货的共同作用",
+      "paths": [
+        "30_events/markets/原油复流预期、运输瓶颈与地区月差：2026年6月判断.md",
+        "20_mechanisms/库存与便利收益、期货曲线.md"
+      ]
+    },
+    {
+      "knowledge": "具名恢复速度/价格分歧、原期限及后补检验",
+      "path": "30_events/markets/原油复流预期、运输瓶颈与地区月差：2026年6月判断.md"
+    },
+    {
+      "knowledge": "四图、库存原油/成品分项、主体与签署时点冲突及真实核读范围",
+      "path": "40_sources/S-WS-3775072.md"
+    }
+  ],
+  "revision": {
+    "author": "/root/top63_author_3775072",
+    "date": "2026-11-18",
+    "audit_verdict": "pass",
+    "audit_reviewer": "/root/top63_audit_3775072",
+    "addressed_audit_issues": [],
+    "body_modified_after_review": false,
+    "summary": "已读独立审阅，0必修；保留四份通过正文。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

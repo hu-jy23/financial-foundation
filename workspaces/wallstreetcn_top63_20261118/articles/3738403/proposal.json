@@ -1,0 +1,89 @@
+{
+  "article_id": 3738403,
+  "title": "如何看待开年回调，后续如何应对？",
+  "status": "proposal_pending",
+  "publication_date": "2025-01-05T17:28:32+08:00",
+  "author": "/root/top63_author_3738403",
+  "source_authors": [
+    "广发证券刘晨明",
+    "郑恺"
+  ],
+  "page_editor": "李笑寅",
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "original_wechat_fulltext": false,
+    "wind_underlying_data": false
+  },
+  "new_nodes": [],
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/红利资产与高股息指数.md",
+      "id": "C-ASIA-05",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "红利资产与高股息指数",
+      "why": "补2025-01-05配置判断和股息筛选与实际换仓的联系；保留旧规则与较晚历史"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/A股开年回调的三种解释：2025年1月广发判断.md",
+      "id": "E-WS-3738403",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "A股开年回调的三种解释：2025年1月广发判断",
+      "why": "完整保存财报窗口、财政盈利预期、红利配置及指数规则争议，保留原预期信息集"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3738403.md",
+      "id": "S-WS-3738403",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "广发2025年1月开年回调分析：来源与图表核读",
+      "why": "原文署名及12图入口、关键表格/图文差异和一手规则补核"
+    }
+  ],
+  "reuse_ids": [
+    "C-ASIA-04",
+    "C-FISCAL-DEFICIT",
+    "C-CHINA-02",
+    "C-EQ-ERP",
+    "C-ASIA-06",
+    "R-EQ-DIVIDEND",
+    "R-MARKET-05"
+  ],
+  "primary_sources": [
+    {
+      "url": "https://docs.static.szse.cn/www/lawrules/rule/repeal/rules/W020240430677262007864.pdf",
+      "scope": "2024主板规则1.2、5.1.1—5.1.4、5.2.2；非全书通读"
+    }
+  ],
+  "key_checks": [
+    "小盘春节至两会100%为2010—2024历史频率，不是2025概率",
+    "33.3%及25.0%与正文不足阈值有差异",
+    "绝对上涨与小盘/大盘相对表现分开",
+    "3亿元规则核得主板，不能写全A股通则",
+    "广义财政指标构成及图006的5%阈值未披露",
+    "图010双轴且中证红利不同于图008上证红利",
+    "图011最大涨幅不是期末持有回报",
+    "不采用后来2025走势验证当时观点"
+  ],
+  "proposal_md": "proposal.md",
+  "historical_protection": "保留现图较晚资料、旧作者和截止；只在历史相应位置加入2025-01-05判断。"
+}

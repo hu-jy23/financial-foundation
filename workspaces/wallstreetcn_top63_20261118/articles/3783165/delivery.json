@@ -1,0 +1,72 @@
+{
+  "article_id": 3783165,
+  "title": "如何看待当前的AI泡沫？大佬们吵翻了",
+  "summary": "新增0节点、修改0旧页。事件将盈利倍数、现金回收、债务付款、久期买方和历史建设时滞分层；Source核5图及分母、时点和历史损益范围。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md",
+      "id": "E-WS-3783165",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "AI泡沫争议中的估值、现金回收与退出约束：2026年10月",
+      "why": "将技术采用、盈利倍数、股东现金、长期债务承接与退出时点的不同判断串成完整解释，保存具名主体及原期限。",
+      "draft_path": "../../overlay/30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md",
+      "node_ids": [
+        "C-TECH-03",
+        "C-TECH-04",
+        "C-WS-3783332-SP500",
+        "C-ASSET-UST",
+        "C-CREDIT-SPREAD",
+        "C-IR-TERM",
+        "C-SECTOR-13"
+      ],
+      "related_mechanism_ids": [
+        "R-WS-3784433-CROWDOUT",
+        "R-DERIVATIVES-07"
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783165.md",
+      "id": "S-WS-3783165",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "AI泡沫分歧：来源与图表核读",
+      "why": "保存5图、AI Big10分母与出处、现金流样本和指标时点疑点、原始调查及Galaxy历史损益的实际核读范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3783165.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "盈利PE与自由现金流、建设回款",
+      "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md#earnings-cash"
+    },
+    {
+      "knowledge": "债务责任、纸面财富变现与退出约束",
+      "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md#funding-exit"
+    },
+    {
+      "knowledge": "国债/公司债久期买方及养老金区别",
+      "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md#duration-buyers"
+    },
+    {
+      "knowledge": "资本开支滞后、集中度与市场广度",
+      "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md#capex-lag"
+    },
+    {
+      "knowledge": "全国政策与地方项目态度",
+      "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md#policy-layers"
+    },
+    {
+      "knowledge": "持仓/尾部保护/原主体期限与后补检验",
+      "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md#judgments"
+    },
+    {
+      "knowledge": "5图全部读数与实际一手范围",
+      "path": "40_sources/S-WS-3783165.md"
+    }
+  ],
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

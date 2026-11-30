@@ -1,0 +1,61 @@
+{
+  "article_id": 3785073,
+  "verdict": "revise_local",
+  "reviewer": "/root/top63_audit_3785073",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "low",
+      "category": "clarity",
+      "location": "事件「AI扩大内容供给」首段；Source「内容与商业化」海外统计段",
+      "evidence": "两处写“中国厂商占付费应用前十九席”，容易读成前19席。原材料明确是海外短剧付费应用前十名中，中国厂商占九席。",
+      "requested_change": "两处统一写为“海外短剧付费应用前十名中，中国厂商占九席”等明确表述；保留原作者转述、未另核样本的归属和边界。其余解释与数据无需改写。"
+    }
+  ],
+  "retain": [
+    "总时长深化与行业净增量再分配解释清楚，111.5%没有当存量份额或直接用户迁移。",
+    "红果、主平台和跨产品覆盖充分解释；单产品全渠道去重与集团去重范围分开，没有用重叠认定母平台未被蚕食。",
+    "广告付款/内容与分发成本、AI任务及推理成本到实际回收的经济过程完整；0新节点取舍符合本篇维护职责。",
+    "图4人均次数、图5单月MAU、图3所选企业及跨年产品不同均辨清；2025季度月平均与2026单月没有拼接。",
+    "原作者、2025豆包历史与旧来源保留；仅将原单期覆盖句改为分期保存，截止合理延至2026-11-03。",
+    "原专业判断与2026-11-18后补检验分开，留存/推广、蚕食/增量、任务价值/低效耗时等竞争解释有区分力。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 3,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "adopted_image_values": {
+      "age_cells": 7,
+      "douyin_crossyear_cells": 6,
+      "ai_frequency_and_growth_cells": 10,
+      "app_mau_and_growth_numeric_cells": 28,
+      "stock_snapshot_rows_checked": 3
+    },
+    "arithmetic": {
+      "age_total": 100.0,
+      "age_25_45": 39.0,
+      "age_46_plus": 40.2,
+      "111.5_percent": "净增量贡献，不按存量或逐人迁移解释"
+    },
+    "primary_check": {
+      "url": "https://www.questmobile.cn/research/report/2117514373593399298/",
+      "read_scope": "本审定向读总量与时长、1.2—1.6、2.2—2.8、系统级应用、广告大盘/大学生及短剧2.5—2.7对应正文；没有通读全部行业和全部额外图片。",
+      "result": "主要规模、时长、形态和使用强度文字及报告解释可定位；本地五图另已亲看，不冒称原报告全部图/数据库已核。"
+    },
+    "local_links_and_anchors_checked": 29,
+    "association_references_checked": 8,
+    "unique_association_ids": 7,
+    "link_issues": [],
+    "old_doubao_body": "通用解释及2025历史保留；覆盖边界句按新历史作合理更新。",
+    "old_author_sources_parent": "preserved",
+    "new_node_approval": "0 new nodes, matches decisions.json"
+  },
+  "cross_article_requests": []
+}

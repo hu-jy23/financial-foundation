@@ -1,0 +1,83 @@
+{
+  "article_id": 3785073,
+  "title": "报告：红果用户数量超越豆包，移动互联网用户加速流向短剧和AI",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3785073",
+  "publication_date": "2026-11-03T15:26:23+08:00",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/豆包App.md",
+      "id": "C-WS-3758159-DOUBAO",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "豆包App",
+      "parent_ids": [
+        "C-TECH-03"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "补2026年9月规模增长与人均使用深度分化，清楚区分2025季度月均与2026单月/渠道口径。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/短剧时长扩张与AI使用分化：2026年秋季移动互联网观察.md",
+      "id": "E-WS-3785073",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "短剧时长扩张与AI使用分化：2026年秋季移动互联网观察",
+      "why": "完整保存总时长增长和行业再分配、母子应用覆盖、AI规模与强度、内容供给与现金回收的解释及竞争条件。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3785073.md",
+      "id": "S-WS-3785073",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "2026年秋季移动互联网：来源与图表核读",
+      "why": "五图入口及完整采用表、图文错位、单月和季度同比口径、QuestMobile定向原页核读及未核范围。"
+    }
+  ],
+  "new_nodes": [],
+  "read_scope": {
+    "article": "full local markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "QuestMobile_original": "定向核正文发展趋势、1.4/1.6、2.2—2.8、短剧2.5—2.7；不称全报告及全部附图通读",
+    "extra_official_images": "54/59图链接403或超时，未视觉核读"
+  },
+  "reuse_ids": [
+    "C-TECH-03",
+    "C-TECH-30",
+    "C-TECH-31",
+    "C-TECH-32",
+    "C-TECH-21",
+    "C-TECH-22",
+    "R-TECH-03",
+    "R-TECH-12"
+  ],
+  "key_checks": [
+    "图4人均次数不是MAU，五类次数同比均增；数量减少和人均增加可以共存",
+    "图5单月MAU，季度环比脚注9月/6月；不是人均次数和时长",
+    "图3单个应用全渠道去重，不跨应用相加；2025未列TOP3不能当零",
+    "111.5%是总时长净增量贡献，不是存量占比/所有旧赛道各降11.5%",
+    "2025季度月均与2026单月/渠道范围未对齐，不拼同比",
+    "年龄46岁以上40.2%、25—45岁39.0%，图2消费能力不是手机价格",
+    "原文AI短剧降本80—90%、海外1.5亿、AI游戏等未有相同核读原件，不升级为统计事实"
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.questmobile.cn/research/report/2117514373593399298/",
+      "scope": "2026-11-03官方原报告对应章节文字，全部图与数据库未读"
+    },
+    {
+      "url": "https://lf3-cdn-tos.draftstatic.com/obj/ies-hotsoon-draft/playlet-copyright/user_agreement.html",
+      "scope": "版权中心主体/业务平台定义及知识产权段；未取得具体分账合同、费率及历史版本"
+    }
+  ]
+}

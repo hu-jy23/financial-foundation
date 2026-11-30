@@ -1,0 +1,81 @@
+{
+  "article_id": 3783119,
+  "title": "为何美债收益率、纳指同步新高？广发刘晨明：产业周期大幅降速才是科技股牛熊“分水岭”",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3783119",
+  "publication_date": "2026-10-07T18:59:46+08:00",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/费城半导体指数SOX.md",
+      "id": "C-S2-SOX",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "费城半导体指数SOX",
+      "why": "补2026-10-07广发以行业销售与盈利抵消利率压力的较早历史，保持既有韩美比较、月底类比及11/13方法核读；完整样本和条件归事件。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/半导体景气与利率压力的条件比较：2026年10月广发判断.md",
+      "id": "E-WS-3783119",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "半导体景气与利率压力的条件比较：2026年10月广发判断",
+      "why": "沿预期现金流、折现与融资解释股指和收益率同升，保存行业周期、增速阈值及四季度催化的原判断与后补检验。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783119.md",
+      "id": "S-WS-3783119",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "半导体产业周期与利率：来源与图表核读",
+      "why": "5图直达、周期表采用数/平均差异、增速水平与降幅冲突及一手财年指引补核范围。"
+    }
+  ],
+  "new_nodes": [],
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotional_images": [],
+    "underlying_gf_report": false,
+    "wind_original_series": false
+  },
+  "reuse_ids": [
+    "C-S2-SOX",
+    "C-WS-3784306-NDX",
+    "C-ASSET-UST",
+    "C-IR-REAL",
+    "C-EQ-ERP",
+    "C-TECH-17",
+    "C-TECH-25",
+    "R-ASSET-STOCKBOND",
+    "R-TECH-03"
+  ],
+  "primary_read_scope": [
+    {
+      "url": "https://investor.nvidia.com/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf",
+      "scope": "文字层PDF3页CFO供给约束与70%、PDF7—10页展望及相关问答、PDF14页约束回答；未通读16页，未取得可见页面截图。"
+    },
+    {
+      "url": "https://www.nvidia.com/gtc/dc/conference-schedule/",
+      "scope": "动态官方日程的会议日期及工作坊/会议区别，不采用后来活动成果。"
+    }
+  ],
+  "key_checks": [
+    "图4是当年增速水平分组，不是增速下降幅度；未给增长指标或证券样本",
+    "图2高点先后六项平均−6月，两项不是滞后；收益均值行和显示项不闭合",
+    "42/23/19月、2023年低点与2025Q3重新起算分别保留，不注册周期时钟",
+    "原文相关系数没有频率/变量转换/窗口细节，不当因果beta",
+    "NVIDIA70%为FY2028供给受限初步预期，翻倍属客户预测/无约束需求，不是第二个可交付指引",
+    "图1归一指数与美债收益率双轴，不以斜率推敏感度；未单独给纳指线",
+    "四季度会议/财报/IPO时间表的事实与作者计划推断分开"
+  ]
+}

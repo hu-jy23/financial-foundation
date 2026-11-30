@@ -1,0 +1,57 @@
+{
+  "article_id": 3745300,
+  "reviewer": "/root/top63_audit_3745300",
+  "verdict": "revise",
+  "issues": [
+    {
+      "id": "3745300-01",
+      "severity": "medium",
+      "category": "error",
+      "location": "drafts/40_sources/S-WS-3745300.md｜资产与行业两组窗口：图5全行业转录",
+      "evidence": "亲看figure_005：−59.4对应服装，稿写旅馆；−61.7对应商业用品，稿写商业服务；−74.7对应机械，稿写矿业；−86.9对应采矿，稿写机械。其余采用的29个行业跌幅数字与原图一致，错误在标签配对。",
+      "requested_change": "按原图修正这4个行业标签，并逐项复查整段标签与数值配对。保留原分类及未披露样本/股息方法的说明，不按常识重分类。"
+    },
+    {
+      "id": "3745300-02",
+      "severity": "medium",
+      "category": "structure",
+      "location": "drafts/10_concepts/黄金.md｜本对象的历史 / 1971：美元兑换黄金的制度改变",
+      "evidence": "新增1933年春至1934年1月段落放在现有“### 1971：美元兑换黄金的制度改变”标题后面，导致1933—1934史实属于1971小节。base差异可直接定位。",
+      "requested_change": "给新增段单设1933—1934历史小标题，置于1971小节之前；保留1971原标题与原段以及后续全部历史、原来源和作者记录。"
+    },
+    {
+      "id": "3745300-03",
+      "severity": "low",
+      "category": "error",
+      "location": "drafts/40_sources/S-WS-3745300.md｜全部22处图片直达与核读：第10项",
+      "evidence": "稿写“Black Monday/Tuesday分别错标10月29/30”。原图实际把这两根柱标作“黑色星期二/黑色星期三”，日期为10月29/30；稿在描述原图时替换了原星期标签。美联储历史Stock Market Crash of 1929正文核实黑色星期一为1929-10-28，翌日为黑色星期二。",
+      "requested_change": "准确区分原图标签与核实史实：原图10月29/30两柱的日期及星期标签与黑色星期一/二史实错位；史实为10月28/29。继续保留未复算逐日价序列的边界，不把原图柱值直接宣布成已核每日收益。"
+    }
+  ],
+  "retain": [
+    "金本位作为独立根概念成立；定义、兑换资格、20.67美元平价与联储券40%黄金覆盖的解释清楚，没有误套为所有存款准备率。",
+    "事件以贸易成本、收入与债务、银行信用和兑金约束的过程组织；实质解释充分，技术逐图校勘主要在Source。",
+    "1933—1934的控制黄金流动、暂停兑换、黄金条款和重估分阶段解释；未把1934重估收益倒放到1933年3月前。",
+    "1930年代史实、广发2025年4月判断、2026-11-18后补检验明确分开；75bp保存作者转述，没有声称已实现。",
+    "事后实际利率与当时预期借款成本、年度与峰谷月度、名义与实际GDP、毛贸易与增加值暴露分别处理。",
+    "黄金27.6%只保存原列报与具体未知项；没有据此生成现代避险规律；两套熊市/衰退窗口没有拼接。",
+    "base对照确认3个更新页原正文和来源保留，资料截止未下降；关税与债务通缩只补短段，未覆盖其较晚证据。"
+  ],
+  "cross_article_requests": [],
+  "verification": {
+    "original_article_and_metadata_read": true,
+    "draft_files_read": 6,
+    "image_occurrences_checked": 22,
+    "distinct_images_personally_viewed": 21,
+    "repeated_image": "第18处复用figure_016.png",
+    "macro_rows_recomputed": 8,
+    "original_materials_modified": false,
+    "drafts_modified": false,
+    "external_sources_opened": [
+      "https://www.federalreservehistory.org/essays/roosevelts-gold-program",
+      "https://www.federalreservehistory.org/essays/gold-reserve-act",
+      "https://www.senate.gov/artandhistory/history/minute/Senate_Passes_Smoot_Hawley_Tariff.htm",
+      "https://www.federalreservehistory.org/essays/stock-market-crash-of-1929"
+    ]
+  }
+}

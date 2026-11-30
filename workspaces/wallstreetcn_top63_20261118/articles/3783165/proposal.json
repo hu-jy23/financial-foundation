@@ -1,0 +1,73 @@
+{
+  "article_id": 3783165,
+  "title": "如何看待当前的AI泡沫？大佬们吵翻了",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3783165",
+  "publication_date": "2026-10-08T13:55:18+08:00",
+  "new_nodes": [],
+  "files": [
+    {
+      "operation": "new",
+      "path": "30_events/markets/AI泡沫争议中的估值、现金回收与退出约束：2026年10月.md",
+      "id": "E-WS-3783165",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "AI泡沫争议中的估值、现金回收与退出约束：2026年10月",
+      "why": "将技术采用、盈利倍数、股东现金、长期债务承接与退出时点的不同判断串成完整解释，保存具名主体及原期限。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783165.md",
+      "id": "S-WS-3783165",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "AI泡沫分歧：来源与图表核读",
+      "why": "保存5图、AI Big10分母与出处、现金流样本和指标时点疑点、原始调查及Galaxy历史损益的实际核读范围。"
+    }
+  ],
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "underlying_bloomberg_gs_bofa_reports": false
+  },
+  "reuse_ids": [
+    "C-TECH-03",
+    "C-TECH-04",
+    "C-TECH-01",
+    "C-WS-3783332-SP500",
+    "C-ASSET-UST",
+    "C-IR-TERM",
+    "C-CREDIT-SPREAD",
+    "C-SECTOR-13",
+    "C-EXPECT-15",
+    "R-WS-3784433-CROWDOUT",
+    "R-DERIVATIVES-07",
+    "R-ASSET-STOCKBOND"
+  ],
+  "shared_page_note": "3784381并行。建议本篇只Event/Source，不重复更新已有云页的利润/FCF/融资解释及挤出机制；同主题事件保存更早不同主体的认识。",
+  "primary_sources": [
+    {
+      "url": "https://heatmap.news/daily/data-center-opposition-poll-collapse",
+      "scope": "2026-08-19原调查发布页的附近建数据中心问题、8/8—13抽样、2045名登记选民及主要支持/反对比例；不核其各州政策报道。"
+    },
+    {
+      "url": "https://investor.galaxy.com/static-files/badc49b9-f4c1-48b7-9fe2-67aa5612c3c2",
+      "scope": "2019-04-26 MD&A PDF2页公司/LP边界，PDF72—73页（内页32—33）运营LP2018综合亏损及构成；未通读102页、未核Novogratz个人组合。"
+    }
+  ],
+  "key_checks": [
+    "AI Big10是Mag7加Broadcom/AMD/Micron，图3分母为美国总市值；日本为MSCI ACWI，非标普500统一分母。",
+    "图3明确BofA图，不能统一归高盛。",
+    "图4合计LTM FCF收益率为最大10只非金融股票，非所有AI公司且非PE。",
+    "图5横轴设3Oct1991—4Jan2027，但实际最新观察日未明确；不由最后刻度认定未来数据。",
+    "原文未给所有人买入的具体动作/期限，观点分歧与持仓策略不强拼共识。",
+    "图1附近建数据中心调查不能直接证明全国政治约束或实际许可。"
+  ]
+}

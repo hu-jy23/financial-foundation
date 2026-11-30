@@ -1,0 +1,68 @@
+{
+  "article_id": 3755704,
+  "title": "美银九月基金经理调查：投资者情绪升至七个月高点，最担心“第二波通胀”",
+  "summary": "新增FMS概念，完整保存2025年9月增长乐观、配置与通胀风险并存的解释；Source集中6图和调查口径。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/美银全球基金经理调查FMS.md",
+      "id": "C-WS-3755704-FMS",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "美银全球基金经理调查FMS",
+      "parent_ids": [],
+      "why": "具体、持续发布的金融调查产品；统一解释预期、现金比例、净超配、拥挤认知和综合情绪，并连续维护月度历史，避免将回答直接读为资金流。",
+      "draft_path": "../../overlay/10_concepts/美银全球基金经理调查FMS.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/乐观增长与通胀担忧并存：2025年9月美银基金经理调查.md",
+      "id": "E-WS-3755704",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "乐观增长与通胀担忧并存：2025年9月美银基金经理调查",
+      "why": "完整承接增长、降息、仓位与通胀/制度风险的条件联系，保留受访者判断和Hartnett推断的区别。",
+      "draft_path": "../../overlay/30_events/markets/乐观增长与通胀担忧并存：2025年9月美银基金经理调查.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3755704.md",
+      "id": "S-WS-3755704",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "美银2025年9月基金经理调查：来源与图表核读",
+      "why": "6图直达、全部采用格与算术、双轴及问卷口径、会议日期校正和实际一手阅读范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3755704.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "具体FMS身份、预期/净配置/现金/综合情绪/拥挤含义及观测",
+      "path": "10_concepts/美银全球基金经理调查FMS.md"
+    },
+    {
+      "knowledge": "增长、降息与股票选择、长端风险、企业偏好及带原期限的检验",
+      "path": "30_events/markets/乐观增长与通胀担忧并存：2025年9月美银基金经理调查.md"
+    },
+    {
+      "knowledge": "6图、采用数表与算术、会议日期校正、一手实读边界",
+      "path": "40_sources/S-WS-3755704.md"
+    }
+  ],
+  "review_status": "adopted",
+  "read_scope": {
+    "article": "full",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "original_september_report": false,
+    "respondent_microdata": false
+  },
+  "reviewed_by": "/root"
+}

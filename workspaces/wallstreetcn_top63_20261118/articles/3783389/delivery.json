@@ -1,0 +1,79 @@
+{
+  "article_id": 3783389,
+  "title": "中欧经贸谈判点评：全面贸易冲突风险下降",
+  "summary": "新增完整中欧汽车与许可磋商事件/四图Source；关税机制逻辑3与出口管制页各补短历史，0新节点。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "30_events/policy/中欧汽车贸易安排与出口许可磋商：2026年10月.md",
+      "id": "E-WS-3783389",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "中欧汽车贸易安排与出口许可磋商：2026年10月",
+      "why": "完整维护车型替代、数量基准、生产地与许可过程及当时判断",
+      "draft_path": "../../overlay/30_events/policy/中欧汽车贸易安排与出口许可磋商：2026年10月.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3783389.md",
+      "id": "S-WS-3783389",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "中欧经贸磋商：来源与四图核读",
+      "why": "四图及真实补核范围、口径冲突与原始数值",
+      "draft_path": "../../overlay/40_sources/S-WS-3783389.md"
+    },
+    {
+      "operation": "update",
+      "path": "20_mechanisms/关税的跨境成本分担.md",
+      "id": "R-GEOPOLITICS-02",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "关税的跨境成本分担",
+      "why": "逻辑3短补2026年10月车型替代/生产地案例，保护1930及全部旧段落",
+      "draft_path": "../../overlay/20_mechanisms/关税的跨境成本分担.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/出口管制与技术限制.md",
+      "id": "C-GLOBAL-09",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "出口管制与技术限制",
+      "why": "补中欧10月许可便利化短历史，不把磋商当撤销管制",
+      "draft_path": "../../overlay/10_concepts/出口管制与技术限制.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "产品范围、车型替代、出口暴露与当地生产",
+      "paths": [
+        "30_events/policy/中欧汽车贸易安排与出口许可磋商：2026年10月.md",
+        "20_mechanisms/关税的跨境成本分担.md"
+      ]
+    },
+    {
+      "knowledge": "数量基准、VER争议、价格承诺、原作者缓和判断及后补检验",
+      "path": "30_events/policy/中欧汽车贸易安排与出口许可磋商：2026年10月.md"
+    },
+    {
+      "knowledge": "许可便利化、审批与实际交付的经济联系",
+      "paths": [
+        "30_events/policy/中欧汽车贸易安排与出口许可磋商：2026年10月.md",
+        "10_concepts/出口管制与技术限制.md"
+      ]
+    },
+    {
+      "knowledge": "4图、图3冲突、不同分母/时期及真实来源范围",
+      "path": "40_sources/S-WS-3783389.md"
+    }
+  ],
+  "revision": {
+    "audit_issue_ids": [
+      "3783389-01"
+    ],
+    "summary": "同步关税逻辑3时间段：区分2018—2021研究样本、2019/2023研究发表与2026年10月事件材料；其余交付不变。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

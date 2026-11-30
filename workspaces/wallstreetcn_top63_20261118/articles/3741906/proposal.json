@@ -1,0 +1,209 @@
+{
+  "article_id": 3741906,
+  "title": "港股科技估值重估，还有多少空间？",
+  "rank": 14,
+  "status": "proposal_pending_decision",
+  "author_agent": "/root/top63_author_3741906",
+  "model": "inherited_unverified",
+  "page_display_time": "2025-02-26T17:08:35+08:00",
+  "source_label": "长江证券戴清",
+  "source_path": "materials/wallstreetcn/SourcePost/港股科技估值重估，还有多少空间？/article.md",
+  "summary": "0新节点；2概念局部历史更新；新建event及source。核心为AI盈利期待与跨市场／历史两套条件估值参照。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/恒生指数与恒生科技指数.md",
+      "id": "C-ASIA-11",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "恒生指数与恒生科技指数",
+      "parent": null,
+      "why": "补2025年2月估值重构历史，区分AI样本、指数与成交分位；保护2026年内容"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/股权风险溢价ERP.md",
+      "id": "C-EQ-ERP",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "股权风险溢价ERP",
+      "parent": null,
+      "why": "补2025年2月恒指E/P减十年美债收益率代理案例，不重写现有原理"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/港股AI估值重构的两种参照：2025年2月.md",
+      "id": "E-WS-3741906",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "港股AI估值重构的两种参照：2025年2月",
+      "parent": null,
+      "why": "完整保存两套估值参照、现金流联系、数值及带归属预期"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3741906.md",
+      "id": "S-WS-3741906",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "港股科技估值重估，还有多少空间？：来源与图表核读",
+      "parent": null,
+      "why": "登记15张原图、完整数表、口径与重算和实际阅读边界"
+    }
+  ],
+  "new_nodes": [],
+  "reuse": [
+    "C-ASIA-10",
+    "C-TECH-31",
+    "腾讯",
+    "百度",
+    "A/H溢价市场分割"
+  ],
+  "important_knowledge": [
+    "恒指／恒科与AI前十大样本的差别",
+    "PE、PS、PEG的分母与可比条件",
+    "AI收入、利润及投入后股东现金流的不同层次",
+    "ERP代理与增长／风险补偿不能唯一分离",
+    "成交额占比历史分位及情绪分数",
+    "两类估值参照的期限与条件"
+  ],
+  "figure_readings": [
+    {
+      "figure": 1,
+      "path": "assets/figure_001.png",
+      "title": "四地AI企业市值合计归一化曲线",
+      "read_status": "personally_viewed_full_original",
+      "notes": "2023-12-31=1，主要截止2025-02-21；不是未经说明即可当作固定组合含分红回报的指数。正文1/27—2/21涨跌幅保留原作者归属。"
+    },
+    {
+      "figure": 2,
+      "path": "assets/figure_002.png",
+      "title": "恒指PE与ERP代理（原报告图2—3）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "ERP图定义为恒指盈利收益率减十年美债收益率；近均值减2倍标准差。不能将其唯一解释为真实风险补偿或风险偏好。"
+    },
+    {
+      "figure": 3,
+      "path": "assets/figure_003.png",
+      "title": "恒指、恒科贪恐指标（图4—5）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "约80为指标分数，算法未披露，不是80%概率，也不度量剩余可入场资金。"
+    },
+    {
+      "figure": 4,
+      "path": "assets/figure_004.png",
+      "title": "恒科成交额／恒生综合成交额（图6）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "95.9%是2020-07-27以来历史分位，非当期成交额比例；成交活跃度不等于净流入。"
+    },
+    {
+      "figure": 5,
+      "path": "assets/figure_005.png",
+      "title": "各市场AI前十大样本PE、PS均值（图7—8）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "剔除负值及异常值；PE为A83.22、港31.92、中概23.32、美62.84；PS为18.16、3.13、2.43、12.09。均值不是指数整体估值。"
+    },
+    {
+      "figure": 6,
+      "path": "assets/figure_006.png",
+      "title": "各市场AI前十大样本PEG均值（图9）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "A2.24、港1.64、中概0.96、美2.21；增长预测期限、单位、来源未披露。"
+    },
+    {
+      "figure": 7,
+      "path": "assets/figure_007.png",
+      "title": "个股PE分布（图10）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "展示个股中有负值、极高值及截断；均值剔除规则不能由图重建，有效样本不一定每组十个。"
+    },
+    {
+      "figure": 8,
+      "path": "assets/figure_008.png",
+      "title": "个股PS分布（图11）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "高值存在截断；组合、行业结构和公司商业模式不同，不能将四组均值直接视为同一资产跨地定价。"
+    },
+    {
+      "figure": 9,
+      "path": "assets/figure_009.png",
+      "title": "个股PEG分布（图12）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "展示负值及极端值，注意均值剔除与个股展示不一致；未获底层预测。"
+    },
+    {
+      "figure": 10,
+      "path": "assets/figure_010.png",
+      "title": "A股AI企业行业树图（图13）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "图注2025-02-20；无明确矩形面积编码图例，不转录面积为精确权重。"
+    },
+    {
+      "figure": 11,
+      "path": "assets/figure_011.png",
+      "title": "港股AI企业行业树图（图14）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "港股二级行业分类，图上未明确截止日；只用于说明行业构成。"
+    },
+    {
+      "figure": 12,
+      "path": "assets/figure_012.png",
+      "title": "中概AI企业行业树图（图15）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "Wind全球二级行业、图注2025-02-20；行业分类不完全等同港股图。"
+    },
+    {
+      "figure": 13,
+      "path": "assets/figure_013.png",
+      "title": "美股AI企业行业树图（图16）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "图上未明确截止日；软硬件与半导体结构影响估值可比性。"
+    },
+    {
+      "figure": 14,
+      "path": "assets/figure_014.png",
+      "title": "恒指历史PE（图17）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "图注截止2025-02-07，与正文2/21及四地估值表不同步；2021高点仅为当时条件下的历史位置。"
+    },
+    {
+      "figure": 15,
+      "path": "assets/figure_015.png",
+      "title": "恒科历史PE、PS（图18—19）",
+      "read_status": "personally_viewed_full_original",
+      "notes": "2020-07-27以来、图注截止2025-02-07；历史高点不自动成为正常价格或目标。"
+    }
+  ],
+  "image_counts": {
+    "total": 15,
+    "personally_viewed": 15,
+    "analytical": 15,
+    "promotional": 0
+  },
+  "supplemental_sources": [
+    {
+      "url": "https://pages.stern.nyu.edu/adamodar/New_Home_Page/littlebook/controldifferences.htm",
+      "read_scope": "相对估值控制增长、风险、现金流及PEG假设部分",
+      "usage": "一般估值方法说明；不补历史市场事实"
+    },
+    {
+      "url": "https://pages.stern.nyu.edu/adamodar/New_Home_Page/lectures/peg.htm",
+      "read_scope": "PEG定义、分母一致性及风险／分配／增长边界部分",
+      "usage": "一般估值方法说明；不补历史市场事实"
+    },
+    {
+      "url": "https://pages.stern.nyu.edu/~adamodar/New_Home_Page/lectures/ps.html",
+      "read_scope": "PS基本面决定因素部分",
+      "usage": "一般估值方法说明；不补历史市场事实"
+    }
+  ],
+  "not_verified": [
+    "未删减长江原始报告",
+    "Wind底层数据",
+    "异常值剔除与有效样本数",
+    "PEG增长预测定义与精度",
+    "贪恐算法",
+    "行业树图面积编码"
+  ],
+  "history_protection": "补2025年2月历史，不下降旧页2026年资料截止、不抹去旧作者贡献、不采用后见市场事实。"
+}

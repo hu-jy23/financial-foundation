@@ -1,0 +1,151 @@
+{
+  "article_id": 3785124,
+  "title": "大买家撤了！“稳定币老大”Tether也开始卖黄金了",
+  "summary": "新增Tether和代币化黄金两个子概念，黄金/稳定币补短入口；事件解释储备配置与客户库存两条需求，并用官方XAUT原件修正总减持论据。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Tether.md",
+      "id": "C-WS-3785124-TETHER",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Tether",
+      "parent_ids": [
+        "C-CRYPTO-03"
+      ],
+      "parent_relation": "concrete_subject",
+      "why": "具体发行经营主体用于持续观察美元代币负债、储备再配置和黄金需求；明确USDT与XAUT法律主体及持有权区别，不把品牌当一张合并资产负债表。",
+      "draft_path": "../../overlay/10_concepts/Tether.md"
+    },
+    {
+      "operation": "new",
+      "path": "10_concepts/代币化黄金.md",
+      "id": "C-WS-3785124-TOKENIZED-GOLD",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "代币化黄金",
+      "parent_ids": [
+        "C-CRYPTO-08"
+      ],
+      "parent_relation": "subtype",
+      "why": "继承RWA的权利、托管、登记和钱包区别，独立解释实物分配黄金代币的单位、铸造库存、客户持有与二级流转，以及这些量怎样对应实物需求。",
+      "draft_path": "../../overlay/10_concepts/代币化黄金.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/黄金.md",
+      "id": "C-ASSET-GOLD",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "黄金",
+      "why": "持有形式表加实物支持黄金代币入口，2026年11月短历史保存私人发行人的两类需求及原总减持论据受补核挑战。保留全部旧历史和较晚贡献。",
+      "draft_path": "../../overlay/10_concepts/黄金.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/稳定币.md",
+      "id": "C-CRYPTO-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "稳定币",
+      "why": "短2026年三季度例说明美元负债规模近稳仍能调整黄金配置；链接具体Tether主体，避免将USDT储备黄金等同持币人的黄金所有权。",
+      "draft_path": "../../overlay/10_concepts/稳定币.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/Tether黄金配置的两条路径与减持判断：2026年三季度.md",
+      "id": "E-WS-3785124",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "Tether黄金配置的两条路径与减持判断：2026年三季度",
+      "why": "完整展开负债需求、储备配置、代币化黄金铸造库存和市场影响；保存11月4日原判断及11月18日定向补核的新认识，避免以错误XAUT基数认证总卖金。",
+      "draft_path": "../../overlay/30_events/markets/Tether黄金配置的两条路径与减持判断：2026年三季度.md",
+      "node_ids": [
+        "C-WS-3785124-TETHER",
+        "C-WS-3785124-TOKENIZED-GOLD",
+        "C-ASSET-GOLD",
+        "C-CRYPTO-03",
+        "C-CRYPTO-08",
+        "C-CRYPTO-01"
+      ],
+      "related_mechanism_ids": [
+        "R-CRYPTO-02",
+        "R-GOLD-03"
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3785124.md",
+      "id": "S-WS-3785124",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Tether黄金配置：来源与图表核读",
+      "why": "5图直达、关键数表及重算、官方两期XAUT/USDT报告与权利定向核读、口径差异和时点边界。",
+      "draft_path": "../../overlay/40_sources/S-WS-3785124.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "Tether的发行主体、美元负债与黄金资产配置及观察用途",
+      "path": "10_concepts/Tether.md"
+    },
+    {
+      "knowledge": "实物黄金代币权利、铸造/已售/待售与金库变化",
+      "path": "10_concepts/代币化黄金.md"
+    },
+    {
+      "knowledge": "原文变化、金融过程、补核修正与原预期/检验",
+      "path": "30_events/markets/Tether黄金配置的两条路径与减持判断：2026年三季度.md"
+    },
+    {
+      "knowledge": "黄金/稳定币原有基础与本次历史位置",
+      "paths": [
+        "10_concepts/黄金.md",
+        "10_concepts/稳定币.md"
+      ]
+    },
+    {
+      "knowledge": "原图完整追溯、逐表数据和外部核读范围",
+      "path": "40_sources/S-WS-3785124.md"
+    }
+  ],
+  "read_scope": {
+    "original_article": "full",
+    "metadata": "full",
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_image": 5,
+    "Jefferies_full_report": false,
+    "primary_reports": "USDT2026Q3、XAUT2026Q2/Q3相关正文及表格文字层；PDF截图调用未返回可见图像，未称视觉核表"
+  },
+  "review_status": "adopted",
+  "responses": [
+    {
+      "issue_id": "A1",
+      "response": "在代币化黄金、事件及Source明确8月3日发行方库存转出说明及其与期末净变化相容；不以已售枚数推客户人数，未查逐笔/完整顺序如实注明。"
+    },
+    {
+      "issue_id": "A2",
+      "response": "Source保留三个官方原数，登记相减未闭合686074美元，不猜原因或改原值。"
+    },
+    {
+      "issue_id": "A3",
+      "response": "Source改称总铸造代币市值（报告列示），指出Q2托管金与代币重量差0.049盎司。"
+    },
+    {
+      "issue_id": "A4",
+      "response": "事件改净供应近稳，限定持续净赎回收缩解释，明确大额发行赎回互抵可能。"
+    }
+  ],
+  "revision_files": [
+    "10_concepts/代币化黄金.md",
+    "30_events/markets/Tether黄金配置的两条路径与减持判断：2026年三季度.md",
+    "40_sources/S-WS-3785124.md"
+  ],
+  "reviewed_by": "/root"
+}

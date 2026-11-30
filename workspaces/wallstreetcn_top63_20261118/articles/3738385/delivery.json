@@ -1,0 +1,108 @@
+{
+  "article_id": 3738385,
+  "title": "华创张瑜：人民币汇率弹性释放不是坏事",
+  "summary": "新增0节点；人民币页补收付与结汇口径，中间价页补机构模型观测；事件展开美元冲击、企业结汇选择与政策空间，Source集中7图核读。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/人民币与离岸人民币.md",
+      "id": "C-FX-02",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "人民币与离岸人民币",
+      "why": "补收付/结售汇口径及2025年1月弹性与企业结汇选择的历史入口",
+      "draft_path": "../../overlay/10_concepts/人民币与离岸人民币.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/汇率中间价与跨境宏观审慎.md",
+      "id": "C-CHINA-10",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "汇率中间价与跨境宏观审慎",
+      "why": "补模型残差与实际政策操作的区分，保存2025年1月3日判断及中间价观察点",
+      "draft_path": "../../overlay/10_concepts/汇率中间价与跨境宏观审慎.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断.md",
+      "id": "E-WS-3738385",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断",
+      "why": "展开美元冲击、企业付款/结汇选择及国内政策空间，保存三类预期与原窗口",
+      "draft_path": "../../overlay/30_events/markets/人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断.md",
+      "node_ids": [
+        "C-FX-02",
+        "C-FX-07",
+        "C-CHINA-10",
+        "C-FX-18",
+        "C-FX-13",
+        "C-VOL-IVRV",
+        "C-EXPECT-05",
+        "C-ASSET-GOLD"
+      ],
+      "related_mechanism_ids": [
+        "R-INTERNATIONAL-09"
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3738385.md",
+      "id": "S-WS-3738385",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "人民币汇率弹性释放：来源与图表核读",
+      "why": "7张图片13子图、统计口径、隐波区间和调查数值及实际补核范围",
+      "draft_path": "../../overlay/40_sources/S-WS-3738385.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "双边与篮子、企业收付/结汇选择",
+      "paths": [
+        "10_concepts/人民币与离岸人民币.md",
+        "30_events/markets/人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断.md#settlement"
+      ]
+    },
+    {
+      "knowledge": "中间价、模型残差及政策空间",
+      "paths": [
+        "10_concepts/汇率中间价与跨境宏观审慎.md",
+        "30_events/markets/人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断.md#policy"
+      ]
+    },
+    {
+      "knowledge": "黄金比价、IV期限、机构调查",
+      "path": "30_events/markets/人民币突破7.3后的政策空间与结汇选择：2025年1月华创判断.md#expectations"
+    },
+    {
+      "knowledge": "图文口径及全部原件",
+      "path": "40_sources/S-WS-3738385.md"
+    }
+  ],
+  "author": "/root/top63_author_3738385",
+  "read_scope": {
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "subfigures": 13,
+    "original_article_and_metadata": "full_read",
+    "underlying_databases_and_full_wechat_report": false
+  },
+  "review_status": "adopted",
+  "responses": [
+    {
+      "issue": "A1",
+      "action": "事件node_ids末项恢复C-ASSET-GOLD；4稿所有node_ids、related_mechanism_ids、parent_ids对current_index核验，无其他污染或残留图目录占位符。已通过正文保持。"
+    }
+  ],
+  "revision_author": "/root/top63_author_3738385",
+  "reviewed_by": "/root"
+}

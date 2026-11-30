@@ -1,0 +1,69 @@
+{
+  "article_id": "3782975",
+  "title": "美银：“AI交易”是当前美债市场“最后一道防线”",
+  "summary": "新增MOVE概念、AI增长与股债分化事件及四图来源记录，共3文件、1新节点；未修改已有页面。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/MOVE利率波动率指数.md",
+      "id": "C-WS-3782975-MOVE",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "MOVE利率波动率指数",
+      "parent_ids": [],
+      "why": "具体、持续发布的美国利率隐含波动指数，独立解释期限与标的、隐含收益率波动、与VIX/国债收益率的区别及跨市场观察；已有IV页仅充分解释股票VIX，其他页只是零散提及MOVE。",
+      "draft_path": "../../overlay/10_concepts/MOVE利率波动率指数.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/AI增长叙事与股债风险分化：2026年10月美银判断.md",
+      "id": "E-WS-3782975",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "AI增长叙事与股债风险分化：2026年10月美银判断",
+      "why": "集中解释股票抄底与债券压力并存，增长失望经盈利、政策路径与财政补偿传导的不同方向，保存原判断及期权策略实际方向。",
+      "draft_path": "../../overlay/30_events/markets/AI增长叙事与股债风险分化：2026年10月美银判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3782975.md",
+      "id": "S-WS-3782975",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "AI叙事与美债防线：来源与四图核读",
+      "why": "保存全部4图、BRI图表范围/注释矛盾、拍卖与GFSI未核范围，以及MOVE、TLT和认沽价差一手补核。",
+      "draft_path": "../../overlay/40_sources/S-WS-3782975.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "MOVE具体指数身份、两重期限、隐含收益率波动与VIX/债券回报的区别、2019制度及2026图表历史",
+      "path": "10_concepts/MOVE利率波动率指数.md"
+    },
+    {
+      "knowledge": "AI盈利预期与抄底、生产率和财政税收/付息约束、增长下修时债券反应的竞争渠道",
+      "path": "30_events/markets/AI增长叙事与股债风险分化：2026年10月美银判断.md"
+    },
+    {
+      "knowledge": "BRI/GFSI、标准认沽价差、TLT方向及原机构策略与期限",
+      "path": "30_events/markets/AI增长叙事与股债风险分化：2026年10月美银判断.md"
+    },
+    {
+      "knowledge": "全部4图入口、图3柱义/图4计数差异、未核数值及官方材料真实读取范围",
+      "path": "40_sources/S-WS-3782975.md"
+    }
+  ],
+  "draft_author": "/root/top63_author_3782975",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified",
+  "revision": {
+    "author": "/root/top63_author_3782975",
+    "date": "2026-11-18",
+    "audit_reviewer": "/root/top63_audit_3782975",
+    "audit_verdict": "pass",
+    "addressed_audit_issues": [],
+    "scope": "独立审阅通过，无必须返修项；已读audit.md/json，三份正文保持不变。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

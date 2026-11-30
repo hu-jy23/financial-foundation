@@ -1,0 +1,224 @@
+{
+  "article_id": 3755680,
+  "title": "SemiAnalysis详解英伟达新芯片“Rubin CPX”：彻底改变推理架构，重塑行业路线图",
+  "summary": "新增Rubin CPX产品子概念；效率逻辑1补分离部署与缓存传输，HBM补2025短历史；事件解释任务到资源支出、成本与回收，Source保存6图和关键比较。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/Rubin CPX.md",
+      "id": "C-WS-3755680-CPX",
+      "type": "concept",
+      "entry_kind": "subconcept",
+      "title": "Rubin CPX",
+      "parent_ids": [
+        "C-TECH-02"
+      ],
+      "parent_relation": "concrete_product",
+      "why": "具体预填充加速器承载资源特化与内存/系统采购的观察，继承GPU通用解释，保存公布配置与商业落地历史。",
+      "draft_path": "../../overlay/10_concepts/Rubin CPX.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/HBM与存储芯片.md",
+      "id": "C-TECH-06",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "HBM与存储芯片",
+      "why": "补2025年CPX采用GDDR7引出的系统支出份额与内存总量区别的短历史入口，保持较晚制造/价格证据。",
+      "draft_path": "../../overlay/10_concepts/HBM与存储芯片.md"
+    },
+    {
+      "operation": "update",
+      "path": "20_mechanisms/模型效率、推理成本与总算力需求.md",
+      "id": "R-TECH-03",
+      "type": "mechanism",
+      "entry_kind": "relation",
+      "title": "模型效率、推理成本与总算力需求",
+      "why": "逻辑1补缓存跨设备传输、队列和预填充/解码配比的通用经济过程及2025短历史，不重复已有需求反弹逻辑。",
+      "draft_path": "../../overlay/20_mechanisms/模型效率、推理成本与总算力需求.md",
+      "node_ids": [
+        "C-TECH-01",
+        "C-TECH-03",
+        "C-TECH-02",
+        "C-WS-3785125-ZHIPU",
+        "C-WS-3785125-MINIMAX",
+        "C-WS-3755680-CPX"
+      ],
+      "related_mechanism_ids": [],
+      "logic_groups": [
+        {
+          "anchor": "logic-1",
+          "node_ids": [
+            "C-TECH-01",
+            "C-TECH-02",
+            "C-TECH-03",
+            "C-WS-3785125-ZHIPU",
+            "C-WS-3785125-MINIMAX",
+            "C-WS-3755680-CPX"
+          ],
+          "related_mechanism_ids": []
+        },
+        {
+          "anchor": "logic-2",
+          "node_ids": [
+            "C-TECH-01",
+            "C-TECH-03",
+            "C-WS-3785125-ZHIPU",
+            "C-WS-3785125-MINIMAX"
+          ],
+          "related_mechanism_ids": []
+        },
+        {
+          "anchor": "logic-3",
+          "node_ids": [
+            "C-TECH-01",
+            "C-TECH-02",
+            "C-TECH-03"
+          ],
+          "related_mechanism_ids": []
+        }
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md",
+      "id": "E-WS-3755680",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "Rubin CPX的分离推理选择与内存需求争议：2025年9月",
+      "why": "完整连接请求阶段、设备与机架选择、单位成本、付费需求、内存供应商与竞争路线的原时点分析。",
+      "draft_path": "../../overlay/30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md",
+      "node_ids": [
+        "C-WS-3755680-CPX",
+        "C-TECH-02",
+        "C-TECH-03",
+        "C-TECH-06",
+        "C-TECH-08",
+        "C-TECH-10",
+        "C-TECH-11",
+        "C-TECH-17",
+        "C-TECH-18",
+        "C-TECH-27",
+        "C-TECH-28",
+        "C-TECH-29"
+      ],
+      "related_mechanism_ids": [
+        "R-TECH-03"
+      ]
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3755680.md",
+      "id": "S-WS-3755680",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Rubin CPX分离推理：来源与图表核读",
+      "why": "保存6图直达、芯片封装/机架和资源口径、图文冲突、定向一手核读与未核范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3755680.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "预填充/解码、KV缓存、TTFT/TPOT及动态配比",
+      "paths": [
+        "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md#stages",
+        "20_mechanisms/模型效率、推理成本与总算力需求.md#disaggregated-serving"
+      ]
+    },
+    {
+      "knowledge": "CPX产品身份及GPU父项继承",
+      "path": "10_concepts/Rubin CPX.md"
+    },
+    {
+      "knowledge": "芯片/裸片/机架和资源配置及并行通信",
+      "paths": [
+        "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md#hardware",
+        "40_sources/S-WS-3755680.md#specs"
+      ]
+    },
+    {
+      "knowledge": "TCO、收入对投入和实际资金回收",
+      "path": "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md#economics"
+    },
+    {
+      "knowledge": "HBM份额、总量、GDDR7与供应商机会",
+      "paths": [
+        "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md#memory",
+        "10_concepts/HBM与存储芯片.md#cpx-202509"
+      ]
+    },
+    {
+      "knowledge": "竞争者路线与2026/2027原预期",
+      "paths": [
+        "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md#competition",
+        "30_events/markets/Rubin CPX的分离推理选择与内存需求争议：2025年9月.md#checks"
+      ]
+    },
+    {
+      "knowledge": "6图与一手核读、关键图文冲突",
+      "paths": [
+        "40_sources/S-WS-3755680.md#figures",
+        "40_sources/S-WS-3755680.md#primary",
+        "40_sources/S-WS-3755680.md#claims"
+      ]
+    }
+  ],
+  "author": "/root/top63_author_3755680",
+  "review_status": "adopted",
+  "read_scope": {
+    "original_article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "analytical_images": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "promotion_images": [
+      6
+    ],
+    "original_semianalysis_full_report": false,
+    "wechat_fulltext": false
+  },
+  "primary_read_scope": [
+    {
+      "url": "https://nvidianews.nvidia.com/news/nvidia-unveils-rubin-cpx-a-new-class-of-gpu-designed-for-massive-context-inference",
+      "dated": "2025-09-09",
+      "scope": "产品身份、配置、软件支持、Availability与收入/投资声明；未读发布视频。"
+    },
+    {
+      "url": "https://developer.nvidia.com/blog/introducing-nvidia-dynamo-a-low-latency-distributed-inference-framework-for-scaling-reasoning-ai-models/",
+      "dated": "2025-03-18",
+      "scope": "定向核分离服务、Planner、KV路由及NIXL传输正文；不采用其性能宣传，不宣称复现实验。"
+    }
+  ],
+  "checks": {
+    "local_links_checked": 91,
+    "embedded_images": 3,
+    "issues": [],
+    "passed": true
+  },
+  "responses": [
+    {
+      "issue_id": "A1",
+      "response": "CPX加入机制总node_ids、logic-1.node_ids及该逻辑正文带ID链接，delivery同步；其余逻辑和经济解释不改。"
+    }
+  ],
+  "revision_checks": {
+    "association_references_checked": 33,
+    "new_link_target": "drafts/10_concepts/Rubin CPX.md",
+    "new_link_target_exists": true,
+    "logic_1_only": true,
+    "passed": true
+  },
+  "reviewed_by": "/root"
+}

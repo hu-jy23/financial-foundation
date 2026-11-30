@@ -1,0 +1,90 @@
+{
+  "article_id": 3743062,
+  "title": "新债王：金价有望冲向4000美元，美国今年衰退可能性高达60%",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3743062",
+  "publication_date": "2025-03-14T17:24:29+08:00",
+  "underlying_event_date": "2025-03-11",
+  "new_nodes": [],
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/黄金.md",
+      "id": "C-ASSET-GOLD",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "黄金",
+      "why": "补2025年3月Gundlach4000美元判断，保留未承诺2025年兑现的期限，以及官方持有需求的解释；其他历史不变。"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/标普500与等权指数.md",
+      "id": "C-WS-3783332-SP500",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "标普500与等权指数",
+      "why": "补2025年3月从集中度转向等权配置的具名历史，前五大与七巨头口径不混；完整国际配置观点由事件承载。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/美国集中配置的转向判断：2025年3月Gundlach展望.md",
+      "id": "E-WS-3743062",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "美国集中配置的转向判断：2025年3月Gundlach展望",
+      "why": "完整连接黄金、衰退、不同期限利率与非美配置；解释净头寸与交易、信用利差与绝对回报的区别。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3743062.md",
+      "id": "S-WS-3743062",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "Gundlach2025年3月展望：来源与图表核读",
+      "why": "6图直达、关键数值及图文错位、翻译疑点、定向一手核读与实际范围。"
+    }
+  ],
+  "read_scope": {
+    "article": "full",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "original_full_webcast": false,
+    "original_full_slide_deck": false,
+    "primary_sources": [
+      "DoubleLine官方3月11日网页摘要及时间戳",
+      "BEA2024-12-27版2024Q3头寸传真全文1页文字",
+      "Fed2025-01-29声明正文利率段"
+    ]
+  },
+  "key_checks": [
+    "金价4000明确未承诺今年达到；2025衰退60%为主观判断而非由曲线校准的概率",
+    "图2是2s10s与12月均线；图3是未来12个月期货隐含利率百分点而非2025全年降息次数",
+    "原图5为净对外头寸−23.6万亿美元，不是过去15年累计净流入；交易与估值同时改变头寸",
+    "短期10年收益率下行与下一次衰退中长端收益率上行属于不同条件/期限",
+    "前五大约28%的图不能支持原文七巨头近一半，未取得原始完整权重",
+    "金价2090.5及黄金储备美元单位等转译疑点不擅自补真值"
+  ],
+  "reuse_ids": [
+    "C-IR-CURVE",
+    "C-IR-TERM",
+    "C-IR-POLICY",
+    "C-RATE-08",
+    "C-EXPECT-05",
+    "C-CREDIT-SPREAD",
+    "C-BOND-06",
+    "C-FX-07",
+    "C-FX-13",
+    "C-ASSET-UST",
+    "R-IR-CURVE-SHAPE",
+    "R-GOLD-03",
+    "R-GOLD-REALRATES",
+    "R-ASSET-STOCKBOND"
+  ]
+}

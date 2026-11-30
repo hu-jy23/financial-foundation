@@ -1,0 +1,66 @@
+{
+  "article_id": 3749420,
+  "title": "桥水谈美国经济：衰退风险降低，但增长阻力仍大",
+  "new_nodes": 0,
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/财政赤字与初级赤字.md",
+      "id": "C-FISCAL-DEFICIT",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "财政赤字与初级赤字",
+      "why": "保留既有预算与融资解释及6月10日大摩分析，仅补6月19日桥水对财政支持收入与私人融资受压的历史入口。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/消费减速与财政—私人接力：2025年6月桥水判断.md",
+      "id": "E-WS-3749420",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "消费减速与财政—私人接力：2025年6月桥水判断",
+      "why": "完整解释尾部风险与增长中枢、消费资金来源/提前购买、财政付款和融资时滞、私人部门差异及原时点预期。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3749420.md",
+      "id": "S-WS-3749420",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "桥水美国增长与部门接力：来源及四图核读",
+      "why": "保存四图与基期/同比/移动均值/借贷口径，实际外部核读及原始报告未取得范围。"
+    }
+  ],
+  "core_knowledge": [
+    "衰退左尾概率下降与增长中枢减速能够同时存在",
+    "提前消费、收入增长、借款和资产动用对后续消费有不同含义",
+    "财政支出/转移的收入支持与借款/政策约束的融资传导发生时点不同",
+    "公共与私人借贷不能加总为GDP，固定利率/新按揭/自有现金主体的敏感度不同",
+    "图表基期变化/同比/移动平均及借贷流量和债务存量分开"
+  ],
+  "graph_comparison": {
+    "read_latest": [
+      "C-FISCAL-DEFICIT",
+      "C-GLOBAL-03",
+      "R-WS-3784433-CROWDOUT"
+    ],
+    "reuse_without_update": [
+      "投资扩张的资源挤出与政策约束逻辑2/3用于解释融资和部门承受力，原边界不扩大",
+      "国会页解释法案/权限/付款分阶段，原事件保持参院未通过的条件信息"
+    ]
+  },
+  "source_scope": "本地全文/metadata、4原图；财政页和相关机制/国会最新页、current_index/decisions；BEA历史公告PDF1—3页及桥水2023一般框架正文。未取得本篇桥水2025原稿与图表底稿，未用后来法律和经济结果补回。",
+  "primary_sources": [
+    {
+      "url": "https://www.bea.gov/sites/default/files/2025-05/pi0425.pdf",
+      "read": "May30,2025版PDF1—3页，核April名义/实际PCE及June27为May发布日；未重建图中曲线或信用卡样本。"
+    },
+    {
+      "url": "https://www.bridgewater.com/research-and-insights/breaking-down-the-sources-of-us-economic-resilience",
+      "read": "2023-09-06页正文的收入/借贷/储蓄支出框架和企业现金段；未读PDF和全部图，不作2025当期判断的原报告。"
+    }
+  ],
+  "draft_author": "/root/top63_author_3749420",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

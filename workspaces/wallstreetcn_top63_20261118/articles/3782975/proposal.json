@@ -1,0 +1,104 @@
+{
+  "article_id": "3782975",
+  "title": "美银：“AI交易”是当前美债市场“最后一道防线”",
+  "new_nodes": 1,
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/MOVE利率波动率指数.md",
+      "id": "C-WS-3782975-MOVE",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "MOVE利率波动率指数",
+      "parent_ids": [],
+      "why": "具体、持续发布的美国利率隐含波动指数，独立解释期限与标的、隐含收益率波动、与VIX/国债收益率的区别及跨市场观察；已有IV页仅充分解释股票VIX，其他页只是零散提及MOVE。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/AI增长叙事与股债风险分化：2026年10月美银判断.md",
+      "id": "E-WS-3782975",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "AI增长叙事与股债风险分化：2026年10月美银判断",
+      "why": "集中解释股票抄底与债券压力并存，增长失望经盈利、政策路径与财政补偿传导的不同方向，保存原判断及期权策略实际方向。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3782975.md",
+      "id": "S-WS-3782975",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "AI叙事与美债防线：来源与四图核读",
+      "why": "保存全部4图、BRI图表范围/注释矛盾、拍卖与GFSI未核范围，以及MOVE、TLT和认沽价差一手补核。"
+    }
+  ],
+  "core_knowledge": [
+    "MOVE是利率隐含波动指标，VIX对应股票回报波动；指数点数的直接比值不代表两资产可比较的风险倍数",
+    "AI看跌期权是市场逢低买入预期的比喻，没有保险合同、对手方或保底承诺",
+    "生产率/增长改善如何经税收、GDP分母与有效付息成本影响债务负担；股价强势没有形成财政部直接融资",
+    "AI增长下修可以降低政策利率路径、支持美债价格，也可能增加财政/通胀或期限风险补偿压低长债，两种力量需分开",
+    "长久期美债ETF的价格风险与收益率反向；看跌价差的方向取决于各腿，报道做空措辞不能直接当作可实施组合",
+    "BRI是机构诊断而非破裂概率，阈值内外、个股数量与市值权重分别衡量不同对象"
+  ],
+  "graph_comparison": {
+    "read_latest": [
+      "C-VOL-IVRV",
+      "C-ASSET-UST",
+      "C-FISCAL-DEFICIT",
+      "C-EXPECT-15",
+      "R-ASSET-STOCKBOND",
+      "R-FISCAL-10"
+    ],
+    "reuse_without_update": [
+      "注意力页已解释关注、评价和实际订单的区别，引用即可",
+      "财政赤字页已有债务率精确方程；Event就本篇解释生产率承诺与实际预算的距离",
+      "股债关系页已有增长/通胀/期限补偿机制，Event做本篇条件对照，不重写整页",
+      "TLT/XLB/IWM/XLY此次用于策略解释，未形成每只产品独立长期维护的充分增量",
+      "BRI/GFSI缺底层方法，本篇展开含义和边界，不凭机构专用指标名新建节点"
+    ]
+  },
+  "figures": [
+    {
+      "figure": 1,
+      "read": "亲看原图",
+      "finding": "截至2026-09-25。深蓝MOVE左轴；浅灰MOVE/VIX右轴，不是VIX单独曲线。原图不能独立给VIX准确值；直接比点数不等同风险倍数。"
+    },
+    {
+      "figure": 2,
+      "read": "亲看原图",
+      "finding": "SP500左轴，1/MOVE右轴，2025年3月至2026年9月；蓝线下行表示MOVE上升，未展示债券价格/收益率，不能据此证明股债回报相关性。"
+    },
+    {
+      "figure": 3,
+      "read": "亲看原图",
+      "finding": "截至2026-09-25跨资产BRI。圆点是该图综合位置，柱状范围是短到长周期子指标范围，不是两周对比。医疗约0.76、科技约0.72、纳指约0.58，阈值0.8。图中未列网络安全/医疗动量主题，0.91/0.85仅为报道文字。"
+    },
+    {
+      "figure": 4,
+      "read": "亲看原图",
+      "finding": "1995-01-01至2026-09-25 SPX成分BRI>0.8数量，橙线标18，红注却约15 today；保留冲突，以明确日期图例18为采用口径。没有3.2%或历史20–40%权重序列。"
+    }
+  ],
+  "source_scope": "通读本地article.md、metadata及亲看全部4图。ICE2019-10-16收购公告PDF第1页定义及产品表、ICE开发者产品概述、OCC/OIC Bear Put Spread定义/盈亏与波动章节、iShares TLT目标与期限定位已读取。未取得美银原报告、BRI/GFSI方法和逐项数据、拍卖CUSIP/结果或原期权建议合约。不把11月动态TLT价格/持仓作为10月信息。",
+  "primary_sources": [
+    {
+      "url": "https://ir.theice.com/files/doc_news/archive/31580692-f190-4e1d-8541-e1b04feb06bf.pdf",
+      "read": "2019-10-16公告PDF第1页MOVE定义、1M/3M/6M及SMOVE产品表、报价说明；非2026方法书。"
+    },
+    {
+      "url": "https://developer.ice.com/fixed-income-data-services/catalog/ice-data-indices-move-index",
+      "read": "简短产品概述；与2019公告在Treasury options/swap表述存在差别，未据此认定方法已变更。"
+    },
+    {
+      "url": "https://www.optionseducation.org/strategies/all-strategies/bear-put-spread",
+      "read": "定义、腿、到期盈亏、风险及波动影响；仅说明标准结构，不能替代美银原组合。"
+    },
+    {
+      "url": "https://www.ishares.com/us/products/239454/ishares-20-year-treasury-bond-etf",
+      "read": "产品投资目标与大于20年剩余期限定位；未采用动态行情与当期持仓。"
+    }
+  ],
+  "draft_author": "/root/top63_author_3782975",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

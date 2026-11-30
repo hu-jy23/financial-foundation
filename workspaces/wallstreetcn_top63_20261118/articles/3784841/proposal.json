@@ -1,0 +1,98 @@
+{
+  "article_id": 3784841,
+  "title": "圣诞行情、还是2000年泡沫重演？华尔街两大历史剧本正面交锋",
+  "status": "proposal_pending",
+  "author": "/root/top63_author_3784841",
+  "publication_date": "2026-10-30T15:07:39+08:00",
+  "new_nodes": [],
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/费城半导体指数SOX.md",
+      "id": "C-S2-SOX",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "费城半导体指数SOX",
+      "why": "补SOX与SOXX不同基准/单位的必要辨析及2026年10月历史模拟短入口，保护较晚证据"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/SK hynix.md",
+      "id": "C-TECH-28",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "SK hynix",
+      "why": "补SKHY美国ADR与普通股1:10身份、2026年7月上市历史及10月技术判断，解释180美元对应证券"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/季节性上涨与出清不足的分歧：2026年10月美股判断.md",
+      "id": "E-WS-3784841",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "季节性上涨与出清不足的分歧：2026年10月美股判断",
+      "why": "完整保存两类历史参照、持仓/对冲/财报反应解释及原时点条件预测；后补检验处理已公告拆股"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3784841.md",
+      "id": "S-WS-3784841",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "圣诞行情与2000年模拟：来源与图表核读",
+      "why": "5图、重要数字/图文矛盾及SOXX拆股/基准、SKHY身份和成交比实际核读范围"
+    }
+  ],
+  "reuse_ids": [
+    "C-WS-3783332-SP500",
+    "C-S2-SOX",
+    "C-TECH-28",
+    "C-VOL-IVRV",
+    "R-DERIVATIVES-07",
+    "R-LIQ-SPIRAL",
+    "R-MARKET-11"
+  ],
+  "read_scope": {
+    "article": "full_local_markdown",
+    "metadata": true,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "original_DB_BTIG_full_reports": false
+  },
+  "key_checks": [
+    "均值路径非每年低点分布，21/23非2026概率",
+    "SOX上下异轴/红线对齐没有匹配算法",
+    "SOXX当前基准NYSE Semiconductor不是SOX",
+    "官方8/21与10/23补充文件预告11/5三比一拆股；预测检验须统一份额",
+    "SKHY是美国ADR，一普通股对应10ADR，美元价位非韩股",
+    "微软+6%与两财报均抛售的正文矛盾",
+    "put/call成交比非保护净持仓，16亿美元delta非权利金"
+  ],
+  "primary_sources": [
+    {
+      "url": "https://www.ishares.com/us/literature/summary-prospectus/sp-ishares-phlx-semiconductor-etf-3-31.pdf",
+      "scope": "PDF1—4页文字层，拆股补充和基准/策略；部分截图失败"
+    },
+    {
+      "url": "https://news.skhynix.com/en/skhynix-lists-adrs-on-nasdaq/",
+      "scope": "2026-07-10主文及发行关闭/股份安排"
+    },
+    {
+      "url": "https://www.skhynix.com/ir/UI-FR-IR03/",
+      "scope": "Listing Information及证券/比例表"
+    },
+    {
+      "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=DTN2026-11",
+      "scope": "2026-07-10上市和交易方式/代码日期"
+    },
+    {
+      "url": "https://www.cboe.com/insights/posts/how-early-exercise-order-flow-impacts-equity-option-put-call-ratios",
+      "scope": "2022-12-29定义和提前行权相关非方向性交易主文，未重算2026比率"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "article_id": 3753499,
+  "title": "稳股市，楼市呢？",
+  "summary": "新增SFISF独立工具；实际利率补中国事后代理，证券页补工具短历史；完整事件比较股票与住房传导，Source保存四图。1新节点、5文件。",
+  "files": [
+    {
+      "operation": "new",
+      "path": "10_concepts/证券、基金、保险公司互换便利SFISF.md",
+      "id": "C-WS-3753499-SFISF",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "证券、基金、保险公司互换便利SFISF",
+      "parent_ids": [],
+      "why": "现图未解释这一独立支持工具；统一保存券换券、融资用途/费用/抵押、参与主体与风险责任，以及额度/操作/真正增持的不同观察。可持续积累非银融资与股票承接历史，普通关联融资流动性，不勉强设父项。",
+      "draft_path": "../../overlay/10_concepts/证券、基金、保险公司互换便利SFISF.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/实际利率.md",
+      "id": "C-IR-REAL",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "实际利率",
+      "why": "补中国DR007减GDP平减同比作为事后政策代理的含义、期限/主体边界与2025年8月短历史，保留美元/TIPS旧解释及作者。",
+      "draft_path": "../../overlay/10_concepts/实际利率.md"
+    },
+    {
+      "operation": "update",
+      "path": "10_concepts/证券与资管业.md",
+      "id": "C-SECTOR-03",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "证券与资管业",
+      "why": "补2024资本市场工具通过机构融资/上市公司回购进入股票的短历史入口，区别额度、融资与真实买入，保留其他篇及2026资料。",
+      "draft_path": "../../overlay/10_concepts/证券与资管业.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/股市支持与住房约束的不同传导：2025年8月伍戈判断.md",
+      "id": "E-WS-3753499",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "股市支持与住房约束的不同传导：2025年8月伍戈判断",
+      "why": "完整解释政策改变股票融资与估值、存款指标和企业盈利的距离，住房按揭/收入/交付及实际成本如何影响交易；保存具名原判断和竞争解释。",
+      "draft_path": "../../overlay/30_events/markets/股市支持与住房约束的不同传导：2025年8月伍戈判断.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3753499.md",
+      "id": "S-WS-3753499",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "稳股市与楼市：来源及四图核读",
+      "why": "保留四GIF原图、数据对象/轴/代理和日本类比边界，登记两工具原制度及M1公告定向核读范围。",
+      "draft_path": "../../overlay/40_sources/S-WS-3753499.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "SFISF身份、抵押融资与投资路径、费用用途和操作历史",
+      "path": "10_concepts/证券、基金、保险公司互换便利SFISF.md"
+    },
+    {
+      "knowledge": "两工具不同借款主体、融资能力与实际买入、存款成交和经营盈利的距离",
+      "paths": [
+        "30_events/markets/股市支持与住房约束的不同传导：2025年8月伍戈判断.md",
+        "10_concepts/证券与资管业.md"
+      ]
+    },
+    {
+      "knowledge": "中国DR007减GDP平减同比代理与家庭实际借贷的边界及住房约束",
+      "paths": [
+        "10_concepts/实际利率.md",
+        "30_events/markets/股市支持与住房约束的不同传导：2025年8月伍戈判断.md"
+      ]
+    },
+    {
+      "knowledge": "4GIF对象/轴/日本GDP与盈利注释、M1口径、实际核读范围",
+      "path": "40_sources/S-WS-3753499.md"
+    }
+  ],
+  "revision": {
+    "author": "/root/top63_author_3753499",
+    "date": "2026-11-18",
+    "reviewer": "/root/top63_audit_3753499",
+    "verdict": "pass",
+    "addressed_audit_issues": [],
+    "body_modified_after_review": false,
+    "summary": "已读独立审阅，0必须返修项，五份通过正文保持。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

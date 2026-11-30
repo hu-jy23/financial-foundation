@@ -1,0 +1,64 @@
+{
+  "article_id": "3785000",
+  "title": "企业盈利增长加速时代终结，美股牛市立足的磐石正在动摇",
+  "summary": "新增1篇事件、1份来源，修改标普页的营收中位数/指数合计/市值加权回报口径；0新节点。保留季度经营到预期与财报反应的解释及全部四图核读。",
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/标普500与等权指数.md",
+      "id": "C-WS-3783332-SP500",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "标普500与等权指数",
+      "why": "局部补营收中位数、指数合计营收/EPS与市值加权回报的区别，并留2026年11月2日财报季案例入口；保留本批其他贡献及较晚证据。",
+      "draft_path": "../../overlay/10_concepts/标普500与等权指数.md"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/营收减速、盈利惊喜与财报定价：2026年三季度.md",
+      "id": "E-WS-3785000",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "营收减速、盈利惊喜与财报定价：2026年三季度",
+      "why": "解释经营增长、已预期的业绩和新增指引如何共同进入定价，保存报道争议和四图的不同测量对象。",
+      "draft_path": "../../overlay/30_events/markets/营收减速、盈利惊喜与财报定价：2026年三季度.md"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3785000.md",
+      "id": "S-WS-3785000",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "三季度盈利减速分析：来源与四图核读",
+      "why": "集中完整营收表、全部四图和图文差异，标注转述与未取得的底层方法。",
+      "draft_path": "../../overlay/40_sources/S-WS-3785000.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "中位数公司营收与合计盈利、回报区别",
+      "paths": [
+        "10_concepts/标普500与等权指数.md",
+        "30_events/markets/营收减速、盈利惊喜与财报定价：2026年三季度.md"
+      ]
+    },
+    {
+      "knowledge": "营收—EPS、惊喜与指引、预期修订及财报价格反应",
+      "path": "30_events/markets/营收减速、盈利惊喜与财报定价：2026年三季度.md"
+    },
+    {
+      "knowledge": "完整营收表、四图口径、图文差异及18.4倍归属",
+      "path": "40_sources/S-WS-3785000.md"
+    }
+  ],
+  "revision": {
+    "author": "/root/top63_author_3785000",
+    "date": "2026-11-18",
+    "addressed_audit_issues": [
+      "A1"
+    ],
+    "scope": "局部澄清营收、净利润、EPS各自影响因素；事件同时明确中位数公司主语，文件和节点范围不变。"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

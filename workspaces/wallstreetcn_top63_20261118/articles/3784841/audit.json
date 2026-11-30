@@ -1,0 +1,71 @@
+{
+  "article_id": 3784841,
+  "verdict": "local_revision",
+  "reviewer": "/root/top63_audit_3784841",
+  "reviewed_at": "2026-11-18",
+  "issues": [
+    {
+      "id": "A1",
+      "severity": "low",
+      "category": "clarity",
+      "location": "10_concepts/费城半导体指数SOX.md，来源节原S-WS-3784053段",
+      "evidence": "仍写“本页制度定义核至2026-11-13，历史观察只覆盖该篇10月文章”；该句紧接10月20日韩国篇来源，而本轮已经增加10月底历史及S-WS-3784841。排他的整页覆盖说明与现稿不一致。",
+      "requested_change": "局部改成原稿的核读范围说明，并补明本轮另录10月底分析；保留2026-11-13制度核读截止、原来源和未采后来市场结果的边界。不需重写旧稿。"
+    }
+  ],
+  "retain": [
+    "季节性均值、单历史模板与真实买方/卖压条件分开，未注册技术计数或历史拟合模型。",
+    "SOX/SOXX不同基准、拆股仅已公告计划及同份额检验清楚；SKHY ADR与韩股的身份及1:10比例准确。",
+    "成交比与保护净头寸、美元delta与权利金、微软上涨与谷歌下跌分别处理；主经济解释及原期限/后补检验可保留。",
+    "两旧页全部旧非空正文、原作者、来源均保留；SOX较晚2026-11-13截止未降。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 4,
+    "base_files_read": 2,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "images_scope": "全部5幅均为分析图，标题/坐标/注记已亲看",
+    "key_quantities": [
+      "SPX7738.59；SOX11560.277及历史图538.350；SOXX516.7300；SKHY162.50/−33.26%/180美元与图相符",
+      "21/23≈91.30%仅历史窗口频率；约1200至540约−55%未伪造当下概率",
+      "550—570除3≈183.33—190，475除3≈158.33，单位换算正确",
+      "原文0.59/0.87及约0.67/近1.0为成交比；16亿美元delta不作权利金",
+      "微软约+6%与Alphabet约−8%分别保留，未沿用两份均抛售的矛盾概括"
+    ],
+    "local_links_checked": 64,
+    "association_ids_checked": 10,
+    "link_and_id_issues": [],
+    "old_nonempty_body_lines": "both_preserved",
+    "old_authors_and_source_ids": "preserved",
+    "original_forecasts": "原主体/原窗口与2026-11-18检验分开，未读取后来收盘或确认拆股执行",
+    "independent_primary_checks": [
+      {
+        "url": "https://www.ishares.com/us/literature/summary-prospectus/sp-ishares-phlx-semiconductor-etf-3-31.pdf",
+        "scope": "实读10/23及8/21拆股补充、7/31摘要策略/费用/抽样文字层，支持3:1及11/3、4、5日程、NYSE Semiconductor基准。截图调用未返回本审可见图像，不声称视觉核PDF。"
+      },
+      {
+        "url": "https://www.skhynix.com/ir/UI-FR-IR03/",
+        "scope": "实际读取Listing Information表，普通股000660、GDR1:1、ADR SKHY1:10。"
+      },
+      {
+        "url": "https://news.skhynix.com/en/skhynix-lists-adrs-on-nasdaq/",
+        "scope": "实读2026-07-10主文身份/上市及公司所述投资者用途，不将预期作结果。"
+      },
+      {
+        "url": "https://www.nasdaqtrader.com/TraderNews.aspx?id=DTN2026-11",
+        "scope": "实际读取7/10 when-issued SKHYV、7/13 regular-way SKHY与7/14结算通知。"
+      },
+      {
+        "url": "https://www.cboe.com/insights/posts/how-early-exercise-order-flow-impacts-equity-option-put-call-ratios",
+        "scope": "实读2022-12-29主文定义/产品范围及提前行权相关非方向性成交干扰，不复算本文2026比率。"
+      }
+    ]
+  },
+  "cross_article_requests": []
+}

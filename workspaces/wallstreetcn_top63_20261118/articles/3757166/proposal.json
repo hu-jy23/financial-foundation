@@ -1,0 +1,77 @@
+{
+  "article_id": 3757166,
+  "title": "美银基金经理调查：美股配置8个月来首次转为超配，超半数认为AI存在泡沫",
+  "new_nodes": 0,
+  "files": [
+    {
+      "operation": "update",
+      "path": "10_concepts/美银全球基金经理调查FMS.md",
+      "id": "C-WS-3755704-FMS",
+      "type": "concept",
+      "entry_kind": "concept",
+      "title": "美银全球基金经理调查FMS",
+      "why": "保留完整9月定义与历史，补10月风险担忧和配置并存的短历史，重点纠正问题身份与拥挤认知/真实持仓区别。"
+    },
+    {
+      "operation": "new",
+      "path": "30_events/markets/泡沫担忧与风险配置并存：2025年10月美银基金经理调查.md",
+      "id": "E-WS-3757166",
+      "type": "analysis_note",
+      "entry_kind": "event",
+      "title": "泡沫担忧与风险配置并存：2025年10月美银基金经理调查",
+      "why": "解释估值担忧、相对配置及保护需求如何并存，黄金拥挤认知与自报权重的不同，保存当时判断与可区分的后补检验。"
+    },
+    {
+      "operation": "new",
+      "path": "40_sources/S-WS-3757166.md",
+      "id": "S-WS-3757166",
+      "type": "source_note",
+      "entry_kind": "source",
+      "title": "美银2025年10月调查：来源与四图核读",
+      "why": "保存4图、题目/分母/日期/数值、首次以来与since June冲突及实际核读边界。"
+    }
+  ],
+  "core_knowledge": [
+    "54%为AI股票泡沫判断的回答占比，不是认为科技估值过高比例，也不是泡沫破裂概率",
+    "相对基准、投资授权、期限和风险预算可以使估值担忧与股票配置并存，聚合问卷不能识别同一人的联合选择",
+    "拥挤认知、自报持仓权重、市场整体持仓集中和实际资金流为不同观察；少量名义资金也可能在较小可交易市场形成拥挤",
+    "黄金配置的全体均值与持有者条件均值不同；39%最接近0不等于精确零，未取得加权法不重建配置金额",
+    "股票上涨可使现金比例下降，不能只凭占比下降认定从现金流向股票；实际买卖需申赎/订单"
+  ],
+  "graph_comparison": {
+    "read_latest": [
+      "C-WS-3755704-FMS",
+      "C-ASSET-GOLD",
+      "C-SECTOR-03",
+      "C-EXPECT-15",
+      "R-LIQ-SPIRAL"
+    ],
+    "reuse_without_update": [
+      "FMS已有定义、净超配、注意力与持仓区别，正文不重复基础章节，只补历史",
+      "黄金已有完整历史与机会成本解释，事件应用并链接，不为问卷一句话再改黄金",
+      "不新建AI泡沫/黄金拥挤等主题节点，不为单月问卷立机制"
+    ]
+  },
+  "figure_findings": [
+    {
+      "figure": 1,
+      "finding": "问题Do you think that AI stocks are in a bubble? Oct25 Yes54/No38，显示总数92；Sep/Aug未精确标值不目测硬录。"
+    },
+    {
+      "figure": 2,
+      "finding": "三组问卷：Most crowded trade、Biggest tail risk、Source of credit event；PE/PC是私募股权/私人信贷合并选项，非已发生违约；图无美股配置序列。尾险AI约33/二波通胀约26/联储独立约14，图未标签只可近似。"
+    },
+    {
+      "figure": 3,
+      "finding": "10月明确值43/39/8/5/1/1，合97；标题1st time since June，非首次历史。与9月已采用25/42/14/9/5相比保持回答身份和样本变动边界。"
+    },
+    {
+      "figure": 4,
+      "finding": "Investing.com US Tech100 Cash，24467.3、−283/−1.14%；未显示精确时点、产品合约和完整日期标签，非纳指期货已核结算记录。"
+    }
+  ],
+  "source_scope": "已通读本地原文、metadata，亲看4原图，读取FMS最新overlay及9月Source和相关知识。定向检索美银原始10月报告未取得可读原问卷/方法，不采用媒体搜索摘要补数；旧9月Source的外部核读保留原范围，未冒称本次重读全部。未取得账户交易、黄金逐档配置全表、加权法和联合回答。",
+  "draft_author": "/root/top63_author_3757166",
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified"
+}

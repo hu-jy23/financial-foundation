@@ -1,0 +1,122 @@
+{
+  "article_id": 3745300,
+  "title": "1930年贸易战之殇",
+  "author": "/root/top63_author_3745300",
+  "status": "revised_pending_final_review",
+  "summary": "新增金本位制度，短补关税、黄金与债务通缩；事件解释贸易、银行、债务和兑金约束如何交错及2025条件比较。",
+  "files": [
+    {
+      "operation": "new",
+      "entry_kind": "concept",
+      "type": "concept",
+      "id": "C-WS-3745300-GOLDSTANDARD",
+      "title": "金本位制度",
+      "path": "10_concepts/金本位制度.md",
+      "parent_ids": [],
+      "why": "现图黄金页只有1971年制度史入口；需要独立说明固定含金量、兑换承诺、黄金准备及货币政策约束。其身份为货币制度，与黄金资产是关联关系。",
+      "draft_path": "../../overlay/10_concepts/金本位制度.md"
+    },
+    {
+      "operation": "update",
+      "entry_kind": "relation",
+      "type": "mechanism",
+      "id": "R-GEOPOLITICS-02",
+      "title": "关税的跨境成本分担",
+      "path": "20_mechanisms/关税的跨境成本分担.md",
+      "why": "已有从价税、有效税率分母和报复机制；补从量税在通缩中自动提高从价等值税率，以及1930年案例的多因果边界。保留较晚2018—2026证据。",
+      "draft_path": "../../overlay/20_mechanisms/关税的跨境成本分担.md"
+    },
+    {
+      "operation": "update",
+      "entry_kind": "concept",
+      "type": "concept",
+      "id": "C-ASSET-GOLD",
+      "title": "黄金",
+      "path": "10_concepts/黄金.md",
+      "why": "历史段补1933—1934兑换安排变化入口；说明固定金平价时期的名义金价、购买力和现代市场金价回报有不同含义，具体过程由新制度页及事件维护。",
+      "draft_path": "../../overlay/10_concepts/黄金.md"
+    },
+    {
+      "operation": "update",
+      "entry_kind": "relation",
+      "type": "mechanism",
+      "id": "R-DEBT-DEFLATION",
+      "title": "债务通缩",
+      "path": "20_mechanisms/债务通缩.md",
+      "why": "在历史位置补1930年代需求与价格共同收缩时的债务反馈案例和事件入口；只作短例，不重写已有充分解释，亦不推翻既存跨国研究对通缩泛化的限制。",
+      "draft_path": "../../overlay/20_mechanisms/债务通缩.md"
+    },
+    {
+      "operation": "new",
+      "entry_kind": "event",
+      "type": "analysis_note",
+      "id": "E-WS-3745300",
+      "title": "1930年关税升级与大萧条：2025年4月的历史比较",
+      "path": "30_events/policy/1930年关税升级与大萧条：2025年4月的历史比较.md",
+      "why": "完整承接原文历史归因、制度差异、当时市场预期与资产比较；1930历史、2025研究判断、本库2026后补检验分别署时。",
+      "draft_path": "../../overlay/30_events/policy/1930年关税升级与大萧条：2025年4月的历史比较.md"
+    },
+    {
+      "operation": "new",
+      "entry_kind": "source",
+      "type": "source_note",
+      "id": "S-WS-3745300",
+      "title": "1930年贸易战之殇：来源与图表核读",
+      "path": "40_sources/S-WS-3745300.md",
+      "why": "22处图片直达索引、逐表校勘、时间错位、图文与口径问题、外部核读范围统一维护。",
+      "draft_path": "../../overlay/40_sources/S-WS-3745300.md"
+    }
+  ],
+  "coverage": [
+    {
+      "knowledge": "固定平价、兑金、准备覆盖及分阶段解除约束",
+      "path": "10_concepts/金本位制度.md"
+    },
+    {
+      "knowledge": "从量税×通缩与历史关税归因",
+      "paths": [
+        "20_mechanisms/关税的跨境成本分担.md",
+        "30_events/policy/1930年关税升级与大萧条：2025年4月的历史比较.md"
+      ]
+    },
+    {
+      "knowledge": "收入—债务—银行反馈与2025比较",
+      "path": "30_events/policy/1930年关税升级与大萧条：2025年4月的历史比较.md"
+    },
+    {
+      "knowledge": "1933—1934黄金制度史入口",
+      "path": "10_concepts/黄金.md"
+    },
+    {
+      "knowledge": "1930年代债务通缩历史例及原有原理复用",
+      "path": "20_mechanisms/债务通缩.md"
+    },
+    {
+      "knowledge": "22图、年度全表、政策表、资产读数及补核范围",
+      "path": "40_sources/S-WS-3745300.md"
+    }
+  ],
+  "images_read": {
+    "occurrences": 22,
+    "distinct_files": 21,
+    "all_personally_viewed": true
+  },
+  "model": "inherited_unverified",
+  "reasoning_effort": "inherited_unverified",
+  "audit_revision": {
+    "audit": "audit.json",
+    "revision": "revision.md",
+    "resolved_issue_ids": [
+      "3745300-01",
+      "3745300-02",
+      "3745300-03"
+    ],
+    "changed_paths": [
+      "40_sources/S-WS-3745300.md",
+      "10_concepts/黄金.md"
+    ],
+    "date": "2026-11-18"
+  },
+  "review_status": "adopted",
+  "reviewed_by": "/root"
+}

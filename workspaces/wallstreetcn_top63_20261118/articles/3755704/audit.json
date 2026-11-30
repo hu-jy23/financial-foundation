@@ -1,0 +1,67 @@
+{
+  "article_id": 3755704,
+  "verdict": "pass",
+  "reviewer": "/root/top63_audit_3755704",
+  "reviewed_at": "2026-11-18",
+  "issues": [],
+  "retain": [
+    "FMS作为具体持续调查对象，预期、现金资产比例、净超配、合成情绪与拥挤认知各自解释明确。",
+    "事件展开增长与风险补偿、受托组合约束、短端宽松与长端风险的经济联系，保留价格抬升权重、共同持仓脆弱等竞争解释。",
+    "滞胀限定为本篇低于趋势增长/高于趋势通胀；调查判断、Hartnett推断和2026-11-18后补检验分别归属，未倒填结果。",
+    "完整解释归事件、对象页保留通用读取知识及短历史、校勘和全图归Source；无需机械改稿。"
+  ],
+  "checks": {
+    "original_article_and_metadata": "full_read",
+    "delivered_files_read": 3,
+    "images_personally_viewed": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "figure_checks": {
+      "figure_1": "增长、现金、股票配置历史分位构成1—10尺度；没有补造精确末点或权重，未混同Bull & Bear。",
+      "figure_2": "9月67/18/10、8月68/22/5共6格逐项相符；两月各95，硬着陆上升5个百分点。",
+      "figure_3": "AAII股票资产配置左轴与FMS净超配右轴，样本与分母不同，未把净值写成资产权重。",
+      "figure_4": "七项30/29/17/10/7/4/1逐项相符，合98；四次及以上47，不推断步长或政策结果。",
+      "figure_5": "五项26/24/22/12/11逐项相符，合95；是最大尾部风险选择比例。",
+      "figure_6": "六项42/25/14/9/5/2逐项相符，合97；是拥挤认知，无持仓金额推断。"
+    },
+    "numerical_recalculations": {
+      "september_scenarios_total": 95,
+      "august_scenarios_total": 95,
+      "four_or_more_cuts": 47,
+      "cuts_displayed_total": 98,
+      "tail_risk_displayed_total": 95,
+      "crowding_displayed_total": 97,
+      "growth_net_pessimism_improvement_pp": 25,
+      "trade_recession_risk_choice_change_pp": -17
+    },
+    "primary_sources_independently_read": [
+      {
+        "url": "https://business.bofa.com/en-us/content/global-research-about.html",
+        "scope": "Reports段：FMS月度产品、约400名的一般描述，Flow Show另用Bull & Bear；不以动态介绍替代本期样本。"
+      },
+      {
+        "url": "https://www.aaii.com/journal/article/asset-allocation",
+        "scope": "2011年4月Asset Allocation Survey段：月度在线会员持仓、回答均值；未读2025底表。"
+      },
+      {
+        "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20240809a.htm",
+        "scope": "2024-08-09公告中2025会议列表：9月16—17；没有读取后来政策决议。"
+      },
+      {
+        "url": "https://www.federalreserve.gov/newsevents/2025-september.htm",
+        "scope": "FOMC Meetings段：2025年9月16—17两日会议，交叉核会期。"
+      }
+    ],
+    "local_links_checked": 34,
+    "association_ids_checked": 8,
+    "link_and_id_issues": [],
+    "new_node_approval": "FMS概念1，Event及Source各1，与decisions.json一致；无旧页更新。",
+    "forecast_time_boundaries": "9月5—11调查与16日转载、未来12个月问答、未定截止的Hartnett短期判断、2026-11-18检验设计分开；未取得原始完整问卷及交易底表如实记录。"
+  },
+  "cross_article_requests": []
+}
