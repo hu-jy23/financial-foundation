@@ -8,11 +8,11 @@
 
 - `graph/`维护现行图谱；思想、制作标准、目录和模板在`graph/00_start/`。
 - `materials/`维护来源原文、图表、获取记录与检索库。
-- `workspaces/`维护待整合成品及有明确用途的制作试验。
-- `tests/`维护评测数据与固定快照；`reports/`维护报告。
+- `workspaces/`维护待整合成品及有明确用途的制作试验；`workspaces/website/`唯一维护网站源码，直接读取正式graph和materials。
+- `tests/`存放图谱与目录检查脚本；`reports/`维护报告。
 - `docs/STEP1_LOG.md`与`docs/STEP2_LOG.md`记录阶段进度。
 
-正式图、待整合工作图和评测快照分别承担维护、审阅、复现实验的职责。新材料优先链接已有原件；完整项目版本由Git保存。
+正式图与待整合工作图分别承担维护和审阅的职责。新材料优先链接已有原件；完整项目版本由Git保存。
 
 ## 分支与目录
 
@@ -42,6 +42,6 @@ Step2首批30篇已接入正式graph，原待整合工作图副本已移除；wo
 | `tmp_Workspace/step2_delivery_20261113/` | `workspaces/step2_articles/` |
 | 其余`tmp_Workspace/` | `workspaces/step1_books/` |
 | `tmp_step1_material_pilot_20261103/` | `workspaces/step1_pilot/` |
-| `graph_test_20261104/` | `tests/graph/` |
+| `graph_test_20261104/` | `tests/graph/`（已于2026-11-30移除） |
 | `中期报告/` | `reports/中期报告/` |
 | `STEP1_LOG.md`、`STEP2_LOG.md` | `docs/` |

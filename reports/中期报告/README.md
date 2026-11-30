@@ -41,10 +41,12 @@ make
 | 36单元、72候选、29保留、24稿、23页、6新增／17更新 | [Step1记录](../../docs/STEP1_LOG.md)、[教材阅读与采用范围](../../graph/40_sources/STEP1_T1_T2.md)。 |
 | 71份材料、另8份未取得正文 | [Step2校验记录](../../materials/institutional/validation.json)。未与新闻库简单加总。 |
 | 206篇文章、770处正文插图 | [新闻库说明](../../materials/wallstreetcn/README.md)、[校验记录](../../materials/wallstreetcn/%E7%BB%B4%E6%8A%A4/validation.json)。 |
-| PPT流程试走 | [T6试走结果](../../workspaces/step1_books/ppt_pipeline_probe/FINDINGS.md)。 |
-| 三篇新闻试作、37项概念清单与18项关系清单 | [试作报告](../../workspaces/article_pipeline_tests/single_agent_20261113/%E6%8A%A5%E5%91%8A.html)、[内容检查](../../workspaces/article_pipeline_tests/single_agent_20261113/checks.json)、[制作纲领](../../materials/wallstreetcn/%E7%BB%B4%E6%8A%A4/ARTICLE_AUTHORING_CHARTER.md)。清单数量不计为新增节点。 |
-| 第一轮100／100对100／100 | [首轮结果](../../tests/graph/%E8%AF%84%E6%B5%8B%E7%BB%93%E6%9E%9C.md)。 |
-| 第二轮96.25对95.75、选择题均3／3 | [第二轮结果](../../tests/graph/round_02_events/%E8%AF%84%E6%B5%8B%E7%BB%93%E6%9E%9C.md)、[分数明细](../../tests/graph/round_02_events/%E7%BB%B4%E6%8A%A4/scores.json)。 |
-| 16条预测尚未检验后来结果 | [预测记录](../../tests/graph/round_02_events/%E7%BB%B4%E6%8A%A4/forecasts.json)。 |
+| PPT流程试走 | T6试走结果。 |
+| 三篇新闻试作、37项概念清单与18项关系清单 | 试作报告、内容检查、[制作纲领](../../materials/wallstreetcn/%E7%BB%B4%E6%8A%A4/ARTICLE_AUTHORING_CHARTER.md)。清单数量不计为新增节点。 |
+| 第一轮100／100对100／100 | 首轮结果。 |
+| 第二轮96.25对95.75、选择题均3／3 | 第二轮结果、分数明细。 |
+| 16条预测尚未检验后来结果 | 预测记录。 |
 
 三项新闻试作已经完成审阅，正式整合仍在推进。报告以240个正式节点为统计口径，试作清单另计；后续安排为计划。两轮探索性实验与计划中的教师PPT测试分别陈述。
+
+> 2026-11-30：早期的图谱访问测试、PPT流程试走和新闻制作流程试作已从工作树移除，原文件可从提交`6f90346`取得。

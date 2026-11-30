@@ -2,9 +2,9 @@
 
 | 工作区 | 状态及职责 | 入口 |
 | --- | --- | --- |
+| `website/` | 网站源码、数据适配与在线导出 | [启动与发布](website/README.md) |
 | `step2_articles/` | 已接入正式graph：保留原三篇交付及阅读入口 | [阅读报告](step2_articles/阅读报告.html) · [制作归属](step2_articles/制作说明.md) |
-| `article_pipeline_tests/` | 新闻制作流程的两轮试验：同文多agent与每文单agent | [单agent报告](article_pipeline_tests/single_agent_20261113/报告.html) · [多agent报告](article_pipeline_tests/multi_agent_20261113/报告.html) |
-| `step1_books/` | 已完成的T1／T2章节制作与PPT流程试走；正式采用内容已在graph | [说明](step1_books/README.md) |
+| `step1_books/` | 已完成的T1／T2章节制作；正式采用内容已在graph | [说明](step1_books/README.md) |
 | `step1_pilot/` | A1／A3／A6材料处理、指导文件与校准样例 | [说明](step1_pilot/README.md) |
 
 当前30篇成品已全部接入`graph/`；本区保留交付与方法记录，报告读取正式正文。原`step2_articles/graph/`副本已移除。评测用的固定快照在`tests/`。

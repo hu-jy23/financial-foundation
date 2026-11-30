@@ -1,0 +1,7 @@
+node_modules
+dist/
+public/
+artifacts/
+playwright-report/
+.env*
+*.log
