@@ -1,0 +1,240 @@
+{
+  "collection_cutoff_utc": "2026-11-17T14:47:03+00:00",
+  "scope": {
+    "publication_start": "2026-06-01",
+    "publication_end": "2026-11-17",
+    "timezone_for_collection": "Asia/Shanghai",
+    "meaning": "主要报道页面标示发布时间；不声称事件在全球首次可知的时刻。"
+  },
+  "raw_records": 44,
+  "news_records": 43,
+  "source_urls": 59,
+  "source_attachments": 59,
+  "main_news_language": {
+    "zh": 40,
+    "en": 3
+  },
+  "source_language": {
+    "zh": 45,
+    "en": 14
+  },
+  "source_publishers": {
+    "华尔街见闻": 13,
+    "经济参考报": 1,
+    "Bank of Japan": 2,
+    "澎湃新闻": 3,
+    "上海证券报·中国证券网／东方财富转载": 1,
+    "Micron": 1,
+    "移动支付网": 1,
+    "财联社": 2,
+    "Microsoft": 1,
+    "香港交易所": 2,
+    "Utility Dive": 1,
+    "CoreWeave／SEC Exhibit 99.1": 2,
+    "CoreWeave／SEC": 1,
+    "财联社／台湾经济日报": 1,
+    "新华网": 4,
+    "新浪财经（多级转载）": 1,
+    "财联社／新浪转载": 1,
+    "Oracle": 1,
+    "第一财经（东方财富转载）": 1,
+    "金十数据": 1,
+    "每日经济新闻": 1,
+    "Federal Reserve": 1,
+    "中国证券报·中证金牛座（东方财富转载）": 1,
+    "财政部金融司": 1,
+    "新浪财经·环球市场播报": 2,
+    "香港上海汇丰银行": 1,
+    "香港中通社": 1,
+    "Meta": 1,
+    "新华财经（东方财富转载）": 2,
+    "中国证监会": 1,
+    "World Gold Council（中文站）": 1,
+    "新浪财经环球市场播报": 1,
+    "U.S. Bureau of Labor Statistics": 1,
+    "智通财经网（新浪转载）": 1,
+    "NVIDIA": 1,
+    "证券之星（转载智通财经/华尔街见闻）": 1
+  },
+  "months": {
+    "2026-06": 7,
+    "2026-07": 8,
+    "2026-08": 6,
+    "2026-09": 9,
+    "2026-10": 5,
+    "2026-11": 8
+  },
+  "categories": {
+    "AI产业与半导体": 9,
+    "央行/利率/美元流动性": 11,
+    "中国政策与房地产": 7,
+    "能源与贵金属": 4,
+    "亚洲股市与杠杆": 2,
+    "稳定币与加密": 4,
+    "AI基础设施与融资": 6
+  },
+  "graph_overlap": {
+    "related_background": 13,
+    "not_found": 23,
+    "same_event": 7
+  },
+  "graph_nodes": 80,
+  "asset_or_observation_identities": 61,
+  "verified_symbol_identities": 20,
+  "verified_symbol_list": [
+    {
+      "name": "Micron Technology",
+      "symbol": "MU",
+      "venue": "NASDAQ",
+      "instrument_type": "equity",
+      "tradable": true
+    },
+    {
+      "name": "美元兑日元现汇",
+      "symbol": "USD/JPY",
+      "venue": "OTC",
+      "instrument_type": "spot_fx_pair",
+      "tradable": true
+    },
+    {
+      "name": "标普500指数",
+      "symbol": "S&P 500",
+      "venue": null,
+      "instrument_type": "equity_index",
+      "tradable": false
+    },
+    {
+      "name": "SK hynix普通股",
+      "symbol": "000660",
+      "venue": "KRX",
+      "instrument_type": "equity",
+      "tradable": true
+    },
+    {
+      "name": "Samsung Electronics普通股",
+      "symbol": "005930",
+      "venue": "KRX",
+      "instrument_type": "equity",
+      "tradable": true
+    },
+    {
+      "name": "ASML普通股",
+      "symbol": "ASML",
+      "venue": "Euronext Amsterdam",
+      "instrument_type": "equity",
+      "tradable": true
+    },
+    {
+      "name": "韩国综合股价指数KOSPI",
+      "symbol": "KOSPI",
+      "venue": "韩国股票市场",
+      "instrument_type": "equity_index",
+      "tradable": false
+    },
+    {
+      "name": "USDC",
+      "symbol": "USDC",
+      "venue": "多链支付体系，未指定交易场所",
+      "instrument_type": "stablecoin",
+      "tradable": null
+    },
+    {
+      "name": "Microsoft普通股",
+      "symbol": "MSFT",
+      "venue": "NASDAQ",
+      "instrument_type": "equity",
+      "tradable": true
+    },
+    {
+      "name": "五年期中国国债期货合约族",
+      "symbol": "CBF",
+      "venue": "HKFE（香港期货交易所）",
+      "instrument_type": "futures_family",
+      "tradable": true
+    },
+    {
+      "name": "CoreWeave A类普通股",
+      "symbol": "CRWV",
+      "venue": "NASDAQ",
+      "instrument_type": "equity",
+      "tradable": true
+    },
+    {
+      "name": "Oracle普通股",
+      "symbol": "ORCL",
+      "venue": "NYSE",
+      "instrument_type": "equity",
+      "tradable": true
+    },
+    {
+      "name": "欧元兑美元现汇",
+      "symbol": "EUR/USD",
+      "venue": "OTC",
+      "instrument_type": "spot_fx_pair",
+      "tradable": true
+    },
+    {
+      "name": "黄金延期交收合约",
+      "symbol": "Au(T+D)",
+      "venue": "上海黄金交易所",
+      "instrument_type": "deferred_settlement_contract",
+      "tradable": true
+    },
+    {
+      "name": "白银延期交收合约",
+      "symbol": "Ag(T+D)",
+      "venue": "上海黄金交易所",
+      "instrument_type": "deferred_settlement_contract",
+      "tradable": true
+    },
+    {
+      "name": "汇丰RedCoin",
+      "symbol": "RCHKD",
+      "venue": "PayMe支付渠道，未核独立交易场所",
+      "instrument_type": "stablecoin",
+      "tradable": null
+    },
+    {
+      "name": "Meta A类普通股",
+      "symbol": "META",
+      "venue": "NASDAQ",
+      "instrument_type": "equity",
+      "tradable": true
+    },
+    {
+      "name": "SOFR与IORB利差",
+      "symbol": "SOFR-IORB",
+      "venue": null,
+      "instrument_type": "money_market_rate_spread",
+      "tradable": false
+    },
+    {
+      "name": "EFFR与IORB利差",
+      "symbol": "EFFR-IORB",
+      "venue": null,
+      "instrument_type": "money_market_rate_spread",
+      "tradable": false
+    },
+    {
+      "name": "NVIDIA普通股",
+      "symbol": "NVDA",
+      "venue": "NASDAQ",
+      "instrument_type": "equity",
+      "tradable": true
+    }
+  ],
+  "earliest_main_publication": "2026-06-03",
+  "latest_main_publication": "2026-11-16",
+  "input_sha256": {
+    "collection/ai.json": "9bb6957390cbbeae6d0d3f695a784e6efe9fc6b2705bd4e1268976c96f22e3bf",
+    "collection/macro.json": "51233974d06d96fcd5d3026a179614ccedb8d27be13635469247bc69f4a211e1",
+    "collection/asia_crypto.json": "23c10693c351251c38fb952b62823827c57f3ff630b3c549ab6d7c9b3c160b1d"
+  },
+  "dedup_decisions_sha256": "4c47153fcd58fd9f0dd2d91199a18dcbb286ac40b05e5cbf3f84a805510344c7",
+  "curation_sha256": "9972b14fa18f54c61b3e75fb1f0758e09f33e3b6bd9ff4b65f0203e7b668b1b2",
+  "capture_mode": "已核读短事实与原链接；未下载全文或图片；既有本地原件只链接复用。",
+  "historical_version": "网页为本次核读版本，不保证历史首发正文；published_at与updated_at分别保存，date-only不推成分钟级输入。",
+  "sampling": "图谱节点引导的人工首批样本，非完整日度新闻流或随机样本。",
+  "market_data_collected": false,
+  "browser_tested": false
+}

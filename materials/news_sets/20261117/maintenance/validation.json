@@ -1,0 +1,1792 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "unique event ids",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI01: existing local source path",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA01: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA01: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA01: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA01: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA01: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA01: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA01: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA01: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC01: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC01: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC01: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC01: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC01: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC01: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC01: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC01: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA02: existing local source path",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI02: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI02: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI02: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI02: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI02: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI02: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI02: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI02: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI03: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI03: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI03: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI03: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI03: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI03: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI03: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI03: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC02: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC02: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC02: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC02: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC02: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC02: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC02: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC02: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI04: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI04: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI04: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI04: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI04: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI04: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI04: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI04: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA03: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA03: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA03: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA03: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA03: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA03: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA03: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA03: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC03: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC03: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC03: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC03: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC03: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC03: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC03: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC03: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI05: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI05: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI05: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI05: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI05: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI05: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI05: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI05: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC05: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC05: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC05: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC05: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC05: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC05: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC05: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC05: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC06: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC06: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC06: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC06: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC06: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC06: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC06: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC06: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA04: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA04: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA04: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA04: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA04: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA04: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA04: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA04: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI06: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI06: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI06: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI06: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI06: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI06: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI06: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI06: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC07: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC07: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC07: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC07: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC07: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC07: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC07: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC07: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI07: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI07: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI07: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI07: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI07: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI07: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI07: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI07: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI08: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI08: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI08: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI08: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI08: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI08: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI08: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI08: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI09: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI09: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI09: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI09: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI09: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI09: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI09: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI09: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA05: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA05: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA05: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA05: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA05: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA05: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA05: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA05: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC08: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC08: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC08: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC08: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC08: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC08: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC08: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC08: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC09: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC09: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC09: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC09: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC09: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC09: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC09: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC09: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI10: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI10: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI10: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI10: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI10: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI10: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI10: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI10: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA06: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA06: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA06: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA06: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA06: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA06: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA06: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA06: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA07: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA07: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA07: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA07: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA07: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA07: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA07: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA07: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA08: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA08: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA08: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA08: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA08: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA08: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA08: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA08: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI11: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI11: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI11: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI11: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI11: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI11: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI11: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI11: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA09: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA09: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA09: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA09: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA09: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA09: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA09: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA09: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA10: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA10: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA10: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA10: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA10: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA10: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA10: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA10: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC10: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC10: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC10: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC10: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC10: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC10: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC10: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC10: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI12: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI12: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI12: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI12: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI12: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI12: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI12: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI12: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA11: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA11: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA11: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA11: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA11: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA11: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA11: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA11: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC11: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC11: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC11: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC11: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC11: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC11: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC11: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC11: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI13: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI13: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI13: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI13: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI13: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI13: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI13: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI13: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA12: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA12: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA12: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA12: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA12: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA12: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA12: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA12: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC12: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC12: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC12: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC12: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC12: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC12: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC12: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC12: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA13: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA13: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA13: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA13: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA13: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA13: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA13: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA13: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA14: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA14: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA14: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA14: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA14: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA14: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA14: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA14: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA15: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA15: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA15: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA15: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA15: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA15: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA15: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "MA15: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI14: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI14: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI14: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI14: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI14: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI14: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI14: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI14: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC13: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC13: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC13: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC13: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC13: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC13: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC13: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC13: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC14: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC14: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC14: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC14: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC14: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC14: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC14: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AC14: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI15: main publication in range",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI15: nonempty neutral facts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI15: opened source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI15: source urls",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI15: graph paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI15: known overlap status",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI15: unverified symbols are empty",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "AI15: observer not falsely tradable",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "news/annotation IDs match",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "public news excludes graph/target annotations",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "public source metadata excludes curator review",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "public news facts preserved",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTML unique IDs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTML no external resource dependencies",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "HTML local links",
+      "passed": true,
+      "detail": []
+    },
+    {
+      "check": "all event cards present",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "check": "raw input hashes unchanged",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "issues": [],
+  "events": 43,
+  "source_urls": 59,
+  "graph_nodes": 80,
+  "html_sha256": "40b61287a2b6f7411c08eda5408a701a99cc28a17fbaf2143e3f3c0bb8b6d02e",
+  "browser_visual_verified": false,
+  "external_source_facts_reaudited_by_builder": false
+}

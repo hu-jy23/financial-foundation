@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "scope": "actual inline JavaScript, minimal DOM stub; no real browser, layout, visual or browser-console verification",
+  "checks": [
+    {
+      "check": "initial shows 43 records",
+      "passed": true
+    },
+    {
+      "check": "AI category has 9 records",
+      "passed": true
+    },
+    {
+      "check": "China category has 7 records",
+      "passed": true
+    },
+    {
+      "check": "same-event filter has 7 records",
+      "passed": true
+    },
+    {
+      "check": "June date filter has 7 records",
+      "passed": true
+    },
+    {
+      "check": "case-insensitive query finds financing records",
+      "passed": true
+    },
+    {
+      "check": "verified stock identity groups its 3 records",
+      "passed": true
+    },
+    {
+      "check": "descending order places latest publication first",
+      "passed": true
+    },
+    {
+      "check": "reset returns all records and ascending order",
+      "passed": true
+    },
+    {
+      "check": "asset button selects a timeline",
+      "passed": true
+    }
+  ]
+}

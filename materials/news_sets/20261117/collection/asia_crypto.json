@@ -1,0 +1,1161 @@
+{
+  "collection_time_utc": "2026-11-17T14:47:03+00:00",
+  "scope": {
+    "start_date": "2026-06-01",
+    "end_date": "2026-11-17",
+    "date_basis": "新闻来源公开日期；观察/事件日单独保存",
+    "themes": [
+      "中国及香港政策与资金",
+      "韩国股市杠杆",
+      "稳定币支付",
+      "加密ETF及清算"
+    ],
+    "language": "中文优先，原中文保留简繁；英文市场报告保持英文",
+    "version_limit": "本次是2026-11-17核读的现行网页，不保证历史首发正文版本。未取得可靠时区元数据的月日式新闻按日记录，无伪造午夜时间。",
+    "verified_time_note": "verified_at_utc为本次完成核读的登记时刻，非网页发布时间；准确网络访问顺序保存在本会话工具记录。"
+  },
+  "queries": [
+    "site:wallstreetcn.com 2026 7月 韩国 KOSPI 杠杆 ETF",
+    "2026 6 17 境外央行 回购 工具 人民币",
+    "2026 6 29 央行 隔夜 逆回购 1.25",
+    "2026年8月 比特币 ETF 资金 流入 after:2026-08-01 before:2026-09-01",
+    "2026 8 28 完善 商品住房 销售 制度 通知",
+    "中国 房贷 贴息 2026 9 29",
+    "2026年10月 融资保证金 证监会 盘活存量资金 after:2026-10-01",
+    "2026年11月2日 证监会 稳市场 负责人 答记者问 csrc",
+    "site:about.hsbc.com.hk 2026 23 October RedCoin launch",
+    "site:hkex.com.hk 2026 3 August 5-Year China Government Bond Futures symbol",
+    "过去1年10亿美元以上爆仓就发生3次 2026",
+    "比特币 6.5万 2026 11 16"
+  ],
+  "events": [
+    {
+      "id": "AC01",
+      "theme": "人民币流动性与央行工具",
+      "title_zh": "央行宣布创设境外央行类机构人民币回购工具",
+      "event_date": "2026-06-17",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-06-17",
+      "published_at": "2026-06-17T10:48:00+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "潘功胜宣布境外央行、货币当局等可用中国国债等高等级债券回购获取人民币流动性。",
+        "同次讲话还提出收窄临时操作利率区间，并适时增加隔夜逆回购。"
+      ],
+      "sources": [
+        {
+          "title": "潘功胜：完善短端利率调控机制，设立境外央行类机构回购工具",
+          "url": "https://www.thepaper.cn/newsDetail_forward_33396690",
+          "publisher": "澎湃新闻",
+          "language": "zh-CN",
+          "published_date": "2026-06-17",
+          "published_at": "2026-06-17T10:48:00+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "正文时间2026-06-17 10:48；核读讲话与工具适用对象。"
+        }
+      ],
+      "entities": [
+        "中国人民银行",
+        "境外央行类机构"
+      ],
+      "assets": [
+        {
+          "name": "人民币",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "currency",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        },
+        {
+          "name": "中国国债",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "bond_asset_class",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/人民币与离岸人民币.md",
+          "reason": "境外人民币流动性管理"
+        },
+        {
+          "path": "graph/10_concepts/中国国债与政策性金融债.md",
+          "reason": "高等级人民币债券用作回购资产"
+        },
+        {
+          "path": "graph/20_mechanisms/人民币国际化.md",
+          "reason": "官方机构人民币资产配置条件"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "这是工具宣布；未将额度或借款余额当作已经发生的资金流。宏观制度新闻尚未锁定具体交易工具。",
+      "event_cluster": "AC01"
+    },
+    {
+      "id": "AC02",
+      "theme": "人民币流动性与央行工具",
+      "title_zh": "首次3000亿元隔夜逆回购实际落地",
+      "event_date": "2026-06-29",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-06-29",
+      "published_at": "2026-06-29T16:45:00+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "央行当日开展3000亿元隔夜逆回购，同时开展1575亿元7天期逆回购。",
+        "公告未公布隔夜操作利率；报道呈现其是否成为常态及政策锚的不同判断。"
+      ],
+      "sources": [
+        {
+          "title": "央行首次开展隔夜逆回购操作：规模3000亿元，为何未公布利率？",
+          "url": "https://www.thepaper.cn/newsDetail_forward_33475757",
+          "publisher": "澎湃新闻",
+          "language": "zh-CN",
+          "published_date": "2026-06-29",
+          "published_at": "2026-06-29T16:45:00+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "核读正文公告规模与署名分析。没有采用另一报道的匿名信源1.25%作为已核央行公开利率。"
+        }
+      ],
+      "entities": [
+        "中国人民银行",
+        "银行间一级交易商"
+      ],
+      "assets": [
+        {
+          "name": "隔夜逆回购操作",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "central_bank_operation",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        },
+        {
+          "name": "银行间回购利率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "interest_rate_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/中国人民银行.md",
+          "reason": "央行流动性操作"
+        },
+        {
+          "path": "graph/10_concepts/MLF、逆回购与结构性工具.md",
+          "reason": "隔夜工具新增期限"
+        },
+        {
+          "path": "graph/20_mechanisms/利率走廊.md",
+          "reason": "数量工具与政策利率角色"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "与AC01相接但属于6月29日实际操作披露，不能把6月17日宣布与实际投放合并成同一时点。",
+      "event_cluster": "AC02"
+    },
+    {
+      "id": "AC03",
+      "theme": "港韩股市与资金轮动",
+      "title_zh": "港股科技反弹与韩股技术性熊市同日出现",
+      "event_date": "2026-07-08",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-07-08",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "报道记录恒生科技指数当日上涨近5%，阿里巴巴盘中一度涨逾11%。",
+        "同日KOSPI盘中一度跌4%，较上月高点回撤约20%；作者讨论区域资金轮动解释。"
+      ],
+      "sources": [
+        {
+          "title": "韩股大跌、港股大涨，AI交易风向变了？",
+          "url": "https://wallstreetcn.com/articles/3776477",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-07-08",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "网页显示07/08 19:39，搜索结果明确2026年07月08日；正文比较当日两市场。未取得原站含时区时间元数据，按日登记。"
+        }
+      ],
+      "entities": [
+        "恒生科技指数",
+        "KOSPI",
+        "阿里巴巴"
+      ],
+      "assets": [
+        {
+          "name": "恒生科技指数",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "equity_index",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        },
+        {
+          "name": "韩国综合股价指数KOSPI",
+          "symbol": "KOSPI",
+          "venue": "韩国股票市场",
+          "instrument_type": "equity_index",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://wallstreetcn.com/articles/3776477",
+          "identity_verified": true
+        },
+        {
+          "name": "阿里巴巴港股",
+          "symbol": null,
+          "venue": "香港股票市场",
+          "instrument_type": "equity",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/恒生指数与恒生科技指数.md",
+          "reason": "港股指数的成分与交易观察"
+        },
+        {
+          "path": "graph/10_concepts/韩国综合股价指数KOSPI.md",
+          "reason": "同日韩国权益市场比较"
+        },
+        {
+          "path": "graph/10_concepts/阿里巴巴.md",
+          "reason": "具体企业股价与经营预期"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "资金轮动是报道解释，未将两地股价反向变动直接认定为可核跨境资金流。指数自身非证券订单；阿里港股代码本条未另核。",
+      "event_cluster": "AC03"
+    },
+    {
+      "id": "AC04",
+      "theme": "韩国权益与存储盈利预期",
+      "title_zh": "SK海力士盈利预测下修伴随韩股急跌",
+      "event_date": "2026-07-13",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-07-13",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "SK海力士当日跌逾15%，三星电子跌近11%，KOSPI跌约9%。",
+        "报道转述KIS将SK二季度营业利润估计定为60.4万亿韩元，低于65万亿共识；这是预测修订。"
+      ],
+      "sources": [
+        {
+          "title": "SK海力士较高位跌近40%，抄底机会？还是更大风险的开始？",
+          "url": "https://wallstreetcn.com/articles/3776791",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-07-13",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "网页07/13 16:27；搜索结果明确2026年07月13日。核读股价、KIS预测及HBM长协价格讨论；未取得KIS原件。"
+        }
+      ],
+      "entities": [
+        "SK hynix",
+        "Samsung Electronics",
+        "KOSPI"
+      ],
+      "assets": [
+        {
+          "name": "SK海力士韩国普通股",
+          "symbol": null,
+          "venue": "韩国股票市场",
+          "instrument_type": "equity",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        },
+        {
+          "name": "三星电子普通股",
+          "symbol": "005930",
+          "venue": "KRX",
+          "instrument_type": "equity",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.samsung.com/global/ir/stock-information/listing-Info/",
+          "identity_verified": true
+        },
+        {
+          "name": "韩国综合股价指数KOSPI",
+          "symbol": "KOSPI",
+          "venue": "韩国股票市场",
+          "instrument_type": "equity_index",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://wallstreetcn.com/articles/3776791",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/SK hynix.md",
+          "reason": "企业盈利预期修订"
+        },
+        {
+          "path": "graph/10_concepts/HBM与存储芯片.md",
+          "reason": "长协定价与存储价格传递"
+        },
+        {
+          "path": "graph/10_concepts/韩国综合股价指数KOSPI.md",
+          "reason": "权重股对指数影响"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "与AC05处于同一韩国去杠杆压力链，后续基准抽样应分组，不当作两个独立冲击；SK股票代码未在本次页面证实。",
+      "event_cluster": "KOREA_202607_LEVERAGE"
+    },
+    {
+      "id": "AC05",
+      "theme": "韩国杠杆与强制交易",
+      "title_zh": "韩股急跌后披露强平规模和杠杆ETF损失",
+      "event_date": "2026-07-13",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-07-14",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "7月14日报道转述：7月13日韩股单日强平总额3442亿韩元。",
+        "报道记录SK相关两倍杠杆ETF当日下跌约31%至33%，并讨论保证金与再平衡放大效应。"
+      ],
+      "sources": [
+        {
+          "title": "韩国股市杠杆绞杀实录：最高46万账户遭强平，散户“血本无归”，有人连养老金也亏掉了",
+          "url": "https://wallstreetcn.com/articles/3776889",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-07-14",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "网页07/14 21:59；搜索结果年份为2026。核读强平统计及ETF部分；标题账户数为估计，未作为本条中性事实采用。"
+        }
+      ],
+      "entities": [
+        "韩国融资交易者",
+        "杠杆ETF",
+        "SK hynix",
+        "Samsung Electronics"
+      ],
+      "assets": [
+        {
+          "name": "SK海力士相关两倍杠杆ETF",
+          "symbol": null,
+          "venue": "韩国股票市场",
+          "instrument_type": "leveraged_etf",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        },
+        {
+          "name": "三星电子相关两倍杠杆ETF",
+          "symbol": null,
+          "venue": "韩国股票市场",
+          "instrument_type": "leveraged_etf",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/杠杆ETF.md",
+          "reason": "杠杆产品与跟踪对象"
+        },
+        {
+          "path": "graph/20_mechanisms/保证金驱动的流动性螺旋.md",
+          "reason": "追保与急售反馈"
+        },
+        {
+          "path": "graph/20_mechanisms/杠杆ETF再平衡的价格反馈.md",
+          "reason": "规则驱动的增减敞口"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "与AC04同一压力链的次日新增披露，published_date晚于实际交易日；产品全名/交易代码未核实，不可直接据此生成组合订单。",
+      "event_cluster": "KOREA_202607_LEVERAGE"
+    },
+    {
+      "id": "AC06",
+      "theme": "稳定币支付与企业采用",
+      "title_zh": "JCB与Circle签署稳定币支付探索备忘录",
+      "event_date": "2026-07-14",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-07-15",
+      "published_at": "2026-07-15T20:23:00+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "JCB与Circle于7月14日签署合作备忘录，探索跨境资金调拨和日本线下商户稳定币支付。",
+        "合作首先涉及概念验证；该报道没有给出已实现付费交易量或收入。"
+      ],
+      "sources": [
+        {
+          "title": "JCB与Circle探索稳定币跨境支付和线下商户支付场景落地",
+          "url": "https://www.mpaypass.com.cn/news/202607/15204931.html",
+          "publisher": "移动支付网",
+          "language": "zh-CN",
+          "published_date": "2026-07-15",
+          "published_at": "2026-07-15T20:23:00+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "正文明确2026-7-15 20:23与7月14日MOU，核读两项合作方向。"
+        }
+      ],
+      "entities": [
+        "JCB",
+        "Circle",
+        "USDC"
+      ],
+      "assets": [
+        {
+          "name": "Circle Internet Group普通股",
+          "symbol": null,
+          "venue": "NYSE",
+          "instrument_type": "equity",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://investor.circle.com/stock-info/default.aspx",
+          "identity_verified": false
+        },
+        {
+          "name": "USDC",
+          "symbol": "USDC",
+          "venue": "多链支付体系，未指定交易场所",
+          "instrument_type": "stablecoin",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.mpaypass.com.cn/news/202607/15204931.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/稳定币.md",
+          "reason": "稳定币支付用途及发行赎回"
+        },
+        {
+          "path": "graph/10_concepts/国际支付与清算体系.md",
+          "reason": "商户结算与跨境资金调拨"
+        },
+        {
+          "path": "graph/20_mechanisms/平台网络效应.md",
+          "reason": "支付网络采用与商户接入"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "Circle股票代码在官网搜索索引可见，但原页可读文本的报价模块未加载，故symbol留空且identity_verified=false；USDC身份来自报道本身。合作不等于股票价格的方向建议。",
+      "event_cluster": "AC06"
+    },
+    {
+      "id": "AC07",
+      "theme": "离岸人民币与利率衍生品",
+      "title_zh": "香港五年期人民币国债期货正式挂牌",
+      "event_date": "2026-08-03",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-08-03",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "港交所8月3日推出五年期中国国债期货，采用人民币现金差额结算。",
+        "官方首日市场报告列示CBF两个季度合约，总成交3755张。"
+      ],
+      "sources": [
+        {
+          "title": "香港交易所推出五年期中國國債期貨",
+          "url": "https://www.hkex.com.hk/News/News-Release/2026/260803news?sc_lang=zh-HK",
+          "publisher": "香港交易所",
+          "language": "zh-HK",
+          "published_date": "2026-08-03",
+          "published_at": null,
+          "updated_at": "2026-08-03",
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "核读日期、推出事实和主要合约细则，网页另标更新日期2026年8月3日。"
+        },
+        {
+          "title": "FIVE-YEAR CHINA GOVERNMENT BOND FUTURES DAILY MARKET REPORT",
+          "url": "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/CBFF260803.htm",
+          "publisher": "香港交易所",
+          "language": "en",
+          "published_date": "2026-08-03",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "报告交易日03 AUG 2026，代码CBF，SEP-26与DEC-26合约，成交3440+315=3755；网页未给实际发布时刻。"
+        }
+      ],
+      "entities": [
+        "香港交易所",
+        "境外债券投资者"
+      ],
+      "assets": [
+        {
+          "name": "五年期中国国债期货合约族",
+          "symbol": "CBF",
+          "venue": "HKFE（香港期货交易所）",
+          "instrument_type": "futures_family",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.hkex.com.hk/eng/stat/dmstat/dayrpt/CBFF260803.htm",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/中国国债与政策性金融债.md",
+          "reason": "基础人民币债券"
+        },
+        {
+          "path": "graph/10_concepts/人民币与离岸人民币.md",
+          "reason": "离岸市场与在岸资产"
+        },
+        {
+          "path": "graph/20_mechanisms/现货期货持有成本定价.md",
+          "reason": "现货债与期货的定价联系"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "首日交易已发生；此前6月18日已有拟推出公告。本条不是首次得知推出计划。CBF是合约族，尚未规定组合回测的单一到期合约或换月规则。",
+      "event_cluster": "AC07"
+    },
+    {
+      "id": "AC08",
+      "theme": "房地产销售制度与项目现金流",
+      "title_zh": "商品住房销售制度改革发布，明确新旧项目分界",
+      "event_date": "2026-08-28",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-08-28",
+      "published_at": "2026-08-28T17:23:31+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "三部门发布销售制度通知，新规下预售单体须主体结构封顶，并强化购房款监管。",
+        "部分新项目优先现售，旧项目保留过渡规则，同时推行主办银行制。"
+      ],
+      "sources": [
+        {
+          "title": "三部门联合印发《关于完善商品住房销售制度的通知》",
+          "url": "https://www.xinhuanet.com/politics/20260828/6a2cbaa5cc6f4a6e8d329c38edd3272b/c.html",
+          "publisher": "新华网",
+          "language": "zh-CN",
+          "published_date": "2026-08-28",
+          "published_at": "2026-08-28T17:23:31+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "已打开并核读标题、日期及支撑本条摘要的正文；不是历史网页快照。"
+        }
+      ],
+      "entities": [
+        "住房城乡建设部",
+        "自然资源部",
+        "金融监管总局",
+        "房地产开发企业"
+      ],
+      "assets": [
+        {
+          "name": "中国商品住房项目",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "real_estate_projects",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/房地产预售与保交楼.md",
+          "reason": "新旧销售制度与交付责任"
+        },
+        {
+          "path": "graph/10_concepts/房地产融资与住房按揭.md",
+          "reason": "项目贷款及按揭放款"
+        },
+        {
+          "path": "graph/20_mechanisms/房地产开发的现金流循环.md",
+          "reason": "销售回款时点与建设融资"
+        }
+      ],
+      "graph_overlap": {
+        "status": "same_event",
+        "basis": "graph/10_concepts/房地产预售与保交楼.md已在2026销售制度转轨节明确采用建房规〔2026〕3号；S-WS-3783877也登记同政策。"
+      },
+      "existing_local_source": null,
+      "notes": "已入图政策背景，不可当作尚未入图的新解释题；没有据此登记某开发商或地产ETF为直接标的。",
+      "event_cluster": "AC08"
+    },
+    {
+      "id": "AC09",
+      "theme": "比特币ETF与机构资金",
+      "title_zh": "8月美国现货比特币ETF资金回流得到月度报道",
+      "event_date": "2026-08-31",
+      "event_date_note": "月度观察截止8月31日；非当日单笔资金流。",
+      "published_date": "2026-09-02",
+      "published_at": "2026-09-02T08:46:00+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "报道汇总8月美国现货比特币ETF约35亿美元净流入，创逾一年单月高位。",
+        "文中记录比特币8月上涨约25%，并讨论ETF投资者成本与后续流入。"
+      ],
+      "sources": [
+        {
+          "title": "华尔街买盘回来了！比特币ETF八月吸金35亿美元创逾一年新高 8万美元成多空争夺焦点",
+          "url": "https://finance.sina.com.cn/roll/2026-09-02/doc-iniqkvca4555683.shtml",
+          "publisher": "新浪财经（多级转载）",
+          "language": "zh-CN",
+          "published_date": "2026-09-02",
+          "published_at": "2026-09-02T08:46:00+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "标题时间明确；页首标21世纪经济报道，正文又标金融界/智通财经，按多级转载记录，不冒称直接研报或发行人数据。"
+        }
+      ],
+      "entities": [
+        "美国现货比特币ETF",
+        "比特币"
+      ],
+      "assets": [
+        {
+          "name": "比特币",
+          "symbol": null,
+          "venue": "多平台现货，未指定执行场所",
+          "instrument_type": "cryptoasset",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        },
+        {
+          "name": "美国现货比特币ETF集合",
+          "symbol": null,
+          "venue": "美国股票交易所（未指定单只）",
+          "instrument_type": "etf_category",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/现货加密ETF.md",
+          "reason": "ETF资金流与申赎观察"
+        },
+        {
+          "path": "graph/10_concepts/比特币.md",
+          "reason": "币价与持有人需求"
+        },
+        {
+          "path": "graph/20_mechanisms/ETF申赎套利.md",
+          "reason": "一级申赎与二级成交区别"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "观察区间为2026年8月，报道发布在9月2日；流入数字为报道转述，未抓取逐发行人每日申赎。没有把ETF集合当作可直接买入的单一证券。",
+      "event_cluster": "AC09"
+    },
+    {
+      "id": "AC10",
+      "theme": "住房财政贴息",
+      "title_zh": "居民首套新发住房贷款贴息政策公布",
+      "event_date": "2026-09-29",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-09-29",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "政策针对符合面积、总价等条件的新发首套商业房贷，给予年化1个百分点贴息。",
+        "单户可贴息本金最多100万元、最长5年，10月1日起受理期暂定一年。"
+      ],
+      "sources": [
+        {
+          "title": "财政部、中国人民银行、金融监管总局有关负责人就实施居民购房贷款贴息政策答记者问",
+          "url": "https://jrs.mof.gov.cn/zhengcejiedu/202609/t20260929_3998314.htm",
+          "publisher": "财政部金融司",
+          "language": "zh-CN",
+          "published_date": "2026-09-29",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "核读日期、对象、100万元本金上限、五年贴息与一年受理期；不是把30年合同利率永久降1个百分点。"
+        }
+      ],
+      "entities": [
+        "财政部",
+        "中国人民银行",
+        "金融监管总局",
+        "首套购房家庭"
+      ],
+      "assets": [
+        {
+          "name": "居民商业性住房贷款",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "mortgage_contracts",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/房地产融资与住房按揭.md",
+          "reason": "财政贴息与银行合同利率区别"
+        },
+        {
+          "path": "graph/10_concepts/财政部与地方财政.md",
+          "reason": "财政支付承担"
+        },
+        {
+          "path": "graph/10_concepts/商业银行业.md",
+          "reason": "房贷合同与实际回款"
+        }
+      ],
+      "graph_overlap": {
+        "status": "same_event",
+        "basis": "graph/10_concepts/房地产融资与住房按揭.md mortgage-subsidy-202609节及S-WS-3783877已有同一财金〔2026〕95号政策。"
+      },
+      "existing_local_source": null,
+      "notes": "已入图背景。新发布时点9月29日与政策生效10月1日分开；本文没有回填后来的执行效果。",
+      "event_cluster": "AC10"
+    },
+    {
+      "id": "AC11",
+      "theme": "港元稳定币支付",
+      "title_zh": "汇丰RedCoin在PayMe正式推出",
+      "event_date": "2026-10-23",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-10-23",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "汇丰公布港元稳定币RedCoin（RCHKD）在PayMe推出，提供个人与商户支付。",
+        "银行另计划年内接入手机银行和代币化投资产品；这部分在公告中仍为计划。"
+      ],
+      "sources": [
+        {
+          "title": "滙豐 RedCoin 今日正式推出",
+          "url": "https://www.about.hsbc.com.hk/zh-hk/news-and-media/hsbc-redcoin-launches-today",
+          "publisher": "香港上海汇丰银行",
+          "language": "zh-HK",
+          "published_date": "2026-10-23",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "核读推出日期、官方简称RCHKD、PayMe渠道和未来计划；仅日期公开，未造时刻。"
+        },
+        {
+          "title": "汇丰推出首枚港元稳定币",
+          "url": "https://www.hkcna.hk/cn/content/s6adb0662e4b0e4e6f3d63bfc.html",
+          "publisher": "香港中通社",
+          "language": "zh-CN",
+          "published_date": "2026-10-23",
+          "published_at": "2026-10-23T15:01:00+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "已打开并核读标题、日期及支撑本条摘要的正文；不是历史网页快照。"
+        }
+      ],
+      "entities": [
+        "香港上海汇丰银行",
+        "PayMe",
+        "香港金融管理局"
+      ],
+      "assets": [
+        {
+          "name": "汇丰RedCoin",
+          "symbol": "RCHKD",
+          "venue": "PayMe支付渠道，未核独立交易场所",
+          "instrument_type": "stablecoin",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.about.hsbc.com.hk/zh-hk/news-and-media/hsbc-redcoin-launches-today",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/稳定币.md",
+          "reason": "银行发行的受规管港元代币"
+        },
+        {
+          "path": "graph/10_concepts/港元联系汇率.md",
+          "reason": "港元币种与美元汇率制度"
+        },
+        {
+          "path": "graph/10_concepts/国际支付与清算体系.md",
+          "reason": "个人与商户支付用途"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "首次许可发出在4月，超出本批窗口；本条保存10月实际推出。发行人是香港上海汇丰银行，未把母公司汇丰控股股票自动加为直接标的。",
+      "event_cluster": "AC11"
+    },
+    {
+      "id": "AC12",
+      "theme": "A股融资工具与逆周期政策",
+      "title_zh": "证监会拟优化融资风控指标并推进稳市工具",
+      "event_date": "2026-11-02",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-11-02",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "证监会表示将统筹研究融资保证金比例等风控指标，适度释放融资空间。",
+        "同次答问披露首批18只主动ETF募集超350亿元，拟加快建仓；计划与执行须区分。"
+      ],
+      "sources": [
+        {
+          "title": "中国证监会有关部门负责人就近期稳市场稳预期相关工作答记者问",
+          "url": "https://www.csrc.gov.cn/csrc/c100028/c7668092/content.shtml",
+          "publisher": "中国证监会",
+          "language": "zh-CN",
+          "published_date": "2026-11-02",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "全文含时间与四部分问答；本条只摘融资风控研究和主动ETF募集，不将“研究”写成保证金比例已下调。"
+        }
+      ],
+      "entities": [
+        "中国证监会",
+        "证券公司",
+        "主动ETF管理人"
+      ],
+      "assets": [
+        {
+          "name": "A股市场",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "equity_market",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        },
+        {
+          "name": "首批18只主动ETF集合",
+          "symbol": null,
+          "venue": "中国证券交易所，未指定单只",
+          "instrument_type": "etf_category",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/融资融券与借券成本.md",
+          "reason": "融资风控参数"
+        },
+        {
+          "path": "graph/10_concepts/主动权益公募基金.md",
+          "reason": "主动ETF管理行为"
+        },
+        {
+          "path": "graph/10_concepts/A股市场.md",
+          "reason": "稳市资金与投资者交易"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "政策计划与募集状态合并为同一公开答问事件；未核18只具体代码，未以募集资金等同已完成股票买入。",
+      "event_cluster": "AC12"
+    },
+    {
+      "id": "AC13",
+      "theme": "加密资产去杠杆",
+      "title_zh": "比特币周末下探并出现大额加密仓位清算",
+      "event_date": "2026-11-15",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-11-15",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "报道记录比特币周日一度下探62022美元，随后回升至约64800美元。",
+        "其转述CoinGlass截至周日17时的24小时加密市场爆仓约19.71亿美元，口径并非仅比特币。"
+      ],
+      "sources": [
+        {
+          "title": "过去1年10亿美元以上爆仓就发生3次！比特币堪称“财富毁灭机”",
+          "url": "https://wallstreetcn.com/articles/3785964",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-11-15",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "网页11/15 17:25，证券之星同文转载明确2026-11-15并归属原作者。核读市场价格与清算段；未独立取得CoinGlass历史截面。"
+        },
+        {
+          "title": "过去1年10亿美元以上爆仓就发生3次！比特币堪称“财富毁灭机”",
+          "url": "https://wap.stockstar.com/detail/IG2026111500008928",
+          "publisher": "证券之星（转载智通财经/华尔街见闻）",
+          "language": "zh-CN",
+          "published_date": "2026-11-15",
+          "published_at": "2026-11-15T19:55:46+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "核读转载日期与原文归属，仅作日期及文本交叉验证，不另计独立新闻。"
+        }
+      ],
+      "entities": [
+        "比特币",
+        "加密衍生品交易者",
+        "CoinGlass"
+      ],
+      "assets": [
+        {
+          "name": "比特币",
+          "symbol": null,
+          "venue": "多平台现货，未指定执行场所",
+          "instrument_type": "cryptoasset",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        },
+        {
+          "name": "加密永续合约集合",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "perpetual_futures_category",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/比特币.md",
+          "reason": "基础资产价格"
+        },
+        {
+          "path": "graph/10_concepts/加密资产杠杆与永续合约.md",
+          "reason": "衍生品仓位与清算"
+        },
+        {
+          "path": "graph/20_mechanisms/永续合约的强平瀑布.md",
+          "reason": "集中清算的反馈"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "仅保存报道可核读的中性事实与数据归属；作者的政治预期及因果归因没有进入事实字段。未验证单个平台、报价口径及清算统计的完整覆盖。",
+      "event_cluster": "AC13"
+    },
+    {
+      "id": "AC14",
+      "theme": "中国房地产价格状态",
+      "title_zh": "10月住宅价格同比降幅收窄，环比涨价城市减少",
+      "event_date": "2026-11-16",
+      "event_date_note": "报道所述事件发生日；详细观察区间见事实及来源。",
+      "published_date": "2026-11-16",
+      "published_at": null,
+      "date_precision": "day",
+      "facts": [
+        "统计局11月16日公布10月70城价格：二手房环比上涨城市7个，新房上涨城市14个。",
+        "报道列示一线二手房环比涨0.2%，二三线下降；全国同比降幅收窄与环比弱势并存。"
+      ],
+      "sources": [
+        {
+          "title": "10月70城房价：一线城市商品住宅销售价格环比总体上涨，二三线城市环比下降",
+          "url": "https://wallstreetcn.com/articles/3785985",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-11-16",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "day",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:47:03+00:00",
+          "verification_note": "页显示11/16 09:30，正文明确2026年10月统计与11月16日发布。核读分类城市和新房/二手房数值；未取得统计局本批原表。"
+        }
+      ],
+      "entities": [
+        "国家统计局",
+        "中国住房市场"
+      ],
+      "assets": [
+        {
+          "name": "70城商品住宅价格统计",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "house_price_statistics",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": null,
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/房地产开发与物业.md",
+          "reason": "住房销售价格状态"
+        },
+        {
+          "path": "graph/10_concepts/房地产融资与住房按揭.md",
+          "reason": "抵押住房价值与新购需求"
+        },
+        {
+          "path": "graph/20_mechanisms/房地产开发的现金流循环.md",
+          "reason": "价格与开发商销售回款的联系"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "以文章ID、主体、独特数值及日期检索正式graph，并阅读所列相关入口；未找到同一具体事件，已有一般背景。未检索模型训练数据。 检查范围为正式graph文字，未逐一重读全部链接原文或图表中的历史序列。"
+      },
+      "existing_local_source": null,
+      "notes": "2026年10月是统计观察期，11月16日才是公布日；不能把今天核读的网页当作10月已可见信息。",
+      "event_cluster": "AC14"
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "title": "比特币徘徊于6.5万美元下方，现货ETF连续三周遭遇资金净流出",
+      "url": "https://m.jrj.com.cn/madapter/usstock/2026/11/16142959156036.shtml",
+      "reason": "搜索给2026-11-16 14:29:33，正文数次打开超时，仅搜索摘要，不纳入正式events。",
+      "access": "search_excerpt_only"
+    },
+    {
+      "title": "中国1-10月房地产开发投资同比下降21.6%，新建商品房销售额同比下降14.3%",
+      "url": "https://wallstreetcn.com/articles/3785989",
+      "reason": "搜索与RSS有摘要，原文章反复打开超时；不以RSS片段冒充原文章已核读。",
+      "access": "search_excerpt_only"
+    },
+    {
+      "title": "Bitcoin Tumbles Ahead Of Anthropic IPO. Is It Paralleling Its SpaceX Sell Off?",
+      "url": "https://www.investors.com/news/bitcoin-price-unravels-bitcoin-liquidations-etf-flows-anthropic-ipo-spacex-crypto-stocks/",
+      "reason": "可读页只有公开导语，全文付费；已有完整中文周末清算报道，未重复收录。",
+      "access": "page_read_partial"
+    },
+    {
+      "title": "香港金管局4月10日发出首批稳定币发行人牌照",
+      "url": "https://www.hkma.gov.hk/gb_chi/news-and-media/press-releases/2026/04/20260410-4",
+      "reason": "日期早于本批2026-06-01窗口；仅作为10月RedCoin推出的背景。",
+      "access": "search_excerpt_only"
+    }
+  ]
+}

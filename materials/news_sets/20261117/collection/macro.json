@@ -1,0 +1,1365 @@
+{
+  "collection_time_utc": "2026-11-17T14:46:50+00:00",
+  "scope": {
+    "start_publication_date": "2026-06-01",
+    "end_publication_date": "2026-11-17",
+    "topics": "美国、日本、欧洲货币政策与跨资产宏观；原油、天然气、金银、国债和美元资金市场",
+    "method": "实际网页检索并打开正文；15个信息事件，新闻与分析兼收；仅保存简短中性事实、出处与图关联，不是全文下载库",
+    "version_boundary": "当前核读版本，不保证历史首发正文；首次可用时间须逐source判定。verified_at_utc是核验记录完成时刻，非工具精确抓取时刻。"
+  },
+  "queries": {
+    "selected_search_queries": [
+      "site:wallstreetcn.com 2026 7月 原油 OPEC 增产",
+      "site:wallstreetcn.com 2026 10月 黄金 白银 美债",
+      "site:wallstreetcn.com/articles 2026年06月 美联储 6月17日",
+      "site:wallstreetcn.com/articles 2026年06月 日本央行 6月",
+      "日本央行 2026 7月31日 加息 1%",
+      "欧洲央行 2026 9月10日 加息",
+      "美国财政部 2026 8月 季度 再融资 1250",
+      "2026 10月 黄金 ETF 资金 流出",
+      "2026 6月 日本央行 加息 1% 6月16日",
+      "2026 6月 欧洲央行 加息 6月11日",
+      "2026 11月10日 美国 CPI 3.9% 4% 美债",
+      "日本央行 2026 9月18日 加息 1.25%",
+      "2026 8月 国债 回购 40亿美元 贝森特 19日",
+      "2026 9月 黄金 白银 CME 保证金 上调",
+      "2026年10月 欧洲 天然气 库存 LNG 价格 新闻",
+      "2026年10月 SOFR 回购 利率 美国 流动性",
+      "2026年10月30日 日本央行 1.25% 维持",
+      "2026年8月 日本 外汇 干预 日元 新闻",
+      "国泰海通 美元流动性会成为核心矛盾吗 2026",
+      "site:sge.com.cn 2026年中秋节与国庆节 15%"
+    ],
+    "opened_event_urls": [
+      "https://www.jjckb.cn/20260617/2293c3afbf724878b76e1f334782487c/c.html",
+      "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+      "https://dedicated.wallstreetcn.com/toutiao/articles/3775226",
+      "https://dedicated.wallstreetcn.com/toutiao/articles/3776307",
+      "https://dedicated.wallstreetcn.com/toutiao/articles/3776236",
+      "https://dedicated.wallstreetcn.com/toutiao/articles/3777031",
+      "https://www.xinhuanet.com/20260825/4c07e49282924206a3eef012c042e773/c.html",
+      "https://finance.eastmoney.com/a/202609113871200783.html",
+      "https://flash.jin10.com/detail/20260911110119466800",
+      "https://www.nbd.com.cn/articles/2026-09-17/4583982.html",
+      "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+      "https://www.xinhuanet.com/20260918/0d07365c9adb4567bf49d19813752ae3/c.html",
+      "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
+      "https://finance.eastmoney.com/a/202609233882318083.html",
+      "https://www1.xinhuanet.com/20261020/965e536394054f468681e58ac838a655/c.html",
+      "https://finance.eastmoney.com/a/202610303916198532.html",
+      "https://www.thepaper.cn/newsDetail_forward_34367016",
+      "https://china.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11",
+      "https://finance.sina.com.cn/stock/usstock/c/2026-11-06/doc-inixuure5600931.shtml",
+      "https://finance.eastmoney.com/a/202611103927639672.html",
+      "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+      "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-11-11/doc-iniyiauh5462260.shtml"
+    ],
+    "query_log_scope": "列主要检索词和纳入事件的核读URL；试探失败URL另见excluded候选。"
+  },
+  "events": [
+    {
+      "id": "MA01",
+      "theme": "日本利率与日元",
+      "title_zh": "日本央行加息至1%，市场讨论已计价程度",
+      "event_date": "2026-06-16",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-06-17",
+      "published_at": null,
+      "date_precision": "date",
+      "facts": [
+        "日本央行6月16日将隔夜利率目标由0.75%提高至1%；新指引6月17日生效。",
+        "经济参考报引述机构认为加息已被充分计价，未来政策信号仍影响日元判断。"
+      ],
+      "sources": [
+        {
+          "title": "日本央行上调利率至1%　弱汇率高通胀症结或依然难解",
+          "url": "https://www.jjckb.cn/20260617/2293c3afbf724878b76e1f334782487c/c.html",
+          "publisher": "经济参考报",
+          "language": "zh-CN",
+          "published_date": "2026-06-17",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "date",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核正文政策动作与机构预期段；报道日仅有日期，不补时刻。"
+        },
+        {
+          "title": "Change in the Guideline for Money Market Operations",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260616a.pdf",
+          "publisher": "Bank of Japan",
+          "language": "en",
+          "published_date": "2026-06-16",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "date",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核PDF第1页7比1、1.0%及6月17日生效；第2—3页说明及异议。"
+        }
+      ],
+      "entities": [
+        "日本银行",
+        "美元兑日元"
+      ],
+      "assets": [
+        {
+          "name": "日本无担保隔夜拆借利率目标",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "policy_rate",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.jjckb.cn/20260617/2293c3afbf724878b76e1f334782487c/c.html",
+          "identity_verified": true
+        },
+        {
+          "name": "美元兑日元现汇",
+          "symbol": "USD/JPY",
+          "venue": "OTC",
+          "instrument_type": "spot_fx_pair",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.jjckb.cn/20260617/2293c3afbf724878b76e1f334782487c/c.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/日本银行与YCC.md",
+          "reason": "同一机构短端正常化与国债购买安排的区别"
+        },
+        {
+          "path": "graph/20_mechanisms/日元套息交易的平仓反馈.md",
+          "reason": "报道将加息预期与日元持仓联系"
+        }
+      ],
+      "graph_overlap": {
+        "status": "related_background",
+        "basis": "日本银行页保存2026-06-16购债计划及9月加息；未检得本条6月16日1%政策决定与6月17日机构判断的同一组合。"
+      },
+      "existing_local_source": null,
+      "notes": "6月17日分析不可回填为6月16日公告当时已知；逐source做时间截断。政策利率不可直接买卖，USD/JPY为OTC报价对，未指定交易商。"
+    },
+    {
+      "id": "MA02",
+      "theme": "美国政策预期",
+      "title_zh": "大行在6月会议后上调美联储加息预测",
+      "event_date": "2026-06-22",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-06-23",
+      "published_at": "2026-06-23T04:36:10+08:00",
+      "date_precision": "second",
+      "facts": [
+        "报道指美银改为预计9、10、12月各加25bp；德银6月19日报告预计9、12月各加25bp。",
+        "报道引用LSEG定价，市场当时计入2026年约41.2bp加息。"
+      ],
+      "sources": [
+        {
+          "title": "多家大行上调美联储加息预期，RBC：美股可承受未来12个月内两次适度加息",
+          "url": "https://dedicated.wallstreetcn.com/toutiao/articles/3775226",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-06-23",
+          "published_at": "2026-06-23T04:36:10+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核正文大行预测及LSEG段；这些是报道转述的当时判断，没有取得研报原件或当时终端快照。"
+        }
+      ],
+      "entities": [
+        "美联储",
+        "美国银行",
+        "德意志银行",
+        "巴克莱",
+        "标普500"
+      ],
+      "assets": [
+        {
+          "name": "联邦基金利率目标路径",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "policy_rate_path",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://dedicated.wallstreetcn.com/toutiao/articles/3775226",
+          "identity_verified": true
+        },
+        {
+          "name": "标普500指数",
+          "symbol": "S&P 500",
+          "venue": null,
+          "instrument_type": "equity_index",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://dedicated.wallstreetcn.com/toutiao/articles/3775226",
+          "identity_verified": true
+        },
+        {
+          "name": "美国10年期国债收益率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "yield_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://dedicated.wallstreetcn.com/toutiao/articles/3775226",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/美联储与FOMC.md",
+          "reason": "机构预测与央行实际决议应分开"
+        },
+        {
+          "path": "graph/20_mechanisms/货币政策冲击的期限结构传导.md",
+          "reason": "政策路径变化联系不同期限收益率"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查3775226、41.2及大行6月预测语句未发现同事件；图有一般政策路径机制与9月实际决定。"
+      },
+      "existing_local_source": "materials/wallstreetcn/SourcePost/多家大行上调美联储加息预期，RBC：美股可承受未来12个月内两次适度加息/article.md",
+      "notes": "这是预测调整新闻，9月以后政策结果不得写进本条事实。事件日取报道所称美银周一更新日，德银更新另为6月19日。"
+    },
+    {
+      "id": "MA03",
+      "theme": "原油供给与实货定价",
+      "title_zh": "沙特下调8月亚洲原油官方售价，OPEC增配额与航运恢复并行",
+      "event_date": null,
+      "event_date_note": "报道日已知的8月定价安排；原始宣布日未核。",
+      "published_date": "2026-07-06",
+      "published_at": "2026-07-06T20:21:44+08:00",
+      "date_precision": "second",
+      "facts": [
+        "报道援引价格单：沙特8月亚洲阿拉伯轻质原油官方售价下调11美元/桶，至较地区基准折价1.50美元。",
+        "同期OPEC+决定8月增配额18.8万桶/日；配额提高不等于已实现产量。"
+      ],
+      "sources": [
+        {
+          "title": "供应洪流回归！沙特原油对亚洲降价11美元，创二十六年之最",
+          "url": "https://dedicated.wallstreetcn.com/toutiao/articles/3776307",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-07-06",
+          "published_at": "2026-07-06T20:21:44+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核正文价格单转述及8月售价；没有取得沙特阿美原价格单。"
+        },
+        {
+          "title": "OPEC增产叠加霍尔木兹海峡流量恢复，油价开盘走低",
+          "url": "https://dedicated.wallstreetcn.com/toutiao/articles/3776236",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-07-06",
+          "published_at": "2026-07-06T08:10:28+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核周日会议、8月配额18.8万桶/日及实际产量/运输限制区别；同一供给恢复事件链合并，不按两报道计两个样本。"
+        }
+      ],
+      "entities": [
+        "沙特阿美",
+        "OPEC+",
+        "沙特阿拉伯",
+        "阿拉伯轻质原油",
+        "布伦特原油"
+      ],
+      "assets": [
+        {
+          "name": "阿拉伯轻质原油亚洲官方售价差",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "physical_crude_price_differential",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://dedicated.wallstreetcn.com/toutiao/articles/3776307",
+          "identity_verified": true
+        },
+        {
+          "name": "布伦特原油报价",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "commodity_benchmark",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://dedicated.wallstreetcn.com/toutiao/articles/3776307",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/原油与Brent／WTI.md",
+          "reason": "区分原油品级、地点、基准与定价差"
+        },
+        {
+          "path": "graph/10_concepts/OPEC与闲置产能.md",
+          "reason": "产量配额与实际供给存在差别"
+        },
+        {
+          "path": "graph/20_mechanisms/库存与便利收益、期货曲线.md",
+          "reason": "报道涉及供给恢复与期货升水结构"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查3776307、3776236和11美元亚洲OSP未发现同事件；阅读油价和库存机制属于一般背景。"
+      },
+      "existing_local_source": null,
+      "notes": "未拿到售价宣布的确切日期，event_date保留null；8月是生效交付月份。商品基准/OSP差不当作可直接下单合约。"
+    },
+    {
+      "id": "MA04",
+      "theme": "美国通胀与利率定价",
+      "title_zh": "6月PPI低于预期，报道显示7月加息定价回落",
+      "event_date": "2026-07-15",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-07-15",
+      "published_at": "2026-07-15T20:30:54+08:00",
+      "date_precision": "second",
+      "facts": [
+        "美国6月PPI环比下降0.3%、同比上涨5.5%；核心PPI同比4.7%。",
+        "报道指7月加息定价约9%、9月约45%；这些是当时市场截面。"
+      ],
+      "sources": [
+        {
+          "title": "通胀全面回落！美国6月PPI同比 5.5%，环比创六年来最大跌幅，核心PPI同比4.7%低于预期",
+          "url": "https://dedicated.wallstreetcn.com/toutiao/articles/3777031",
+          "publisher": "华尔街见闻",
+          "language": "zh-CN",
+          "published_date": "2026-07-15",
+          "published_at": "2026-07-15T20:30:54+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "已核PPI、能源分项及政策概率段；未独立取得当日期货快照，不把概率转述当客观发生频率。"
+        }
+      ],
+      "entities": [
+        "美国劳工统计局",
+        "美联储",
+        "美国国债"
+      ],
+      "assets": [
+        {
+          "name": "美国2年期国债收益率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "yield_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://dedicated.wallstreetcn.com/toutiao/articles/3777031",
+          "identity_verified": true
+        },
+        {
+          "name": "联邦基金利率路径定价",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "rate_expectation",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://dedicated.wallstreetcn.com/toutiao/articles/3777031",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/通货膨胀.md",
+          "reason": "生产价格与能源分项的新数据"
+        },
+        {
+          "path": "graph/10_concepts/联邦基金期货.md",
+          "reason": "报道用市场定价描述未来会议概率"
+        },
+        {
+          "path": "graph/20_mechanisms/货币政策冲击的期限结构传导.md",
+          "reason": "通胀消息改变预期短率路径"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查3777031与6月PPI5.5%组合未命中；一般通胀和期货解释已存在。"
+      },
+      "existing_local_source": null,
+      "notes": "指标所属月为6月，新闻可用日为7月15日；未将后续修订视作当时已知。"
+    },
+    {
+      "id": "MA05",
+      "theme": "美国国债供给与流动性",
+      "title_zh": "贝森特确认再融资计划不变，长期债回购扩容尚待执行",
+      "event_date": "2026-08-24",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-08-25",
+      "published_at": "2026-08-25T08:58:24+08:00",
+      "date_precision": "second",
+      "facts": [
+        "贝森特8月24日称将维持当月季度再融资计划，并称尚未按扩大后的计划买入国债。",
+        "此前公布长期债回购单次规模由20亿增至40亿美元，预计9月9日生效。"
+      ],
+      "sources": [
+        {
+          "title": "美财长说将维持国债再融资计划不变",
+          "url": "https://www.xinhuanet.com/20260825/4c07e49282924206a3eef012c042e773/c.html",
+          "publisher": "新华网",
+          "language": "zh-CN",
+          "published_date": "2026-08-25",
+          "published_at": "2026-08-25T08:58:24+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核纽约8月24日电、此前8月19日宣布及未来9月9日执行；不把回购额度写成已经成交。"
+        }
+      ],
+      "entities": [
+        "美国财政部",
+        "斯科特·贝森特",
+        "美国国债"
+      ],
+      "assets": [
+        {
+          "name": "美国10—30年期国债（未给具体券）",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "bond_family",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.xinhuanet.com/20260825/4c07e49282924206a3eef012c042e773/c.html",
+          "identity_verified": true
+        },
+        {
+          "name": "美国30年期国债收益率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "yield_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.xinhuanet.com/20260825/4c07e49282924206a3eef012c042e773/c.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/美国财政部.md",
+          "reason": "发行/再融资计划与债券回购由财政部实施"
+        },
+        {
+          "path": "graph/10_concepts/美国国债.md",
+          "reason": "国债存量、发行与市场流动性"
+        },
+        {
+          "path": "graph/20_mechanisms/国债供给的定价机制.md",
+          "reason": "发行结构与期限承接"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查8月24日维持计划、回购20亿至40亿语句未发现同事件；美国国债页发行计划核至8月5日但非本条。"
+      },
+      "existing_local_source": null,
+      "notes": "30年期5.31%是新闻引用的8月17日历史观察；未作为8月24日现价写入facts。没有具体CUSIP可直接定价。"
+    },
+    {
+      "id": "MA06",
+      "theme": "欧洲政策与债汇",
+      "title_zh": "欧洲央行第二次加息，欧债收益率和欧元反应分化",
+      "event_date": "2026-09-10",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-09-11",
+      "published_at": "2026-09-11T08:13+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "欧洲央行9月10日加息25bp，存款便利利率升至2.50%，9月16日起生效。",
+        "报道记录德国2年债收益率盘中升约12bp，欧元兑美元先跌后收复部分失地。"
+      ],
+      "sources": [
+        {
+          "title": "欧央行年内二度加息 欧债延续抛售潮",
+          "url": "https://finance.eastmoney.com/a/202609113871200783.html",
+          "publisher": "第一财经（东方财富转载）",
+          "language": "zh-CN",
+          "published_date": "2026-09-11",
+          "published_at": "2026-09-11T08:13+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核正文利率/生效日、能源风险及债汇报价；转载日期不声称为第一财经最早发稿时刻。"
+        }
+      ],
+      "entities": [
+        "欧洲央行",
+        "克里斯蒂娜·拉加德",
+        "欧元兑美元",
+        "德国国债"
+      ],
+      "assets": [
+        {
+          "name": "欧元兑美元现汇",
+          "symbol": "EUR/USD",
+          "venue": "OTC",
+          "instrument_type": "spot_fx_pair",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202609113871200783.html",
+          "identity_verified": true
+        },
+        {
+          "name": "德国2年期国债收益率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "yield_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202609113871200783.html",
+          "identity_verified": true
+        },
+        {
+          "name": "欧洲央行存款便利利率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "policy_rate",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202609113871200783.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/欧洲央行与欧元区成员国.md",
+          "reason": "共同政策利率与成员国债市反应"
+        },
+        {
+          "path": "graph/10_concepts/欧元与欧元体系.md",
+          "reason": "汇率标的"
+        },
+        {
+          "path": "graph/20_mechanisms/央行公告的政策效应与信息效应.md",
+          "reason": "加息动作与公告内通胀信息需要区分"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查2026-09-10、2.50%与该报道题名未见同一事件叙述；ECB及欧元一般制度存在。"
+      },
+      "existing_local_source": null,
+      "notes": "国债收益率不等同债券总回报；EUR/USD未指定交易商或报价时点。"
+    },
+    {
+      "id": "MA07",
+      "theme": "日本政策预期",
+      "title_zh": "会议前消息人士预计日本央行9月加息",
+      "event_date": "2026-09-11",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-09-11",
+      "published_at": "2026-09-11T11:01:19+08:00",
+      "date_precision": "second",
+      "facts": [
+        "金十引述消息人士，预计日本央行下周加25bp至1.25%。",
+        "报道同时称央行对终端利率无预设结论，未来速度仍取决于物价与经济。"
+      ],
+      "sources": [
+        {
+          "title": "消息人士：日本央行下周料加息25BP 对终端利率无预设看法",
+          "url": "https://flash.jin10.com/detail/20260911110119466800",
+          "publisher": "金十数据",
+          "language": "zh-CN",
+          "published_date": "2026-09-11",
+          "published_at": "2026-09-11T11:01:19+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "快讯L10—14日期及全文已读；来源为匿名消息人士判断，不是央行已通过决议。"
+        }
+      ],
+      "entities": [
+        "日本银行",
+        "植田和男"
+      ],
+      "assets": [
+        {
+          "name": "日本隔夜利率目标的预期",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "rate_expectation",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://flash.jin10.com/detail/20260911110119466800",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/日本银行与YCC.md",
+          "reason": "会前预期与实际政策动作分别保存"
+        },
+        {
+          "path": "graph/20_mechanisms/日元套息交易的平仓反馈.md",
+          "reason": "日本政策预期可能改变套息资金条件"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "图明确保存9月18日事后决定，未发现9月11日匿名消息人士快讯。"
+      },
+      "existing_local_source": null,
+      "notes": "可与MA09比较同一标的的信息演变；两条并非两个互不相关的独立冲击，未来benchmark需要同链分组。"
+    },
+    {
+      "id": "MA08",
+      "theme": "美国政策决议",
+      "title_zh": "美联储9月重启加息，目标区间升至3.75%—4.00%",
+      "event_date": "2026-09-16",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-09-17",
+      "published_at": "2026-09-17T10:52:33+08:00",
+      "date_precision": "second",
+      "facts": [
+        "FOMC以12比0通过加息25bp至3.75%—4.00%，并继续维持充裕准备金政策。",
+        "每经报道点阵与主席表态偏鹰，市场在已预期加息之外继续调整定价。"
+      ],
+      "sources": [
+        {
+          "title": "美联储时隔三年重启加息",
+          "url": "https://www.nbd.com.cn/articles/2026-09-17/4583982.html",
+          "publisher": "每日经济新闻",
+          "language": "zh-CN",
+          "published_date": "2026-09-17",
+          "published_at": "2026-09-17T10:52:33+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核政策动作与市场反应段，机构解释保持作者归属。"
+        },
+        {
+          "title": "Federal Reserve issues FOMC statement",
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+          "publisher": "Federal Reserve",
+          "language": "en",
+          "published_date": "2026-09-16",
+          "published_at": "2026-09-16T14:00:00-04:00",
+          "updated_at": "2026-09-16",
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核官方12—0、加息25bp及充裕准备金；官网明确14:00 EDT。"
+        }
+      ],
+      "entities": [
+        "美联储",
+        "FOMC",
+        "凯文·沃什",
+        "美国国债",
+        "美元指数"
+      ],
+      "assets": [
+        {
+          "name": "联邦基金利率目标区间",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "policy_rate",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.nbd.com.cn/articles/2026-09-17/4583982.html",
+          "identity_verified": true
+        },
+        {
+          "name": "美国2年期国债收益率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "yield_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.nbd.com.cn/articles/2026-09-17/4583982.html",
+          "identity_verified": true
+        },
+        {
+          "name": "美元指数",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "fx_index",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.nbd.com.cn/articles/2026-09-17/4583982.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/美联储与FOMC.md",
+          "reason": "正式图已经写入本次决定"
+        },
+        {
+          "path": "graph/20_mechanisms/货币政策冲击的期限结构传导.md",
+          "reason": "政策路径与不同期限利率"
+        }
+      ],
+      "graph_overlap": {
+        "status": "same_event",
+        "basis": "美联储与FOMC页第37、76行已明确2026-09-16同一12比0和3.75%—4.00%决定。"
+      },
+      "existing_local_source": null,
+      "notes": "保留为已入图背景新闻，不能当图未见的新测试。9月17日解读不得回填为9月16日14:00 EDT前信息。"
+    },
+    {
+      "id": "MA09",
+      "theme": "日本利率与日元",
+      "title_zh": "日本央行9月再加息，日元未同步走强",
+      "event_date": "2026-09-18",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-09-18",
+      "published_at": "2026-09-18T14:06:10+08:00",
+      "date_precision": "second",
+      "facts": [
+        "日本央行将政策利率从约1%提高至1.25%，7比2通过，9月24日起生效。",
+        "新华社报道称消息后日元不升反降，东京中午在1美元兑156日元上下。"
+      ],
+      "sources": [
+        {
+          "title": "日本央行将政策利率上调至约1.25%",
+          "url": "https://www.xinhuanet.com/20260918/0d07365c9adb4567bf49d19813752ae3/c.html",
+          "publisher": "新华网",
+          "language": "zh-CN",
+          "published_date": "2026-09-18",
+          "published_at": "2026-09-18T14:06:10+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核决议与当日中午汇率叙述，不将报道时点报价视作全天收盘。"
+        },
+        {
+          "title": "Change in the Guideline for Money Market Operations",
+          "url": "https://www.boj.or.jp/en/mopo/mpmdeci/mpr_2026/k260918a.pdf",
+          "publisher": "Bank of Japan",
+          "language": "en",
+          "published_date": "2026-09-18",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "date",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核PDF第1页7比2、1.25%、9月24日生效及第3页异议；未逐表复核附件。"
+        }
+      ],
+      "entities": [
+        "日本银行",
+        "日元",
+        "美元兑日元"
+      ],
+      "assets": [
+        {
+          "name": "日本无担保隔夜拆借利率目标",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "policy_rate",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.xinhuanet.com/20260918/0d07365c9adb4567bf49d19813752ae3/c.html",
+          "identity_verified": true
+        },
+        {
+          "name": "美元兑日元现汇",
+          "symbol": "USD/JPY",
+          "venue": "OTC",
+          "instrument_type": "spot_fx_pair",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www.xinhuanet.com/20260918/0d07365c9adb4567bf49d19813752ae3/c.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/日本银行与YCC.md",
+          "reason": "正式图已纳入该次政策动作"
+        },
+        {
+          "path": "graph/10_concepts/日元.md",
+          "reason": "报道直接观察USD/JPY"
+        }
+      ],
+      "graph_overlap": {
+        "status": "same_event",
+        "basis": "日本银行与YCC页第71行及来源k260918a.pdf保存同一9月18日7比2与1.25%决定。"
+      },
+      "existing_local_source": null,
+      "notes": "可用作9月11日预期的后续材料；不能把结果提前放入会前输入。"
+    },
+    {
+      "id": "MA10",
+      "theme": "金银保证金与假期风险",
+      "title_zh": "上金所预告提高黄金白银延期合约假期保证金",
+      "event_date": "2026-09-23",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-09-23",
+      "published_at": "2026-09-23T12:22+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "上金所公告：9月28日收盘清算起，相关黄金延期合约保证金由15%升至18%，白银Ag(T+D)由21%升至24%。",
+        "公告列有假后恢复条件；这是预告的风控参数变化，不证明已出现强平。"
+      ],
+      "sources": [
+        {
+          "title": "上金所：调整黄金、白银相关合约保证金比例和涨跌停板",
+          "url": "https://finance.eastmoney.com/a/202609233882318083.html",
+          "publisher": "中国证券报·中证金牛座（东方财富转载）",
+          "language": "zh-CN",
+          "published_date": "2026-09-23",
+          "published_at": "2026-09-23T12:22+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核公告转述全部正文，尤其生效清算日及10月8日后恢复条件；未取得交易所该项原公告详情页。"
+        }
+      ],
+      "entities": [
+        "上海黄金交易所",
+        "Au(T+D)",
+        "Ag(T+D)"
+      ],
+      "assets": [
+        {
+          "name": "黄金延期交收合约",
+          "symbol": "Au(T+D)",
+          "venue": "上海黄金交易所",
+          "instrument_type": "deferred_settlement_contract",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202609233882318083.html",
+          "identity_verified": true
+        },
+        {
+          "name": "白银延期交收合约",
+          "symbol": "Ag(T+D)",
+          "venue": "上海黄金交易所",
+          "instrument_type": "deferred_settlement_contract",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202609233882318083.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/保证金与追加保证金.md",
+          "reason": "明确合约及保证金参数"
+        },
+        {
+          "path": "graph/10_concepts/白银与贵金属.md",
+          "reason": "白银交易对象"
+        },
+        {
+          "path": "graph/20_mechanisms/保证金驱动的流动性螺旋.md",
+          "reason": "保证金变化增加资金占用但不自动等于损失/抛售"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查2026-09-23、9月28日及黄金15→18/白银21→24组合未见同一通知；一般保证金机制已存在。"
+      },
+      "existing_local_source": null,
+      "notes": "不是上期所黄金/白银期货；不把Au(T+D)、Ag(T+D)替换为期货主连。"
+    },
+    {
+      "id": "MA11",
+      "theme": "欧洲天然气与库存",
+      "title_zh": "TTF 11月天然气期货突破90欧元，欧洲库存偏低",
+      "event_date": "2026-10-20",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-10-20",
+      "published_at": "2026-10-20T21:32:22+08:00",
+      "date_precision": "second",
+      "facts": [
+        "报道记TTF 2026年11月天然气期货盘中突破90欧元/兆瓦时。",
+        "截至10月19日欧盟储气率约74.6%；报道称海湾LNG出口受阻及冬季补库竞争持续。"
+      ],
+      "sources": [
+        {
+          "title": "欧洲天然气基准价格近4年来首次突破90欧元",
+          "url": "https://www1.xinhuanet.com/20261020/965e536394054f468681e58ac838a655/c.html",
+          "publisher": "新华网",
+          "language": "zh-CN",
+          "published_date": "2026-10-20",
+          "published_at": "2026-10-20T21:32:22+08:00",
+          "updated_at": null,
+          "date_precision": "second",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核期货月份、报价单位、10月19日库存；未取得具体交易所代码或盘中逐笔数据。"
+        }
+      ],
+      "entities": [
+        "欧洲联盟",
+        "TTF天然气期货",
+        "欧洲天然气基础设施协会"
+      ],
+      "assets": [
+        {
+          "name": "TTF 2026年11月天然气期货",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "futures_contract",
+          "tradable": true,
+          "role": "direct_subject",
+          "identifier_source_url": "https://www1.xinhuanet.com/20261020/965e536394054f468681e58ac838a655/c.html",
+          "identity_verified": false
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/天然气与LNG.md",
+          "reason": "欧洲天然气与LNG跨区域竞争"
+        },
+        {
+          "path": "graph/20_mechanisms/库存与便利收益、期货曲线.md",
+          "reason": "库存与交割月需同时定位"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查10月20日、TTF11月90欧元与74.6%组合未发现同一事件；天然气一般地域/储运说明已存在。"
+      },
+      "existing_local_source": null,
+      "notes": "已确认是有月份的期货，但本轮未核交易所代码；资产身份精确映射保持未完成，不能拿连续合约回测冒充该月。"
+    },
+    {
+      "id": "MA12",
+      "theme": "日本央行资产出售与股市",
+      "title_zh": "日本央行维持利率，同时宣布ETF出售提速",
+      "event_date": "2026-10-30",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-10-30",
+      "published_at": "2026-10-30T13:15+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "日本央行以8比1维持1.25%利率不变。",
+        "报道指自下一年1月起，ETF年度出售规模由约3300亿提高至约8600亿日元；J-REIT出售约50亿不变。"
+      ],
+      "sources": [
+        {
+          "title": "日本央行维持基准利率1.25%不变 警示通胀上行风险",
+          "url": "https://finance.eastmoney.com/a/202610303916198532.html",
+          "publisher": "新华财经（东方财富转载）",
+          "language": "zh-CN",
+          "published_date": "2026-10-30",
+          "published_at": "2026-10-30T13:15+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核利率决定及ETF出售提速段；主要报道明确从1月起，配合该日报道与旧规模关系记录2027-01计划。"
+        },
+        {
+          "title": "日本央行维持政策利率1.25%不变，将ETF年度出售规模提高至8600亿日元",
+          "url": "https://www.thepaper.cn/newsDetail_forward_34367016",
+          "publisher": "澎湃新闻",
+          "language": "zh-CN",
+          "published_date": "2026-10-30",
+          "published_at": "2026-10-30T11:27+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核标题/正文政策不变、旧出售规模3300亿与2026年1月启动；8600亿具体新计划以另一来源正文为依据。"
+        }
+      ],
+      "entities": [
+        "日本银行",
+        "高田创",
+        "日本央行ETF持仓"
+      ],
+      "assets": [
+        {
+          "name": "日本央行持有的ETF组合（未给具体代码）",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "central_bank_equity_fund_holdings",
+          "tradable": null,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202610303916198532.html",
+          "identity_verified": true
+        },
+        {
+          "name": "日本短期政策利率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "policy_rate",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202610303916198532.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/日本银行与YCC.md",
+          "reason": "短端利率与非常规资产退出分别操作"
+        },
+        {
+          "path": "graph/10_concepts/ETF申赎与二级市场交易.md",
+          "reason": "ETF持仓出售与申赎不可混为一项"
+        },
+        {
+          "path": "graph/10_concepts/日经225指数.md",
+          "reason": "日本股票市场背景；未以指数代替央行全部ETF持仓"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "日本银行页正文证据截至9月18日，未检得10月30日利率不变与8600亿年度ETF出售安排。"
+      },
+      "existing_local_source": null,
+      "notes": "未给ETF名单和权重，不自行把该持仓等同日经225、TOPIX或某只ETF；后续计划不当作已完成交易。"
+    },
+    {
+      "id": "MA13",
+      "theme": "黄金ETF与区域资金流",
+      "title_zh": "10月黄金ETF全球净流入，北美与其他地区分化",
+      "event_date": "2026-11-05",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-11-05",
+      "published_at": null,
+      "date_precision": "date",
+      "facts": [
+        "世界黄金协会称10月全球实物黄金ETF流入约27亿美元，持仓增加19吨至4275吨。",
+        "同期AUM下降6%至5420亿美元，北美流出约5.12亿美元；总量与地区方向不同。"
+      ],
+      "sources": [
+        {
+          "title": "欧洲继续领跑",
+          "url": "https://china.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11",
+          "publisher": "World Gold Council（中文站）",
+          "language": "zh-CN",
+          "published_date": "2026-11-05",
+          "published_at": null,
+          "updated_at": null,
+          "date_precision": "date",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核原站Published日期、摘要及地区概览；指标月为10月，数据截至10月31日，公开日为11月5日。"
+        },
+        {
+          "title": "世界黄金协会：全球黄金ETF连续第四个月净流入 总持仓创新高 仅北美净流出",
+          "url": "https://finance.sina.com.cn/stock/usstock/c/2026-11-06/doc-inixuure5600931.shtml",
+          "publisher": "新浪财经环球市场播报",
+          "language": "zh-CN",
+          "published_date": "2026-11-06",
+          "published_at": "2026-11-06T15:37+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核媒体对同份报告的转述；与原报告合并同一事件，不计独立样本。"
+        }
+      ],
+      "entities": [
+        "世界黄金协会",
+        "全球实物黄金ETF"
+      ],
+      "assets": [
+        {
+          "name": "全球实物黄金ETF合计持仓及资金流",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "fund_category_aggregate",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://china.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11",
+          "identity_verified": true
+        },
+        {
+          "name": "黄金现货价格",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "commodity_price_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://china.gold.org/goldhub/research/gold-etfs-holdings-and-flows/2026/11",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/黄金.md",
+          "reason": "投资需求、存量持仓与价格/流量区分"
+        },
+        {
+          "path": "graph/10_concepts/ETF申赎与二级市场交易.md",
+          "reason": "AUM、资金流与持有吨数的不同口径"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查4275/4,275吨和11月5日10月ETF报告未找到同事件；图黄金页较晚内容为11月3日三季度需求等其他资料。"
+      },
+      "existing_local_source": null,
+      "notes": "这是全球合计，不能当成GLD单一产品吨数或单只基金申赎。无历史首发HTML存档，当前核读版本仅作材料候选。"
+    },
+    {
+      "id": "MA14",
+      "theme": "美国通胀与国债曲线",
+      "title_zh": "美国10月CPI环比超预期，短端收益率上行",
+      "event_date": "2026-11-10",
+      "event_date_note": "事件日与报道日分别记录；本条时间只覆盖所列报道。",
+      "published_date": "2026-11-10",
+      "published_at": "2026-11-10T22:11+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "BLS公布10月CPI季调环比0.4%，核心环比0.3%；多数同比因2025年10月缺基数而不可得。",
+        "新华财经报道当日2年期和10年期美债收益率上行，数据前沃勒讲话已影响盘面。"
+      ],
+      "sources": [
+        {
+          "title": "美国10月CPI超预期美债收益率抢先上涨 美联储沃勒支持12月加息",
+          "url": "https://finance.eastmoney.com/a/202611103927639672.html",
+          "publisher": "新华财经（东方财富转载）",
+          "language": "zh-CN",
+          "published_date": "2026-11-10",
+          "published_at": "2026-11-10T22:11+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "news",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核数据与发布前后顺序；该页CME概率表述与其他来源口径有差别，本集不采其概率数字，不将全天变动全部归于CPI。"
+        },
+        {
+          "title": "Consumer Price Index News Release - 2026 M10 Results",
+          "url": "https://www.bls.gov/news.release/archives/cpi_11102026.htm",
+          "publisher": "U.S. Bureau of Labor Statistics",
+          "language": "en",
+          "published_date": "2026-11-10",
+          "published_at": "2026-11-10T08:30:00-05:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "primary",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核归档发布页8:30 ET、0.4%与0.3%、2025年10月缺失基数说明；仅核正文及表A，未全表复算。"
+        }
+      ],
+      "entities": [
+        "美国劳工统计局",
+        "美联储",
+        "克里斯托弗·沃勒",
+        "美国国债"
+      ],
+      "assets": [
+        {
+          "name": "美国2年期国债收益率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "yield_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202611103927639672.html",
+          "identity_verified": true
+        },
+        {
+          "name": "美国10年期国债收益率",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "yield_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202611103927639672.html",
+          "identity_verified": true
+        },
+        {
+          "name": "黄金现货价格",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "commodity_price_reference",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.eastmoney.com/a/202611103927639672.html",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/通货膨胀.md",
+          "reason": "价格数据与统计缺口"
+        },
+        {
+          "path": "graph/10_concepts/收益率曲线.md",
+          "reason": "不同期限收益率反应"
+        },
+        {
+          "path": "graph/20_mechanisms/货币政策冲击的期限结构传导.md",
+          "reason": "通胀数据与政策路径重定价"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "查2026-11-10、核心CPI0.3%及旧年缺基数说明未检得同事件；一般价格统计与曲线机制存在。"
+      },
+      "existing_local_source": null,
+      "notes": "主报道时间晚于原始数据；未来日内测试应以BLS13:30UTC发布为信息起点，并单独排除更早沃勒讲话混杂。"
+    },
+    {
+      "id": "MA15",
+      "theme": "美元回购与信用分层",
+      "title_zh": "国泰海通讨论SOFR高于IORB与低评级信用融资压力",
+      "event_date": null,
+      "event_date_note": "分析覆盖一段时期，不能给一个精确发生日。",
+      "published_date": "2026-11-11",
+      "published_at": "2026-11-11T06:21+08:00",
+      "date_precision": "minute",
+      "facts": [
+        "报道转述研究：10月23日起SOFR持续高于IORB，但EFFR−IORB约为−2bp。",
+        "研究称9—10月企业债发行收缩、压力偏向低评级；该判断未等于所有美元融资渠道同时枯竭。"
+      ],
+      "sources": [
+        {
+          "title": "国泰海通：美元流动性会成为核心矛盾吗？",
+          "url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-11-11/doc-iniyiauh5462260.shtml",
+          "publisher": "智通财经网（新浪转载）",
+          "language": "zh-CN",
+          "published_date": "2026-11-11",
+          "published_at": "2026-11-11T06:21+08:00",
+          "updated_at": null,
+          "date_precision": "minute",
+          "access": "page_read",
+          "role": "analysis",
+          "verified_at_utc": "2026-11-17T14:44:49+00:00",
+          "verification_note": "核完整在岸/离岸/实体融资三段；数字及判断为研报转述，未独立重建逐日数据或取得原研报。"
+        }
+      ],
+      "entities": [
+        "国泰海通",
+        "SOFR",
+        "IORB",
+        "EFFR",
+        "美国低评级企业"
+      ],
+      "assets": [
+        {
+          "name": "SOFR与IORB利差",
+          "symbol": "SOFR-IORB",
+          "venue": null,
+          "instrument_type": "money_market_rate_spread",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-11-11/doc-iniyiauh5462260.shtml",
+          "identity_verified": true
+        },
+        {
+          "name": "EFFR与IORB利差",
+          "symbol": "EFFR-IORB",
+          "venue": null,
+          "instrument_type": "money_market_rate_spread",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-11-11/doc-iniyiauh5462260.shtml",
+          "identity_verified": true
+        },
+        {
+          "name": "CCC级信用利差",
+          "symbol": null,
+          "venue": null,
+          "instrument_type": "credit_spread_category",
+          "tradable": false,
+          "role": "direct_subject",
+          "identifier_source_url": "https://finance.sina.com.cn/stock/hkstock/hkgg/2026-11-11/doc-iniyiauh5462260.shtml",
+          "identity_verified": true
+        }
+      ],
+      "graph_nodes": [
+        {
+          "path": "graph/10_concepts/SOFR与担保融资基准.md",
+          "reason": "回购利率与分位数数据入口"
+        },
+        {
+          "path": "graph/10_concepts/银行准备金.md",
+          "reason": "准备金缓冲与资金市场"
+        },
+        {
+          "path": "graph/20_mechanisms/QT与准备金、ONRRP及资金市场.md",
+          "reason": "资金来源与资金市场传导"
+        },
+        {
+          "path": "graph/10_concepts/高收益债.md",
+          "reason": "信用压力在评级间可能分化"
+        }
+      ],
+      "graph_overlap": {
+        "status": "not_found",
+        "basis": "SOFR页第117行仍把2026年10月同日SOFR/EFFR/IORB截面列为待补；未检得本研报或10月23日起的同一观察。"
+      },
+      "existing_local_source": null,
+      "notes": "报告提及的10月23日是观察窗起点；原研报可能11月9日发布但本轮只核到11月11日可读媒体版本，不倒填公开日。标的是利差/评级类别，未给可下单债券或CDS合约。"
+    }
+  ],
+  "excluded_candidates": [
+    {
+      "title": "鹰派委员呼吁灵活加息，日本央行12月加息预期升温！",
+      "url": "https://xnews.jin10.com/details/235237",
+      "event_date": "2026-11-16",
+      "published_date": null,
+      "access": "page_read",
+      "reason": "正文核得11月16日高田讲话、OIS约85%和159.57报价，但页面未显示可靠首发日期；不能用事件日或搜索抓取日冒充发表日。root可继续核metadata后采纳。"
+    },
+    {
+      "title": "日本央行7月维持1%利率不变",
+      "url": "https://www.cnfin.com/hs-lb/detail/20260731/4448959_1.html",
+      "published_date": "2026-07-31",
+      "access": "page_read",
+      "reason": "有正文和日期，作为日本连续链备选；首批优先更有新信息的6月、9月预期与决议、10月ETF出售变化，未另凑例会数量。"
+    },
+    {
+      "title": "新闻分析丨美日联手“保日元”难除日本经济沉疴",
+      "url": "https://www.xinhuanet.com/20260817/668c332610bf484880c123af73dba745/c.html",
+      "published_date": "2026-08-17",
+      "access": "page_read",
+      "reason": "有正文和日期，但实际干预日/首次公开时刻未核，原文结构性归因较宽；保留备选，未拿8月17日报道冒充干预首发。"
+    },
+    {
+      "title": "国泰海通：美元流动性会成为核心矛盾吗？（原站入口）",
+      "url": "https://beta.zhitongcaijing.com/content/detail/1521377.html",
+      "published_date": null,
+      "access": "search_excerpt_only",
+      "reason": "原站请求502；改采可打开且有明确日期的新浪转载，未将搜索摘要当原站全文。"
+    },
+    {
+      "title": "SGE交易所公告列表",
+      "url": "https://www.sge.com.cn/jjsnotice/10005782",
+      "published_date": null,
+      "access": "page_read",
+      "reason": "搜索摘要与打开时列表版本不同，实际返回2月列表，未取得9月23日详情页；不作为该通知的原始核读证明。"
+    }
+  ]
+}
