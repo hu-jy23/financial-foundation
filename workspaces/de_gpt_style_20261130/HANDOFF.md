@@ -10,11 +10,10 @@
 
 做法：你派Haiku subagent，一页一个，让它们通读全页并改写；你验收。
 
-## 2. 当前状态（2026-12-01）
+## 2. 当前状态（2026-12-01，已提交于`c4b793c`）
 
 - **批次1已完成并经用户审阅通过：** 美元、铁矿石与钢铁、金融周期、中国人民银行、存款迁移的债市传导、ETF申赎套利、黄金需求的渠道分化与预测修订（2026年三季度）。用户评价“已经改的很好了”。
-- **批次1的改动尚未提交。** 工作区里是最终稿，`HEAD`（`ac63976`）里是上一轮的旧版。提交前要问用户。批次基线是`16cb389`。
-- **技能和工具也未提交：** `.claude/skills/gpt-style-issues/`（`SKILL.md`、`scan.py`、`verify.py`）是未跟踪状态。提交时要带上。
+- **批次1已提交：** 提交`c4b793c`包含7页最终稿、`batch_01/报告.html`、本文档和技能目录`.claude/skills/gpt-style-issues/`（`SKILL.md`、`scan.py`、`verify.py`）。批次1的基线是`16cb389`；批次2的基线是你开始时的`HEAD`（先`git log -1`确认）。更早的`ac63976`是被取代的旧版，别当基线。
 - **待做规模：** `graph/`共374个md，扫描有命中的342页（不含批次1），词表命中A类约2860处、B类约2760处。分布：`10_concepts` 186页、`20_mechanisms` 74页、`40_sources` 36页、`30_events` 31页、`00_start` 15页。**`00_start`（导航）和`40_sources`（来源登记）要不要改，我没问过用户，规模化前先问。**
 - 命中最多的页面（可作为批次2起点，A类/B类）：国债供给的定价机制 21/22、政策利率与目标区间 25/15、永续合约的强平瀑布 22/17、矿业投资与供给的周期反馈 19/17、A／H溢价的市场分割机制 12/22、社融结构信用脉冲与实体需求 16/18、财政赤字与初级赤字 16/17、地方化债的资产负债表传导 15/18。完整排序自己跑：`python .claude/skills/gpt-style-issues/scan.py --count graph`。
 
@@ -112,8 +111,8 @@ PYTHONUTF8=1 python workspaces/de_gpt_style_20261130/build_report.py <基线哈�
 - **Bash路径：** 必须`cd "D:/Study/投资&价值投资/小毕设/financial_foundation_20261020/financial-foundation"`（含`&`）。Read/Edit/Write用`/workspace/d/...`路径。用`/workspace/...`进Bash会让shell崩溃（之前的经验，我自己没再试）。
 - **Python：** 命令前加`PYTHONUTF8=1`。脚本输出中文时在开头`sys.stdout.reconfigure(encoding="utf-8")`，否则gbk编码报错。
 - **`timeout`命令**是Windows自带的，不是GNU的，别用。
-- **技能注册：** 本会话的技能列表里没有`gpt-style-issues`（它是未跟踪目录）。别指望`Skill`工具能加载它；派Haiku时在提示里直接写`SKILL.md`路径。你自己要读它也是直接Read文件。
-- **临时备份：** 批次1调试时我在`D:/tmp_batch1_mine/`、`D:/tmp_batch1_haiku1/`、`D:/tmp_batch1_haiku1b/`、`D:/tmp_batch1_haiku2/`留了各轮版本。用户审阅通过后可以删。**不要再依赖它们。**
+- **技能注册：** 上一任会话的技能列表里没有`gpt-style-issues`（当时它是未跟踪目录，现已提交，新会话能否自动注册未验证）。别指望`Skill`工具能加载它；派Haiku时在提示里直接写`SKILL.md`路径。你自己要读它也是直接Read文件。
+- **临时备份：** 批次1调试用的各轮版本备份已在提交后删除，要找回只能从Git历史（`ac63976`是第一版）。
 - **重跑某页：** 先把当前版本备份，再`git show <基线>:<路径> > 文件`还原到基线，再派Haiku。不要在已改过的页面上叠加第二轮，会混乱。
 
 ## 10. 我犯过的错（别重蹈）
@@ -132,7 +131,7 @@ PYTHONUTF8=1 python workspaces/de_gpt_style_20261130/build_report.py <基线哈�
 
 ## 12. 下一步建议
 
-1. 先问用户：批次1提交吗？`00_start`和`40_sources`要不要改？
+1. 先问用户：`00_start`和`40_sources`要不要改？
 2. 批次2建议从命中最多的5页里选，跨`10_concepts`和`20_mechanisms`。
 3. 每批给用户看报告并收集新的边界句，写进`SKILL.md`的例子表。
 4. 页面多了以后，派工和验收这套流程可以固化成脚本（比如汇总各页`verify.py`输出），但**改写本身继续交给Haiku，不要用脚本批量替换**。
