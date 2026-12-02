@@ -14,8 +14,11 @@
 
 - **批次1已完成并经用户审阅通过：** 美元、铁矿石与钢铁、金融周期、中国人民银行、存款迁移的债市传导、ETF申赎套利、黄金需求的渠道分化与预测修订（2026年三季度）。用户评价“已经改的很好了”。
 - **批次1已提交：** 提交`c4b793c`包含7页最终稿、`batch_01/报告.html`、本文档和技能目录`.claude/skills/gpt-style-issues/`（`SKILL.md`、`scan.py`、`verify.py`）。批次1的基线是`16cb389`；批次2的基线是你开始时的`HEAD`（先`git log -1`确认）。更早的`ac63976`是被取代的旧版，别当基线。
-- **待做规模：** `graph/`共374个md，扫描有命中的342页（不含批次1），词表命中A类约2860处、B类约2760处。分布：`10_concepts` 186页、`20_mechanisms` 74页、`40_sources` 36页、`30_events` 31页、`00_start` 15页。**`00_start`（导航）和`40_sources`（来源登记）要不要改，我没问过用户，规模化前先问。**
-- 命中最多的页面（可作为批次2起点，A类/B类）：国债供给的定价机制 21/22、政策利率与目标区间 25/15、永续合约的强平瀑布 22/17、矿业投资与供给的周期反馈 19/17、A／H溢价的市场分割机制 12/22、社融结构信用脉冲与实体需求 16/18、财政赤字与初级赤字 16/17、地方化债的资产负债表传导 15/18。完整排序自己跑：`python .claude/skills/gpt-style-issues/scan.py --count graph`。
+- **`00_start`已由repo manager处理并提交，不属于本任务：** 提交`859fcde`，7个文件共11行，只删句末免责和自我声明，约束agent行为的规则保留原文；报告在`batch_00_start/报告.html`。该目录是之后写新词条的规范，特殊处理，本任务不再改它，也不为它派agent。（2026-12-02用户说“00_start 交由Opus 去动手”指的是这件事；我曾误派Opus subagent，改动已回退，现以`859fcde`为准。）
+- `40_sources`先放着（2026-12-02用户决定）。
+- **批次2已提交，用户审阅通过（2026-12-02）：** 基线`8aab1aa`，报告`batch_02/报告.html`。提交哈希用`git log`查；批次3的基线是你开始时的`HEAD`。
+- **待做规模：** `10_concepts`、`20_mechanisms`、`30_events`还有约296页有命中（187／75／34）。`40_sources` 36页暂缓。
+- 下一批候选（A类/B类）：社融结构信用脉冲与实体需求 16/18、财政赤字与初级赤字 16/17、地方化债的资产负债表传导 15/18。完整排序自己跑：`python .claude/skills/gpt-style-issues/scan.py --count graph`。Windows上这条命令直接接管道会报`OSError: [Errno 22]`，先重定向到文件。
 
 ## 3. 用户的标准和偏好（最重要，别违背）
 
@@ -29,8 +32,9 @@
 3. **技能只是给Haiku的参考ref，不是规程。** 用户原话大意：不要对技能太严格，也不要用僵化的方式测试它的好坏；它只是告诉Haiku什么是经典的GPT味，Haiku要发挥主观能动性自己检查，而不是靠py脚本批量改；含混不清的你自己重写，或让Haiku重写；有模糊没关系。
 4. **不要用命中数当质量指标。** 命中数只用来定位页面和看改前改后变化。保留的口径区分本来就该留。
 5. **你不要陷进细枝末节。** 用户说“我们作为Main manager，不能一直focus这种细枝末节的工作”。派工、验收、汇报，别自己逐句改一百页。
-6. **汇报风格：** 先说结论，承认没读到的部分，边界句列清单让用户一次性定标准。简短。
+6. **汇报风格：** 先说结论，承认没读到的部分，边界句列清单让用户一次性定标准。简短，不铺陈。用户事情多，回到本任务要花很久找回上下文（2026-12-02要求）。
 7. 用户审阅靠`报告.html`，不看Git diff。每批都要生成。
+8. **报告开头必须有“给Boss”的精简框，按给CEO看来写，不依赖任何前情：** 任务一句话、本轮做了什么、改动典型（改前／改后真实句子）、要用户做的对比（A／B并排、标出建议、给回复示例）。其余内容放在框后，供查阅或给秘书看。写在`batch_NN/boss.html`，生成时用`--boss`传入。参照`batch_02/boss.html`。聊天回复同样要短。
 
 ## 4. 每个批次怎么做
 
@@ -64,6 +68,13 @@
 - **词表外的同类句式要靠通读。** 提示里要明确“全页通读，不要只改扫描命中的句子”。
 - **不会自己运行`verify.py`**，如果你的提示里写了“不运行git”（`verify.py`内部调`git show`，批次1最后一轮有两个Haiku因此没跑）。提示里写明“`verify.py`可以运行”。
 - **不要让它运行`tests/`、`git`，不要让它改别的文件。**
+- **批次2新见到的毛病（5页都`verify.py`通过，仍各有问题）：**
+  - 把否定换成变相防御句：“A与B分属不同对象／来源”“分开记录”“需另行核对”。
+  - 编缺口说明：原句只说“该区间不是赔偿额”，改成“赔偿额本次未取得”；“没有证明X”改成“IEA未评估X”。
+  - 改变语气强度：删掉“可以”；“不能确保达到”变成“难以达到”；“未必同步增加”变成“增加落后于价差”。
+  - 连事实一起删：“不是所有出借方都能赚IORB”变成“资格各不相同”；折旧“不是当期现金流出”整个消失。
+  - 删掉前提后留下悬空的“因此”。
+  - `verify.py`按全页次数比数字，一处新增和另一处删除会抵消，所以要读分句diff。按`，；。：`切分后用`difflib`对比基线，每页约6千字，读得完。
 
 派工提示模板（把方括号替换掉）：
 
@@ -92,7 +103,7 @@
 
 ```
 cd "D:/Study/投资&价值投资/小毕设/financial_foundation_20261020/financial-foundation"
-PYTHONUTF8=1 python workspaces/de_gpt_style_20261130/build_report.py <基线哈希> workspaces/de_gpt_style_20261130/batch_NN/报告.html "去GPT味第N批改写（K页）" <页面1> <页面2> ...
+PYTHONUTF8=1 python workspaces/de_gpt_style_20261130/build_report.py <基线哈希> workspaces/de_gpt_style_20261130/batch_NN/报告.html "去GPT味第N批改写（K页）" <页面1> <页面2> ... --boss workspaces/de_gpt_style_20261130/batch_NN/boss.html
 ```
 
 页面路径用仓库内相对路径。报告里橙色是改写、红色是改写前原文、绿色是新增。页首表格的命中数用的是生成器里4类窄正则，口径比`scan.py`窄，只作参考。把绝对路径给用户：`/workspace/d/Study/投资&价值投资/小毕设/financial_foundation_20261020/financial-foundation/workspaces/de_gpt_style_20261130/batch_NN/报告.html`。
@@ -111,7 +122,9 @@ PYTHONUTF8=1 python workspaces/de_gpt_style_20261130/build_report.py <基线哈�
 - **Bash路径：** 必须`cd "D:/Study/投资&价值投资/小毕设/financial_foundation_20261020/financial-foundation"`（含`&`）。Read/Edit/Write用`/workspace/d/...`路径。用`/workspace/...`进Bash会让shell崩溃（之前的经验，我自己没再试）。
 - **Python：** 命令前加`PYTHONUTF8=1`。脚本输出中文时在开头`sys.stdout.reconfigure(encoding="utf-8")`，否则gbk编码报错。
 - **`timeout`命令**是Windows自带的，不是GNU的，别用。
-- **技能注册：** 上一任会话的技能列表里没有`gpt-style-issues`（当时它是未跟踪目录，现已提交，新会话能否自动注册未验证）。别指望`Skill`工具能加载它；派Haiku时在提示里直接写`SKILL.md`路径。你自己要读它也是直接Read文件。
+- **大heredoc会卡死：** 2026-12-02一个约5KB的`python - <<'EOF'`超时且什么都没执行，拆成约3KB以内后正常（推测是长度问题，阈值未测）。
+- **技能注册：** 2026-12-02操作过`financial-foundation/`下的文件后，技能列表里出现了`gpt-style-issues`；subagent能否用`Skill`加载未验证，派Haiku时仍在提示里直接写`SKILL.md`路径。
+- **跑图谱检查：** 用`PYTHONUTF8=1 python tests/check_graph.py`，跑前确认`docs/`干净。
 - **临时备份：** 批次1调试用的各轮版本备份已在提交后删除，要找回只能从Git历史（`ac63976`是第一版）。
 - **重跑某页：** 先把当前版本备份，再`git show <基线>:<路径> > 文件`还原到基线，再派Haiku。不要在已改过的页面上叠加第二轮，会混乱。
 
@@ -131,7 +144,7 @@ PYTHONUTF8=1 python workspaces/de_gpt_style_20261130/build_report.py <基线哈�
 
 ## 12. 下一步建议
 
-1. 先问用户：`00_start`和`40_sources`要不要改？
-2. 批次2建议从命中最多的5页里选，跨`10_concepts`和`20_mechanisms`。
+1. 只做`10_concepts`、`20_mechanisms`、`30_events`；`00_start`已由repo manager处理（`859fcde`），`40_sources`暂缓。
+2. 批次3仍按5页，跨目录选，候选见第2节。
 3. 每批给用户看报告并收集新的边界句，写进`SKILL.md`的例子表。
 4. 页面多了以后，派工和验收这套流程可以固化成脚本（比如汇总各页`verify.py`输出），但**改写本身继续交给Haiku，不要用脚本批量替换**。

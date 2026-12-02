@@ -2,7 +2,9 @@
 
 用法（在仓库根目录）：
   PYTHONUTF8=1 python workspaces/de_gpt_style_20261130/build_report.py \
-      <基线提交> <输出html> <标题> <文件1> [文件2 ...]
+      <基线提交> <输出html> <标题> <文件1> [文件2 ...] [--boss <HTML片段>]
+
+--boss：插在标题下方的片段，放给用户看的精简页（改动典型、要用户做的对比）和验收记录。
 
 橙色：改写后的文字；红色：删除或替换前的原文（单列、默认折叠）；绿色：新增段落；原色：保留内容。
 只展示发生变化的段落，未变段落只统计数量。正文Markdown本身不加标记。
@@ -99,14 +101,23 @@ mark.rw{background:var(--rwbg);color:var(--rw);padding:0 1px}del.rm{background:v
 .dm{color:var(--rm);font-weight:bold;padding:0 2px}.add{background:var(--adbg);color:var(--ad)}
 details{margin:.1rem 0 .8rem}summary{cursor:pointer;color:var(--rm);font-size:.88rem}
 details p.para{opacity:.9}
+.boss{background:var(--card);border:2px solid var(--rw);border-radius:8px;padding:.2rem 1rem 1rem;margin:.8rem 0 2rem}
+.boss h2{border-top:0;padding-top:0;margin-top:1rem}.boss h3{font-size:1.02rem;margin:1.3rem 0 .2rem}
+.boss td,.boss th{vertical-align:top}.boss ol{margin:.3rem 0;padding-left:1.4rem}
 """
 
 
 def main():
-    if len(sys.argv) < 5:
+    args = sys.argv[1:]
+    boss = ""
+    if "--boss" in args:
+        i = args.index("--boss")
+        boss = Path(args[i + 1]).read_text(encoding="utf-8")
+        del args[i:i + 2]
+    if len(args) < 4:
         print(__doc__)
         sys.exit(1)
-    rev, out, title, files = sys.argv[1], Path(sys.argv[2]), sys.argv[3], sys.argv[4:]
+    rev, out, title, files = args[0], Path(args[1]), args[2], args[3:]
     rows, body = [], []
     for f in files:
         old = git_show(rev, f)
@@ -137,6 +148,7 @@ def main():
     doc = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><style>{CSS}</style></head><body><main>
 <h1>{esc(title)}</h1>
+{boss}
 <div class="meta">基线：Git提交 <code>{esc(rev)}</code>；对比对象为当前工作文件。只展示变化的段落。</div>
 <p class="legend"><span class="l-ad">绿色：新增段落</span><span class="l-rw">橙色：改写后的文字</span><span class="l-rm">红色：删除或替换前的原文（默认折叠；整段删除时展开）</span>原色：保留内容。<span class="dm">⌫</span>标记新文中删除了一处文字。</p>
 <table><tr><th>页面</th><th>空否定句式命中数</th><th>改写段</th><th>删除段</th><th>新增段</th></tr>{trs}
