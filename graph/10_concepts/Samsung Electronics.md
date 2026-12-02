@@ -7,7 +7,7 @@ draft_author: /root/resume_b044
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-29
 source_ids: [S-C-TECH-27-01, S-C-TECH-27-02, S-C-TECH-27-03, S-C-TECH-27-04]
 ---
@@ -85,7 +85,7 @@ CFO为全年经营现金净流入，PPE为同年购建物业、厂房和设备�
 
 **2024—2025：各业务复苏节奏不同。**2025-01-31，管理层在公布2024业绩时预计2025年上半年DS环境仍弱，存储整体需求从第二季度恢复，并计划降低传统产品比例。该预期是在当时需求与库存条件下提出。后来2026-01-29披露的2025结果显示全年收入和营业利润上升，第四季度DS收入44.0、营业利润16.4万亿韩元；公司将改善联系到普通DRAM需求、整体价格和高附加值产品组合。年度复苏支持“情况改善”的方向，对原先第二季度拐点预测只有方向上的印证。[S-C-TECH-27-02](#S-C-TECH-27-02)、[S-C-TECH-27-03](#S-C-TECH-27-03)
 
-**2026年初的计划与后来的观察。**1月公告计划第一季度开始交付HBM4，并将2026代工目标设为两位数收入增长。10月29日第三季度公告随后报告HBM4销售扩大，代工因HBM基底芯片与先进节点销售改善而收入、盈利改善；这是后续结果，独立HBM收入与完整代工全年增长率本次未取得，目标完成情况只能部分印证。[S-C-TECH-27-03](#S-C-TECH-27-03)、[S-C-TECH-27-04](#S-C-TECH-27-04)
+**2026年初的计划与后来的观察。**1月公告计划第一季度开始交付HBM4，并将2026代工目标设为两位数收入增长。10月29日第三季度公告随后报告HBM4销售扩大，代工因HBM基底芯片与先进节点销售改善而收入、盈利改善；这是后续结果，独立HBM收入与完整代工全年增长率本次未取得。[S-C-TECH-27-03](#S-C-TECH-27-03)、[S-C-TECH-27-04](#S-C-TECH-27-04)
 
 **2026第三季度快照，期间截至9月30日。**公司公告合并收入195.3、营业利润107.4万亿韩元，DS分别为147.1和106.5万亿；DX营业亏损0.8万亿。相同集团内，上游与终端业绩显著分化。前三季度公告资本开支56.9万亿，全年计划84.4万亿，其中DS计划76.8万亿。全年数是管理层计划。[S-C-TECH-27-04](#S-C-TECH-27-04)
 
@@ -103,6 +103,6 @@ CFO为全年经营现金净流入，PPE为同年购建物业、厂房和设备�
 
 <a id="S-C-TECH-27-03"></a>**S-C-TECH-27-03** — Samsung，*Samsung Electronics Announces Fourth Quarter and FY 2025 Results*，2026-01-29；[半导体官方新闻室](https://news.samsungsemiconductor.com/global/samsung-electronics-announces-fourth-quarter-and-fy-2025-results/)。读总量、DS及Memory／System LSI／Foundry段落，含HBM4交付目标与2nm、4nm里程碑；未读取该季度电话会问答。
 
-<a id="S-C-TECH-27-04"></a>**S-C-TECH-27-04** — Samsung，*Samsung Electronics Announces Third Quarter 2026 Results*，2026-10-29；[公司原公告](https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results)。读各业务、2027展望和资本开支段落；未取得第三季度完整现金流量表与独立HBM、代工利润表。最新公告数值保留原始万亿韩元口径，与年度数分开列示。
+<a id="S-C-TECH-27-04"></a>**S-C-TECH-27-04** — Samsung，*Samsung Electronics Announces Third Quarter 2026 Results*，2026-10-29；[公司原公告](https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results)。读各业务、2027展望和资本开支段落；未取得第三季度完整现金流量表与独立HBM、代工利润表。最新公告数值保留原始万亿韩元口径。
 
 具体缺口：已查年度分部附注和上述季度公告，未获得客户逐项HBM认证、HBM单独收入利润、代工独立盈利及良率。2026现金流尚未系统提取，现金转化讨论以2025完整报表为准。公告资本开支与PPE现金支付的完整桥接未取得，最新季度大幅利润增长也未用价格、数量和组合逐项量化归因。

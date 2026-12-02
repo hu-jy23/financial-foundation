@@ -7,7 +7,7 @@ draft_author: "/root/full_b005"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-09-16
 source_ids: [S-C-MONEY-14-01, S-C-MONEY-14-02, S-C-MONEY-14-03, S-C-MONEY-14-04, S-C-MONEY-14-05, S-C-MONEY-14-06, S-C-MONEY-14-07]
 ---
@@ -90,13 +90,13 @@ A=R+O+T+X,\qquad \Delta R=\Delta A-\Delta O-\Delta T-\Delta X。
 
 ### 2025年的当时判断与2026年记录的结果
 
-**截至2025-08-06的研究者判断：** Vissing-Jorgensen指出，缩表后准备金不再像此前充裕，ON RRP也已较小；若不采用更主动贷款的框架，央行可能更需要通过资产侧管理TGA波动。她还把2025年3月放慢缩表视为降低TGA快速增加引发准备金稀缺风险的一种方式。这是作者的政策分析，未给出ON RRP清零的具体日期，FOMC也未作正式承诺。[S-C-MONEY-14-05](#S-C-MONEY-14-05)
+**截至2025-08-06的研究者判断：** Vissing-Jorgensen指出，缩表后准备金不再像此前充裕，ON RRP也已较小；若不采用更主动贷款的框架，央行可能更需要通过资产侧管理TGA波动。她还把2025年3月放慢缩表视为降低TGA快速增加引发准备金稀缺风险的一种方式。这是作者的政策分析，未给出ON RRP清零的具体日期。[S-C-MONEY-14-05](#S-C-MONEY-14-05)
 
 **后来结果：** 2026年发布的2025年度公开市场报告记载，ON RRP月平均余额由2024年12月1714亿美元进一步降至2025年12月约100亿美元。这里记录工具实际占用明显降低。[S-C-MONEY-14-06](#S-C-MONEY-14-06)
 
 **本库条件推演（2026-10-28整理）：** 若未来ON RRP仍处于很低余额，新的资产收缩或TGA回补就较难再由ON RRP大幅下降来配平，准备金或央行其他资产负债项目将承担更多调整。但资金市场是否紧张，还要看准备金需求和分布、私人中介能力与官方融资使用。反之，若私人投资收益相对报价下降或季末中介减少借款，使用量仍可能反弹。
 
-本页未取得2024年12月调整前的完整市场调查，此次5bp相对调整的公告意外无法计算；2026年每日使用量未保存，制作日“已经清零多久”未作判断。
+本页未取得2024年12月调整前的完整市场调查；2026年每日使用量未保存。
 
 ## 涉及的关系
 
@@ -112,7 +112,7 @@ A=R+O+T+X,\qquad \Delta R=\Delta A-\Delta O-\Delta T-\Delta X。
 
 <a id="S-C-MONEY-14-03"></a>**S-C-MONEY-14-03** — 纽约联储市场组，*Open Market Operations During 2024*，2025-06-03发布。[PDF](https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2024-pdf.pdf)。核读Overview页2的技术调整及余额、页30相关文字；未重算底层日频数据。
 
-<a id="S-C-MONEY-14-04"></a>**S-C-MONEY-14-04** — FOMC，*Implementation Note issued December 18, 2024*。[原文](https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a1.htm)。完整实施说明，采用报价、区间、IORB和生效日；其他缩表参数仅作背景。
+<a id="S-C-MONEY-14-04"></a>**S-C-MONEY-14-04** — FOMC，*Implementation Note issued December 18, 2024*。[原文](https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a1.htm)。完整实施说明，采用报价、区间、IORB和生效日。
 
 <a id="S-C-MONEY-14-05"></a>**S-C-MONEY-14-05** — Annette Vissing-Jorgensen，*Fluctuations in the Treasury General Account and their effect on the Fed's balance sheet*，FEDS Notes，2025-08-06。[原文](https://www.federalreserve.gov/econres/notes/feds-notes/fluctuations-in-the-treasury-general-account-and-their-effect-on-the-feds-balance-sheet-20250806.html)。核读§a的资产负债表、四种调整及当时政策讨论；未采用§b制度提案作为已经实施规则。算例由本页设计。
 

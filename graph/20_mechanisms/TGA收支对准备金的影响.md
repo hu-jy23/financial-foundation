@@ -7,7 +7,7 @@ draft_author: "/root/full_b054"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-03-26
 source_ids: [S-R-TGA-RESERVES-01, S-R-TGA-RESERVES-02, S-R-TGA-RESERVES-03, S-R-TGA-RESERVES-04]
 node_ids: [C-MONEY-13, C-MONEY-CBBS, C-MONEY-RESERVES, C-MONEY-14]
@@ -56,13 +56,13 @@ TGA是财政部在联储的资产；准备金是商业银行等存款机构在�
 
 **2024-09-25至2025-03-26：资产收缩期间准备金仍上升。** 2025年5月公布的联储报告表1显示，单位为十亿美元：总资产从7,080降至6,740，TGA从779降至316，准备金从3,142升至3,451。TGA减少463、准备金增加309，两者数额不同，因为同期逆回购、纸币和其他项目也在变化。这是后来报告中的两个时点比较。[S-R-TGA-RESERVES-03](#S-R-TGA-RESERVES-03)
 
-**2026-03-26：税期影响已经进入交易台操作考虑。** SOMA经理Roberto Perli称，交易台当时以每月400亿美元进行准备金管理购买，以提前平滑预计4月税款流入TGA造成的准备金下降。这显示财政现金流预测可以影响资产端安排。此处记录当时的安排与理由，4月结果未核验。[S-R-TGA-RESERVES-04](#S-R-TGA-RESERVES-04)
+**2026-03-26：税期影响已经进入交易台操作考虑。** SOMA经理Roberto Perli称，交易台当时以每月400亿美元进行准备金管理购买，以提前平滑预计4月税款流入TGA造成的准备金下降。这显示财政现金流预测可以影响资产端安排。此处记录当时的安排与理由。[S-R-TGA-RESERVES-04](#S-R-TGA-RESERVES-04)
 
 ### 该逻辑的预期
 
 **专业判断，截至2026-03-26，期限为4月税期及其后。** Perli认为，若不提前行动，预计的税款流入很可能使准备金低于充裕区间；4月之后TGA随支付下降，其他条件不变将重新增加准备金，因此购买速度可能很快调整。所读讲话中未取得4月准备金最低余额的确定预测。[S-R-TGA-RESERVES-04](#S-R-TGA-RESERVES-04)
 
-**本库条件推演，2026-10-28按该历史信息集整理。** 未来数周的税款净流入若超过央行净购买与其他负债释放，准备金会下降；若资产端提前补充足够，税期可以表现为数量波动而不出现明显资金紧张。更新判断应同时核对实际入账、购买结算和利率。4月逐日DTS、H.4.1同口径数据和操作结算表尚未提取，上述预期的最终准确程度未核验。
+**本库条件推演，2026-10-28按该历史信息集整理。** 未来数周的税款净流入若超过央行净购买与其他负债释放，准备金会下降；若资产端提前补充足够，税期可以表现为数量波动而不出现明显资金紧张。更新判断应同时核对实际入账、购买结算和利率。4月逐日DTS、H.4.1同口径数据和操作结算表尚未提取。
 
 <a id="logic-2"></a>
 ## 核心逻辑2：ON RRP与资产端调整决定TGA冲击由谁吸收
@@ -95,12 +95,12 @@ O须包含外国官方逆回购及其他账户，P只计国内ON RRP。假设T�
 
 **研究者判断，截至2025-08-06。** Vissing-Jorgensen预计，在ON RRP较小且准备金不再那么富余的条件下，联储更可能需要主动调整资产来应对TGA波动；下一次回补对准备金或回购利率的固定弹性未取得。[S-R-TGA-RESERVES-02](#S-R-TGA-RESERVES-02)
 
-**本库条件推演，以2026-03-26为信息边界，考察下一轮现金回补。** ON RRP已经较小时，早期“现金回补主要由ON RRP吸收”的判断应更新。应比较资产净增加、TGA净增加及其他负债变化，并观察银行支付和融资压力。若ON RRP重新累积，缓冲可恢复；若央行资产增长充分，准备金也可保持稳定。每笔财政融资的最终资金来源未取得，某次发行的ON RRP出资比例也不以总量余额估算。
+**本库条件推演，以2026-03-26为信息边界，考察下一轮现金回补。** ON RRP已经较小时，早期“现金回补主要由ON RRP吸收”的判断应更新。应比较资产净增加、TGA净增加及其他负债变化，并观察银行支付和融资压力。若ON RRP重新累积，缓冲可恢复；若央行资产增长充分，准备金也可保持稳定。每笔财政融资的最终资金来源未取得。
 
 ## 来源与覆盖说明
 
 <a id="S-R-TGA-RESERVES-01"></a>
-**S-R-TGA-RESERVES-01**｜美联储，*Federal Reserve liabilities*，页面更新2021-11-15。[原文](https://www.federalreserve.gov/monetarypolicy/bst_frliabilities.htm)。实读存款机构账户、逆回购、财政部存款段落；页面中的机构数量未作最新统计。本文分录为注明假设的教学推导。
+**S-R-TGA-RESERVES-01**｜美联储，*Federal Reserve liabilities*，页面更新2021-11-15。[原文](https://www.federalreserve.gov/monetarypolicy/bst_frliabilities.htm)。实读存款机构账户、逆回购、财政部存款段落；本文分录为注明假设的教学推导。
 
 <a id="S-R-TGA-RESERVES-02"></a>
 **S-R-TGA-RESERVES-02**｜Annette Vissing-Jorgensen，*Fluctuations in the Treasury General Account and their effect on the Fed’s balance sheet*，FEDS Notes，2025-08-06。[原文](https://www.federalreserve.gov/econres/notes/feds-notes/fluctuations-in-the-treasury-general-account-and-their-effect-on-the-feds-balance-sheet-20250806.html)。实读a—c节；使用四种调整及作者判断，提案为研究建议，图1未复算。

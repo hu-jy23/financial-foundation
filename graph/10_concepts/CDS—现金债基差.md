@@ -5,7 +5,7 @@ title: CDS—现金债基差
 status: step2_reviewed
 workspace_reviewed_by: /root
 workspace_reviewed_on: 2026-11-16
-updated: '2026-12-02'
+updated: '2026-12-03'
 evidence_as_of: '2026-10-31'
 draft_author: /root/produce_ai
 model: inherited_unverified
@@ -43,7 +43,7 @@ CDS—现金债基差比较同一信用参考对象在衍生品保护市场与�
 
 ## 本对象的历史
 
-2026年10月报道显示AI组合基差由负转正，非AI组合仍负，同期名称之间又有差别。这使本对象承担一个具体观察任务：企业保护与现金债是否共同重估，还是保护相对变贵？[完整事件](../30_events/AI融资扩张中的CDS价格分化：2026年10月.md#basis)展开比较，[来源图3、7读数](../40_sources/S-WS-3784900.md#basis-readings)保留数据。匹配规则及组合权重尚未取得，差额无法独立划分为保护需求与基本面的贡献。
+2026年10月报道显示AI组合基差由负转正，非AI组合仍负，同期名称之间又有差别。这使本对象承担一个具体观察任务：企业保护与现金债是否共同重估，还是保护相对变贵？[完整事件](../30_events/AI融资扩张中的CDS价格分化：2026年10月.md#basis)展开比较，[来源图3、7读数](../40_sources/S-WS-3784900.md#basis-readings)保留数据。匹配规则及组合权重尚未取得。
 
 ## 关系与来源
 

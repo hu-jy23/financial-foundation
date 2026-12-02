@@ -7,7 +7,7 @@ draft_author: "/root/full_b009"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-06-11
 source_ids: [S-C-CREDIT-10-01, S-C-CREDIT-10-02, S-C-CREDIT-10-03, S-C-CREDIT-10-04, S-C-CREDIT-10-05, S-C-CREDIT-10-06, S-C-CREDIT-10-07]
 ---
@@ -118,4 +118,4 @@ FSB于2024-12-10提出八项非银流动性准备建议，重点涉及治理、�
 
 <a id="S-C-CREDIT-10-07"></a>**S-C-CREDIT-10-07**：Bank of England，*[Changes to collateral eligibility in the Sterling Monetary Framework — Market Notice 11 June 2026](https://www.bankofengland.co.uk/markets/market-notices/2026/june/collateral-eligibility-in-the-smf-11-june-2026)*；核读公告及表1，未读取10月31日后公司债表。
 
-缺口集中于实际合同：未取得同一机构全部净额协议、授信额度与抵押品调拨时刻，其整体可承受损失要有这些合同数据才能推算；2023年研究与2025年欧洲交易数据各自是一组独立样本。英国公告的计划日期已保存，后续实际实施及净折扣变化仍需另核。
+缺口集中于实际合同：未取得同一机构全部净额协议、授信额度与抵押品调拨时刻；2023年研究与2025年欧洲交易数据各自是一组独立样本。英国公告的计划日期已保存，后续实际实施及净折扣变化仍需另核。

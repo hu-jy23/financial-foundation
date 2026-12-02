@@ -7,7 +7,7 @@ draft_author: "/root/full_b016"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2025-03-26
 source_ids: [S-C-BOND-08-01, S-C-BOND-08-02, S-C-BOND-08-03, S-C-BOND-08-04, S-C-BOND-08-05]
 ---
@@ -114,7 +114,7 @@ ARRC于2019年发布FRN替代基准建议，2020年材料继续解释SOFR各种�
 
 原表另列1月27日Index Determination Rate为4.195%、3月24日为4.190%。此项应与条款中的high rate转换规则一起读取，是两个日期各自的指数值。
 
-**本库条件推演，整理于2026-10-28：** 对上述合同，若未来13周券基准下降且spread不变，未来应计利息会按重置规则下降；若市场discount margin继续高于9.8bp，净价仍可能低于100。两者可以同时发生。应使用其后各日指数与成交价格检验，拍卖结果只是其中一个时点。拍卖前预测与2025年3月之后的完整利息序列本轮未取得，这些情景后来是否兑现，本页未作评价。
+**本库条件推演，整理于2026-10-28：** 对上述合同，若未来13周券基准下降且spread不变，未来应计利息会按重置规则下降；若市场discount margin继续高于9.8bp，净价仍可能低于100。两者可以同时发生。应使用其后各日指数与成交价格检验，拍卖结果只是其中一个时点。拍卖前预测与2025年3月之后的完整利息序列本轮未取得。
 
 ## 涉及的关系
 
@@ -128,6 +128,6 @@ ARRC于2019年发布FRN替代基准建议，2020年材料继续解释SOFR各种�
 | <a id="S-C-BOND-08-02"></a>S-C-BOND-08-02 | 财政部，[Treasury Floating Rate Note Term Sheet](https://www.treasurydirect.gov/files/laws-and-regulations/auction-regulations-uoc/frn-term-sheet.pdf)，2013年推出期资料，3页全文；[Frequently Asked Questions on FRNs](https://www.treasurydirect.gov/laws-and-regulations/auction-regulations-uoc/frn-faq/)，2013年7月31日规则背景，全文问答。重点核index报价转换、daily accrual、零下限、lockout及首次／续发spread。旧term sheet非竞争投标限额与现行网页不同，本文未采用旧限额；现行法规未全部复核。 |
 | <a id="S-C-BOND-08-03"></a>S-C-BOND-08-03 | ARRC，[Embedded Derivative Accounting Considerations… Appendix](https://www.newyorkfed.org/medialibrary/Microsites/arrc/files/2020/ARRC_Embedded_Derivative_Appendix.pdf)，2020年；已读PDF页1—4，重点§4—7、脚注1、表3对term／in arrears／in advance的解释，另核页11示意。未采用其全部会计结论；替代基准建议只代表该文件当时的看法，2026年每只债券条款未据此核对。 |
 | <a id="S-C-BOND-08-04"></a>S-C-BOND-08-04 | 财政部，[History of U.S. Treasury Floating Rate Notes](https://treasurydirect.gov/research-center/history-of-marketable-securities/frns/)，动态历史页，无初发日；已读首次拍卖、发行日期、150亿美元、5.67倍及续发说明。 |
-| <a id="S-C-BOND-08-05"></a>S-C-BOND-08-05 | 财政部，Treasury Auction Results，[2025-01-28](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250128_1.pdf)与[2025-03-26](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250326_1.pdf)，各1页全文。逐项核CUSIP、spread、discount margin、净价、应计、发行／到期及index determination。SOMA追加与公众发行分开核对，投标覆盖倍数仅作拍卖需求指标。 |
+| <a id="S-C-BOND-08-05"></a>S-C-BOND-08-05 | 财政部，Treasury Auction Results，[2025-01-28](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250128_1.pdf)与[2025-03-26](https://www.treasurydirect.gov/instit/annceresult/press/preanre/2025/R_20250326_1.pdf)，各1页全文。逐项核CUSIP、spread、discount margin、净价、应计、发行／到期及index determination。 |
 
-具体缺口：未下载完整日指数与逐日成交价，因此未计算这只债券截至2026年的实现回报；两次拍卖前的市场预测未取得，拍卖意外无法评价。通用SOFR示例来自工作组方法文件，一只当前公司FRN的完整发行合同未核读；其上下限、观察期和fallback仅作示例说明。
+具体缺口：未下载完整日指数与逐日成交价，因此未计算这只债券截至2026年的实现回报；两次拍卖前的市场预测未取得。通用SOFR示例来自工作组方法文件，一只当前公司FRN的完整发行合同未核读。

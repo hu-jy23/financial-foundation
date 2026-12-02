@@ -9,7 +9,7 @@ reasoning_effort: medium
 reviewed_by: /root
 workspace_reviewed_by: /root
 workspace_reviewed_on: 2026-11-13
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-20
 node_ids: [C-FLOW-11]
 related_mechanism_ids: []
@@ -64,7 +64,7 @@ Moskowitz、Ooi、Pedersen的2012年论文研究58种工具，核心构造在198
 
 2024年4月提供了跨资产反例。Man Group于5月22日报告标普500当月总回报−4.1%，BTOP50为+1.7%、SG Trend为+1.5%；其代表性趋势程序的股票多头亏损，由债券与美元方向收益抵消。约100市场的程序是说明性组合。[S-R-MARKET-09-02](#S-R-MARKET-09-02)
 
-2025年4月，Korgaonkar在6月17日复盘政策反转，认为趋势资金在下跌中调整，随后快速反弹使新持仓承压。他报告截至4月30日SG Trend滚动12个月回报−18.6%。这是一种路径时滞的事后解释；全行业4月9日的具体卖单未取得。[S-R-MARKET-09-03](#S-R-MARKET-09-03)
+2025年4月，Korgaonkar在6月17日复盘政策反转，认为趋势资金在下跌中调整，随后快速反弹使新持仓承压。他报告截至4月30日SG Trend滚动12个月回报−18.6%。这是一种路径时滞的事后解释；[S-R-MARKET-09-03](#S-R-MARKET-09-03)
 
 <a id="korea-20261020"></a>
 **2026年10月韩国补录，2026-11-13编辑：** 华尔街见闻页面显示2026-10-20的报道转述，趋势跟随资金可能从极度多头转向净空，空头回补或能支持短线反弹。图5实际为动量信号，原图标题保留likely；它反映研究者对目标方向的判断；行业实际头寸与剩余订单未直接给出。按上面的传导，已经转空的资金，风险缩放也可能要求缩小空头而买回。原图及完整情境见[韩国股市分析](../30_events/markets/韩国股市低估值与买盘收缩：2026年10月分析.md#trend)。
@@ -102,7 +102,7 @@ Moskowitz、Ooi、Pedersen的2012年论文研究58种工具，核心构造在198
 
 ### 该逻辑的预期
 
-**管理人判断，截至2025-06-17：** 作者未从其规模、参与和流量研究看到趋势行业整体过度拥挤的证据；该判断限于趋势行业整体。原文图5有规模与参与率曲线，本次未提取图内逐期数值，最新行业占比未取得。
+**管理人判断，截至2025-06-17：** 作者未从其规模、参与和流量研究看到趋势行业整体过度拥挤的证据；该判断限于趋势行业整体。原文图5有规模与参与率曲线，本次未提取图内逐期数值。
 
 **本库条件推演，2026-10-28整理，针对未来一次局部压力窗口：** 若同方向待执行量相对深度显著增大、成交成本同步上升且新价格继续触发信号，反馈解释会增强；若订单分散、对手盘充足或变化先于模型触发且由新信息解释，反馈解释应减弱。趋势资金清仓后，原卖压可以消失，但基本面趋势仍可能持续。
 
@@ -110,7 +110,7 @@ Moskowitz、Ooi、Pedersen的2012年论文研究58种工具，核心构造在198
 
 [S-WS-3784053](../40_sources/S-WS-3784053.md)提供2026-10-20韩国报道及图5；本轮新增这一历史入口，下列原研究的样本和阅读范围保持不变。
 
-<a id="S-R-MARKET-09-01"></a>**S-R-MARKET-09-01** — Tobias J. Moskowitz、Yao Hua Ooi、Lasse Heje Pedersen，*Time series momentum*，Journal of Financial Economics 104，2012年5月，228—250（在线2011-12-11）。[大学托管原文](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf)。核读摘要、导论、§4.1、式5、图2及样本说明（PDF页1—2、9—10）；未重估收益、全部回归或价格冲击；所引收益为毛收益，扣费后实绩未取得。
+<a id="S-R-MARKET-09-01"></a>**S-R-MARKET-09-01** — Tobias J. Moskowitz、Yao Hua Ooi、Lasse Heje Pedersen，*Time series momentum*，Journal of Financial Economics 104，2012年5月，228—250（在线2011-12-11）。[大学托管原文](https://w4.stern.nyu.edu/facdir/lpederse/papers/TimeSeriesMomentum.pdf)。核读摘要、导论、§4.1、式5、图2及样本说明（PDF页1—2、9—10）；未重估收益、全部回归或价格冲击；所引收益为毛收益。
 
 <a id="S-R-MARKET-09-02"></a>**S-R-MARKET-09-02** — Man Group，*What's Trending? Weathering April's Market Showers*，2024-05-22。[原文](https://www.man.com/insights/trend-following-weathering-aprils-market-showers)。核读主体全文、图2说明与脚注1—2；未取得代表性程序的实际合约明细或重算指数。使用2024年4月总回报，图示程序对应说明性组合。
 

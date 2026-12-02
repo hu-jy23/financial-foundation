@@ -7,14 +7,14 @@ draft_author: "/root/full_b002"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: "/root"
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-05
 source_ids: [S-C-RATE-05-01, S-C-RATE-05-02, S-C-RATE-05-03, S-C-RATE-05-04, S-C-RATE-05-05]
 ---
 
 # 有效联邦基金利率EFFR
 
-> 执笔：`/root/full_b002`，GPT-6-Astra，medium。制作日2026-10-28；制度方法核至2026-10-05版本，市场历史核至2026-01-16发布的回顾；2026年10月实时利率本页未取得。
+> 执笔：`/root/full_b002`，GPT-6-Astra，medium。制作日2026-10-28；制度方法核至2026-10-05版本，市场历史核至2026-01-16发布的回顾。
 
 ## 概念定义
 
@@ -76,7 +76,7 @@ Anderson与Na在2024年研究中指出，政府支持企业、尤其联邦住房
 
 美联储2024年的回顾记录，2019-09-17 EFFR为2.30%，高于当时2.00%—2.25%目标区间上沿5bp；同日SOFR达5.25%。回购现金供需失衡通过相互连接的资金市场影响了联邦基金交易。[S-C-RATE-05-04](#S-C-RATE-05-04)
 
-这个例子也说明，EFFR没有像SOFR那样大幅跳升。要判断控制是否有效，应将EFFR与它自己的目标区间比较。本页数字取自后来研究，未取得9月17日首次公布截屏及事件前调查，因此当天意外成分未重建。
+这个例子也说明，EFFR没有像SOFR那样大幅跳升。要判断控制是否有效，应将EFFR与它自己的目标区间比较。本页数字取自后来研究，未取得9月17日首次公布截屏及事件前调查。
 
 ### 2024年的条件判断与2025年末的后来观察
 
@@ -100,4 +100,4 @@ Anderson与Na在2024年研究中指出，政府支持企业、尤其联邦住房
 | <a id="S-C-RATE-05-04"></a>S-C-RATE-05-04 | Alyssa Anderson、Dave Na／美联储，[The Recent Evolution of the Federal Funds Market and its Dynamics during Reductions of the Federal Reserve's Balance Sheet](https://www.federalreserve.gov/econres/notes/feds-notes/the-recent-evolution-of-the-federal-funds-market-and-its-dynamics-during-reductions-of-fr-balance-sheet-20240711.html)，2024-07-11；读取背景、交易动机、两轮缩表及展望正文，核90%、7bp和2019-09-17数字；未下载各图底层序列或复算机构份额。 |
 | <a id="S-C-RATE-05-05"></a>S-C-RATE-05-05 | Natalie Leonard、Dina Marchioni、Hiroya Sato／纽约联储，[How Monetary Policy Tools Helped Limit Money Market Pressures at Year-End](https://tellerwindow.newyorkfed.org/2026/01/16/how-monetary-policy-tools-helped-limit-money-market-pressures-at-year-end/)，2026-01-16；读取准备金管理购买、回购工具、2025年末观察和750亿美元段落；未提取利差图的逐日数值。 |
 
-缺口：2019年事件前预期与当日首次数据版本未取得；2025年末引用官方回顾，未独立分解工具效果；2026年10月的EFFR、IORB及分位数完整同日截面尚未提取。已查纽约联储基准页与FRED表入口，只得到页面范围标记，实际行值未取得，故最新数字未列入本页。
+缺口：2019年事件前预期与当日首次数据版本未取得；2025年末引用官方回顾，未独立分解工具效果；2026年10月的EFFR、IORB及分位数完整同日截面尚未提取。已查纽约联储基准页与FRED表入口，只得到页面范围标记，实际行值未取得。

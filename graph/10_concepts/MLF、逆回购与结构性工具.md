@@ -7,7 +7,7 @@ draft_author: /root/full_b026
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-01-15
 source_ids: [S-C-CHINA-07-01, S-C-CHINA-07-02, S-C-CHINA-07-03, S-C-CHINA-07-04]
 ---

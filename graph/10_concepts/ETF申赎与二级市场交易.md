@@ -9,7 +9,7 @@ reasoning_effort: medium
 reviewed_by: /root
 workspace_reviewed_by: /root
 workspace_reviewed_on: 2026-11-13
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-20
 source_ids: [S-C-FLOW-05-01, S-C-FLOW-05-02, S-C-FLOW-05-03, S-C-FLOW-05-04, S-C-FLOW-05-05, S-WS-3784053]
 editor: /root/produce_korea
@@ -127,7 +127,7 @@ ICI《2025 Investment Company Fact Book》记录，美国ETF净发行额由2023�
 
 <a id="S-C-FLOW-05-02"></a>**S-C-FLOW-05-02** — SEC，*Exchange-Traded Funds: A Small Entity Compliance Guide*，2019年规则实施说明。[原文](https://www.sec.gov/investment/exchange-traded-funds-small-entity-compliance-guide)。已读适用范围、豁免、篮子、网站披露和生效日期；未通读正式规则全部法律例外，本文仅说明所读规则框架。
 
-<a id="S-C-FLOW-05-03"></a>**S-C-FLOW-05-03** — 上海证券交易所，*ETF相关常见问题*，相关单题公开日期2024-01-18，目录页动态更新。[原文](https://www.sse.com.cn/assortment/fund/etf/question/)。已读问题1—7、15—17；本稿只采用买卖与申赎流程，FAQ中的简化风险评价未作为投资结论引用。
+<a id="S-C-FLOW-05-03"></a>**S-C-FLOW-05-03** — 上海证券交易所，*ETF相关常见问题*，相关单题公开日期2024-01-18，目录页动态更新。[原文](https://www.sse.com.cn/assortment/fund/etf/question/)。已读问题1—7、15—17；本稿只采用买卖与申赎流程。
 
 <a id="S-C-FLOW-05-04"></a>**S-C-FLOW-05-04** — Investment Company Institute，*2025 Investment Company Fact Book*，2025-04-28，日期已核[发布稿](https://www.ici.org/news-release/25-factbook)。[原始PDF](https://www.ici.org/files/2025/2025-factbook.pdf)。已核第4章印刷页61—65，Figure 4.2、4.3、4.4及注释；净发行含红利再投资，商品ETF统计含部分非1940法注册产品。未提取2025—2026月报，未复算底层交易数据。ICI是行业统计发布者，其需求解释保留机构归属。
 

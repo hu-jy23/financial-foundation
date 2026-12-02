@@ -5,7 +5,7 @@ title: KOSPI三大买盘与边际承接
 status: step2_reviewed
 workspace_reviewed_by: /root
 workspace_reviewed_on: 2026-11-16
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-20
 draft_author: /root/produce_korea
 model: inherited_unverified
@@ -77,4 +77,4 @@ formal_integration_batch: wallstreetcn_30_20261116
 
 ## 来源与覆盖说明
 
-[S-WS-3784053](../40_sources/S-WS-3784053.md)。本轮完整阅读新闻与8图，未取得摩根大通原报告、两家公司回购执行公告及韩国分主体逐日数据；因而保留转述归属与条件推演，三类资金各自的价格影响本页未报告。
+[S-WS-3784053](../40_sources/S-WS-3784053.md)。本轮完整阅读新闻与8图，未取得摩根大通原报告、两家公司回购执行公告及韩国分主体逐日数据；三类资金各自的价格影响本页未报告。

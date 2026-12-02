@@ -7,7 +7,7 @@ draft_author: "/root/full_b016"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2025-12-01
 source_ids: [S-C-BOND-07-01, S-C-BOND-07-02, S-C-BOND-07-03, S-C-BOND-07-04]
 ---
@@ -98,7 +98,7 @@ TBA使许多贷款池能够在较标准化的远期交易中成交，但其流�
 
 Na、Newman和Schlusche以与2024年6月SEP一致的FRB/US路径构造基准情景，并使用工作人员提前还款模型。模型保留每月350亿美元的机构证券赎回上限，超过上限的本金回款改投国债；这是一组政策假设，属于情景设定。当时预测2024年机构MBS本金回款约2000亿美元；基准与高利率情景下，组合由2024年6月2.3万亿美元降到2030年底约1.2万亿、2035年底约7000亿美元。高利率情景中房贷利率在预测期平均高约140bp，低利率情景平均低约120bp；这些是模型设定产生的情景。[S-C-BOND-07-03](#S-C-BOND-07-03)
 
-高利率情景回款与基准接近，是因为很多贷款本来就远离有利的再融资区间；低利率情景才让部分池重新获得再融资激励。这是理解“降息与加息的回款反应不对称”的有归属专业判断。本文未取得2024全年实际回款与后续同口径模型版本，因此该预测尚无验证依据。
+高利率情景回款与基准接近，是因为很多贷款本来就远离有利的再融资区间；低利率情景才让部分池重新获得再融资激励。这是理解“降息与加息的回款反应不对称”的有归属专业判断。本文未取得2024全年实际回款与后续同口径模型版本。
 
 **本库条件推演，整理于2026-10-28，沿用上述旧样本信息：** 若未来利率下降尚不足以使低息房贷节省足够成本，回款反应可以较小；当更多借款人跨过实际再融资成本门槛，回款才可能明显加快。贷款池票息、贷款利率、信用条件及住房周转的新增数据，都可能修正这个判断。2025年12月募集书确认的是合同风险说明，判断实际提前还款应依据2025—2026年的实际观测。
 
@@ -111,9 +111,9 @@ Na、Newman和Schlusche以与2024年6月SEP一致的FRB/US路径构造基准情�
 
 | 来源ID | 原始资料与实际阅读范围 |
 |---|---|
-| <a id="S-C-BOND-07-01"></a>S-C-BOND-07-01 | Fannie Mae，[Single-Family MBS Prospectus](https://capitalmarkets.fanniemae.com/syndicated/documents/mbs/mbspros/SF_December_1_2025.pdf)，2025-12-01，114页。已核封面担保、PDF页9—11本金分配及因子、PDF页14—16附近UMBS与yield/prepayment风险段落、PDF页42的Maturity and Prepayment Considerations、PDF页49的Prepayment Premiums及担保责任相关段落。未通读税务、全部ARM、信托法律及附录示例池；后者仅作示例。 |
-| <a id="S-C-BOND-07-02"></a>S-C-BOND-07-02 | SEC等机构工作人员，[Staff Report: Enhancing Disclosure in the Mortgage-Backed Securities Markets](https://www.sec.gov/reports/staff-report-enhancing-disclosure-mortgage-backed-securities-markets)，2003年1月；已读GSE／Ginnie担保差别、现金与swap证券化流程、pass-through及TBA讨论。旧报告的监管机构、业务占比仅作历史背景；Fannie担保法律表述另用2025募集书复核。 |
+| <a id="S-C-BOND-07-01"></a>S-C-BOND-07-01 | Fannie Mae，[Single-Family MBS Prospectus](https://capitalmarkets.fanniemae.com/syndicated/documents/mbs/mbspros/SF_December_1_2025.pdf)，2025-12-01，114页。已核封面担保、PDF页9—11本金分配及因子、PDF页14—16附近UMBS与yield/prepayment风险段落、PDF页42的Maturity and Prepayment Considerations、PDF页49的Prepayment Premiums及担保责任相关段落。未通读税务、全部ARM、信托法律及附录示例池  |
+| <a id="S-C-BOND-07-02"></a>S-C-BOND-07-02 | SEC等机构工作人员，[Staff Report: Enhancing Disclosure in the Mortgage-Backed Securities Markets](https://www.sec.gov/reports/staff-report-enhancing-disclosure-mortgage-backed-securities-markets)，2003年1月；已读GSE／Ginnie担保差别、现金与swap证券化流程、pass-through及TBA讨论。Fannie担保法律表述另用2025募集书复核。 |
 | <a id="S-C-BOND-07-03"></a>S-C-BOND-07-03 | Dave Na、Ellie Newman、Bernd Schlusche／美联储，[The Evolution of the Federal Reserve’s Agency MBS Holdings](https://www.federalreserve.gov/econres/notes/feds-notes/the-evolution-of-the-federal-reserves-agency-mbs-holdings-20240920.html)，2024-09-20。已读购买历史、2022后缩表、票息分布、提前还款解释及情景预测，图1—7相邻文字和脚注9—17；未复制FRB/US及提前还款模型，未独立重算底层池。作者研究判断，属研究员分析。 |
-| <a id="S-C-BOND-07-04"></a>S-C-BOND-07-04 | FHFA，[Investment Portfolio Management, Version 1.0](https://www.fhfa.gov/sites/default/files/2023-05/Investment_Portfolio_Management_Module_Final_Version_1_0-508.pdf)，2013年11月，92页。已读附录印刷页14—15有效久期、24页OAS模型、26—27页SMM／CPR公式、39—40页负凸性讨论；仅用技术定义，旧版监管要求与示例敏感度仅作背景。 |
+| <a id="S-C-BOND-07-04"></a>S-C-BOND-07-04 | FHFA，[Investment Portfolio Management, Version 1.0](https://www.fhfa.gov/sites/default/files/2023-05/Investment_Portfolio_Management_Module_Final_Version_1_0-508.pdf)，2013年11月，92页。已读附录印刷页14—15有效久期、24页OAS模型、26—27页SMM／CPR公式、39—40页负凸性讨论；仅用技术定义。 |
 
 具体缺口：本次未下载贷款级或池级月度数据，也未核对2024预测之后的实际回款路径；2026年OAS、有效久期及波动率输入本次未取得。CPR、池因子与有限差分算例为本页口径教学。Ginnie现行逐项目支付条款和Freddie现行募集书未逐项核读，因此Fannie的分配日期等细节只适用于Fannie产品。

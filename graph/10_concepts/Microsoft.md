@@ -7,7 +7,7 @@ draft_author: /root/resume_b041
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-28
 source_ids: [S-C-TECH-19-01, S-C-TECH-19-02, S-C-TECH-19-03, S-C-TECH-19-04, S-C-TECH-19-05, S-C-TECH-19-06]
 ---
@@ -45,7 +45,7 @@ FY2026年报的三分部仍适合解释此前业务结构，单位均为**十亿
 
 年报数据来源为[S-C-TECH-19-01](#S-C-TECH-19-01)。从FY2027起改为**Agents and Infra**与**Devices and Consumer**，前者围绕应用、代理、模型与Azure基础设施，后者围绕个人设备与消费业务。新指标中Microsoft 365商业云纳入GitHub云及开发者服务；行业解决方案云包括Dynamics 365及LinkedIn部分业务。[S-C-TECH-19-03](#S-C-TECH-19-03)、[S-C-TECH-19-04](#S-C-TECH-19-04)
 
-2026年10月发布的FY2027Q1按新口径披露Agents and Infra收入767.95亿美元、经营利润405.58亿美元；Devices and Consumer收入154.84亿美元、经营利润53.57亿美元。上年同期已重列，因此报告同比可以比较；与旧三分部分开列示。[S-C-TECH-19-02](#S-C-TECH-19-02)
+2026年10月发布的FY2027Q1按新口径披露Agents and Infra收入767.95亿美元、经营利润405.58亿美元；Devices and Consumer收入154.84亿美元、经营利润53.57亿美元。上年同期已重列，因此报告同比可以比较；[S-C-TECH-19-02](#S-C-TECH-19-02)
 
 ### Azure、Microsoft Cloud、RPO分别是什么
 
@@ -61,7 +61,7 @@ FY2026收入3318.39亿美元，同比增长18%；经营利润1552.37亿美元，
 
 现金流对照更直接：FY2025经营现金流1361.62亿美元、现金物业设备增加645.51亿美元；FY2026分别为1829.35亿、1159.48亿美元。按“经营现金流减现金物业设备增加”计算，分别为716.11亿、669.87亿美元。经营现金创造增加，但该简式自由现金流下降约46.24亿美元，原因是现金设备支出增加得更快。
 
-基础设施承诺还有其他部分。FY2026新取得融资租赁使用权资产246.08亿美元，其付现分布在取得当期及之后各期；融资租赁本金现金付款31.01亿美元列入融资活动，故上述简式只扣除现金物业设备增加。现金流表“其他投资”也有大量资金用途。研究资本开支时应明确采用现金支出、包含融资租赁新增资产，还是未来采购/租赁承诺；三者分开使用。[S-C-TECH-19-01](#S-C-TECH-19-01)
+基础设施承诺还有其他部分。FY2026新取得融资租赁使用权资产246.08亿美元，其付现分布在取得当期及之后各期；融资租赁本金现金付款31.01亿美元列入融资活动，故上述简式只扣除现金物业设备增加。现金流表“其他投资”也有大量资金用途。研究资本开支时应明确采用现金支出、包含融资租赁新增资产，还是未来采购/租赁承诺；[S-C-TECH-19-01](#S-C-TECH-19-01)
 
 OpenAI投资收益也必须与云经营区分。FY2026净利润受OpenAI投资净收益正面影响约50亿美元，而FY2025受净损失负面影响约36亿美元。它们进入净利润比较。non-GAAP剔除这项影响的做法也与AMD排除收购摊销等调整不同。[S-C-TECH-19-01](#S-C-TECH-19-01)
 
@@ -85,7 +85,7 @@ OpenAI投资收益也必须与云经营区分。FY2026净利润受OpenAI投资�
 
 <a id="S-C-TECH-19-01"></a>**S-C-TECH-19-01** — Microsoft，*2026 Annual Report*，[原文](https://www.microsoft.com/investor/reports/ar26/)，财年截至2026-06-30，财务审计报告署2026-07-29，网页另含较后股东信。已读Business分部、MD&A业绩与资本资源、损益/现金流表、Note 12 RPO、Note 13租赁、Note 18分部与产品表。未读全部法律、税务争议及股东信，未复算全部租赁现值。
 
-<a id="S-C-TECH-19-02"></a>**S-C-TECH-19-02** — Microsoft，*Earnings Release FY27 Q1*，2026-10-28，[原文](https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast)。已读业绩、GAAP/non-GAAP投资调节、现金流、分部与产品服务收入表、重列说明；未收听电话会；网页导航中的Outlook指引未取得。
+<a id="S-C-TECH-19-02"></a>**S-C-TECH-19-02** — Microsoft，*Earnings Release FY27 Q1*，2026-10-28，[原文](https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast)。已读业绩、GAAP/non-GAAP投资调节、现金流、分部与产品服务收入表、重列说明；未收听电话会；未收听电话会。
 
 <a id="S-C-TECH-19-03"></a>**S-C-TECH-19-03** — Microsoft，*Form 8-K*，2026-09-02，[SEC原文](https://www.sec.gov/Archives/edgar/data/789019/000119312526380280/d291965d8k.htm)。已读Item 7.01的两分部变更及重列说明；附件已打开但未完整读取幻灯片，细项定义采用下项指标页。
 

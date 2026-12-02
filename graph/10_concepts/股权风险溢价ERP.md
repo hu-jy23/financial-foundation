@@ -7,7 +7,7 @@ draft_author: "/root/full_b017"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-01
 source_ids: [S-C-EQ-ERP-01, S-C-EQ-ERP-02, S-C-EQ-ERP-03, S-C-EQ-ERP-04]
 ---
@@ -133,4 +133,4 @@ Damodaran于2025-01-17讨论2025年初S&P 500估值时，用现金流模型反�
 | <a id="S-C-EQ-ERP-03"></a>S-C-EQ-ERP-03 | Aswath Damodaran／NYU Stern，[作者主页中的Equity Risk Premiums数据栏](https://pages.stern.nyu.edu/adamodar/New_Home_Page/home.htm)，2026-10-28读取，观测日期2026-10-01；核五种ERP、5.29%国债率、0.22%违约利差及5.07%调整率。动态页可能继续更新；未取得当月完整工作簿；people.stern旧镜像的2025年7月数为较早版本。 |
 | <a id="S-C-EQ-ERP-04"></a>S-C-EQ-ERP-04 | Aswath Damodaran／NYU Stern，[Data for current year](https://pages.stern.nyu.edu/adamodar/New_Home_Page/datacurrent.html)，数据总体更新标示2026-01-09；Implied Equity Risk Premiums方法说明，二阶段增广股息模型、现金收益率/增长/长期债率输入；未逐一验证全部数据表。 |
 
-具体缺口：2026年10月工作簿和当日输入底表未下载重算，作者主页为可更新来源；2015研究中的收费I/B/E/S、Compustat数据与所有模型参数未取得；未另取当期CFO或投资者调查，因此未报告“市场共识ERP”。隐含模型、历史样本及调查方法的差异已经说明，各估计都是按模型或调查口径得出的数值。
+具体缺口：2026年10月工作簿和当日输入底表未下载重算，作者主页为可更新来源；2015研究中的收费I/B/E/S、Compustat数据与所有模型参数未取得；未另取当期CFO或投资者调查。隐含模型、历史样本及调查方法的差异已经说明，各估计都是按模型或调查口径得出的数值。

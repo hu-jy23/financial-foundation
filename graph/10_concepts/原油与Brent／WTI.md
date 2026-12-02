@@ -7,14 +7,14 @@ draft_author: "/root/full_b021"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-06
 source_ids: [S-C-COMMOD-03-01, S-C-COMMOD-03-02, S-C-COMMOD-03-03, S-C-COMMOD-03-04, S-C-COMMOD-03-05, S-C-COMMOD-03-06, S-C-COMMOD-03-07, S-C-COMMOD-03-08]
 ---
 
 # 原油与Brent/WTI
 
-> 执笔：`/root/full_b021`；制作日2026-10-28。市场资料截止2026-10-06，EIA该期预测输入截止10月1日；交易所制度页于制作日核读，当日行情未取得。
+> 执笔：`/root/full_b021`；制作日2026-10-28。市场资料截止2026-10-06，EIA该期预测输入截止10月1日；交易所制度页于制作日核读。
 
 ## 概念定义
 
@@ -111,4 +111,4 @@ EIA **2026-01-05**回顾2025年时，将价格下降联系到供应超过需求�
 
 <a id="S-C-COMMOD-03-08"></a>**S-C-COMMOD-03-08** — EIA，*Short-Term Energy Outlook, October 2026*，2026-10-06发布。[原始PDF](https://www.eia.gov/outlooks/steo/archives/Oct26.pdf)。实际读印刷页2—6的Overview、Forecast timeline及Global Oil Markets；核输入截止10月1日、第四季度和2027年预测，未通读后部天然气／电力章节或复现模型。
 
-具体缺口：未取得制作日逐合约行情、完整库欣可出租库容及运输合同，当日无套利价差不能计算。EIA动态年度数据页跳转后正文表格未显示，本页未用搜索摘要数字拼接年均序列；2025采用1月5日回顾，2026采用明确版本预测。2020最终结算与逐笔交易未核，因此只报告已核的盘中最低观察。
+具体缺口：未取得制作日逐合约行情、完整库欣可出租库容及运输合同。EIA动态年度数据页跳转后正文表格未显示，本页未用搜索摘要数字拼接年均序列；2025采用1月5日回顾，2026采用明确版本预测。2020最终结算与逐笔交易未核，因此只报告已核的盘中最低观察。

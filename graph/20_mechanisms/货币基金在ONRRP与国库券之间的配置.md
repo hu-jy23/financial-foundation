@@ -7,7 +7,7 @@ draft_author: "/root/full_b054"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2025-05-22
 source_ids: [S-R-MONETARY-09-01, S-R-MONETARY-09-02, S-R-MONETARY-09-03]
 node_ids: [C-MONEY-14, C-MONEY-19, C-ASSET-UST, C-MONEY-10]
@@ -60,7 +60,7 @@ ON RRP对合资格基金提供隔夜投资机会；国库券提供较长但仍�
 
 **本库条件推演，2026-10-28以截至2025-05-22的材料整理，考察随后一个季度。** 若短券净供给重新增加，且收益相对预期隔夜滚动回报有吸引力，基金仍有从ON RRP转向短券的动机；若债务上限继续限制发行，短券稀缺可使这一渠道减弱。基金资产净流入若超过新增可投资证券，也可能使短券持仓和ON RRP同时增加。
 
-**专业判断的边界。** 已核文章提供历史相对反应，2025年下一季度的短券需求金额和ON RRP路径预测未取得。同期逐基金期限预算、预期短率路径及投标意向也未取得，本页因而保留条件推演。
+**专业判断的边界。** 已核文章提供历史相对反应，2025年下一季度的短券需求金额和ON RRP路径预测未取得。同期逐基金期限预算、预期短率路径及投标意向也未取得。
 
 <a id="logic-2"></a>
 ## 核心逻辑2：私人回购和流动性约束使配置超出二选一
@@ -95,7 +95,7 @@ ON RRP对合资格基金提供隔夜投资机会；国库券提供较长但仍�
 **S-R-MONETARY-09-01**｜Gara Afonso、Marco Cipriani、Catherine Huang、Gabriele La Spada、Sergio Olivas，*Treasury Bill Supply and ON RRP Investment*，纽约联储，2023-11-29。[原文](https://libertystreeteconomics.newyorkfed.org/2023/11/treasury-bill-supply-and-on-rrp-investment/)。实读基金投资范围、供给历史、政府型相对优质型回归及系数；未重估面板、未阅读全文所链Staff Report。
 
 <a id="S-R-MONETARY-09-02"></a>
-**S-R-MONETARY-09-02**｜Erik Bostrom，*Insights from MMF Portfolio Allocations amid Balance Sheet Normalization*，FEDS Notes，2025-03-03。[原文](https://www.federalreserve.gov/econres/notes/feds-notes/insights-from-mmf-portfolio-allocations-amid-balance-sheet-normalization-20250303.html)。实读I—V节，含反向变动取最小值的方法、Figure 2—5相关正文与结论；保密逐笔数据未取得，未作复现。国库券持仓统计与私人回购替代估计分开使用。
+**S-R-MONETARY-09-02**｜Erik Bostrom，*Insights from MMF Portfolio Allocations amid Balance Sheet Normalization*，FEDS Notes，2025-03-03。[原文](https://www.federalreserve.gov/econres/notes/feds-notes/insights-from-mmf-portfolio-allocations-amid-balance-sheet-normalization-20250303.html)。实读I—V节，含反向变动取最小值的方法、Figure 2—5相关正文与结论；保密逐笔数据未取得。国库券持仓统计与私人回购替代估计分开使用。
 
 <a id="S-R-MONETARY-09-03"></a>
 **S-R-MONETARY-09-03**｜Dagmar Chiella、Derrek Grunfelder-McCrank，*OFR’s MMF Monitor Shows Reduced Federal Reserve ON RRP Use*，2025-05-22。[原文](https://www.financialresearch.gov/the-ofr-blog/2025/05/22/ofr-mmfm-shows-reduced-federal-reserve-on-rrp-use/)。实读全文及Figure 3表，数据注明截至4月15日，主要比较一季度末；未下载原始N-MFP文件。所有金额均为季末数。

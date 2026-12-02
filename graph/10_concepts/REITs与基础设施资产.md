@@ -7,7 +7,7 @@ draft_author: /root/resume_b048
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-06-18
 source_ids: [S-C-SECTOR-12-01, S-C-SECTOR-12-02, S-C-SECTOR-12-03, S-C-SECTOR-12-04, S-C-SECTOR-12-05, S-C-SECTOR-12-06, S-C-SECTOR-12-07]
 ---
@@ -103,4 +103,4 @@ REITs份额是权益类风险承担，高分派时本金仍会波动。美国抵
 
 <a id="S-C-SECTOR-12-07"></a>**S-C-SECTOR-12-07** 上交所，[首批商业不动产REITs在上交所上市](https://star.sse.com.cn/aboutus/mediacenter/hotandd/c/c_20260618_10822885.shtml)，2026-06-18，正文全读。
 
-缺口：本轮未逐只抽取2026中报、剩余经营权估值和资本支出明细，因此可比的全市场真实收益率未能给出。2026商业不动产特别规则已定位到交易所入口但未完成正文核读，本文仅保存上市事件。2020指引为制度来源版本，应用于具体产品前应结合最新基金合同与适用规则；旧借款阈值未作为2026统一现行限制表述。
+缺口：本轮未逐只抽取2026中报、剩余经营权估值和资本支出明细。2026商业不动产特别规则已定位到交易所入口但未完成正文核读，本文仅保存上市事件。2020指引为制度来源版本，应用于具体产品前应结合最新基金合同与适用规则。

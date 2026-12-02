@@ -9,7 +9,7 @@ reasoning_effort: medium
 reviewed_by: /root
 workspace_reviewed_by: /root
 workspace_reviewed_on: 2026-11-16
-updated: '2026-12-02'
+updated: '2026-12-03'
 evidence_as_of: 2026-10-31
 editor: /root/rule_ai
 editing_status: step2_reviewed
@@ -20,7 +20,7 @@ formal_integration_batch: wallstreetcn_30_20261116
 
 # NVIDIA
 
-> 执笔：`/root/resume_b040`；2026-10-30制作。财务及公司状态截止FY2027第二季度10-Q（2026-08-27申报），业绩指引为2026-08-26当时判断；2026-10-30的实时公司状态本页未取得。产品与财务版本在下文分别记录。
+> 执笔：`/root/resume_b040`；2026-10-30制作。财务及公司状态截止FY2027第二季度10-Q（2026-08-27申报），业绩指引为2026-08-26当时判断；产品与财务版本在下文分别记录。
 
 ## 对象定义
 
@@ -54,7 +54,7 @@ CUDA是开发平台，围绕它的库与工具减少开发者实现特定计算�
 
 依据：[S-C-TECH-17-01](#S-C-TECH-17-01)、[S-C-TECH-17-03](#S-C-TECH-17-03)、[S-C-TECH-17-06](#S-C-TECH-17-06)。
 
-2024年Blackwell发布还给出新一代互联与软件支持。对投资研究而言，产品代际的意义是每套系统需要多少内存、网络、供电和散热，以及客户何时能部署。厂商公布的“最多提高若干倍”依赖模型、精度、批量、系统规模和软件条件；本文未取得统一条件的独立基准，此类倍数也未换算为公司收入增速。
+2024年Blackwell发布还给出新一代互联与软件支持。对投资研究而言，产品代际的意义是每套系统需要多少内存、网络、供电和散热，以及客户何时能部署。厂商公布的“最多提高若干倍”依赖模型、精度、批量、系统规模和软件条件；本文未取得统一条件的独立基准。
 
 ## 财务快照与口径
 
@@ -79,7 +79,7 @@ NVIDIA财年以1月最后一个星期日结束。FY2026截至2026-01-25，FY2025
 
 FY2026收入同比增加约65%，而毛利率由75.0%降至71.1%。公司把后者联系到Blackwell全规模解决方案的产品组合及H20相关45亿美元费用。毛利率下降与营业利润增长可以同时发生，因为收入基数扩大。[S-C-TECH-17-01](#S-C-TECH-17-01)
 
-FY2027 H1现金流调节表扣除了237.07亿美元股权证券净收益，并显示应收账款增加占用245.90亿美元、存货增加占用102.04亿美元。前者是没有对应当期经营收款的收益，后两者反映销售与备货尚未完全转成现金。除这三项外，原表还含股权激励、折旧、税及应付项目。[S-C-TECH-17-03](#S-C-TECH-17-03)
+FY2027 H1现金流调节表扣除了237.07亿美元股权证券净收益，并显示应收账款增加占用245.90亿美元、存货增加占用102.04亿美元。前者含不形成当期经营收款的收益，后两者反映销售与备货尚未完全转成现金。除这三项外，原表还含股权激励、折旧、税及应付项目。[S-C-TECH-17-03](#S-C-TECH-17-03)
 
 ### 业务分组与比较版本
 
@@ -126,7 +126,7 @@ FY2027起，公司改变市场平台展示。Q2数据中心收入890.23亿美元
 
 [S-WS-3784900](../40_sources/S-WS-3784900.md#article)用于本次10月信用价格与图2、7补录；原有公司申报的阅读范围保持下列记录。
 
-<a id="S-C-TECH-17-01"></a>**S-C-TECH-17-01**｜NVIDIA，FY2026 Form 10-K，2026-02-25，年度截至2026-01-25。[SEC原文](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm)。已读Business中CUDA、Manufacturing、Competition，MD&A产品转换／H20／毛利率，以及Note 16市场收入表。未通读全部风险条文与附注；公司对竞争优势的表述属自述，未作独立测评。
+<a id="S-C-TECH-17-01"></a>**S-C-TECH-17-01**｜NVIDIA，FY2026 Form 10-K，2026-02-25，年度截至2026-01-25。[SEC原文](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm)。已读Business中CUDA、Manufacturing、Competition，MD&A产品转换／H20／毛利率，以及Note 16市场收入表。未通读全部风险条文与附注。
 
 <a id="S-C-TECH-17-02"></a>**S-C-TECH-17-02**｜NVIDIA，*Financial Results for Fourth Quarter and Fiscal 2026*，2026-02-25。[原文](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/)。已读FY26/FY25 GAAP汇总与十二个月现金流表，保留表内million转billion换算；未采用其旧版non-GAAP序列跨期拼接。
 

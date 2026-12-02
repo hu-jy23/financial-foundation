@@ -9,7 +9,7 @@ reasoning_effort: medium
 reviewed_by: /root
 workspace_reviewed_by: /root
 workspace_reviewed_on: 2026-11-16
-updated: '2026-12-02'
+updated: '2026-12-03'
 evidence_as_of: 2026-10-14
 source_ids:
 - S-C-TECH-26-01
@@ -107,7 +107,7 @@ ASML同时发布EU-IFRS法定报告。公司说明，产品开发成本资本化
 
 **2026年初预期。** 1月28日CEO Christophe Fouquet预计2026全年收入340亿—390亿欧元、毛利率51%—53%，判断主要依据先进逻辑与DRAM客户提高扩产计划、EUV和装机服务增长。公告同时记录2025年第四季确认了两台High-NA系统收入。这是特定时期的商业确认。[S-C-TECH-26-05](#S-C-TECH-26-05)
 
-**2026年10月14日较晚信息。** 第三季总收入116.62亿欧元、服务及现场选件32.89亿，毛利率57.5%、净利润49.60亿。管理层把2026全年收入预期提高为440亿—450亿欧元、毛利率约56%，第四季收入预期142亿—152亿、毛利率约57%。这是截至10月的修订指引，全年实际结果尚未形成。[S-C-TECH-26-06](#S-C-TECH-26-06)
+**2026年10月14日较晚信息。** 第三季总收入116.62亿欧元、服务及现场选件32.89亿，毛利率57.5%、净利润49.60亿。管理层把2026全年收入预期提高为440亿—450亿欧元、毛利率约56%，第四季收入预期142亿—152亿、毛利率约57%。这是截至10月的修订指引。[S-C-TECH-26-06](#S-C-TECH-26-06)
 
 同次公告说，按当前供给规划，2027、2028年可能无法完全满足客户需求，并研究进一步扩产；相关30%扩产说明特指低NA EUV和浸没式DUV。这里的供需判断基于客户预报和投资计划，未来取消、推迟、零件供应以及出口许可都会影响兑现，客户表达的2029—2030年下单兴趣仍属待兑现的信号。[S-C-TECH-26-06](#S-C-TECH-26-06)
 
@@ -121,11 +121,11 @@ ASML同时发布EU-IFRS法定报告。公司说明，产品开发成本资本化
 
 | 来源ID | 原文、日期和实际阅读范围 |
 |---|---|
-| <a id="S-C-TECH-26-01"></a>S-C-TECH-26-01 | ASML，[EUV lithography systems](https://www.asml.com/en/products/euv-lithography-systems)，动态页2026-10-30；NXE/EXE、光源/反射/真空、DUV并存、2006—2023历史。页面仍含2025—2026未来式量产表述，本页将其作为计划看待。 |
+| <a id="S-C-TECH-26-01"></a>S-C-TECH-26-01 | ASML，[EUV lithography systems](https://www.asml.com/en/products/euv-lithography-systems)，动态页2026-10-30；NXE/EXE、光源/反射/真空、DUV并存、2006—2023历史。页面仍含2025—2026未来式量产表述。 |
 | <a id="S-C-TECH-26-02"></a>S-C-TECH-26-02 | ASML，[The Rayleigh criterion for resolution](https://www.asml.com/en/technology/lithography-principles/rayleigh-criterion)，动态页2026-10-30；公式、变量、波长/孔径/工艺说明，用于光学分辨率的讨论。 |
 | <a id="S-C-TECH-26-03"></a>S-C-TECH-26-03 | ASML，[2025 Annual Report—Financial performance](https://investor.asml.com/static-files/f98553ea-bc52-49ed-ada0-8513a8a6fde5)，2026-02-25发布年报的官方节选；印刷页53—58业绩表、现金流及自由现金流脚注、趋势展望。完整SEC HTML和全本PDF因工具长度限制未取得；用原站10页节选亲自核表，通读范围限于该节选。 |
 | <a id="S-C-TECH-26-04"></a>S-C-TECH-26-04 | ASML，[2025 Annual Report—Financials](https://investor.asml.com/annual-reports/2025/financials)，2026年；CFO信中NXE现场升级、地区差异、US GAAP业务结构及展望。未审阅全部外链。 |
 | <a id="S-C-TECH-26-05"></a>S-C-TECH-26-05 | ASML，[Q4 2025 financial results](https://investor.asml.com/news-releases/news-release-details/q4-2025-financial-results)，2026-01-28；财务表、净订单/积压定义、CEO指引、High-NA确认及US GAAP/IFRS差异说明。未听电话会。 |
 | <a id="S-C-TECH-26-06"></a>S-C-TECH-26-06 | ASML，[Q3 2026 financial results](https://investor.asml.com/news-releases/news-release-details/asml-reports-eu11.7-billion-total-net-sales-and-eu5.0-billion-net-income-q3-2026)，2026-10-14；业绩表、CEO判断/季度全年指引、两条脚注和会计期末。季度数未经审计；未完成全部同期现金流附件审阅。 |
 
-具体缺口：未取得不同客户High-NA工艺采用的统一商业良率和单位成本。没有逐台验收、订单取消及许可数据库，无法把积压精确分配到未来季度。本轮已核年报财务节选和近期公告，但未通读完整收入确认附注、供应商合同或2026第三季完整现金流。因此，设备交付按有条件的收入看待，出口许可的实时结论本轮未取得。
+具体缺口：未取得不同客户High-NA工艺采用的统一商业良率和单位成本。没有逐台验收、订单取消及许可数据库，无法把积压精确分配到未来季度。本轮已核年报财务节选和近期公告，但未通读完整收入确认附注、供应商合同或2026第三季完整现金流。出口许可的实时结论本轮未取得。

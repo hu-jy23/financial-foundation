@@ -5,7 +5,7 @@ title: 杠杆ETF再平衡的价格反馈
 status: step2_reviewed
 workspace_reviewed_by: /root
 workspace_reviewed_on: 2026-11-13
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-20
 draft_author: /root/produce_korea
 model: inherited_unverified
@@ -84,4 +84,4 @@ SEC在2023-08-29公告中解释，杠杆和反向ETF通常按每日目标设计�
 
 ## 来源与覆盖说明
 
-[S-WS-3784053](../40_sources/S-WS-3784053.md#leveraged-etf)。一般规则与会计算例可以独立理解；韩国案例保留为机构解释，尚未取得逐产品规则、交易对手净额和日内成交，该渠道在韩国案例中未识别为跌幅归因。
+[S-WS-3784053](../40_sources/S-WS-3784053.md#leveraged-etf)。一般规则与会计算例可以独立理解；韩国案例保留为机构解释，尚未取得逐产品规则、交易对手净额和日内成交。

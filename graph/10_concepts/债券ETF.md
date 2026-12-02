@@ -8,7 +8,7 @@ model: inherited_unverified
 reasoning_effort: inherited_unverified
 workspace_reviewed_by: /root
 workspace_reviewed_on: 2026-11-16
-updated: '2026-12-02'
+updated: '2026-12-03'
 evidence_as_of: '2025-06-19'
 source_ids:
 - S-WS-3749421
@@ -44,4 +44,4 @@ formal_integration_batch: wallstreetcn_30_20261116
 
 这类产品提供持续观察债券敞口如何被打包、交易和配置的位置。可以比较同范围份额、净申赎、基准久期与信用构成、费用和折溢价，再研究投资者是否改变了风险承担。产品被动跟踪某指数，与投资者何时买入、选择哪段久期，是两个层次的决策。[完整事件和原图](../30_events/markets/五组市场叙述与条件预期差：华泰2025年6月跨资产判断.md#china-bonds)保存当时的低利率与波段判断。
 
-[来源](../40_sources/S-WS-3749421.md)登记本轮材料；未核读单只基金当期合同、完整申赎清单或同日底层成交，页内只作一般解释。
+[来源](../40_sources/S-WS-3749421.md)登记本轮材料；未核读单只基金当期合同、完整申赎清单或同日底层成交。

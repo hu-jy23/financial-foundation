@@ -7,7 +7,7 @@ draft_author: "/root/full_b024"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-14
 source_ids: [S-C-COMMOD-13-01, S-C-COMMOD-13-02, S-C-COMMOD-13-03, S-C-COMMOD-13-04, S-C-COMMOD-13-05, S-C-COMMOD-13-06]
 ---
@@ -40,7 +40,7 @@ OPEC是石油输出国组织，通过成员国间协调石油政策、商定产�
 K_{effective}=K_{maximum}-U,\qquad S=K_{effective}-Q.
 \]
 
-各量均为同一时期、同一国家集合的原油流量；\(Q\)为实际生产，\(U\)为非计划中断对应的能力，\(S\)为剩余产能。最大可持续能力是现有设施充分利用、没有中断时一年内理论上可达到的生产率；有效能力要求90天内达到并能够持续、避免损伤油田。剩余产能主要描述因协调协议而自愿保留的能力。铭牌能力可能包含退化、损坏的设施，代入计算时宜以上述能力口径为准。[S-C-COMMOD-13-02](#S-C-COMMOD-13-02)
+各量均为同一时期、同一国家集合的原油流量；\(Q\)为实际生产，\(U\)为非计划中断对应的能力，\(S\)为剩余产能。最大可持续能力是现有设施充分利用、没有中断时一年内理论上可达到的生产率；有效能力要求90天内达到并能够持续、避免损伤油田。剩余产能主要描述因协调协议而自愿保留的能力。铭牌能力可能包含退化、损坏的设施。[S-C-COMMOD-13-02](#S-C-COMMOD-13-02)
 
 **假设算例。** 最大能力1200万桶／日，非计划中断100万，实际生产900万，则有效能力1100万、剩余能力200万。若中断扩大到200万而当期仍生产900万，剩余能力降至100万：当期产量不变，未来抗冲击空间已经减半。增产意愿、逐日启动曲线和出口能力未纳入算例。
 
@@ -68,7 +68,7 @@ EIA另一教学网页仍写“30天内投产并至少维持90天”。2025年12�
 
 **1960—2016：协调范围扩大。** OPEC由伊朗、伊拉克、科威特、沙特和委内瑞拉于1960年9月在巴格达创建。其自身历史记载，1980年代需求走弱、供给过剩背景下，集团产量调整与成员间分配成为重要工具；2016年12月《合作宣言》把OPEC与10个非OPEC产油国连接起来。组织对稳定市场效果的评价属于自我评价，这里采用制度沿革。[S-C-COMMOD-13-01](#S-C-COMMOD-13-01)
 
-**2025年9月7日的决定与当时判断。** 八国宣布，10月从2023年4月公布的165万桶／日额外自愿调整中恢复13.7万桶／日。公告理由是其对全球经济和低库存状态的判断，同时保留暂停、逆转恢复的权利。这是有条件的安排，此后每月是否同速增产视条件与执行而定，交付以实际产量为准。[S-C-COMMOD-13-03](#S-C-COMMOD-13-03)
+**2025年9月7日的决定与当时判断。** 八国宣布，10月从2023年4月公布的165万桶／日额外自愿调整中恢复13.7万桶／日。公告理由是其对全球经济和低库存状态的判断，同时保留暂停、逆转恢复的权利。这是有条件的安排。[S-C-COMMOD-13-03](#S-C-COMMOD-13-03)
 
 **2025年12月19日：测量更新。** EIA说明，更新定义与资料后，2024、2025、2026年OPEC产能年均估计分别上修22、37、31万桶／日；实际产量变化有限，剩余产能近似同幅上修。2026年是当时预测期。修订反映的是更新后的定义与资料，历史时点的可用产能应按当时资料判断。[S-C-COMMOD-13-02](#S-C-COMMOD-13-02)
 
@@ -89,8 +89,8 @@ IEA于10月14日公布的9月估计：OPEC原油产量2115万桶／日、可持�
 |---|---|
 | <a id="S-C-COMMOD-13-01"></a>S-C-COMMOD-13-01 | OPEC，[Brief History](https://www.opec.org/brief-history.html)，动态页，2026-10-28访问；读创立、1980年代及2010年代合作沿革。全部现行成员未由侧栏重建。 |
 | <a id="S-C-COMMOD-13-02"></a>S-C-COMMOD-13-02 | Erik Kreil、Sean Hill／EIA，[EIA updates its definitions and estimates of OPEC crude oil production capacity](https://www.eia.gov/TodayinEnergy/detail.php?id=66904)，2025-12-19；全部正文定义、修订量及中断说明，未下载图表底层逐月数据。 |
-| <a id="S-C-COMMOD-13-03"></a>S-C-COMMOD-13-03 | OPEC，[八国调整生产联合公告](https://www.opec.org/pr-detail/243573-07-september-2025.html)，2025-09-07；全部公告正文。分国附表未取得，逐国数字未复算。 |
-| <a id="S-C-COMMOD-13-04"></a>S-C-COMMOD-13-04 | EIA，[What drives crude oil prices: Supply OPEC](https://www.eia.gov/finance/markets/crudeoil/supply-opec.php)，动态教学页，2026-10-28核读定义、缓冲、执行限制；无明确年份的市场份额未作当前值。 |
+| <a id="S-C-COMMOD-13-03"></a>S-C-COMMOD-13-03 | OPEC，[八国调整生产联合公告](https://www.opec.org/pr-detail/243573-07-september-2025.html)，2025-09-07；全部公告正文。分国附表未取得。 |
+| <a id="S-C-COMMOD-13-04"></a>S-C-COMMOD-13-04 | EIA，[What drives crude oil prices: Supply OPEC](https://www.eia.gov/finance/markets/crudeoil/supply-opec.php)，动态教学页，2026-10-28核读定义、缓冲、执行限制  |
 | <a id="S-C-COMMOD-13-05"></a>S-C-COMMOD-13-05 | OPEC，[七国重申市场稳定承诺](https://www.opec.org/pr-detail/616-4-october-2026.html)，2026-10-04；全文正文，分国目标附表未提取。 |
 | <a id="S-C-COMMOD-13-06"></a>S-C-COMMOD-13-06 | IEA，[Oil Market Report—October 2026](https://www.iea.org/reports/oil-market-report-october-2026)，2026-10-14；公开Highlights、Fragile rebound及OPEC+生产表与脚注；订阅版全文与国家底层工程数据均未取得。 |
 

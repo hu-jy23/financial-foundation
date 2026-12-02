@@ -7,7 +7,7 @@ draft_author: /root/full_b053
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-03-26
 source_ids: [S-R-QT-LIQ-01, S-R-QT-LIQ-02, S-R-QT-LIQ-03, S-R-QT-LIQ-04, S-R-QT-LIQ-05]
 node_ids: [C-POL-QT, C-MONEY-CBBS, C-MONEY-RESERVES, C-MONEY-14, C-RATE-06, C-LIQ-FUND]
@@ -71,7 +71,7 @@ logic_groups:
 
 **研究者判断，2025-08-06**：Vissing-Jorgensen认为，ON RRP缓冲已较小、准备金不再那么宽裕时，应对TGA波动更可能需要调整央行资产或提供贷款；她提出的工具比较属于作者分析，FOMC未宣布为规则。[S-R-QT-LIQ-01](#S-R-QT-LIQ-01)
 
-**本库条件推演，以2025年8月信息集重建，观察随后一次TGA重建期**：如短券更有吸引力且ON RRP仍有余额，可先通过基金资产替代缓冲准备金下降；余额接近耗尽后，新增财政现金需求更可能压到准备金。观察应同时记录H.4.1资产、TGA及准备金与ON RRP使用量。这段逐日配平表本次未取得，各项调整的占比未作量化。
+**本库条件推演，以2025年8月信息集重建，观察随后一次TGA重建期**：如短券更有吸引力且ON RRP仍有余额，可先通过基金资产替代缓冲准备金下降；余额接近耗尽后，新增财政现金需求更可能压到准备金。观察应同时记录H.4.1资产、TGA及准备金与ON RRP使用量。这段逐日配平表本次未取得。
 
 <a id="logic-2"></a>
 ## 核心逻辑2：现金缓冲变薄后，放款人议价变化把压力传入担保融资

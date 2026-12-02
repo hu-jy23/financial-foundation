@@ -7,7 +7,7 @@ draft_author: /root/resume_b043
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: /root
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2026-10-21
 source_ids: [S-C-TECH-24-01, S-C-TECH-24-02, S-C-TECH-24-03, S-C-TECH-24-04]
 ---
@@ -88,6 +88,6 @@ Tesla财年截至12月31日，与自然年一致。以下年度数均为合并�
 | <a id="S-C-TECH-24-01"></a>S-C-TECH-24-01 | Tesla，[2025 Form 10-K](https://www.sec.gov/Archives/edgar/data/1318605/000162828026003952/tsla-20251231.htm)，2026-01-29提交；Business的报告分部、产品及技术，Item 7经营/2026资本开支展望，收入和毛利表，合并损益/现金流，Note 2软件收入确认段。未通读诉讼、薪酬及全部附注。 |
 | <a id="S-C-TECH-24-02"></a>S-C-TECH-24-02 | Tesla，[Q4 and FY 2025 Update](https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q4-2025-Update.pdf)，2026-01-28；印刷页3—7历史财务和运营表、资本开支与FSD脚注。采用公司历史比较口径，未全面核查全部照片及产品宣称。 |
 | <a id="S-C-TECH-24-03"></a>S-C-TECH-24-03 | Tesla，[Q3 2026 Update](https://assets-ir.tesla.com/tesla-contents/IR/TSLA-Q3-2026-Update.pdf)，2026-10-21；印刷页3—7，财务、运营、产能及FSD统计定义。为公司未经审计季度更新，未完成同期10-Q全部附注审阅。 |
-| <a id="S-C-TECH-24-04"></a>S-C-TECH-24-04 | Tesla，[Full Self-Driving (Supervised)](https://www.tesla.com/support/fsd)，动态支持页，2026-10-30核读；功能定义、驾驶者监督、地区与审批条件。事故倍数未用作因果安全结论，未核底层样本。 |
+| <a id="S-C-TECH-24-04"></a>S-C-TECH-24-04 | Tesla，[Full Self-Driving (Supervised)](https://www.tesla.com/support/fsd)，动态支持页，2026-10-30核读；功能定义、驾驶者监督、地区与审批条件。该页事故倍数的底层样本未核。 |
 
-缺口集中于三个可检验问题：FSD统计未把一次性购买与月付数量单列，本轮不能还原订阅经常性收入；季度更新未提供完整Robotaxi单车成本和付费利用率，不能估算全业务利润；已查年报和季度更新的上述范围，但未完成2026各季资本预算修订序列和全部监管许可核验，故保留年初资本计划的历史标签；当前全国或全球普遍获准运营的情况本轮未核实。
+缺口集中于三个可检验问题：FSD统计未把一次性购买与月付数量单列，本轮不能还原订阅经常性收入；季度更新未提供完整Robotaxi单车成本和付费利用率，不能估算全业务利润；已查年报和季度更新的上述范围，但未完成2026各季资本预算修订序列和全部监管许可核验，故保留年初资本计划的历史标签。

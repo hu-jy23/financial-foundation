@@ -7,7 +7,7 @@ draft_author: "/root/fiscal_tga_concepts"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: "/root"
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: 2025-08-06
 source_ids: [S-TGA-01, S-TGA-02, S-TGA-03, S-TGA-04, S-TGA-05, S-TGA-06, S-TGA-07, S-TGA-08]
 ---
@@ -28,7 +28,7 @@ TGA的金融意义在于，它把财政收支、债务融资与联储负债构�
 
 税款集中入账、福利和工资按日支付、国债按交割日收款和到期日还本，这些日期并不重合。财政部可以在大额支出前融资并提高TGA，也可以先用已有现金付款、以后补回。因此现金缓冲使融资安排不必逐日完全追随税收和支出波动。
 
-设一段期间的期初与期末现金为 \(C_0,C_1\)，现金流入为 \(F_{in}\)，现金流出为 \(F_{out}\)，则 \(C_1-C_0=F_{in}-F_{out}\)。单位均为美元；现金流入包括税款及发债款，流出包括项目付款、利息和到期本金。这个账户恒等式与预算赤字不同：借款本金在这里是现金流入，还本在这里是流出；预算中借款本金与税收分开计列，还本与项目支出分开计列。预算的修正现金／应计项目又会带来计时差异。赤字与借款的详细桥见[财政赤字与初级赤字](财政赤字与初级赤字.md)。[S-TGA-03](#S-TGA-03)、[S-TGA-04](#S-TGA-04)
+设一段期间的期初与期末现金为 \(C_0,C_1\)，现金流入为 \(F_{in}\)，现金流出为 \(F_{out}\)，则 \(C_1-C_0=F_{in}-F_{out}\)。单位均为美元；现金流入包括税款及发债款，流出包括项目付款、利息和到期本金。这个账户恒等式与预算赤字不同：借款本金在这里是现金流入，还本在这里是流出；预算的修正现金／应计项目又会带来计时差异。赤字与借款的详细桥见[财政赤字与初级赤字](财政赤字与初级赤字.md)。[S-TGA-03](#S-TGA-03)、[S-TGA-04](#S-TGA-04)
 
 ### 税收和支出：先看谁的账户发生变化
 
@@ -83,16 +83,16 @@ R=A-C-Q-K-L,\qquad
 | [财政赤字与初级赤字 C-FISCAL-DEFICIT](财政赤字与初级赤字.md) | 特定期间的预算收支缺口；TGA是现金存量，可因赤字、发债或时点安排改变。 |
 | [融资流动性 C-LIQ-FUND](融资流动性.md) | 主体能否按时获得资金的能力；TGA现金流是资金市场的一个影响来源。 |
 
-财政部财务报表的Cash and Other Monetary Assets还包含其他货币资产，与TGA口径不同。财政部DTS的Operating Cash Balance与联储TGA接近于同一现金管理问题，但具体表头、入账与统计时点仍须对齐；以联储负债端TGA为准，不用任意“政府现金”数据代替。[S-TGA-03](#S-TGA-03)、[S-TGA-04](#S-TGA-04)
+财政部财务报表的Cash and Other Monetary Assets还包含其他货币资产，与TGA口径不同。财政部DTS的Operating Cash Balance与联储TGA接近于同一现金管理问题，但具体表头、入账与统计时点仍须对齐；[S-TGA-03](#S-TGA-03)、[S-TGA-04](#S-TGA-04)
 
 ## 观测与数据口径
 
 | 资料 | 观察内容 | 日期与范围处理 |
 |---|---|---|
 | Daily Treasury Statement，DTS | 日末运营现金及当日、月内、财政年累计现金／债务操作 | 财政部说明通常下一营业日16:00前发布；区分报表业务日与公开日，累计流量与日末余额分别对待。 |
-| 联储H.4.1 | TGA、准备金及其他资产负债项目 | 表1同时列一周日均值与周三值；两种时间聚合须分开使用。选择同一栏才可做负债对账。 |
+| 联储H.4.1 | TGA、准备金及其他资产负债项目 | 表1同时列一周日均值与周三值；选择同一栏才可做负债对账。 |
 | Treasury季度Borrowing Estimates及Sources and Uses | 自然季度私人持有净市场借款、期初现金、期末现金假设和修订 | 公告日是信息公开日，季末目标仍是预测；还须读债务上限假设与SOMA脚注。 |
-| Monthly Treasury Statement，MTS | 预算结果及融资账户 | 修正现金／预算口径，用来连接赤字与融资；逐日余额以DTS为准。 |
+| Monthly Treasury Statement，MTS | 预算结果及融资账户 | 修正现金／预算口径，用来连接赤字与融资  |
 
 一个具体读表例子：2025-04-24发布的H.4.1，在截至4月23日的一周日均栏给出TGA **606632百万美元**，而4月23日周三栏为 **576159百万美元**。二者相差30473百万美元，来源于不同时间口径。4月24日是发布日期，4月23日才是该周三观测日。[S-TGA-06](#S-TGA-06)
 
@@ -145,7 +145,7 @@ Vissing-Jorgensen在2025-08-06分析认为，随着准备金充裕程度下降�
 ## 来源与待补问题
 
 <a id="S-TGA-01"></a>
-- **S-TGA-01**：Marco Cipriani、James Clouse、Lorie Logan、Antoine Martin、Will Riordan，[The Fed’s Balance Sheet Runoff and the ON RRP Facility](https://libertystreeteconomics.newyorkfed.org/2022/04/the-feds-balance-sheet-runoff-and-the-on-rrp-facility/)，纽约联储Liberty Street Economics，2022-04-11。实读四部门资产负债表说明、联储到期偿还、Banks Purchase、MMFs Purchase及混合购买、结论段；本文把其结算逻辑用于TGA的假设例子，QT情景只作其中一种情形。
+- **S-TGA-01**：Marco Cipriani、James Clouse、Lorie Logan、Antoine Martin、Will Riordan，[The Fed’s Balance Sheet Runoff and the ON RRP Facility](https://libertystreeteconomics.newyorkfed.org/2022/04/the-feds-balance-sheet-runoff-and-the-on-rrp-facility/)，纽约联储Liberty Street Economics，2022-04-11。实读四部门资产负债表说明、联储到期偿还、Banks Purchase、MMFs Purchase及混合购买、结论段；本文把其结算逻辑用于TGA的假设例子。
 <a id="S-TGA-02"></a>
 - **S-TGA-02**：Annette Vissing-Jorgensen，[Fluctuations in the Treasury General Account and their effect on the Fed’s balance sheet](https://www.federalreserve.gov/econres/notes/feds-notes/fluctuations-in-the-treasury-general-account-and-their-effect-on-the-feds-balance-sheet-20250806.html)，FEDS Notes，2025-08-06。实读a—c节全文、图1日期和脚注；四种调整、2019回顾和短券配套建议分别按分析与提案使用，未提取图1序列，也未核读其另引工作论文。
 <a id="S-TGA-03"></a>
@@ -161,4 +161,4 @@ Vissing-Jorgensen在2025-08-06分析认为，随着准备金充裕程度下降�
 <a id="S-TGA-08"></a>
 - **S-TGA-08**：美国财政部，[Sources and Uses Reconciliation Table, April 2025](https://home.treasury.gov/system/files/136/Sources_and_Uses_Table_April_2025.pdf)，随2025-04-28公告发布，PDF一页。实读列标题、2023第二／三季度实际行、2025第一季度预测／实际及第二季度修订行；SOMA是备忘列、括号表示负值，数字为十亿美元并分别四舍五入。
 
-**具体缺口**：尚未取得2023债务上限窗口的连续DTS原始日报、逐日交割、基金持仓及资金来源明细，那次重建中直接由ON RRP承接的部分尚未量化。本轮DTS网页与2025-03-31 PDF返回403；已改用官方季度现金表核实4060亿美元起点。2025二季度预测的完整后来实现尚未追踪；本页证据未涉及2025年8月研究提案后来是否被采纳。2015政策原公告未取得，明确使用2021年财政部回顾。
+**具体缺口**：尚未取得2023债务上限窗口的连续DTS原始日报、逐日交割、基金持仓及资金来源明细。本轮DTS网页与2025-03-31 PDF返回403；已改用官方季度现金表核实4060亿美元起点。2025二季度预测的完整后来实现尚未追踪；本页证据未涉及2025年8月研究提案后来是否被采纳。2015政策原公告未取得，明确使用2021年财政部回顾。

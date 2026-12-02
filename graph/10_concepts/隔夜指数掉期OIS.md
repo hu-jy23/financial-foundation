@@ -7,7 +7,7 @@ draft_author: "/root/full_b002"
 model: gpt-6-astra
 reasoning_effort: medium
 reviewed_by: "/root"
-updated: 2026-12-02
+updated: 2026-12-03
 evidence_as_of: "2025"
 source_ids: [S-C-RATE-07-01, S-C-RATE-07-02, S-C-RATE-07-03, S-C-RATE-07-04, S-C-RATE-07-05, S-C-RATE-07-06, S-C-RATE-07-07]
 ---
@@ -93,7 +93,7 @@ Schmeling、Schrimpf与Steffensen的2022年论文给出不同重心：结合调�
 
 2020年2月的芝加哥联储文章分析2019-10-28至11-01一周。其模型在六个月和十二个月期限上的风险调整约为每月−2bp和−3bp；这是作者模型按月表示的调整，不是当周政策降息量。调整后政策路径高于原始OIS隐含路径，作者认为与当时暂停进一步降息的沟通更一致，同时指出调查可能尚未吸收最新会议沟通。[S-C-RATE-07-04](#S-C-RATE-07-04)
 
-这一案例保存的是2020年对2019年信息的研究重建。本页未取得那一周的原始逐笔或分钟OIS及调查全表，因而未填入精确的年末利率预测。
+这一案例保存的是2020年对2019年信息的研究重建。本页未取得那一周的原始逐笔或分钟OIS及调查全表。
 
 ### 2018—2023：SOFR改变美元OIS的基准与贴现环境
 
@@ -117,12 +117,12 @@ CME在2025年定价文章中给出一个设定在2025年4月的两年、季度�
 
 | 来源ID | 原文、版本及读取范围 |
 |---|---|
-| <a id="S-C-RATE-07-01"></a>S-C-RATE-07-01 | CFTC，[Swaps Report Data Dictionary](https://www.cftc.gov/MarketReports/SwapsReports/DataDictionary/index.htm)，动态页，2026-10-28核读Interest Rate Products及OIS定义；仅用于产品分类，简化算例只作说明。 |
+| <a id="S-C-RATE-07-01"></a>S-C-RATE-07-01 | CFTC，[Swaps Report Data Dictionary](https://www.cftc.gov/MarketReports/SwapsReports/DataDictionary/index.htm)，动态页，2026-10-28核读Interest Rate Products及OIS定义；仅用于产品分类。 |
 | <a id="S-C-RATE-07-02"></a>S-C-RATE-07-02 | ICE／SDX，[Overnight Index Swap](https://idd.ice.com/IRHelp/Content/FM/Overnight_Index_Swap.htm)，动态技术文档，未列初发日；实际读取固定对隔夜复利、spread处理与预测／贴现曲线段落；其币种最大期限表属技术规格。 |
 | <a id="S-C-RATE-07-03"></a>S-C-RATE-07-03 | CME Group，[Pricing and Hedging USD SOFR Interest Rate Swaps with SOFR Futures](https://www.cmegroup.com/articles/2025/price-and-hedging-usd-sofr-interest-swaps-with-sofr-futures.html)，2025年，精确公开日未取得；读取What are SOFR futures、Extending to a 2-year swap及凸性调整提示，核八期表和3.3304%；未复核全文投资组合保证金分析。 |
 | <a id="S-C-RATE-07-04"></a>S-C-RATE-07-04 | Stefania D’Amico、Vamsi Kurakula、Santiago I. Sordo Palacios，[A Risk-Premium Adjustment to the Policy Rate Path](https://www.chicagofed.org/publications/chicago-fed-letter/2020/432)，Chicago Fed Letter 432，2020年2月；读取方法、Results、Case study，核每月−2/−3bp的期限与2019年窗口；未重估回归或取得Blue Chip原始表。 |
 | <a id="S-C-RATE-07-05"></a>S-C-RATE-07-05 | Maik Schmeling、Andreas Schrimpf、Sigurd A. M. Steffensen，[Monetary Policy Expectation Errors，BIS WP996](https://www.bis.org/publications/working-paper-996-monetary-policy-expectation-errors.pdf)，实际PDF版本2022-01-24；读取摘要及导论印刷页1—5，核预期错误与期限补偿的区别；未通读83页全文或复算实证。首次PDF请求超时，重试原始PDF成功。 |
-| <a id="S-C-RATE-07-06"></a>S-C-RATE-07-06 | CME Clearing，[OTC IRS Production – SOFR Discounting Transition Processing Completed，20-402](https://www.cmegroup.com/notices/clearing/2020/10/Chadv20-402.html)，2020-10-16；读取完成通知，完成日与此前计划日、其他产品生效日分开记录。 |
+| <a id="S-C-RATE-07-06"></a>S-C-RATE-07-06 | CME Clearing，[OTC IRS Production – SOFR Discounting Transition Processing Completed，20-402](https://www.cmegroup.com/notices/clearing/2020/10/Chadv20-402.html)，2020-10-16；读取完成通知。 |
 | <a id="S-C-RATE-07-07"></a>S-C-RATE-07-07 | ARRC，[Transition from LIBOR及Paced Transition Plan](https://www.newyorkfed.org/arrc/sofr-transition)，动态迁移回顾；读取2018年SOFR清算、2020年贴现转换说明及2023年panel终止，未取得该页各历史版本。 |
 
 具体缺口：2024—2026年带精确时间戳的EFFR OIS、SOFR OIS和基差报价未取得；已查CME定价文章、纽约联储资料和公开检索，取得的教学表仅属算例。2019年原始OIS及Blue Chip表未取得，2022论文也未复算。因此本页可用于理解合约和识别问题，作为某次会议实际隐含概率的数据库，则缺行情数据。
