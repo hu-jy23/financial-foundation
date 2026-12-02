@@ -18,6 +18,7 @@
 | 2 | 国债供给的定价机制、政策利率与目标区间、永续合约的强平瀑布、矿业投资与供给的周期反馈、A／H溢价的市场分割机制 | `8aab1aa` | [报告](batch_02/报告.html) |
 | 3 | 30页：概念18、机制9、事件3（清单见`batch_03/pages.txt`） | `a1256fc` | [报告](batch_03/报告.html) |
 | 4 | 169页：10_concepts全部剩余概念页（清单见`batch_04/pages.txt`） | `7272d70` | [报告](batch_04/报告.html) |
+| 5 | 77页：20_mechanisms全部机制页（清单见`batch_05/pages.txt`） | `6d43cf7` | [报告](batch_05/报告.html) |
 | 00_start（repo manager，提交`859fcde`） | 7个规范文件共11行，只删句末免责和自我声明 | `8aab1aa` | [报告](batch_00_start/报告.html) |
 
 每批改动在报告里标色展示，页首有图例：橙色为改写，红色为改写前原文（折叠），绿色为新增。标色规则与`research/node-depth-20261117`分支上的`docs/REPORT_STANDARD.md`一致。生成器`build_report.py`对比Git基线与当前文件，用法见文件头注释。
