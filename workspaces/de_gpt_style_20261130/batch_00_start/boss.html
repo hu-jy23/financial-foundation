@@ -1,0 +1,42 @@
+<section class="boss">
+<h2>给 Boss（只看这一框）</h2>
+<p><b>任务：</b>去掉 <code>graph/00_start/</code> 里的GPT味句子，只改表述，数字、ID、链接、JSON 不动。<br>
+<b>本批：</b>19个文档里<b>只改了7个、共12处</b>，其余12个没动。<b>还没提交。</b>这批是写给后续 agent 的标准和入口文档，其中多数“不得／不能／不替代”是约束 agent 行为的真规则，所以改得很少，是有意的。<br>
+<b>做法：</b>没有派 Haiku，我自己改（fork 不能再派 subagent）；改动只有12处，逐句读过。</p>
+
+<h3>改动典型</h3>
+<table>
+<tr><th>类型</th><th>改前</th><th>改后</th></tr>
+<tr><td>否定里藏着事实，改成正面写（README）</td><td>当前P0／P1保留为制作排序参考，不代表两类不同的入选资格，也不要求脱离材料条件按机械顺序制作。</td><td>当前P0／P1保留为制作排序参考，两类同属入选；制作顺序随材料条件安排。</td></tr>
+<tr><td>稻草人尾巴（节点选取原则）</td><td>“尽量详细”要求入选内容讲充分，并不要求把每个术语都建页。</td><td>“尽量详细”要求入选内容讲充分。</td></tr>
+<tr><td>阶段免责（整体规划）</td><td>……共240个节点。具体范围与限制见……。这不表示整个Step1结束；后续材料可以继续修订基础map。</td><td>……具体范围与限制见……。后续材料可以继续修订基础map。</td></tr>
+<tr><td>自我声明（机制形成记录）</td><td>这里仅解释名称保留了哪些内容，不冒充当时逐项发言。</td><td>这里解释名称保留了哪些内容。</td></tr>
+<tr><td>对照尾巴（Event／Source 指南）</td><td>使用同一个文件不表示它们是同一次事件，材料集应明确各章节的范围。</td><td>材料集应明确各章节的范围。</td></tr>
+</table>
+
+<h3>我刻意保留的（真约束，删了 agent 会走样）</h3>
+<table>
+<tr><th>原文</th><th>为什么留</th></tr>
+<tr><td>不得在文末用一个总的“历史演变”或“预期表示”小节包办所有逻辑。（制作标准）</td><td>写机制页的结构规则，agent 照此行事。</td></tr>
+<tr><td>仅核目录的书登记为候选，不可写成已经吸收的知识。（制作标准）</td><td>防止把没读的材料写成已读。</td></tr>
+<tr><td>来源真实、格式齐全或模型较强，都不足以直接通过正文审阅。（制作标准）</td><td>审阅标准，约束验收的 agent。</td></tr>
+<tr><td>给预期加上变量限定，不能自动获得独立节点。（对象形成记录）</td><td>这是该项被排除的理由本身，不是铺垫。</td></tr>
+</table>
+
+<h3>要你做的两个决定</h3>
+<table>
+<tr><th></th><th>A（我的建议）</th><th>B</th></tr>
+<tr><td><b>1. 约束句要不要也改成正面写法</b></td><td>只删稻草人、免责、自我声明；约束 agent 的“不得／不能”原样留。</td><td>约束句也尽量改成正面（例：“不得在文末包办”→“历史与预期写在所属逻辑下”）。代价：规则的禁止语气变弱，agent 更容易越界。</td></tr>
+<tr><td><b>2. 表格里的理由文字要不要动</b></td><td>不动。IMPORT_LIST、形成记录、ARCHIVE 表格里的“范围／理由”文字在 <code>catalog_index.json</code> 里有一份相同的，改 md 会让两份对不上，而这次不允许改 JSON。</td><td>放开 JSON，md 和 JSON 一起改，改完重跑 <code>check_graph</code>。扫描命中的表格行只有11处，主要是“不能自动获得独立节点”“不构成入选理由”这类排除理由；扫描没命中的句式没有统计。</td></tr>
+</table>
+<p>可直接回复：<b>“都按 A，提交”</b>；要改某一项，说“第1项按B”或“第2项按B”。</p>
+</section>
+
+<details>
+<summary>验收记录（查阅用）</summary>
+<p><b>结果：</b>基线 <code>8aab1aa</code>（<code>graph/00_start</code> 自 <code>6f90346</code> 起没有别的改动）。词表命中 A类15→12、B类37→36，剩下的是约束句、排除理由和术语（“篮子不完全复制”“不能随时取用”一类）。7个改动文件的 <code>verify.py</code> 均通过，没有FAIL；唯一一条数字提示是 PROJECT_PLAN 里删掉的“Step1”，同页别处还在。<code>catalog_index.json</code> 无改动。</p>
+<p><b>没覆盖到的：</b>我通读了 AUTHORING_STANDARD、BATCH_TASK、NODE_SELECTION_GUIDE、EVENT_SOURCE_GUIDE、REVIEW_CHECKLIST、FILE_NAMING、README、PROJECT_PLAN、CONVERSATION_MEMORY、4个模板，以及5个大文件的正文段落。5个大文件（CONCEPT／MECHANISM_IMPORT_LIST、CONCEPT／MECHANISM_SELECTION_HISTORY、MECHANISM_ARCHIVE）和 CONCEPT_CONTEXT_TERMS 的表格单元格约250KB我没有逐格读，只看了扫描命中的行，并抽查了5条理由文字确实在 JSON 里有一份。表格里还可能有扫描没命中的句式。</p>
+<p><b>检查与记录：</b><code>check_graph</code> 只剩原有的2个 <code>International Macroeconomics:</code> 断链误报，<code>docs/</code> 已还原。BATCH_TASK、EVENT_SOURCE_GUIDE、REVIEW_CHECKLIST 正文里的“更新：2026-10-25”没有改动，它们是版本戳，不是 YAML 的 <code>updated</code>。</p>
+<p><b>需要主会话处理：</b>另一个 Sonnet 未提交的 <code>HANDOFF.md</code> 写着“<code>00_start</code>不属于本任务，由 repo manager 处理”，与你这次的指派相反，提交前要把那一条改掉。</p>
+</details>
+<h2>以下为7个文件的完整改动对照（查阅用）</h2>

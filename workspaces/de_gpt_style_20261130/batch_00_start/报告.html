@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>去GPT味：00_start（7个文件）</title><style>
+:root{--bg:#fbfaf7;--fg:#222;--mut:#777;--line:#ddd;--rw:#b85c00;--rwbg:#fff0dc;--rm:#b3261e;--rmbg:#fde8e6;--ad:#1b7a3a;--adbg:#e3f5e8;--card:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17171a;--fg:#e6e3dc;--mut:#9a9a9a;--line:#33343a;--rw:#ffb066;--rwbg:#3a2a14;--rm:#ff8a80;--rmbg:#3a1c1a;--ad:#7fdc9a;--adbg:#17301f;--card:#1e1f24}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:1.5rem 16px 4rem}
+h1{font-size:1.5rem;margin:.2rem 0 .6rem}h2{font-size:1.2rem;margin:2.2rem 0 .4rem;border-top:1px solid var(--line);padding-top:1rem}
+.meta,.sec{color:var(--mut);font-size:.9rem}.sec{margin:1rem 0 .2rem}
+.legend span{display:inline-block;padding:0 .5em;margin-right:.6em;border-radius:3px}
+.l-rw{background:var(--rwbg);color:var(--rw)}.l-rm{background:var(--rmbg);color:var(--rm);text-decoration:line-through}.l-ad{background:var(--adbg);color:var(--ad)}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin:.6rem 0}th,td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left}
+p.para{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.6rem .8rem;margin:.3rem 0;white-space:pre-wrap;word-break:break-word}
+mark.rw{background:var(--rwbg);color:var(--rw);padding:0 1px}del.rm{background:var(--rmbg);color:var(--rm)}
+.dm{color:var(--rm);font-weight:bold;padding:0 2px}.add{background:var(--adbg);color:var(--ad)}
+details{margin:.1rem 0 .8rem}summary{cursor:pointer;color:var(--rm);font-size:.88rem}
+details p.para{opacity:.9}
+.boss{background:var(--card);border:2px solid var(--rw);border-radius:8px;padding:.2rem 1rem 1rem;margin:.8rem 0 2rem}
+.boss h2{border-top:0;padding-top:0;margin-top:1rem}.boss h3{font-size:1.02rem;margin:1.3rem 0 .2rem}
+.boss td,.boss th{vertical-align:top}.boss ol{margin:.3rem 0;padding-left:1.4rem}
+</style></head><body><main>
+<h1>去GPT味：00_start（7个文件）</h1>
+<section class="boss">
+<h2>给 Boss（只看这一框）</h2>
+<p><b>任务：</b>去掉 <code>graph/00_start/</code> 里的GPT味句子，只改表述，数字、ID、链接、JSON 不动。<br>
+<b>本批：</b>19个文档里<b>只改了7个、共12处</b>，其余12个没动。<b>还没提交。</b>这批是写给后续 agent 的标准和入口文档，其中多数“不得／不能／不替代”是约束 agent 行为的真规则，所以改得很少，是有意的。<br>
+<b>做法：</b>没有派 Haiku，我自己改（fork 不能再派 subagent）；改动只有12处，逐句读过。</p>
+
+<h3>改动典型</h3>
+<table>
+<tr><th>类型</th><th>改前</th><th>改后</th></tr>
+<tr><td>否定里藏着事实，改成正面写（README）</td><td>当前P0／P1保留为制作排序参考，不代表两类不同的入选资格，也不要求脱离材料条件按机械顺序制作。</td><td>当前P0／P1保留为制作排序参考，两类同属入选；制作顺序随材料条件安排。</td></tr>
+<tr><td>稻草人尾巴（节点选取原则）</td><td>“尽量详细”要求入选内容讲充分，并不要求把每个术语都建页。</td><td>“尽量详细”要求入选内容讲充分。</td></tr>
+<tr><td>阶段免责（整体规划）</td><td>……共240个节点。具体范围与限制见……。这不表示整个Step1结束；后续材料可以继续修订基础map。</td><td>……具体范围与限制见……。后续材料可以继续修订基础map。</td></tr>
+<tr><td>自我声明（机制形成记录）</td><td>这里仅解释名称保留了哪些内容，不冒充当时逐项发言。</td><td>这里解释名称保留了哪些内容。</td></tr>
+<tr><td>对照尾巴（Event／Source 指南）</td><td>使用同一个文件不表示它们是同一次事件，材料集应明确各章节的范围。</td><td>材料集应明确各章节的范围。</td></tr>
+</table>
+
+<h3>我刻意保留的（真约束，删了 agent 会走样）</h3>
+<table>
+<tr><th>原文</th><th>为什么留</th></tr>
+<tr><td>不得在文末用一个总的“历史演变”或“预期表示”小节包办所有逻辑。（制作标准）</td><td>写机制页的结构规则，agent 照此行事。</td></tr>
+<tr><td>仅核目录的书登记为候选，不可写成已经吸收的知识。（制作标准）</td><td>防止把没读的材料写成已读。</td></tr>
+<tr><td>来源真实、格式齐全或模型较强，都不足以直接通过正文审阅。（制作标准）</td><td>审阅标准，约束验收的 agent。</td></tr>
+<tr><td>给预期加上变量限定，不能自动获得独立节点。（对象形成记录）</td><td>这是该项被排除的理由本身，不是铺垫。</td></tr>
+</table>
+
+<h3>要你做的两个决定</h3>
+<table>
+<tr><th></th><th>A（我的建议）</th><th>B</th></tr>
+<tr><td><b>1. 约束句要不要也改成正面写法</b></td><td>只删稻草人、免责、自我声明；约束 agent 的“不得／不能”原样留。</td><td>约束句也尽量改成正面（例：“不得在文末包办”→“历史与预期写在所属逻辑下”）。代价：规则的禁止语气变弱，agent 更容易越界。</td></tr>
+<tr><td><b>2. 表格里的理由文字要不要动</b></td><td>不动。IMPORT_LIST、形成记录、ARCHIVE 表格里的“范围／理由”文字在 <code>catalog_index.json</code> 里有一份相同的，改 md 会让两份对不上，而这次不允许改 JSON。</td><td>放开 JSON，md 和 JSON 一起改，改完重跑 <code>check_graph</code>。扫描命中的表格行只有11处，主要是“不能自动获得独立节点”“不构成入选理由”这类排除理由；扫描没命中的句式没有统计。</td></tr>
+</table>
+<p>可直接回复：<b>“都按 A，提交”</b>；要改某一项，说“第1项按B”或“第2项按B”。</p>
+</section>
+
+<details>
+<summary>验收记录（查阅用）</summary>
+<p><b>结果：</b>基线 <code>8aab1aa</code>（<code>graph/00_start</code> 自 <code>6f90346</code> 起没有别的改动）。词表命中 A类15→12、B类37→36，剩下的是约束句、排除理由和术语（“篮子不完全复制”“不能随时取用”一类）。7个改动文件的 <code>verify.py</code> 均通过，没有FAIL；唯一一条数字提示是 PROJECT_PLAN 里删掉的“Step1”，同页别处还在。<code>catalog_index.json</code> 无改动。</p>
+<p><b>没覆盖到的：</b>我通读了 AUTHORING_STANDARD、BATCH_TASK、NODE_SELECTION_GUIDE、EVENT_SOURCE_GUIDE、REVIEW_CHECKLIST、FILE_NAMING、README、PROJECT_PLAN、CONVERSATION_MEMORY、4个模板，以及5个大文件的正文段落。5个大文件（CONCEPT／MECHANISM_IMPORT_LIST、CONCEPT／MECHANISM_SELECTION_HISTORY、MECHANISM_ARCHIVE）和 CONCEPT_CONTEXT_TERMS 的表格单元格约250KB我没有逐格读，只看了扫描命中的行，并抽查了5条理由文字确实在 JSON 里有一份。表格里还可能有扫描没命中的句式。</p>
+<p><b>检查与记录：</b><code>check_graph</code> 只剩原有的2个 <code>International Macroeconomics:</code> 断链误报，<code>docs/</code> 已还原。BATCH_TASK、EVENT_SOURCE_GUIDE、REVIEW_CHECKLIST 正文里的“更新：2026-10-25”没有改动，它们是版本戳，不是 YAML 的 <code>updated</code>。</p>
+<p><b>需要主会话处理：</b>另一个 Sonnet 未提交的 <code>HANDOFF.md</code> 写着“<code>00_start</code>不属于本任务，由 repo manager 处理”，与你这次的指派相反，提交前要把那一条改掉。</p>
+</details>
+<h2>以下为7个文件的完整改动对照（查阅用）</h2>
+
+<div class="meta">基线：Git提交 <code>8aab1aa</code>；对比对象为当前工作文件。只展示变化的段落。</div>
+<p class="legend"><span class="l-ad">绿色：新增段落</span><span class="l-rw">橙色：改写后的文字</span><span class="l-rm">红色：删除或替换前的原文（默认折叠；整段删除时展开）</span>原色：保留内容。<span class="dm">⌫</span>标记新文中删除了一处文字。</p>
+<table><tr><th>页面</th><th>空否定句式命中数</th><th>改写段</th><th>删除段</th><th>新增段</th></tr><tr><td>AUTHORING_STANDARD</td><td>5→4</td><td>3</td><td>0</td><td>0</td></tr><tr><td>EVENT_SOURCE_GUIDE</td><td>1→0</td><td>2</td><td>0</td><td>0</td></tr><tr><td>NODE_SELECTION_GUIDE</td><td>3→3</td><td>1</td><td>0</td><td>0</td></tr><tr><td>PROJECT_PLAN</td><td>3→3</td><td>1</td><td>0</td><td>0</td></tr><tr><td>README</td><td>1→0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>CONCEPT_SELECTION_HISTORY</td><td>11→11</td><td>1</td><td>0</td><td>0</td></tr><tr><td>MECHANISM_SELECTION_HISTORY</td><td>6→6</td><td>2</td><td>0</td><td>0</td></tr>
+<tr><th>合计</th><th>30→27</th><th></th><th></th><th></th></tr></table>
+<p class="meta">命中数用正则统计“不能解释为／不代表／并非…而是／不构成”四类句式，只作粗略参考；是否删改按逐句判断：有实际区分作用的否定保留，空洞的收尾免责、稻草人式对比、否定式小标题改写为正面表述或删除。元数据只改了<code>updated</code>。</p>
+<h2>AUTHORING_STANDARD</h2><div class="meta">graph/00_start/AUTHORING_STANDARD.md · 改写3段、删除0段、新增0段；其余130行未变</div><div class="sec">3. 关系／机制文档：必须遵守的结构</div><p class="para">一条逻辑可包含多个节点，也可从单一节点在整个关系中的作用展开。不同逻辑组可以共享节点。节点名单只使用本版入选对象；定义、指标和背景变量按正文需要解释，可另列“论证中的变量与术语”，不当作隐式节点。<mark class="rw">组内详细论证承载 hyperedge 的含义。</mark></p><details><summary>改写前原文</summary><p class="para">一条逻辑可包含多个节点，也可从单一节点在整个关系中的作用展开。不同逻辑组可以共享节点。节点名单只使用本版入选对象；定义、指标和背景变量按正文需要解释，可另列“论证中的变量与术语”，不当作隐式节点。<del class="rm">组内详细论证承载 hyperedge 的含义；一个参与对象名单无法替代它。</del></p></details><div class="sec">4. 两个结构微例</div><p class="para">以下只示范组织方法，<mark class="rw">属于待填证据的写法示意。</mark></p><details><summary>改写前原文</summary><p class="para">以下只示范组织方法，<del class="rm">属于待填证据的写法示意，不是已验证历史结论。</del></p></details><div class="sec">7. 简单元数据与链接</div><p class="para">文档使用 YAML：`id`、`type`、`title`、`status`、`updated`；<mark class="rw">概念／关系再加 `evidence_as_of`（资料覆盖截止）和 `source_ids`。</mark>样例另标 `draft_author` 与 `reviewed_by`，正文标题后显示执笔与审阅归属。需要的其他字段再添加。</p><details><summary>改写前原文</summary><p class="para">文档使用 YAML：`id`、`type`、`title`、`status`、`updated`；<del class="rm">概念／关系再加 `evidence_as_of`（资料覆盖截止，不等于实时行情）和 `source_ids`。</del>样例另标 `draft_author` 与 `reviewed_by`，正文标题后显示执笔与审阅归属。需要的其他字段再添加。</p></details><h2>EVENT_SOURCE_GUIDE</h2><div class="meta">graph/00_start/EVENT_SOURCE_GUIDE.md · 改写2段、删除0段、新增0段；其余36行未变</div><div class="sec">先识别完整单元，再决定归属</div><p class="para">切分依据问题、论证和后续维护需要，逐例判断。一个明确事件及紧随的评论通常一起保存；一段按顺序展开的专题论述可以用内部章节组织；持续发展的事件可按时间追加。<span class="dm" title="此处删除">⌫</span>材料集应明确各章节的范围。</p><details><summary>改写前原文</summary><p class="para">切分依据问题、论证和后续维护需要，逐例判断。一个明确事件及紧随的评论通常一起保存；一段按顺序展开的专题论述可以用内部章节组织；持续发展的事件可按时间追加。<del class="rm">使用同一个文件不表示它们是同一次事件，</del>材料集应明确各章节的范围。</p></details><p class="para"><mark class="rw">课程的阅读锚点用于定位。</mark>P20–29 保留为连续论述；P23–26、P27–28 是其内部章节，P29–30 保存当时推论，P31 定位到伊核协议。财政图表将来可附在财政赤字等对象或相关机制下；<mark class="rw">出现“弗格森定律”仅提供一种可能入口。</mark>P17、P28 的选编与历史分期整体保存。尤其P17承载老师对关系历史中重要节点的筛选及组织，阅读时同时识别其选择依据和关系演变，不能只抽出几个孤立事件；正式整理时可与相应关系的时间线相连。</p><details><summary>改写前原文</summary><p class="para"><del class="rm">课程的阅读锚点用于定位，不等于新增图节点。</del>P20–29 保留为连续论述；P23–26、P27–28 是其内部章节，P29–30 保存当时推论，P31 定位到伊核协议。财政图表将来可附在财政赤字等对象或相关机制下；<del class="rm">出现“弗格森定律”仅提供一种可能入口，其存在不决定图表必须如何归属。</del>P17、P28 的选编与历史分期整体保存。尤其P17承载老师对关系历史中重要节点的筛选及组织，阅读时同时识别其选择依据和关系演变，不能只抽出几个孤立事件；正式整理时可与相应关系的时间线相连。</p></details><h2>NODE_SELECTION_GUIDE</h2><div class="meta">graph/00_start/NODE_SELECTION_GUIDE.md · 改写1段、删除0段、新增0段；其余51行未变</div><div class="sec">对象应当保存什么</div><p class="para">“材料里需要解释的词”与“值得作为节点积累的对象”应分别判断。常规测量方法、逻辑范畴和浅显背景通常在用到时交代。<mark class="rw">“尽量详细”要求入选内容讲充分。</mark></p><details><summary>改写前原文</summary><p class="para">“材料里需要解释的词”与“值得作为节点积累的对象”应分别判断。常规测量方法、逻辑范畴和浅显背景通常在用到时交代。<del class="rm">“尽量详细”要求入选内容讲充分，并不要求把每个术语都建页。</del></p></details><h2>PROJECT_PLAN</h2><div class="meta">graph/00_start/PROJECT_PLAN.md · 改写1段、删除0段、新增0段；其余79行未变</div><div class="sec">当前所处位置</div><p class="para">截至2026-11-03，Step0原型234篇已完成；Step1的T1、T2本轮已完成阅读、筛选和接入，当时165个Concept、75个Mechanism，共240个节点。具体范围与限制见[本轮来源记录](../40_sources/STEP1_T1_T2.md)。<span class="dm" title="此处删除">⌫</span>后续材料可以继续修订基础map。</p><details><summary>改写前原文</summary><p class="para">截至2026-11-03，Step0原型234篇已完成；Step1的T1、T2本轮已完成阅读、筛选和接入，当时165个Concept、75个Mechanism，共240个节点。具体范围与限制见[本轮来源记录](../40_sources/STEP1_T1_T2.md)。<del class="rm">这不表示整个Step1结束；</del>后续材料可以继续修订基础map。</p></details><h2>README</h2><div class="meta">graph/00_start/README.md · 改写1段、删除0段、新增0段；其余39行未变</div><div class="sec">原型目录与后续修改</div><p class="para">当前P0／P1保留为制作排序参考，<mark class="rw">两类同属入选；制作顺序随材料条件安排。</mark></p><details><summary>改写前原文</summary><p class="para">当前P0／P1保留为制作排序参考，<del class="rm">不代表两类不同的入选资格，也不要求脱离材料条件按机械顺序制作。</del></p></details><h2>CONCEPT_SELECTION_HISTORY</h2><div class="meta">graph/00_start/CONCEPT_SELECTION_HISTORY.md · 改写1段、删除0段、新增0段；其余517行未变</div><div class="sec">349项逐项对照</div><p class="para">“首轮”指159项方案；“最终去向”指确认后的对象资格、名称及关系归属。<mark class="rw">理由沿用原审阅与修改记录。</mark>普通术语不列为新的制作任务。</p><details><summary>改写前原文</summary><p class="para">“首轮”指159项方案；“最终去向”指确认后的对象资格、名称及关系归属。<del class="rm">理由沿用原审阅与修改记录；没有单独说明的用户决定，不补写推测理由。</del>普通术语不列为新的制作任务。</p></details><h2>MECHANISM_SELECTION_HISTORY</h2><div class="meta">graph/00_start/MECHANISM_SELECTION_HISTORY.md · 改写2段、删除0段、新增0段；其余297行未变</div><div class="sec">有代表性的调整</div><p class="para">下表用于对照命名原则与实际变化。通用原则有明确记录，原文件未逐项说明36次恢复的个别动机；<mark class="rw">这里解释名称保留了哪些内容。</mark></p><details><summary>改写前原文</summary><p class="para">下表用于对照命名原则与实际变化。通用原则有明确记录，原文件未逐项说明36次恢复的个别动机；<del class="rm">这里仅解释名称保留了哪些内容，不冒充当时逐项发言。</del></p></details><div class="sec">回溯依据</div><p class="para">整理自Git提交`064ec0c`中的`MECHANISM_SELECTION_177.json`、`MECHANISM_NAME_DECISIONS.json`与`history/mechanism_name_revision_first_pass_20261025.json`。<mark class="rw">逐项表按原记录核对；</mark>旧文件由Git追溯。</p><details><summary>改写前原文</summary><p class="para">整理自Git提交`064ec0c`中的`MECHANISM_SELECTION_177.json`、`MECHANISM_NAME_DECISIONS.json`与`history/mechanism_name_revision_first_pass_20261025.json`。<del class="rm">逐项表按原记录核对，未新增筛选决定或推测个别改名动机；</del>旧文件由Git追溯。</p></details>
+</main></body></html>

@@ -18,7 +18,7 @@
 
 ## 有代表性的调整
 
-下表用于对照命名原则与实际变化。通用原则有明确记录，原文件未逐项说明36次恢复的个别动机；这里仅解释名称保留了哪些内容，不冒充当时逐项发言。
+下表用于对照命名原则与实际变化。通用原则有明确记录，原文件未逐项说明36次恢复的个别动机；这里解释名称保留了哪些内容。
 
 | 原名／最终名 | 首次改名 | 对照说明 | 最终入选 |
 |---|---|---|---|
@@ -291,7 +291,7 @@
 
 ## 回溯依据
 
-整理自Git提交`064ec0c`中的`MECHANISM_SELECTION_177.json`、`MECHANISM_NAME_DECISIONS.json`与`history/mechanism_name_revision_first_pass_20261025.json`。逐项表按原记录核对，未新增筛选决定或推测个别改名动机；旧文件由Git追溯。
+整理自Git提交`064ec0c`中的`MECHANISM_SELECTION_177.json`、`MECHANISM_NAME_DECISIONS.json`与`history/mechanism_name_revision_first_pass_20261025.json`。逐项表按原记录核对；旧文件由Git追溯。
 
 ## 2026-11-16 Step2正式接入
 
