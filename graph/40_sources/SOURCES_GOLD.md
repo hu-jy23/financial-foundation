@@ -3,7 +3,7 @@ id: SOURCES-GOLD
 type: source_register
 title: 黄金关系来源与阅读记录
 status: reviewed_seed
-updated: 2026-10-23
+updated: 2026-12-03
 evidence_as_of: 2026-07-01
 ---
 
@@ -17,7 +17,7 @@ evidence_as_of: 2026-07-01
 - 作者：Robert Barsky、Craig Epstein、Adrian Lafont-Mueller、Younggeun Yoo，Chicago Fed Letter No.464，2021-11。
 - [What Drives Gold Prices?](https://www.chicagofed.org/publications/chicago-fed-letter/2021/464)
 - 阅读位置：实际利率讨论、1971—2019年经验分析及因果限制段。
-- 论证层次：理论动机＋经验关联。支持利率通道的研究动机及阶段差异；本文未沿用任何固定回归弹性作预测。
+- 论证层次：理论动机＋经验关联。支持利率通道的研究动机及阶段差异。
 - 使用：关系定义与logic-1。详细机会成本推演由本库整理。
 
 <a id="S-GOLD-02"></a>
@@ -25,7 +25,7 @@ evidence_as_of: 2026-07-01
 
 - 作者：FOMC；公开时间2025-03-19 14:00 EDT。
 - [Federal Reserve issues FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20250319a.htm)
-- 阅读位置：经济状态与目标区间段。论证层次：政策事实；不证明会前市场预期或黄金反应。
+- 阅读位置：经济状态与目标区间段。论证层次：政策事实。
 - 使用：E-GOLD-20250319、logic-2。
 
 
@@ -48,7 +48,7 @@ evidence_as_of: 2026-07-01
 - 作者：FOMC；公开时间2025-06-18 14:00 EDT。
 - [Federal Reserve issues FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20250618a.htm)
 - 阅读位置：目标区间段。论证层次：政策事实。
-- 使用：3月记录的后续结果，不回填到3月预期。
+- 使用：3月记录的后续结果。
 
 
 已整理内容：[2024—2025年政策利率、缩表与财政融资](../30_events/fiscal/FOMC_QT_2024_2025.md)。
@@ -59,7 +59,7 @@ evidence_as_of: 2026-07-01
 - 作者：World Gold Council／Metals Focus；发布2025-02-05，数据年度2024。
 - [Gold Demand Trends: Full Year 2024](https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2024)
 - 阅读位置：Executive summary与Highlights。
-- 论证层次：需求估计＋机构展望；央行净购买包含估计部分，可能修订。总量不能确定每个买家的动机。
+- 论证层次：需求估计＋机构展望；央行净购买包含估计部分，可能修订。
 - 使用：O-GOLD-20250205、logic-3。
 
 
@@ -72,7 +72,7 @@ evidence_as_of: 2026-07-01
 - [Gold Mid-Year Outlook 2025](https://www.gold.org/goldhub/research/gold-mid-year-outlook-2025)
 - 阅读位置：One for the record books、Consensus expectations、各情景正文及Figure 1—3；2026-10-23重读这些位置。
 - 论证层次：历史回顾＋作者情景分析。其对“共识”的汇总未由本库复核底层样本。
-- 使用：O-GOLD-20250715、logic-1；已补原文政策情景及金价区间，交代条件、基准和正文／图注的口径差异。同期限实际利率数值路径在所读正文未披露，底层调查未取得。模型归因不写成已识别因果。
+- 使用：O-GOLD-20250715、logic-1；已补原文政策情景及金价区间，交代条件、基准和正文／图注的口径差异。同期限实际利率数值路径在所读正文未披露，底层调查未取得。
 
 
 已整理内容：[2024—2026年黄金需求、储备调查与机构展望](../30_events/gold/GOLD_DEMAND_OUTLOOK_2024_2026.md)。
@@ -94,8 +94,8 @@ evidence_as_of: 2026-07-01
 - 作者：World Gold Council；发布2026-04-29。
 - [Gold Demand Trends: Q1 2026 — Outlook](https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q1-2026/outlook)
 - 阅读位置：Investment、Central banks；2026-10-23重读。论证层次：机构预期与宏观解释。全年央行净购金预测已补入；ETF／OTC全年数量在可读正文未披露，Chart 2的图内数据未由网页正文返回；2026-10-23进一步读取[Outlook PDF](https://www.gold.org/download/file/20775/GDT-Q1-2026-Outlook.pdf)返回403，图内数字仍未取得。
-- 页面现有Q1数据重分类提示；本库只使用标注在该期展望中的条件性判断，不把后续修订数量作为4月已知事实。页面未存档，原版本逐字一致性未确认。
-- 使用：O-GOLD-20260429、logic-3。航运通行等事实仍需独立来源。
+- 页面现有Q1数据重分类提示；本库只使用标注在该期展望中的条件性判断。页面未存档，原版本逐字一致性未确认。
+- 使用：O-GOLD-20260429、logic-3。
 
 
 已整理内容：[2024—2026年黄金需求、储备调查与机构展望](../30_events/gold/GOLD_DEMAND_OUTLOOK_2024_2026.md)。
@@ -107,7 +107,7 @@ evidence_as_of: 2026-07-01
 - [Gold Mid-Year Outlook 2026: Point break](https://www.gold.org/goldhub/research/gold-mid-year-outlook-2026)
 - 阅读位置：Executive summary、Fedspeak、Goldilocks、Chart 1注释、Table 3—4及脚注；2026-10-23重读。
 - 论证层次：作者的回顾、解释与假设情景。关系页补入三种金价区间及十年名义收益率的模型敏感度，保留基准日期、样本与条件；这些数字用于记录该机构当时的逻辑和判断。未取得报告背后的完整市场预期原始截面。
-- 使用：O-GOLD-20260701、logic-1与logic-3。没有据此识别货币信用的独立效应。
+- 使用：O-GOLD-20260701、logic-1与logic-3。
 
 
 已整理内容：[2024—2026年黄金需求、储备调查与机构展望](../30_events/gold/GOLD_DEMAND_OUTLOOK_2024_2026.md)。
@@ -118,6 +118,6 @@ evidence_as_of: 2026-07-01
 - 作者：World Gold Council；发布2025-06-17，调查进行于2025-02-25至05-20。
 - [Central Bank Gold Reserves Survey 2025](https://www.gold.org/goldhub/research/central-bank-gold-reserves-survey-2025)
 - 2026-10-23阅读Executive Summary、Key highlights及脚注2—3。论证层次：受访群体判断；各题回答人数有差异，个体原始答卷及发布日页面存档未取得。
-- 使用：O-GOLD-20250617、logic-3。黄金储备及美元占比的预期分别保留对象与期限，比例不转换为事件概率或信用指数。
+- 使用：O-GOLD-20250617、logic-3。黄金储备及美元占比的预期分别保留对象与期限。
 
 已整理内容：[2024—2026年黄金需求、储备调查与机构展望](../30_events/gold/GOLD_DEMAND_OUTLOOK_2024_2026.md)。
