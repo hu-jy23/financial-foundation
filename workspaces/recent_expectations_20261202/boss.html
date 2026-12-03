@@ -1,127 +1,65 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>近期预期：给Boss</title>
-<style>
-:root{--bg:#fbfaf7;--fg:#222;--mut:#777;--line:#ddd;--card:#fff;--ok:#1b7a3a;--warn:#b85c00}
-@media (prefers-color-scheme:dark){:root{--bg:#17171a;--fg:#e6e3dc;--mut:#9a9a9a;--line:#33343a;--card:#1e1f24;--ok:#7fdc9a;--warn:#ffb066}}
-body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-main{max-width:52rem;margin:0 auto;padding:1.5rem 16px 4rem}
-h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
-.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
-.meta{color:var(--mut);font-size:.9rem}
-table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
-code{font-size:.88em}
-</style>
-</head>
-<body><main>
-<h1>近期预期：给Boss</h1>
-<p class="meta">2026-12-02。本页随进度更新；各节点的结果等四个 agent 回来后补在“进度”里。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>近期预期：重做后的版本</title>
+<style>:root{--bg:#fbfaf7;--fg:#222;--mut:#777;--line:#ddd;--card:#fff}@media (prefers-color-scheme:dark){:root{--bg:#17171a;--fg:#e6e3dc;--mut:#9a9a9a;--line:#33343a;--card:#1e1f24}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}main{max-width:54rem;margin:0 auto;padding:1.5rem 16px 4rem}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+.meta{color:var(--mut);font-size:.9rem}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}code{font-size:.88em}</style></head><body><main>
+<h1>近期预期：重做后的版本</h1><p class="meta">2026-12-03。数据截至 12-03，价格序列到 12-02 或 12-03。</p>
 
-<div class="box">
-<strong>一句话：</strong>在图谱旁边加了一层“近期预期”，每个节点两个文件（当前有效的预期，加变化序列），放在 <code>graph/50_recent/</code>。先做四个节点：CoreWeave、HBM与存储芯片、货币政策冲击的期限结构传导、原油供给冲击的宏观传导。
+<div class="box"><strong>给Boss：</strong>
+<ul>
+<li><strong>做了什么：</strong>按你的意见推倒重建，价格先行。先取 28 个价格序列，用价格找出过去一个月多个指标同时大动的日子，让 Codex 联网逐日查当天发生了什么，再按节点逐周扫描有署名主体的预期变化，最后再做一遍补漏。</li>
+<li><strong>规模：</strong>10 个节点，222 条逐日事件，579 条带数字的预期变化（谁、指标、前值→现值、期限）和 282 条定性表态。每个节点过去一个月有记录的天数，从旧版的 6 到 11 天（共 31 天），提高到 19 到 24 天。</li>
+<li><strong>价格先行找到了旧版漏掉的大事：</strong>11-04 中期选举后市场押战争提前结束，Brent 现货单日 −14.2%；11-20 英伟达会计问题被 SEC 调查的报道，AI 板块和黄金、比特币同时大跌。旧版十个节点页都没提到这两件。</li>
+<li><strong>每个节点有两条线：</strong>锚定价格（曲线上标注事件），和主预期变量（如黄金的机构金价目标、CoreWeave 的目标价，画成阶梯线）。再给每次改判对照当日和之后 3 个交易日的价格反应，只作观察。</li>
+<li><strong>核对：</strong>我自己抽查了 14 处，11 处与原文一致，3 处打不开（403 或被站点拒绝），没有一处被证伪。</li>
+<li><strong>局限，请知道：</strong>归因只到“最可能”；召回率没有独立估计；Codex 填的“是否打开了网页”是自报的，我用检索台账校验（逐日事件 188/215 对得上，节点记录 842/862 对得上），对不上的降为聚合；房地产没有日频价格；“12 月加息概率”这类概率没画成连续曲线。</li>
+</ul>
+<strong>你要看的：</strong>打开 <code>wt-recent/graph/50_recent/views/index.html</code>。开头是“逐日主线”表，然后是每个节点：价格曲线、预期曲线、预期台账。
 </div>
 
-<h2>你要做的</h2>
-<p>四页做完后，只需要看两件事：</p>
+<h2>你问的三件事：新闻源、工具、范围</h2>
+<ul>
+<li><strong>工具：</strong>Codex（你的 WSL 里那个）。它有两个联网入口，搜索加打开网页全文；价格直接用脚本取原始数据（FRED 的 CSV，雅虎的日度行情），不经过任何摘要。</li>
+<li><strong>范围：</strong>37 个 Codex 调研任务（17 个逐日，10 个节点第一遍，10 个补漏），共 1847 次搜索、371 次打开类动作。每个节点按周、按主体清单逐个检索（例如黄金：高盛、摩根大通、瑞银、花旗、渣打、世界黄金协会等），补漏任务把第一遍的台账交给 Codex，专找没记的。</li>
+<li><strong>来源规则：</strong>只用没有订阅墙的公开来源。彭博、路透只能看到摘要，FT 有订阅墙，X 打不开，都不拿来支撑数字。能打开正文的有华尔街见闻、财联社、第一财经、东方财富、美联储和 BLS 官网、PDF 等。</li>
+<li><strong>可审计：</strong>每个任务的搜索词和打开的页面压缩成 <code>jobs/search_ledger.json</code>，原始事件流本地保存。</li>
+</ul>
+
+<h2>每个节点的覆盖</h2>
+<table><tr><th>节点</th><th>逐日事件</th><th>数字台账</th><th>定性</th><th>有记录的天数</th><th>大波动日</th><th>未解释</th><th>改判</th><th>与当日价格同向</th></tr><tr><td>黄金</td><td>51</td><td>65</td><td>22</td><td>24/31</td><td>7</td><td>0</td><td>11</td><td>7</td></tr><tr><td>货币政策冲击的期限结构传导</td><td>47</td><td>64</td><td>35</td><td>24/31</td><td>6</td><td>0</td><td>1</td><td>1</td></tr><tr><td>原油供给冲击的宏观传导</td><td>36</td><td>81</td><td>24</td><td>24/31</td><td>3</td><td>0</td><td>4</td><td>0</td></tr><tr><td>CoreWeave</td><td>39</td><td>88</td><td>17</td><td>22/31</td><td>4</td><td>0</td><td>19</td><td>7</td></tr><tr><td>HBM与存储芯片</td><td>57</td><td>61</td><td>34</td><td>20/31</td><td>9</td><td>1</td><td>10</td><td>7</td></tr><tr><td>比特币</td><td>25</td><td>49</td><td>33</td><td>22/31</td><td>7</td><td>2</td><td>9</td><td>3</td></tr><tr><td>日本银行与YCC</td><td>49</td><td>58</td><td>28</td><td>22/31</td><td>10</td><td>1</td><td>10</td><td>7</td></tr><tr><td>人民币与离岸人民币</td><td>20</td><td>33</td><td>32</td><td>23/31</td><td>6</td><td>6</td><td>4</td><td>0</td></tr><tr><td>云服务与超大规模云厂商</td><td>43</td><td>56</td><td>19</td><td>23/31</td><td>7</td><td>0</td><td>3</td><td>2</td></tr><tr><td>房地产融资与住房按揭</td><td>0</td><td>24</td><td>38</td><td>19/31</td><td>0</td><td>0</td><td>0</td><td>0</td></tr></table>
+<p class="meta">“未解释”＝价格大波动日，但没有记录到强、中、弱归因的事件。“同向”＝预期变化方向与当日价格反应同向的次数。样本小，混杂多（FOMC、财报），不是因果。</p>
+<p class="meta">来源级别（节点台账）：一手 72，转述 686，聚合 103；（逐日事件）一手 12，转述 168，聚合 42。聚合偏多的原因是不少数字只在聚合站或搜索摘要里见到。</p>
+
+<h2>我核对了什么</h2>
+<table><tr><th>内容</th><th>结果</th></tr>
+<tr><td>11-04 Brent 单日大跌：民主党赢得国会两院、特朗普称暂无打击伊朗计划（DTN 原文：Brent 期货 −2.50% 至 101.02）</td><td>一致。Codex 把 WTI 的时间戳安在了 Brent 数字上，这是测试里发现的，台账里没有</td></tr>
+<tr><td>11-20 英伟达被 SEC 调查会计问题，盘中跌约 13%</td><td>一致（路透报道，Motley Fool 报收盘 −14%）</td></tr>
+<tr><td>11-23 英伟达董事会恢复黄仁勋 CEO 职务</td><td>一致（SEC 8-K 和多家转载；公告原页我这边 403，通过搜索核对）</td></tr>
+<tr><td>高盛两次下调金价（2026 年底 4650→4150，2027 年底 5400→4800，后又调到 4650）</td><td>一致（MarketWatch、Mining Weekly、Kitco、InvestingLive）</td></tr>
+<tr><td>花旗 11-05 的金价目标（0 到 3 个月 4500，6 到 12 个月 5000）</td><td>一致</td></tr>
+<tr><td>花旗 11-23 把 SK 海力士目标价从 300 万下调到 243 万韩元</td><td>一致，来源是小聚合站，已记为聚合</td></tr>
+<tr><td>CoreWeave 新 DDTL：SOFR+325，处在 7% 到 7.5% 区间</td><td>一致（UBS 会议文字稿）</td></tr>
+<tr><td>日本央行 12 月加息 OIS 概率 80%（11-25）</td><td>一致</td></tr>
+<tr><td>路透六家银行 USD/CNY 2027 年末中位数 6.44</td><td>一致（标题数字；转载表格错位，逐家数字没采用）</td></tr>
+<tr><td>开源证券 2027 年销售面积 −8.0%；摩根大通 2027 年石油过剩 160 万桶/日</td><td>一致</td></tr>
+<tr><td>Benzinga 目标价页、Sygnum 展望、朝鲜日报一篇</td><td>打不开，未能核实</td></tr>
+<tr><td>疑似遗漏：花旗 11-10 把金价基准情景下调到 3650</td><td>搜索结果互相矛盾，我没能确认存在，也没有被台账收录；补漏没有补上</td></tr></table>
+
+<h2>工程上我自己定了的（不影响内容，提一嘴）</h2>
+<ul>
+<li>在独立 worktree <code>wt-recent</code>（分支 <code>research/recent-v2</code>）里做，没动你主目录里去 GPT 味的分支。</li>
+<li>冒号目录改名（<code>International Macroeconomics - A Modern Approach2022</code>）已在该分支单独一次提交，之前已报告。</li>
+<li>用你的 Codex 额度做批量搜索，只读沙箱，提示词里没有个人信息。</li>
+<li>旧的十个手写节点页和日志已撤出 <code>graph/50_recent/</code>，日志留在 <code>legacy_logs/</code> 作线索；原文在提交 8661869 里。</li>
+<li>Codex 原始事件流体积大（约十几 MB），不提交，只提交压缩台账。</li>
+<li>每个节点的 md 视图分两层：<code>&lt;节点&gt;.md</code> 是给 agent 读的紧凑当前视图（几 KB），<code>&lt;节点&gt;.full.md</code> 是完整台账。</li>
+</ul>
+
+<h2>下一步我建议</h2>
 <ol>
-<li>每页的<strong>当前文件</strong>，判断“这是不是你要的近期预期”（够短、够清楚、是预期不是新闻）。</li>
-<li>对照<strong>变化序列</strong>，判断“什么写了、什么没写”是不是你想要的取舍。</li>
+<li>你看过总览页，告诉我格式和密度对不对；这决定后面是扩到更多节点，还是先修这十个。</li>
+<li>网站接入：<code>views/</code> 下的 svg 和 md 可以直接并排显示在词条旁；现在 <code>server/content.js</code> 还不认识 <code>50_recent</code>，要加一行。</li>
+<li>让评测用上这些记录：事件加价格反应是现成的事件研究材料，历史时点回放的输入也能从日期过滤得到。</li>
 </ol>
-<p>你的反馈会写进 <code>AGENT_GUIDE.md</code>，再决定要不要扩到更多节点。</p>
-
-<h2>结构（已定）</h2>
-<table>
-<tr><th>文件</th><th>内容</th><th>更新方式</th></tr>
-<tr><td><code>50_recent/&lt;节点&gt;.md</code></td><td>当前仍有效的预期，按期限分组，约十行以内</td><td>替换</td></tr>
-<tr><td><code>50_recent/log/&lt;节点&gt;.md</code></td><td>变化序列：新增、改判、撤销、保持、到期、传闻、澄清</td><td>只追加</td></tr>
-</table>
-<p>格式说明在 <code>graph/50_recent/README.md</code>，给制作 agent 的参考在 <code>workspaces/recent_expectations_20261202/AGENT_GUIDE.md</code>。00_start 没有改。</p>
-
-<h2>工程上做了什么（不影响内容，提一嘴）</h2>
-<ul>
-<li><strong>改了一个带冒号的目录名。</strong> <code>materials/reference/International Macroeconomics: A Modern Approach2022</code> 改成 <code>... - A Modern Approach2022</code>。Windows 不能创建冒号路径，这导致 <code>git worktree</code> 建不起来，也让每个工作副本都多出两个“已删除”的假象。两处指向它的链接一并更新（<code>ACQUISITION_SHORTLIST.md</code>、<code>materials/reference/README.md</code>）；<code>textbooks/manifest.json</code> 里的 <code>copied_from</code> 是历史来源记录，没改。</li>
-<li><strong>这个改名在新分支 <code>research/recent-v2</code> 上，是独立的一次提交（<code>5d6c507</code>）。</strong> 从近期预期分支开出，用 Git 底层命令生成，没有碰主工作树，所以去 GPT 味那边没有受影响。它可以单独 cherry-pick 到 main，之后各分支合并 main，冒号问题和 <code>check_graph</code> 里那 2 个已知的误报都会一起消失。我没有动 main。</li>
-<li><strong>近期预期在独立 worktree 里做：</strong> 目录 <code>wt-recent</code>（与主工作目录并列），稀疏检出，只含 graph、workspaces/website、tests、docs 和新闻池，占 32MB。</li>
-</ul>
-
-<h2>进度：四页已出第一版（未提交）</h2>
-<table>
-<tr><th>节点</th><th>当前文件</th><th>变化序列</th><th>此刻的图景</th></tr>
-<tr><td>CoreWeave</td><td>9 行</td><td>26 行</td><td>财报和指引强（11-10 上调 2026 指引），信用价格极弱（无担保债收益率约 18%，Bloomberg 的 CDS 隐含 5 年违约概率超 70%），融资转向 Meta 合同担保贷款（43 亿美元，订单超 80 亿，12-03 截单）。分析师目标价大幅分化（Stifel 60 到 Citizens 180）。</td></tr>
-<tr><td>HBM与存储芯片</td><td>11 行</td><td>16 行</td><td>2027 年紧张已是共识（SK 海力士称售罄至 2029 年）。11 月的变化是边际放缓：TrendForce 缺口收窄、SemiAnalysis 大幅下调 2028 年 AI 资本开支和 HBM 出货。2028 年分歧最大：摩根士丹利说周期转折点，高盛看 AI 投资继续增长。下一个节点是美光财报（据转载 12-17）。</td></tr>
-<tr><td>货币政策冲击的期限结构传导</td><td>13 行</td><td>31 行</td><td>12-09 加 25bp 至 4.00%—4.25% 近乎全额定价；分歧从 12 月移到 2027 年（连加三次至 4.50%—4.75% 对加一次后停止）。Waller 把 12 月 50bp 提上议程，市场大体未定价。10 年期在 5% 附近，SOFR 高于 IORB。</td></tr>
-<tr><td>原油供给冲击的宏观传导</td><td>12 行</td><td>20 行</td><td>Brent 从 10-30 的近 118 美元回落到约 95；机构主线是 4Q26 转过剩、2027 年过剩更大（2027 年均价 BofA 80、EIA 86、Goldman 88）。OPEC+ 11-29 把 2027 年基线推迟到 2027-06-06。柴油仍是最紧环节，欧洲天然气储气约 64%，低于五年同期 83%。</td></tr>
-</table>
-
-<h3>核对过的</h3>
-<ul>
-<li>CoreWeave 管理层指引的 6 个数字，对照 SEC 的 8-K 原文，全部一致。</li>
-<li>Waller 的“probably necessary”实为 CNBC 的叙述，不是原话，已改成原话加媒体措辞并注明。Musalem“2027 年春前最多 4 次加息”与原文一致。</li>
-<li>8 个文件的 22 个相对链接全部能打开，YAML 页头齐全。</li>
-</ul>
-
-<h3>已知的不足（你不需要处理，已写进给 agent 的指南）</h3>
-<ul>
-<li>当前文件有的单元格偏密，下一轮要求每格一个意思。</li>
-<li>不少行依赖二手或聚合来源（TechJack、Startup Fortune、Discovery Alert、Au79 等），agent 都在行内标了“转述”或“未取得原文”。建议加一列“来源级别”，等你定。</li>
-<li>期限结构一页里 CME 的概率读数各转载不一（89%—91%，加 50bp 为 6%—11%），已写成区间，没有挑一个。</li>
-<li>没取到的：美光财报日期的官网核对、期限溢价的署名预测、OPEC+ 11-29 的官方公告、Brent 11 月末曲线形态。</li>
-</ul>
-
-<h3>12-03 更新：已加“来源级别”并提交这四页</h3>
-<ul>
-<li>两类表都加了一列：当前文件最后一列“来源级别”，变化序列里的“级别”（在“说明”和“来源”之间），三选一：一手、转述、聚合。定义在 <code>graph/50_recent/README.md</code>。</li>
-<li>四页分布（当前文件／序列）：CoreWeave 一手 1、转述 4、聚合 4 ／ 1、14、11；HBM 一手 4、转述 1、聚合 6 ／ 6、3、7；期限结构 一手 0、转述 6、聚合 7 ／ 1、19、11；原油 一手 5、转述 0、聚合 7 ／ 6、5、10（含新增一行）。聚合偏多是实情：不少数字只在聚合站或搜索摘要里见到，没读到原文。</li>
-<li>补列由 Haiku 做，我用字符数对账：8 个表新增的字符数与“每行只加一格”完全相等，没有改动其他内容。</li>
-<li>我手工改了几处：Yahoo Finance 转载的 Benzinga 稿（转述 Bloomberg）CoreWeave 三行从聚合改为转述；HBM 的 TrendForce 周报只读到公开摘要，从一手改为聚合；原油“本库”行里“华泰情景”实为华泰文章所引的标普情景，已改正，并补了缺失的来源行。</li>
-<li>核实失败的一个数字：原油行里原写“9 月高位 6.519 美元/加仑”找不到出处，最接近的是 EIA 周度 9-21 约 6.53（经 USAFacts、Kpler 转述），已按此改写并标注未读 EIA 原表。</li>
-<li>新批次 6 个节点正在写：日本银行与YCC、黄金、人民币与离岸人民币、房地产融资与住房按揭、比特币、云服务与超大规模云厂商。回来后我审完再提交。</li>
-</ul>
-<h2>12-03 第二批：六个新节点</h2>
-<p class="meta">信息截点 2026-12-03。每个节点都有当前文件和变化序列，带“来源级别”列。</p>
-<table>
-<tr><th>节点</th><th>当前／序列</th><th>此刻的预期图景</th></tr>
-<tr><td>日本银行与YCC</td><td>10／24</td><td>12-17、18 会议加息 25bp 至 1.50% 近乎共识（OIS 约 93%；路透调查 61/71）。分歧在 2027 年（35/61 预计 3 月底前到 1.75%）。日元在 160 附近，财务大臣再度警告。ETF 出售提速已定（2027-01 起）。</td></tr>
-<tr><td>黄金</td><td>10／12</td><td>机构一路下调，主因美联储转向加息。高盛 11 月两次下调（2026 年底 4,150，2027 年底 4,650）；瑞银 12-01 把 2026 年底降到 4,250；摩根大通 2027Q4 为 4,500。央行购金被视为长期支撑，短期压力来自加息、美元、实际利率和亚洲 ETF 平仓。</td></tr>
-<tr><td>人民币与离岸人民币</td><td>11／20</td><td>方向一致、速度有分歧：多数机构预期 2027 年底 USD/CNY 在 6.4 到 6.5；只有法兴预期回升到 6.90。短期看中间价：连续弱于路透模型预估，被解读为接受升值但控制速度，不愿定在 6.70 下方。</td></tr>
-<tr><td>房地产融资与住房按揭</td><td>10／18</td><td>2027 年共识是“房价在核心城市或更大范围企稳，但销售和投资仍降”。销售降幅有分歧（中指约 13%，中信 21.2%，开源 8.0%）。LPR 12 月下调的可能性：王青认为不大，董希淼认为中央经济工作会议后或小幅下降。</td></tr>
-<tr><td>比特币</td><td>12／22</td><td>偏空、短线卡在区间：11 月跌约 23%；Bitfinex 基准情形为 12-09 前在 57,336 到 62,250 美元内震荡，偏下行；期权隐含区间 55,400 到 64,300。Bernstein、Citi、Galaxy 的目标都早于 11 月下跌，没有找到下跌后的改动。</td></tr>
-<tr><td>云服务与超大规模云厂商</td><td>15／33</td><td>各家 2026 年资本开支指引在 10 月底基本定型（微软约 1700 亿，Alphabet 1950 到 2050 亿，Amazon 约 2200 亿，Meta 1350 到 1450 亿）；2027 年只有方向没有金额。融资分化：近三个月 Oracle 债券价差扩大 178bp，其余四家合计 15bp。Broadcom 12-09 财报已确认，Oracle 日期未公告。</td></tr>
-</table>
-
-<h3>我核对过的</h3>
-<ul>
-<li>日本银行：路透调查 61/71（86%）预计加息至 1.50%、约六成预计 3 月底前到 1.75%，我搜到的转载页数字一致，但那篇没标发布日期。</li>
-<li>黄金：高盛两次下调的数字和日期，对照 MarketWatch、Mining Weekly、Kitco、InvestingLive 一致。第一次下调的研报日期 11-05 只见检索摘要，最早报道日是 11-06，已在说明里改写。</li>
-<li>比特币：11 月跌约 23%（CoinGecko 30 天跌幅 23.64%，11-26）一致；11 月 ETF 净流出 62 亿美元我没查到月末原文（11-26 的读数是 53.9 亿），只出现在序列里。</li>
-<li>房地产：中金 5 月稿“2027 年新房销售有望止跌”和中指约 13% 我搜到了；中金 11-29 改成“跌逾两成”只有一篇同花顺报道，我没能独立复现，该行是聚合，说明里写了“报告日期未取得”。</li>
-<li>人民币：路透六家银行的中位数 6.44，转载表格错位，复算是 6.375，对不上，只写了标题数字，已改为聚合。</li>
-</ul>
-
-<h3>我手工改了的</h3>
-<ul>
-<li><strong>来源级别重分类：</strong>外汇经纪商和券商的教育页（TMGM、Admirals、Longbridge）、行情工具站（MarketBeat、rallies.ai、exchangerates.org.uk）、FinWire 和 FVBB 转载站，从“转述”改为“聚合”，共 5 行序列、5 行当前文件。TipRanks 这类转述稿记为“转述”。README 已写进例子。</li>
-<li><strong>类型：</strong>人民币页里一条未署名的媒体评论原写成“机构”，改成“市场”。README 里补了“未署名的媒体评论不算机构”。</li>
-</ul>
-
-<h3>总量</h3>
-<p>10 个节点，当前文件共 113 行预期，变化序列共 223 行（核对前的分布；上面的重分类后聚合略增）。聚合占三分之一左右，是实情。</p>
-
-<h3>已知的缺口（写在了各页里，这里只列最大的）</h3>
-<ul>
-<li>Standard Chartered、JPMorgan、Citi、BofA、Morgan Stanley 在 11 月之后的修订，几个节点都没搜到，没有拿旧数充数。</li>
-<li>Oracle 财报日、美光财报日（据转载 12-17）、国家统计局 11 月 70 城发布日、12 月 LPR 日、OPEC+ 11-29 官方公告：未取得一手。</li>
-<li>日本国债、财政发行计划、离岸人民币资金价格：没有找到署名机构的预测，当前文件没写。</li>
-<li>四个第一批节点的信息截点仍是 12-02，12-03 的新变化还没补。</li>
-</ul>
-
-<h3>你要做的</h3>
-<ol>
-<li>挑两三个你熟悉的节点看当前文件，判断“简洁清楚”做到没有。云服务那页有 15 行，比约十行多，我倾向保留，你要是觉得长就说。</li>
-<li>告诉我你想怎么展示：并排显示在词条旁，还是单独一个“近期预期”总览页。</li>
-</ol>
-</main></body>
-</html>
+<p class="meta">运行方法见 <code>workspaces/recent_expectations_20261202/RUNBOOK.md</code>。</p>
+</main></body></html>

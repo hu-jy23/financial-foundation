@@ -1,0 +1,18 @@
+<svg class="rx" viewBox="0 0 960 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="云服务与超大规模云厂商：预期曲线">
+<style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a}}</style>
+<rect width="960" height="230" fill="var(--bg)"/>
+<text x="58" y="13" fill="var(--mut)">预期曲线（单位：亿美元）：同一主体对同一指标的数值，按公布日连成阶梯线</text>
+<line x1="58" x2="770" y1="200.0" y2="200.0" stroke="var(--grid)"/><text x="52" y="204.0" text-anchor="end" fill="var(--mut)">1833.75</text>
+<line x1="58" x2="770" y1="140.0" y2="140.0" stroke="var(--grid)"/><text x="52" y="144.0" text-anchor="end" fill="var(--mut)">3902.92</text>
+<line x1="58" x2="770" y1="80.0" y2="80.0" stroke="var(--grid)"/><text x="52" y="84.0" text-anchor="end" fill="var(--mut)">5972.08</text>
+<line x1="58" x2="770" y1="20.0" y2="20.0" stroke="var(--grid)"/><text x="52" y="24.0" text-anchor="end" fill="var(--mut)">8041.25</text>
+<path d="M58.0,40.8 H176.7 V41.5 H770.0" fill="none" stroke="#2a6fdb" stroke-width="1.8"/>
+<circle cx="176.7" cy="41.5" r="3.5" fill="#2a6fdb"/>
+<text x="778" y="45.5" fill="#2a6fdb">中信建投证券·微软、Alpha·2026自然年</text>
+<path d="M58.0,144.4 H453.6 V154.6 H770.0" fill="none" stroke="#c4631a" stroke-width="1.8"/>
+<circle cx="453.6" cy="154.6" r="3.5" fill="#c4631a"/>
+<text x="778" y="158.6" fill="#c4631a">UBS·Alphabet·2027年</text>
+<path d="M58.0,179.2 H592.0 V179.2 H770.0" fill="none" stroke="#2f9e6b" stroke-width="1.8"/>
+<circle cx="592.0" cy="179.2" r="3.5" fill="#2f9e6b"/>
+<text x="778" y="183.2" fill="#2f9e6b">JPMorgan·Meta资本开支·2027年</text>
+</svg>

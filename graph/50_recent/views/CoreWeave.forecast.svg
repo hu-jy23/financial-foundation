@@ -1,0 +1,28 @@
+<svg class="rx" viewBox="0 0 960 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CoreWeave：预期曲线">
+<style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a}}</style>
+<rect width="960" height="230" fill="var(--bg)"/>
+<text x="58" y="13" fill="var(--mut)">预期曲线（单位：美元/股）：同一主体对同一指标的数值，按公布日连成阶梯线</text>
+<line x1="58" x2="770" y1="200.0" y2="200.0" stroke="var(--grid)"/><text x="52" y="204.0" text-anchor="end" fill="var(--mut)">67.25</text>
+<line x1="58" x2="770" y1="140.0" y2="140.0" stroke="var(--grid)"/><text x="52" y="144.0" text-anchor="end" fill="var(--mut)">104.083</text>
+<line x1="58" x2="770" y1="80.0" y2="80.0" stroke="var(--grid)"/><text x="52" y="84.0" text-anchor="end" fill="var(--mut)">140.917</text>
+<line x1="58" x2="770" y1="20.0" y2="20.0" stroke="var(--grid)"/><text x="52" y="24.0" text-anchor="end" fill="var(--mut)">177.75</text>
+<path d="M58.0,50.5 H236.0 V101.0 H334.9 V66.8 H770.0" fill="none" stroke="#2a6fdb" stroke-width="1.8"/>
+<circle cx="236.0" cy="101.0" r="3.5" fill="#2a6fdb"/>
+<circle cx="334.9" cy="66.8" r="3.5" fill="#2a6fdb"/>
+<text x="778" y="70.8" fill="#2a6fdb">Citi·股价目标价·</text>
+<path d="M58.0,48.9 H295.3 V122.2 H512.9 V122.2 H770.0" fill="none" stroke="#c4631a" stroke-width="1.8"/>
+<circle cx="295.3" cy="122.2" r="3.5" fill="#c4631a"/>
+<circle cx="512.9" cy="122.2" r="3.5" fill="#c4631a"/>
+<text x="778" y="126.2" fill="#c4631a">Wells Fa·股价目标价·</text>
+<path d="M58.0,65.2 H334.9 V146.7 H592.0 V179.2 H770.0" fill="none" stroke="#2f9e6b" stroke-width="1.8"/>
+<circle cx="334.9" cy="146.7" r="3.5" fill="#2f9e6b"/>
+<circle cx="592.0" cy="179.2" r="3.5" fill="#2f9e6b"/>
+<text x="778" y="183.2" fill="#2f9e6b">Evercore·股价目标价·</text>
+<path d="M58.0,40.8 H334.9 V122.2 H493.1 V122.2 H770.0" fill="none" stroke="#a24bc7" stroke-width="1.8"/>
+<circle cx="334.9" cy="122.2" r="3.5" fill="#a24bc7"/>
+<circle cx="493.1" cy="122.2" r="3.5" fill="#a24bc7"/>
+<text x="778" y="126.2" fill="#a24bc7">Truist S·股价目标价·</text>
+<path d="M58.0,65.2 H236.0 V105.9 H770.0" fill="none" stroke="#b8860b" stroke-width="1.8"/>
+<circle cx="236.0" cy="105.9" r="3.5" fill="#b8860b"/>
+<text x="778" y="109.9" fill="#b8860b">Deutsche·股价目标价·</text>
+</svg>

@@ -1,0 +1,4 @@
+# Codex 原始事件流体积大，只提交压缩后的检索台账 jobs/search_ledger.json
+out/**/*.events.jsonl
+out/**/*.events.jsonl.*
+shots/

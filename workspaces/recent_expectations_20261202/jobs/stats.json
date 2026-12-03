@@ -1,0 +1,186 @@
+{
+ "nodes": {
+  "黄金": {
+   "events": 51,
+   "ledger_numeric": 65,
+   "ledger_qualitative": 22,
+   "days_with_record": 24,
+   "days_in_window": 31,
+   "big_days": 7,
+   "big_days_unexplained": 0,
+   "levels": {
+    "一手": 11,
+    "聚合": 16,
+    "转述": 60
+   },
+   "reactions": 11,
+   "reactions_same_direction": 7
+  },
+  "货币政策冲击的期限结构传导": {
+   "events": 47,
+   "ledger_numeric": 64,
+   "ledger_qualitative": 35,
+   "days_with_record": 24,
+   "days_in_window": 31,
+   "big_days": 6,
+   "big_days_unexplained": 0,
+   "levels": {
+    "一手": 18,
+    "转述": 75,
+    "聚合": 6
+   },
+   "reactions": 1,
+   "reactions_same_direction": 1
+  },
+  "原油供给冲击的宏观传导": {
+   "events": 36,
+   "ledger_numeric": 81,
+   "ledger_qualitative": 24,
+   "days_with_record": 24,
+   "days_in_window": 31,
+   "big_days": 3,
+   "big_days_unexplained": 0,
+   "levels": {
+    "聚合": 6,
+    "转述": 74,
+    "一手": 25
+   },
+   "reactions": 4,
+   "reactions_same_direction": 0
+  },
+  "CoreWeave": {
+   "events": 39,
+   "ledger_numeric": 88,
+   "ledger_qualitative": 17,
+   "days_with_record": 22,
+   "days_in_window": 31,
+   "big_days": 4,
+   "big_days_unexplained": 0,
+   "levels": {
+    "转述": 90,
+    "聚合": 8,
+    "一手": 7
+   },
+   "reactions": 19,
+   "reactions_same_direction": 7
+  },
+  "HBM与存储芯片": {
+   "events": 57,
+   "ledger_numeric": 61,
+   "ledger_qualitative": 34,
+   "days_with_record": 20,
+   "days_in_window": 31,
+   "big_days": 9,
+   "big_days_unexplained": 1,
+   "levels": {
+    "转述": 87,
+    "一手": 1,
+    "聚合": 7
+   },
+   "reactions": 10,
+   "reactions_same_direction": 7
+  },
+  "比特币": {
+   "events": 25,
+   "ledger_numeric": 49,
+   "ledger_qualitative": 33,
+   "days_with_record": 22,
+   "days_in_window": 31,
+   "big_days": 7,
+   "big_days_unexplained": 2,
+   "levels": {
+    "转述": 38,
+    "聚合": 44
+   },
+   "reactions": 9,
+   "reactions_same_direction": 3
+  },
+  "日本银行与YCC": {
+   "events": 49,
+   "ledger_numeric": 58,
+   "ledger_qualitative": 28,
+   "days_with_record": 22,
+   "days_in_window": 31,
+   "big_days": 10,
+   "big_days_unexplained": 1,
+   "levels": {
+    "转述": 77,
+    "一手": 9
+   },
+   "reactions": 10,
+   "reactions_same_direction": 7
+  },
+  "人民币与离岸人民币": {
+   "events": 20,
+   "ledger_numeric": 33,
+   "ledger_qualitative": 32,
+   "days_with_record": 23,
+   "days_in_window": 31,
+   "big_days": 6,
+   "big_days_unexplained": 6,
+   "levels": {
+    "转述": 62,
+    "聚合": 3
+   },
+   "reactions": 4,
+   "reactions_same_direction": 0
+  },
+  "云服务与超大规模云厂商": {
+   "events": 43,
+   "ledger_numeric": 56,
+   "ledger_qualitative": 19,
+   "days_with_record": 23,
+   "days_in_window": 31,
+   "big_days": 7,
+   "big_days_unexplained": 0,
+   "levels": {
+    "转述": 68,
+    "聚合": 6,
+    "一手": 1
+   },
+   "reactions": 3,
+   "reactions_same_direction": 2
+  },
+  "房地产融资与住房按揭": {
+   "events": 0,
+   "ledger_numeric": 24,
+   "ledger_qualitative": 38,
+   "days_with_record": 19,
+   "days_in_window": 31,
+   "big_days": 0,
+   "big_days_unexplained": 0,
+   "levels": {
+    "转述": 55,
+    "聚合": 7
+   },
+   "reactions": 0,
+   "reactions_same_direction": 0
+  }
+ },
+ "totals": {
+  "backing": {
+   "day_claimed": 215,
+   "day_backed": 188,
+   "node_claimed": 862,
+   "node_backed": 842
+  },
+  "market_day_events": 222,
+  "market_day_levels": {
+   "转述": 168,
+   "聚合": 42,
+   "一手": 12
+  },
+  "node_record_levels": {
+   "一手": 72,
+   "聚合": 103,
+   "转述": 686
+  },
+  "search_ledger": {
+   "jobs": 37,
+   "searches": 1847,
+   "open_or_other_actions": 371,
+   "urls_in_actions": 12654
+  },
+  "generated_at": "2026-12-03T12:51:44"
+ }
+}
