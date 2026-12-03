@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>近期预期：给Boss</title>
+<style>
+:root{--bg:#fbfaf7;--fg:#222;--mut:#777;--line:#ddd;--card:#fff;--ok:#1b7a3a;--warn:#b85c00}
+@media (prefers-color-scheme:dark){:root{--bg:#17171a;--fg:#e6e3dc;--mut:#9a9a9a;--line:#33343a;--card:#1e1f24;--ok:#7fdc9a;--warn:#ffb066}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:52rem;margin:0 auto;padding:1.5rem 16px 4rem}
+h1{font-size:1.4rem}h2{font-size:1.1rem;margin-top:2rem;border-top:1px solid var(--line);padding-top:1rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:.8rem 1rem;margin:.8rem 0}
+.meta{color:var(--mut);font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{border-bottom:1px solid var(--line);padding:.35rem .5rem;text-align:left;vertical-align:top}
+code{font-size:.88em}
+</style>
+</head>
+<body><main>
+<h1>近期预期：给Boss</h1>
+<p class="meta">2026-12-02。本页随进度更新；各节点的结果等四个 agent 回来后补在“进度”里。</p>
+
+<div class="box">
+<strong>一句话：</strong>在图谱旁边加了一层“近期预期”，每个节点两个文件（当前有效的预期，加变化序列），放在 <code>graph/50_recent/</code>。先做四个节点：CoreWeave、HBM与存储芯片、货币政策冲击的期限结构传导、原油供给冲击的宏观传导。
+</div>
+
+<h2>你要做的</h2>
+<p>四页做完后，只需要看两件事：</p>
+<ol>
+<li>每页的<strong>当前文件</strong>，判断“这是不是你要的近期预期”（够短、够清楚、是预期不是新闻）。</li>
+<li>对照<strong>变化序列</strong>，判断“什么写了、什么没写”是不是你想要的取舍。</li>
+</ol>
+<p>你的反馈会写进 <code>AGENT_GUIDE.md</code>，再决定要不要扩到更多节点。</p>
+
+<h2>结构（已定）</h2>
+<table>
+<tr><th>文件</th><th>内容</th><th>更新方式</th></tr>
+<tr><td><code>50_recent/&lt;节点&gt;.md</code></td><td>当前仍有效的预期，按期限分组，约十行以内</td><td>替换</td></tr>
+<tr><td><code>50_recent/log/&lt;节点&gt;.md</code></td><td>变化序列：新增、改判、撤销、保持、到期、传闻、澄清</td><td>只追加</td></tr>
+</table>
+<p>格式说明在 <code>graph/50_recent/README.md</code>，给制作 agent 的参考在 <code>workspaces/recent_expectations_20261202/AGENT_GUIDE.md</code>。00_start 没有改。</p>
+
+<h2>工程上做了什么（不影响内容，提一嘴）</h2>
+<ul>
+<li><strong>改了一个带冒号的目录名。</strong> <code>materials/reference/International Macroeconomics: A Modern Approach2022</code> 改成 <code>... - A Modern Approach2022</code>。Windows 不能创建冒号路径，这导致 <code>git worktree</code> 建不起来，也让每个工作副本都多出两个“已删除”的假象。两处指向它的链接一并更新（<code>ACQUISITION_SHORTLIST.md</code>、<code>materials/reference/README.md</code>）；<code>textbooks/manifest.json</code> 里的 <code>copied_from</code> 是历史来源记录，没改。</li>
+<li><strong>这个改名在新分支 <code>research/recent-v2</code> 上，是独立的一次提交（<code>5d6c507</code>）。</strong> 从近期预期分支开出，用 Git 底层命令生成，没有碰主工作树，所以去 GPT 味那边没有受影响。它可以单独 cherry-pick 到 main，之后各分支合并 main，冒号问题和 <code>check_graph</code> 里那 2 个已知的误报都会一起消失。我没有动 main。</li>
+<li><strong>近期预期在独立 worktree 里做：</strong> 目录 <code>wt-recent</code>（与主工作目录并列），稀疏检出，只含 graph、workspaces/website、tests、docs 和新闻池，占 32MB。</li>
+</ul>
+
+<h2>进度：四页已出第一版（未提交）</h2>
+<table>
+<tr><th>节点</th><th>当前文件</th><th>变化序列</th><th>此刻的图景</th></tr>
+<tr><td>CoreWeave</td><td>9 行</td><td>26 行</td><td>财报和指引强（11-10 上调 2026 指引），信用价格极弱（无担保债收益率约 18%，Bloomberg 的 CDS 隐含 5 年违约概率超 70%），融资转向 Meta 合同担保贷款（43 亿美元，订单超 80 亿，12-03 截单）。分析师目标价大幅分化（Stifel 60 到 Citizens 180）。</td></tr>
+<tr><td>HBM与存储芯片</td><td>11 行</td><td>16 行</td><td>2027 年紧张已是共识（SK 海力士称售罄至 2029 年）。11 月的变化是边际放缓：TrendForce 缺口收窄、SemiAnalysis 大幅下调 2028 年 AI 资本开支和 HBM 出货。2028 年分歧最大：摩根士丹利说周期转折点，高盛看 AI 投资继续增长。下一个节点是美光财报（据转载 12-17）。</td></tr>
+<tr><td>货币政策冲击的期限结构传导</td><td>13 行</td><td>31 行</td><td>12-09 加 25bp 至 4.00%—4.25% 近乎全额定价；分歧从 12 月移到 2027 年（连加三次至 4.50%—4.75% 对加一次后停止）。Waller 把 12 月 50bp 提上议程，市场大体未定价。10 年期在 5% 附近，SOFR 高于 IORB。</td></tr>
+<tr><td>原油供给冲击的宏观传导</td><td>12 行</td><td>20 行</td><td>Brent 从 10-30 的近 118 美元回落到约 95；机构主线是 4Q26 转过剩、2027 年过剩更大（2027 年均价 BofA 80、EIA 86、Goldman 88）。OPEC+ 11-29 把 2027 年基线推迟到 2027-06-06。柴油仍是最紧环节，欧洲天然气储气约 64%，低于五年同期 83%。</td></tr>
+</table>
+
+<h3>核对过的</h3>
+<ul>
+<li>CoreWeave 管理层指引的 6 个数字，对照 SEC 的 8-K 原文，全部一致。</li>
+<li>Waller 的“probably necessary”实为 CNBC 的叙述，不是原话，已改成原话加媒体措辞并注明。Musalem“2027 年春前最多 4 次加息”与原文一致。</li>
+<li>8 个文件的 22 个相对链接全部能打开，YAML 页头齐全。</li>
+</ul>
+
+<h3>已知的不足（你不需要处理，已写进给 agent 的指南）</h3>
+<ul>
+<li>当前文件有的单元格偏密，下一轮要求每格一个意思。</li>
+<li>不少行依赖二手或聚合来源（TechJack、Startup Fortune、Discovery Alert、Au79 等），agent 都在行内标了“转述”或“未取得原文”。建议加一列“来源级别”，等你定。</li>
+<li>期限结构一页里 CME 的概率读数各转载不一（89%—91%，加 50bp 为 6%—11%），已写成区间，没有挑一个。</li>
+<li>没取到的：美光财报日期的官网核对、期限溢价的署名预测、OPEC+ 11-29 的官方公告、Brent 11 月末曲线形态。</li>
+</ul>
+
+<h3>12-03 更新：已加“来源级别”并提交这四页</h3>
+<ul>
+<li>两类表都加了一列：当前文件最后一列“来源级别”，变化序列里的“级别”（在“说明”和“来源”之间），三选一：一手、转述、聚合。定义在 <code>graph/50_recent/README.md</code>。</li>
+<li>四页分布（当前文件／序列）：CoreWeave 一手 1、转述 4、聚合 4 ／ 1、14、11；HBM 一手 4、转述 1、聚合 6 ／ 6、3、7；期限结构 一手 0、转述 6、聚合 7 ／ 1、19、11；原油 一手 5、转述 0、聚合 7 ／ 6、5、10（含新增一行）。聚合偏多是实情：不少数字只在聚合站或搜索摘要里见到，没读到原文。</li>
+<li>补列由 Haiku 做，我用字符数对账：8 个表新增的字符数与“每行只加一格”完全相等，没有改动其他内容。</li>
+<li>我手工改了几处：Yahoo Finance 转载的 Benzinga 稿（转述 Bloomberg）CoreWeave 三行从聚合改为转述；HBM 的 TrendForce 周报只读到公开摘要，从一手改为聚合；原油“本库”行里“华泰情景”实为华泰文章所引的标普情景，已改正，并补了缺失的来源行。</li>
+<li>核实失败的一个数字：原油行里原写“9 月高位 6.519 美元/加仑”找不到出处，最接近的是 EIA 周度 9-21 约 6.53（经 USAFacts、Kpler 转述），已按此改写并标注未读 EIA 原表。</li>
+<li>新批次 6 个节点正在写：日本银行与YCC、黄金、人民币与离岸人民币、房地产融资与住房按揭、比特币、云服务与超大规模云厂商。回来后我审完再提交。</li>
+</ul>
+</main></body>
+</html>
