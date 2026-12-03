@@ -18,6 +18,8 @@ import build_views as bv  # noqa: E402
 
 E = bv.e
 VIEW, EVD, JOBS = bv.VIEW, bv.EVD, bv.JOBS
+_sp = EVD / "short_titles.json"
+SHORT = json.loads(_sp.read_text(encoding="utf-8")) if _sp.exists() else {}
 
 
 def check(x):
@@ -56,6 +58,11 @@ def load_expect(node):
                 except Exception:
                     continue
                 x["node"] = node
+                x["key"] = f"{node}|{x.get('date')}|{(x.get('event') or '')[:24]}"
+                sh = SHORT.get(x["key"]) or {}
+                for fld in ("title", "gist", "after_label"):
+                    if not x.get(fld) and sh.get(fld):
+                        x[fld] = sh[fld]
                 for key in ("baseline", "after"):
                     s = (x.get(key) or {}).get("source") or {}
                     backed = bool(s.get("opened")) and bool(s.get("url")) and s["url"] in bv.acts_text("expect", node)
@@ -130,6 +137,93 @@ def event_html(x):
             f'<p class="n">偏离：{E(dev_text(x))}。{E(d.get("note"))}{warn}</p></article>')
 
 
+def short_unit(u):
+    return re.split(r"[（(]", u or "")[0].strip()
+
+
+def cn(v, unit):
+    """数值转成快讯的写法：百万→万，十亿→亿，1 万人以上写万人。返回 (数字字符串或 None, 单位)。"""
+    n = bv.num(v)
+    u = short_unit(unit)
+    if n is None:
+        return None, u
+    if u.startswith("十亿"):
+        n, u = n * 10, "亿" + u[2:]
+    elif u.startswith("百万"):
+        n, u = n * 100, "万" + u[2:]
+    elif u == "人" and abs(n) >= 10000:
+        n, u = n / 10000, "万人"
+    if u.startswith("万") and abs(n) >= 10000:
+        n, u = n / 10000, "亿" + u[1:]
+    return (f"{n:,.0f}" if abs(n) >= 1000 else f"{n:.4g}"), u
+
+
+def fmt(v, unit):
+    s, u = cn(v, unit)
+    return "—" if s is None else s + u
+
+
+def arrow(x):
+    d = ((x.get("deviation") or {}).get("direction") or "")
+    return "▲" if "高于" in d else "▼" if "低于" in d else "＝" if "符合" in d else "◆"
+
+
+def dev_disp(x):
+    c = x["check"]
+    if c["diff"] is None:
+        return None
+    s, u = cn(abs(c["diff"]), (x.get("baseline") or {}).get("unit"))
+    if u == "%":
+        u = "个百分点"
+    sign = "+" if c["diff"] > 0 else "−" if c["diff"] < 0 else "±"
+    return f"{sign}{s}{u}"
+
+
+def head_title(x):
+    t = x.get("title") or ((x.get("event") or "")[:26])
+    return re.sub(r"\s*[（(][^）)]*[）)]\s*$", "", t) if x["check"]["diff"] is not None else t  # 数值已带单位，标题里的单位括号去掉
+
+
+BASE_LABEL = {"共识预测": "预测", "市场隐含": "市场隐含", "此前指引": "此前指引", "前日定价": "前日定价"}
+
+
+def flash_cells(x):
+    b, a, f = x.get("baseline") or {}, x.get("actual") or {}, x.get("after") or {}
+    cells = []
+    if x["check"]["diff"] is not None:
+        cells += [("今值", fmt(a.get("value"), a.get("unit")), ""), (BASE_LABEL.get(b.get("type"), "预期"), fmt(b.get("value"), b.get("unit")), ""),
+                  ("偏离", f"{arrow(x)} {dev_disp(x)}", "dv")]
+    else:
+        cells.append(("概括", x.get("gist") or "", "gist"))
+    if f.get("value") is not None:
+        cells.append((x.get("after_label") or "之后预期", fmt(f.get("value"), f.get("unit")), ""))
+    return cells
+
+
+def flash_html(x):
+    keep = x.get("status") == "保持"
+    dirn = (x.get("deviation") or {}).get("direction") or ""
+    cls = "keep" if keep else ("up" if "高于" in dirn else "down" if "低于" in dirn else "mix")
+    cells = "".join(f'<div class="{c}"><small>{E(l)}</small><b>{E(v)}</b></div>' for l, v, c in flash_cells(x))
+    warn = ' <span class="warn">⚠ 方向与数值不一致</span>' if x["check"]["ok"] is False else ""
+    return (f'<article class="fl {cls}"><div class="fl-h"><span class="fl-d">{E((x.get("date") or "")[5:])}</span><span class="fl-k">{E(x.get("kind"))}</span>'
+            f'<span class="fl-t">{"保持" if keep else "偏离"}·{arrow(x)}{E(dirn)}</span></div><div class="fl-title">{E(head_title(x))}{warn}</div>'
+            f'<div class="fl-nums">{cells}</div><details class="fl-more"><summary>展开详情</summary>{event_html(x)}</details></article>')
+
+
+def flash_md(x):
+    f = x.get("after") or {}
+    nums = ""
+    if x["check"]["diff"] is not None:
+        a, b = x.get("actual") or {}, x.get("baseline") or {}
+        nums = f"今值 {fmt(a.get('value'), a.get('unit'))}，{BASE_LABEL.get(b.get('type'), '预期')} {fmt(b.get('value'), b.get('unit'))}，偏离 {dev_disp(x)}"
+    else:
+        nums = x.get("gist") or ""
+    aft = f"｜之后：{x.get('after_label') or '之后预期'} {fmt(f.get('value'), f.get('unit'))}" if f.get("value") is not None else ""
+    d = (x.get("deviation") or {}).get("direction") or ""
+    return f"- {(x.get('date') or '')[5:]}｜{'保持' if x.get('status') == '保持' else '偏离'}{arrow(x)}{d}｜{x.get('kind') or ''}｜**{head_title(x)}**：{nums}{aft}"
+
+
 def snapshot(node, led):
     """预测者快照：每个“谁×指标×期限”的最新一条，只取主预期变量，最多 10 条。参考材料，不是预期变化。"""
     latest = {}
@@ -181,18 +275,20 @@ def main():
         head = (f"---\nid: RXV-{node}\ntype: recent_expectations_view\ntitle: {node}：近期预期\nas_of: {bv.END}\ngenerated: true\n---\n\n# {node}：近期预期\n\n"
                 f"生成文件，不要手改。区域分两块：参考走势和预期时间线。预期变化指相对事前预期基准的偏离，不是数值变化；机构改目标价不算。\n\n")
         price = ((f"## 参考走势：{anchors}（最近 10 个交易日）\n\n" + "\n".join(rows) + f"\n\n曲线：[{node}.svg]({node}.svg)\n\n") if csids else "## 参考走势\n\n没有日频价格锚点。\n\n")
-        tl = ("## 预期时间线：偏离预期的事件（近一个月，按时间顺序）\n\n" + ("\n".join(event_md(x) for x in exs) if exs else "暂无记录。\n")) + "\n"
-        cur = "## 偏离之后的预期（最近几条）\n\n" + ("\n".join(latest_after) if latest_after else "暂无。") + "\n\n"
+        tl = (f"## 预期时间线：偏离预期的事件（近一个月，最新在前；每条的事前预期、实际、之后预期和来源见 [{node}.full.md]({node}.full.md)）\n\n"
+              + ("\n".join(flash_md(x) for x in reversed(exs)) if exs else "暂无记录。") + "\n\n")
+        tl_full = "## 预期时间线详情\n\n" + ("\n".join(event_md(x) for x in exs) if exs else "暂无记录。\n") + "\n"
+        cur = ""
         snap_md = ["## 预测者快照（参考，不是预期变化）", "", "每个“谁×指标×期限”取最新一条。机构调整预测多是价格走了之后的跟随，只作参考。", "",
                    "| 日期 | 谁 | 指标 | 数值 | 期限 | 级别 |", "|---|---|---|---|---|---|"]
         snap_md += [f"| {(r['date'] or '')[5:10]} | {r['holder']} | {r['metric']} | {r['now']} {r['unit'] or ''} | {r['horizon'] or ''} | {r['level']} |" for r in snap]
-        compact = head + price + cur + tl + ("\n".join(snap_md) + "\n" if snap else "")
+        compact = head + price + tl + ("\n".join(snap_md) + "\n" if snap else "")
         (VIEW / f"{node}.md").write_text(compact, encoding="utf-8")
         # ---- md：完整视图 ----
         led_md = ["| 日期 | 谁 | 指标 | 前值→现值 | 期限 | 级别 | 来源 |", "|---|---|---|---|---|---|---|"]
         led_md += [f"| {(r['date'] or '')[5:10]} | {r['holder']} | {r['metric']} | {r['prior'] if r['prior'] is not None else '?'}→{r['now']} {r['unit'] or ''} | {r['horizon'] or ''} | {r['level']} | {bv.mdl(r['publisher'] or '来源', r['url'])} |" for r in led]
         news_md = [f"- {ev['day'][5:]}｜{ev.get('headline', '')}（{ev['level']}）" for ev in mine]
-        full = (compact + "\n## 附录一：机构和市场的表态记录（原始材料，不等于预期变化）\n\n" + "\n".join(led_md) +
+        full = (compact + "\n" + tl_full + "\n## 附录一：机构和市场的表态记录（原始材料，不等于预期变化）\n\n" + "\n".join(led_md) +
                 "\n\n## 附录二：收集到的新闻线索（逐日调研，不等于预期变化）\n\n" + ("\n".join(news_md) if news_md else "暂无。") + "\n")
         (VIEW / f"{node}.full.md").write_text(full.replace(f"id: RXV-{node}", f"id: RXVF-{node}"), encoding="utf-8")
         # ---- html ----
@@ -201,7 +297,7 @@ def main():
         cards.append(
             f'<section class="card" id="n{len(cards)}"><h2>{E(node)}</h2><p class="meta">参考指标：{E(anchors)}{chg_t}</p>{svg}'
             f'<h3>预期时间线<small>偏离预期的事件 {n_dev} 个，保持 {n_keep} 个</small></h3>'
-            + ("".join(event_html(x) for x in exs) if exs else '<p class="meta">暂无记录。</p>')
+            + ("".join(flash_html(x) for x in reversed(exs)) if exs else '<p class="meta">暂无记录。</p>')
             + (f'<details><summary>预测者快照（参考，{len(snap)} 条，点开）</summary><table><tr><th>日期</th><th>谁</th><th>指标</th><th>数值</th><th>期限</th><th>级别</th></tr>{snap_rows}</table></details>' if snap else "")
             + "</section>")
         toc.append(f'<a href="#n{len(cards) - 1}">{E(node)}（{n_dev}）</a>')
@@ -215,10 +311,16 @@ h1{font-size:1.4rem}h2{font-size:1.15rem;margin:.2rem 0}h3{font-size:1rem;margin
 .ex header{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}.ex .d{font-weight:600}.ex .tag{font-size:.8rem;padding:0 .4rem;border:1px solid var(--line);border-radius:3px}.ex .k{color:var(--mut);font-size:.85rem}
 .tri{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.5rem;margin:.4rem 0}.tri h4{margin:0;font-size:.8rem;color:var(--mut)}.tri h4 small{margin-left:.4rem;font-weight:400}.tri p{margin:.1rem 0}.tri .v{font-weight:600}.tri .s{font-size:.8rem;color:var(--mut)}.ar{align-self:center;color:var(--mut)}
 @media (max-width:640px){.tri{grid-template-columns:1fr}.ar{display:none}}
+.fl{border-top:1px solid var(--line);padding:.75rem 0}.fl-h{display:flex;gap:.6rem;align-items:center;font-size:.85rem;color:var(--mut)}.fl-d{font-weight:600;color:var(--fg)}
+.fl-k{padding:0 .4rem;border:1px solid var(--line);border-radius:3px}.fl-t{margin-left:auto}.fl.up .fl-t,.fl.up .dv b{color:var(--up)}.fl.down .fl-t,.fl.down .dv b{color:var(--down)}.fl.mix .fl-t{color:var(--mix)}
+.fl-title{font-size:1.05rem;font-weight:700;margin:.25rem 0 .5rem}.fl-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.4rem .9rem}@media (max-width:640px){.fl-nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fl-nums small{display:block;color:var(--mut);font-size:.75rem}.fl-nums b{font-size:1.05rem}.fl-nums .gist{grid-column:1/-1}.fl-nums .gist b{font-weight:500;font-size:.95rem}
+.fl-more summary{display:inline-block;margin-top:.55rem;padding:.25rem .9rem;border-radius:6px;background:rgba(80,140,230,.14);color:#4f8fe8;font-size:.88rem;list-style:none}
+.fl-more summary::-webkit-details-marker{display:none}.fl-more summary::after{content:" ›"}.fl-more[open] summary::after{content:" ‹"}.fl-more .ex{margin-top:.6rem}
 .n{margin:.2rem 0;font-size:.9rem}.warn{color:var(--up)}table{border-collapse:collapse;width:100%;font-size:.86rem}th,td{border-bottom:1px solid var(--line);padding:.3rem .4rem;text-align:left;vertical-align:top}.nw{white-space:nowrap}summary{cursor:pointer;color:var(--mut);margin:.4rem 0}a{color:inherit}</style>""")
     intro = ('<div class="box"><b>怎么读这个页面。</b>每个节点两块：上面是参考走势（只作参考，不标事件，也不求解释或预测准确）；下面是预期时间线。'
              '<b>预期变化不是数字变化。</b>市场一直在预测，大多数新闻只是符合预期、早已定价；只有新信息相对于<b>事前的预期基准</b>（共识预测、市场隐含、官方或公司此前的指引）出现偏离，才会改变预期。'
-             '例：非农前值 10.0，专家预测 12.0，实际 14.0。10→12 是已定价的预测，14 高于预测 12 才是偏离。所以时间线上每个事件都写清三件事：事前预期、实际、之后预期。'
+             '例：非农前值 10.0，专家预测 12.0，实际 14.0。10→12 是已定价的预测，14 高于预测 12 才是偏离。所以时间线像新闻快讯：每条一行标题，加今值、预测和偏离；点“展开详情”才看事前预期、实际、之后预期和来源。最新在前。'
              '机构调整目标价多是价格走了之后的跟随，不算预期变化，放在折叠的“预测者快照”里作参考。</div>')
     page = (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>近期预期</title>{css}</head><body><main>'
             f'<h1>近期预期</h1><p class="meta">数据截至 {bv.END}。事件由 Codex 联网调研、经脚本核对数值方向并抽查；级别：一手＝官方原文，转述＝读到页面的媒体，聚合＝只见摘要。</p>{intro}'

@@ -27,13 +27,30 @@ generated: true
 
 曲线：[CoreWeave.svg](CoreWeave.svg)
 
-## 偏离之后的预期（最近几条）
+## 预期时间线：偏离预期的事件（近一个月，最新在前；每条的事前预期、实际、之后预期和来源见 [CoreWeave.full.md](CoreWeave.full.md)）
 
-- CoreWeave股票投资者；BakerAvenue Wealth Management等机构：BakerAvenue首席策略师King Lip认为黄仁勋回归消除了重要不确定性；路透同时指出，CoreWeave等关联股票虽反弹，仍未收复离任后的跌幅，市场继续担心英伟达对客户的融资前景。新增支持金额及市场隐含概率未查到。：未取得（2026-11-24，聚合）
-- CoreWeave投资者；NYLIM/MacKay Shields信用研究团队：NYLIM/MacKay Shields认为管理层变动增加了供应商支持的不确定性：英伟达对CoreWeave的既有承诺具有合同约束，未来新增支持意愿成为待验证变量；未给出新增支持金额或概率。报告正文含11月15日资料，确切发布日期未核实。：未取得（，转述）
-- 股票市场；Stifel作为事后机构估值证据：Stifel财报后维持Hold，目标价由120美元降至60美元；认为融资计划依赖客户预付款和持续进入担保融资市场，目标价反映风险偏好下降。此为单家机构估值，事后营收一致预期未查到。：60 美元/股（2026-11-11，转述）
+- 11-23｜偏离◆方向性偏离｜公司业绩或指引｜**黄仁勋复任英伟达CEO**：董事长此前称无意恢复其职务，后宣布复任
+- 11-12｜偏离◆方向性偏离｜公司业绩或指引｜**黄仁勋辞任英伟达CEO**：此前称继续任职，后宣布离任并由Kress暂代
+- 11-10｜偏离▲高于预期｜公司业绩或指引｜**CoreWeave三季度营收**：今值 36.61亿美元，预测 35.4亿美元，偏离 +1.21亿美元｜之后：Stifel目标价 60美元/股
 
-## 预期时间线：偏离预期的事件（近一个月，按时间顺序）
+## 预测者快照（参考，不是预期变化）
+
+每个“谁×指标×期限”取最新一条。机构调整预测多是价格走了之后的跟随，只作参考。
+
+| 日期 | 谁 | 指标 | 数值 | 期限 | 级别 |
+|---|---|---|---|---|---|
+| 11-25 | Cantor Fitzgerald（Brett Knoblauch） | 股价目标价 | 96 美元/股 |  | 转述 |
+| 11-24 | Evercore ISI（Amit Daryanani） | 股价目标价 | 80 美元/股 |  | 转述 |
+| 11-23 | Citizens（Greg P. Miller） | 股价目标价 | 180 美元/股 |  | 聚合 |
+| 11-23 | Freedom Capital Markets（Paul Meeks） | 股价目标价 | 151 美元/股 |  | 聚合 |
+| 11-20 | Wells Fargo（Michael Turrin） | 股价目标价 | 115 美元/股 |  | 转述 |
+| 11-19 | Truist Securities（Arvind Ramnani） | 股价目标价 | 115 美元/股 |  | 转述 |
+| 11-19 | Bernstein（Madison Rezaei） | 股价目标价 | 54 美元/股 |  | 转述 |
+| 11-16 | Goldman Sachs（Gabriela Borges） | 股价目标价 | 101 美元/股 |  | 转述 |
+| 11-13 | Oppenheimer（Param Singh） | 股价目标价 | 150 美元/股 |  | 聚合 |
+| 11-12 | Argus Research（Jim Kelleher） | 股价目标价 | 100 美元/股 | 未来12个月 | 转述 |
+
+## 预期时间线详情
 
 ### 11-10｜偏离·高于预期｜公司业绩或指引
 
@@ -62,22 +79,6 @@ CoreWeave公布第三季度营收36.61亿美元，高于事前营收共识，并
 - 偏离：方向性偏离。董事会对领导层安排作出明确反转，投资者重新提高对英伟达及其所支持AI生态延续性的信心；复任公告未披露对CoreWeave新增融资承诺。（定性，无法按数值核对）
 - 之后预期（2026-11-24）：BakerAvenue首席策略师King Lip认为黄仁勋回归消除了重要不确定性；路透同时指出，CoreWeave等关联股票虽反弹，仍未收复离任后的跌幅，市场继续担心英伟达对客户的融资前景。新增支持金额及市场隐含概率未查到。：未取得｜[Reuters，经StreetInsider公开转载；正文电头11月24日](https://www.streetinsider.com/Reuters/Huangs%2BNvidia%2Breturn%2Bsparks%2Brelief%2Bfor%2Bbattered%2BAI%2Btrade,%2Bbut%2Bquestions%2Bremain/27387603.html)（聚合）
 
-## 预测者快照（参考，不是预期变化）
-
-每个“谁×指标×期限”取最新一条。机构调整预测多是价格走了之后的跟随，只作参考。
-
-| 日期 | 谁 | 指标 | 数值 | 期限 | 级别 |
-|---|---|---|---|---|---|
-| 11-25 | Cantor Fitzgerald（Brett Knoblauch） | 股价目标价 | 96 美元/股 |  | 转述 |
-| 11-24 | Evercore ISI（Amit Daryanani） | 股价目标价 | 80 美元/股 |  | 转述 |
-| 11-23 | Citizens（Greg P. Miller） | 股价目标价 | 180 美元/股 |  | 聚合 |
-| 11-23 | Freedom Capital Markets（Paul Meeks） | 股价目标价 | 151 美元/股 |  | 聚合 |
-| 11-20 | Wells Fargo（Michael Turrin） | 股价目标价 | 115 美元/股 |  | 转述 |
-| 11-19 | Truist Securities（Arvind Ramnani） | 股价目标价 | 115 美元/股 |  | 转述 |
-| 11-19 | Bernstein（Madison Rezaei） | 股价目标价 | 54 美元/股 |  | 转述 |
-| 11-16 | Goldman Sachs（Gabriela Borges） | 股价目标价 | 101 美元/股 |  | 转述 |
-| 11-13 | Oppenheimer（Param Singh） | 股价目标价 | 150 美元/股 |  | 聚合 |
-| 11-12 | Argus Research（Jim Kelleher） | 股价目标价 | 100 美元/股 | 未来12个月 | 转述 |
 
 ## 附录一：机构和市场的表态记录（原始材料，不等于预期变化）
 

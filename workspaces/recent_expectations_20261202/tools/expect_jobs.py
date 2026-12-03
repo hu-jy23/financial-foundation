@@ -47,7 +47,7 @@ PROMPT = """调研任务：找出「<<node>>」这个主题在 2026-11-03 到 20
 <<moves>>
 
 【输出】先写不超过 300 字的中文说明：这个主题过去一个月，市场的预期主线是什么，偏离发生在哪几次，哪些你想记但查不到基准。然后在最后输出一个 ```jsonl 代码块，一行一个事件，字段如下（取不到写 null，不要编）：
-{"node": "<<node>>", "date": "YYYY-MM-DD", "status": "偏离|保持", "kind": "数据发布|政策决议|官员表态|公司业绩或指引|地缘事件|市场事件", "event": "一句话事实", "holder": "受影响的预期持有者（市场，或具体机构）", "baseline": {"type": "共识预测|市场隐含|此前指引|前日定价", "what": "被预期的是什么", "value": 数字或null, "unit": "单位", "as_of": "YYYY-MM-DD", "source": {"title": "标题", "publisher": "发布方", "url": "链接", "opened": true或false}}, "actual": {"what": "实际发生或公布了什么", "value": 数字或null, "unit": "单位"}, "deviation": {"direction": "高于预期|低于预期|符合预期|方向性偏离", "size": 数字或null, "unit": "单位", "note": "一句话，说明这次偏离对预期意味着什么"}, "after": {"what": "偏离之后的预期", "value": 数字或null, "unit": "单位", "as_of": "YYYY-MM-DD", "source": {"title": "标题", "publisher": "发布方", "url": "链接", "opened": true或false}}}"""
+{"node": "<<node>>", "date": "YYYY-MM-DD", "status": "偏离|保持", "kind": "数据发布|政策决议|官员表态|公司业绩或指引|地缘事件|市场事件", "title": "不超过20字的头条标题，数据类末尾括号写单位，如：美国10月核心CPI环比 (%)", "gist": "不超过30字的一句话，没有数字时用它概括，如：此前表态不复任，后来复任", "after_label": "不超过14字，说明“之后预期”是什么，如：12月加息50bp概率", "event": "一句话事实", "holder": "受影响的预期持有者（市场，或具体机构）", "baseline": {"type": "共识预测|市场隐含|此前指引|前日定价", "what": "被预期的是什么", "value": 数字或null, "unit": "单位", "as_of": "YYYY-MM-DD", "source": {"title": "标题", "publisher": "发布方", "url": "链接", "opened": true或false}}, "actual": {"what": "实际发生或公布了什么", "value": 数字或null, "unit": "单位"}, "deviation": {"direction": "高于预期|低于预期|符合预期|方向性偏离", "size": 数字或null, "unit": "单位", "note": "一句话，说明这次偏离对预期意味着什么"}, "after": {"what": "偏离之后的预期", "value": 数字或null, "unit": "单位", "as_of": "YYYY-MM-DD", "source": {"title": "标题", "publisher": "发布方", "url": "链接", "opened": true或false}}}"""
 
 
 def prepare():
