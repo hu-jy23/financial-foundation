@@ -10,8 +10,9 @@
 2. **找大波动日**：`python .../tools/move_days.py`。窗口和阈值写在脚本里，窗口起点改成需要的日期。
 3. **逐日大事记**：`python .../tools/day_jobs.py prepare`，再 `python .../tools/day_jobs.py run --workers 4`。已完成的日子自动跳过；失败的日子重跑 `run`，或 `--only 2026-11-06,2026-11-09` 指定。
 4. **节点扫描**：`python .../tools/node_jobs.py prepare`，再 `python .../tools/node_jobs.py run --workers 3`。可 `--only 黄金,比特币`。
-5. **台账与视图**：`python .../tools/ledger.py`，再 `python .../tools/build_views.py`。输出在 `graph/50_recent/views/`，打开 `index.html` 看总览。
-6. **抽查**：见下节，做完再提交。
+5. **提炼偏离预期的事件**（核心一步）：`python .../tools/expect_jobs.py prepare`，再 `python .../tools/expect_jobs.py run --workers 4`。它把前面收集的线索交给 Codex，只留相对事前预期基准有偏离的事件，写清事前预期、实际、之后预期。预期变化的定义见 `graph/50_recent/README.md`。
+6. **台账与视图**：`python .../tools/ledger.py`，再 `python .../tools/render.py`（渲染 v2：参考走势加预期时间线），`python .../tools/make_report.py`。输出在 `graph/50_recent/views/`，打开 `index.html`。`wait_and_render.py` 可以等所有任务完成后自动做这一步。`build_views.py` 现在是被 `render.py` 引用的函数库，旧的 `main()` 已经过时，不要直接运行。
+7. **抽查**：见下节，做完再提交。
 
 ## 抽查（必须做，Codex 会错）
 

@@ -343,7 +343,7 @@ def snap(day, dates):
     return None
 
 
-def svg_chart(node, sids, mode, evs, unexplained):
+def svg_chart(node, sids, mode, evs, unexplained, legend=None):
     W, H, L, R, T, B = 960, 340, 58, 18, 22, 34
     data = {s: series(s) for s in sids}
     d0 = datetime.date.fromisoformat(START); d1 = datetime.date.fromisoformat(END)
@@ -391,7 +391,8 @@ def svg_chart(node, sids, mode, evs, unexplained):
         dd = snap(d, dates)
         if dd:
             o.append(f'<circle cx="{X(dd):.1f}" cy="{Y(ymap[dd]):.1f}" r="7" fill="none" stroke="var(--hi)" stroke-width="1.6" stroke-dasharray="3 2"/>')
-    o.append(f'<text x="{L}" y="12" fill="var(--mut)">浅色底：过去一个月；彩色圆点：已记录事件（红＝强驱动，橙＝中，灰＝弱或未能确定）；虚线圈：大波动日但没有记录到解释</text></svg>')
+    lg = legend if legend is not None else "浅色底：过去一个月；彩色圆点：已记录事件（红＝强驱动，橙＝中，灰＝弱或未能确定）；虚线圈：大波动日但没有记录到解释"
+    o.append(f'<text x="{L}" y="12" fill="var(--mut)">{e(lg)}</text></svg>')
     return "\n".join(o)
 
 
