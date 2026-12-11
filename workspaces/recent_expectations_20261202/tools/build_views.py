@@ -57,6 +57,37 @@ NODES = {
     "费城半导体指数SOX": (["SOX"], "level", ["SOX"]),
     "比特币": (["BTC"], "level", ["BTC"]),
     "稳定币": ([], "level", []),
+    # Batch 7-10 & 自演化新增节点走势绑定
+    "SOFR与担保融资基准": (["SOFR", "IORB"], "level", ["SOFR", "IORB"]),
+    "信用利差": (["IG_OAS", "HY_OAS"], "level", ["IG_OAS", "HY_OAS"]),
+    "投资级公司债": (["IG_OAS"], "level", ["IG_OAS"]),
+    "高收益债": (["HY_OAS"], "level", ["HY_OAS"]),
+    "中国国债与政策性金融债": (["CBON"], "level", ["CBON"]),
+    "主权信用风险与CDS": (["DGS10"], "level", ["DGS10"]),
+    "财政赤字与初级赤字": (["DGS10"], "level", ["DGS10"]),
+    "天然气与LNG": (["TTF", "NG_US"], "rebase", ["TTF", "NG_US"]),
+    "白银与贵金属": (["SILVER"], "level", ["SILVER"]),
+    "铀": (["URA"], "level", ["URA"]),
+    "电力、电网与发电容量": (["XLU"], "level", ["XLU"]),
+    "铝与电力成本": (["XME"], "level", ["XME"]),
+    "煤炭与焦煤": (["XME"], "level", ["XME"]),
+    "战略储备与能源安全": (["BRENT_FUT"], "level", ["BRENT_FUT"]),
+    "博通": (["AVGO"], "level", ["AVGO"]),
+    "定制AI芯片与ASIC": (["AVGO", "NVDA"], "rebase", ["AVGO", "NVDA"]),
+    "NVIDIA": (["NVDA"], "level", ["NVDA"]),
+    "AMD": (["AMD"], "level", ["AMD"]),
+    "Amazon": (["AMZN"], "level", ["AMZN"]),
+    "Micron": (["MU"], "level", ["MU"]),
+    "甲骨文": (["ORCL"], "level", ["ORCL"]),
+    "算力硬件交付与所有权约束": (["NVDA", "CRWV"], "rebase", ["NVDA", "CRWV"]),
+    "隐含波动率与实现波动率": (["VIX"], "level", ["VIX"]),
+    "趋势跟随与CTA": (["DBMF"], "level", ["DBMF"]),
+    "韩国综合股价指数KOSPI": (["KOSPI"], "level", ["KOSPI"]),
+    "日经225指数": (["NIKKEI"], "level", ["NIKKEI"]),
+    "恒生指数与恒生科技指数": (["HSI"], "level", ["HSI"]),
+    "印度Nifty 50指数": (["NIFTY"], "level", ["NIFTY"]),
+    "以太坊与智能合约平台": (["ETH"], "level", ["ETH"]),
+    "比特币密码安全与升级重定价": (["BTC"], "level", ["BTC"]),
 }
 # 每个节点的主预期变量：预期曲线只画指标名匹配这个正则的记录
 KEY = {"黄金": r"金价.*(目标|预测|均价)", "货币政策冲击的期限结构传导": r"12月加息.*概率", "原油供给冲击的宏观传导": r"Brent.*(均价|价格|目标)",
@@ -66,14 +97,19 @@ ALIAS = {"GOLD_FUT": ["黄金", "金价"], "DGS2": ["2年"], "DGS10": ["10年"],
          "BRENT_FRED": ["Brent", "布伦特", "原油", "油价"], "CRWV": ["CoreWeave"], "MU": ["美光", "Micron"], "SKH": ["海力士"],
          "BTC": ["比特币", "BTC", "Bitcoin"], "USDJPY": ["日元"], "NIKKEI": ["日经"], "USDCNY_YH": ["人民币"],
          "ORCL": ["Oracle", "甲骨文"], "MSFT": ["微软", "Microsoft"]}
-NAME = {"BRENT_FRED": "Brent现货", "GOLD_FUT": "COMEX黄金期货", "DGS2": "美国2年期收益率", "DGS10": "美国10年期收益率", "DFEDTARU": "联邦基金目标上限", "SOFR": "SOFR", "BRENT_FUT": "Brent期货", "CRWV": "CoreWeave",
-        "NVDA": "NVIDIA", "MU": "美光", "SKH": "SK海力士", "BTC": "比特币", "USDJPY": "美元兑日元", "NIKKEI": "日经225", "USDCNY_YH": "美元兑人民币",
+NAME = {"BRENT_FRED": "Brent现货", "GOLD_FUT": "COMEX黄金期货", "DGS2": "美国2年期收益率", "DGS10": "美国10年期收益率", "DFEDTARU": "联邦基金目标上限", "SOFR": "SOFR", "IORB": "准备金利率IORB", "BRENT_FUT": "Brent期货", "CRWV": "CoreWeave",
+        "NVDA": "NVIDIA", "AVGO": "博通(AVGO)", "AMD": "AMD", "AMZN": "Amazon", "MU": "美光", "SKH": "SK海力士", "BTC": "比特币", "ETH": "以太坊", "USDJPY": "美元兑日元", "NIKKEI": "日经225", "USDCNY_YH": "美元兑人民币",
         "ORCL": "Oracle", "MSFT": "微软", "DXY": "美元指数DXY", "EURUSD": "欧元兑美元", "SPX": "标普500", "RSP": "标普500等权(RSP)",
-        "NDX": "纳斯达克100", "SOX": "费城半导体SOX", "COPPER": "COMEX铜期货", "HSI": "恒生指数", "CSI300": "上证综指"}
-UNIT = {"GOLD_FUT": "美元/盎司", "DGS2": "%", "DGS10": "%", "DFEDTARU": "%", "SOFR": "%", "BRENT_FUT": "美元/桶", "CRWV": "美元", "NVDA": "美元", "MU": "美元", "SKH": "韩元",
-        "BTC": "美元", "USDJPY": "日元", "NIKKEI": "点", "USDCNY_YH": "元", "ORCL": "美元", "MSFT": "美元",
-        "DXY": "点", "EURUSD": "美元", "SPX": "点", "RSP": "美元", "NDX": "点", "SOX": "点", "COPPER": "美元/磅", "HSI": "点", "CSI300": "点"}
-BP = {"DGS2", "DGS10", "DFEDTARU", "SOFR"}
+        "NDX": "纳斯达克100", "SOX": "费城半导体SOX", "COPPER": "COMEX铜期货", "SILVER": "COMEX白银期货", "TTF": "欧洲TTF天然气", "NG_US": "美国天然气期货",
+        "URA": "铀矿ETF(URA)", "XLU": "公用事业/电力ETF(XLU)", "XME": "金属矿业ETF(XME)", "VIX": "CBOE VIX", "DBMF": "CTA ETF(DBMF)",
+        "KOSPI": "韩国KOSPI", "NIFTY": "印度Nifty 50", "HSI": "恒生指数", "CSI300": "上证综指", "CBON": "中国债券ETF(CBON)",
+        "IG_OAS": "美国投资级利差(OAS)", "HY_OAS": "美国高收益利差(OAS)"}
+UNIT = {"GOLD_FUT": "美元/盎司", "SILVER": "美元/盎司", "DGS2": "%", "DGS10": "%", "DFEDTARU": "%", "SOFR": "%", "IORB": "%", "IG_OAS": "%", "HY_OAS": "%",
+        "BRENT_FUT": "美元/桶", "TTF": "欧元/MWh", "NG_US": "美元/MMBtu", "CRWV": "美元", "NVDA": "美元", "AVGO": "美元", "AMD": "美元", "AMZN": "美元", "MU": "美元", "SKH": "韩元",
+        "BTC": "美元", "ETH": "美元", "USDJPY": "日元", "NIKKEI": "点", "USDCNY_YH": "元", "ORCL": "美元", "MSFT": "美元",
+        "DXY": "点", "EURUSD": "美元", "SPX": "点", "RSP": "美元", "NDX": "点", "SOX": "点", "COPPER": "美元/磅",
+        "URA": "美元", "XLU": "美元", "XME": "美元", "VIX": "点", "DBMF": "美元", "KOSPI": "点", "NIFTY": "点", "HSI": "点", "CSI300": "点", "CBON": "美元"}
+BP = {"DGS2", "DGS10", "DFEDTARU", "SOFR", "IORB", "IG_OAS", "HY_OAS"}
 OFFICIAL = ("federalreserve.gov", "bls.gov", "bea.gov", "pbc.gov.cn", "boj.or.jp", "sec.gov", "opec.org", "iea.org", "eia.gov", "stats.gov.cn",
             "treasury.gov", "gold.org", "ecb.europa.eu", "bankofengland.co.uk", "investor.", "investors.", "ir.")
 

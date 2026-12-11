@@ -43,6 +43,15 @@ ANCHORS = {
                 ("NDX", "纳斯达克100", "点", "yahoo", "^NDX"), ("SOX", "费城半导体指数SOX", "点", "yahoo", "^SOX"),
                 ("COPPER", "COMEX 铜期货", "美元/磅", "yahoo", "HG=F"),
                 ("HSI", "恒生指数", "点", "yahoo", "^HSI"), ("CSI300", "上证综指", "点", "yahoo", "000001.SS")],
+    "Batch7_10扩展": [("AVGO", "博通股价", "美元", "yahoo", "AVGO"), ("AMD", "AMD 股价", "美元", "yahoo", "AMD"),
+                      ("ETH", "以太坊（ETH-USD）", "美元", "yahoo", "ETH-USD"), ("VIX", "CBOE VIX 指数", "点", "yahoo", "^VIX"),
+                      ("KOSPI", "韩国 KOSPI 指数", "点", "yahoo", "^KS11"), ("NIFTY", "印度 Nifty 50 指数", "点", "yahoo", "^NSEI"),
+                      ("SILVER", "COMEX 白银期货", "美元/盎司", "yahoo", "SI=F"), ("NG_US", "美国天然气期货", "美元/MMBtu", "yahoo", "NG=F"),
+                      ("URA", "Global X 铀矿 ETF(URA)", "美元", "yahoo", "URA"), ("XLU", "美国公用事业/电力 ETF(XLU)", "美元", "yahoo", "XLU"),
+                      ("DBMF", "管理期货 CTA ETF(DBMF)", "美元", "yahoo", "DBMF"), ("CBON", "中国债券 ETF(CBON)", "美元", "yahoo", "CBON"),
+                      ("XME", "金属与矿业 ETF(XME)", "美元", "yahoo", "XME"),
+                      ("IG_OAS", "美国投资级信用利差(OAS)", "%", "fred", "BAMLC0A0CM"),
+                      ("HY_OAS", "美国高收益信用利差(OAS)", "%", "fred", "BAMLH0A0HYM2")],
     "房地产融资与住房按揭": [],  # 没有日频价格锚点；月度 70 城数据和 LPR 另行处理
 }
 

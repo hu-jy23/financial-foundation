@@ -405,5 +405,170 @@
   "first": "2026-10-08",
   "last": "2026-12-11",
   "fetched_at": "2026-12-11T18:57:01"
+ },
+ "AVGO": {
+  "node": "Batch7_10扩展",
+  "name": "博通股价",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "AVGO",
+  "rows": 52,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:24"
+ },
+ "AMD": {
+  "node": "Batch7_10扩展",
+  "name": "AMD 股价",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "AMD",
+  "rows": 52,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:24"
+ },
+ "ETH": {
+  "node": "Batch7_10扩展",
+  "name": "以太坊（ETH-USD）",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "ETH-USD",
+  "rows": 73,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:25"
+ },
+ "VIX": {
+  "node": "Batch7_10扩展",
+  "name": "CBOE VIX 指数",
+  "unit": "点",
+  "source": "yahoo",
+  "code": "^VIX",
+  "rows": 53,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:26"
+ },
+ "KOSPI": {
+  "node": "Batch7_10扩展",
+  "name": "韩国 KOSPI 指数",
+  "unit": "点",
+  "source": "yahoo",
+  "code": "^KS11",
+  "rows": 49,
+  "first": "2026-10-01",
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-12T02:38:26"
+ },
+ "NIFTY": {
+  "node": "Batch7_10扩展",
+  "name": "印度 Nifty 50 指数",
+  "unit": "点",
+  "source": "yahoo",
+  "code": "^NSEI",
+  "rows": 48,
+  "first": "2026-09-30",
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-12T02:38:27"
+ },
+ "SILVER": {
+  "node": "Batch7_10扩展",
+  "name": "COMEX 白银期货",
+  "unit": "美元/盎司",
+  "source": "yahoo",
+  "code": "SI=F",
+  "rows": 52,
+  "first": "2026-09-29",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:28"
+ },
+ "NG_US": {
+  "node": "Batch7_10扩展",
+  "name": "美国天然气期货",
+  "unit": "美元/MMBtu",
+  "source": "yahoo",
+  "code": "NG=F",
+  "rows": 52,
+  "first": "2026-09-29",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:28"
+ },
+ "URA": {
+  "node": "Batch7_10扩展",
+  "name": "Global X 铀矿 ETF(URA)",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "URA",
+  "rows": 52,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:29"
+ },
+ "XLU": {
+  "node": "Batch7_10扩展",
+  "name": "美国公用事业/电力 ETF(XLU)",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "XLU",
+  "rows": 52,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:30"
+ },
+ "DBMF": {
+  "node": "Batch7_10扩展",
+  "name": "管理期货 CTA ETF(DBMF)",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "DBMF",
+  "rows": 52,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:31"
+ },
+ "CBON": {
+  "node": "Batch7_10扩展",
+  "name": "中国债券 ETF(CBON)",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "CBON",
+  "rows": 52,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:31"
+ },
+ "XME": {
+  "node": "Batch7_10扩展",
+  "name": "金属与矿业 ETF(XME)",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "XME",
+  "rows": 52,
+  "first": "2026-09-30",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-12T02:38:32"
+ },
+ "IG_OAS": {
+  "node": "Batch7_10扩展",
+  "name": "美国投资级信用利差(OAS)",
+  "unit": "%",
+  "source": "fred",
+  "code": "BAMLC0A0CM",
+  "rows": 51,
+  "first": "2026-10-01",
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-12T02:38:42"
+ },
+ "HY_OAS": {
+  "node": "Batch7_10扩展",
+  "name": "美国高收益信用利差(OAS)",
+  "unit": "%",
+  "source": "fred",
+  "code": "BAMLH0A0HYM2",
+  "rows": 51,
+  "first": "2026-10-01",
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-12T02:38:54"
  }
 }
