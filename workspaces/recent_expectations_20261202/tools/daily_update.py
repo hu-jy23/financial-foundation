@@ -37,10 +37,13 @@ DAILY_PROMPT = """调研任务：快图 v3 每日滚动更新（目标日期：*
 【当前活跃慢层节点清单（必须逐字匹配中文名；若当日明确击中慢层 catalog_index.json 中的其他节点也可按准确中文名写入）】
 <<nodes>>
 
+【当前各节点已有活跃主线（更新时请对照旧主线，显式标出动作：强化/削弱/维持/转向/证伪/新立，以及状态跃迁如 主导→博弈中）】
+<<existing_claims>>
+
 【规则（严格遵守）】
 1. 每条冲击务必填 `time_bjt`（`"YYYY-MM-DD HH:MM BJT"`）；基准查不到就不写，绝不编造数字。
 2. 严格一阶归属：同一宏观数据/财报/决议在 `SHOCKS` 只写 1 条，在 `NODE_ENTRIES` 只挂接到直接受影响的 1–2 个节点，不跨跳硬塞。
-3. 顺手刷新当日受影响节点的 `CLAIMS`（`as_of: "<<date>>"`，区分 `主导` / `博弈中`，更新最新锚与反证条件）。
+3. 顺手刷新当日受影响节点的 `CLAIMS`（`as_of: "<<date>>"`，对照上方已有主线，写明 `action` 与 `prev_status` → `status`，例如由「主导」演进为「博弈中」）。
 4. 只用无订阅墙、实际打开读到正文的公开来源（官方机构、财报公告、华尔街见闻、财联社、第一财经、东方财富、CNBC、Kiplinger、Investing 等）。
 5. 如果当日确实没有值得入库的偏离或重要保持，三个代码块可以留空。
 
@@ -56,7 +59,7 @@ DAILY_PROMPT = """调研任务：快图 v3 每日滚动更新（目标日期：*
 ```
 
 ```jsonl:CLAIMS
-{"claim_id": "节点名-主线短名", "as_of": "<<date>>", "opened_date": "<<date>>", "node": "节点中文名", "node_type": "对象|关系", "thesis": "一句话概括截至<<date>>该节点的主导或博弈中主线", "status": "主导|博弈中|边缘化", "key_anchor": "最新关键锚", "latest_shock_id": "对应shock_id", "falsifier": "反证条件"}
+{"claim_id": "节点名-主线短名", "as_of": "<<date>>", "opened_date": "<<date>>", "node": "节点中文名", "node_type": "对象|关系", "action": "强化|削弱|维持|转向|证伪|新立", "prev_status": "旧状态或null", "status": "主导|博弈中|边缘化|已证伪", "thesis": "一句话概括截至<<date>>该节点的主导或博弈中主线", "key_anchor": "最新关键锚", "latest_shock_id": "对应shock_id", "falsifier": "反证条件"}
 ```
 """
 
@@ -87,6 +90,16 @@ def do_prepare(day, skip_series=False):
             clues.append(f"- [快讯] {lv['time_bjt']}｜{lv['text'][:120]}")
 
     active_nodes = sorted(p.stem.replace("／", "/") for p in (RECENT / "nodes").glob("*.jsonl"))
+    # 收集当前已有活跃主线，供 Codex 做状态跃迁（如 主导→博弈中）
+    claim_lines = []
+    for cp in sorted((RECENT / "claims").glob("*.jsonl")):
+        rows = [json.loads(l) for l in cp.read_text(encoding="utf-8").splitlines() if l.strip()]
+        latest = {}
+        for c in rows:
+            if (c.get("as_of") or "") < day:
+                latest[c["claim_id"]] = c
+        for c in latest.values():
+            claim_lines.append(f"- [{c.get('status')}] {c.get('claim_id')}（{c.get('node')}）：{c.get('thesis')}")
     prompt_dir = JOBS / "daily"
     prompt_dir.mkdir(parents=True, exist_ok=True)
     prompt_path = prompt_dir / f"{day}.md"
@@ -94,6 +107,7 @@ def do_prepare(day, skip_series=False):
         DAILY_PROMPT.replace("<<date>>", day)
         .replace("<<clues>>", "\n".join(clues[:60]) or "（当日无二星以上日历条目，请直接核查当日重大快讯与财报）")
         .replace("<<nodes>>", "、".join(active_nodes))
+        .replace("<<existing_claims>>", "\n".join(claim_lines[:50]) or "（暂无历史主线）")
     )
     prompt_path.write_text(text, encoding="utf-8")
     print(f"已生成当日提示词：{prompt_path}（线索 {len(clues[:60])} 条）")
@@ -119,7 +133,9 @@ def do_commit(day):
         raise SystemExit(f"找不到 Codex 输出 {out_path}，请先运行 --step run")
     run_py("ingest_batch_v3.py", [str(out_path)])
     run_py("validate_fast_graph.py", ["--as-of", day])
+    run_py("build_briefing.py", ["--as-of", day])
     run_py("render_v3.py", ["--as-of", day])
+    run_py("evolve_slow_graph.py", ["scan", "--as-of", day])
     do_snapshot(day)
 
 

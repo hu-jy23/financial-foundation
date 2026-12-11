@@ -24,13 +24,22 @@ E = bv.e
 
 
 def load_slow_adjacency():
-    """读取慢层 catalog_index.json，构建对象节点与关系节点的无向邻接表。"""
+    """读取慢层 catalog_index.json，构建对象节点、关系节点及 parent_ids 父子继承的无向邻接表。"""
     if not CATALOG.exists():
         return {}
     d = json.loads(CATALOG.read_text(encoding="utf-8"))
     c_by_id = {it["id"]: it["name"] for g in d.get("concepts", []) for it in g.get("items", [])}
     m_by_id = {it["id"]: it["name"] for g in d.get("mechanisms", []) for it in g.get("items", [])}
+    all_by_id = {**c_by_id, **m_by_id}
     adj = {}
+    for g in d.get("concepts", []) + d.get("mechanisms", []):
+        for it in g.get("items", []):
+            iname = it["name"]
+            for pid in it.get("parent_ids", []):
+                if pid in all_by_id:
+                    pname = all_by_id[pid]
+                    adj.setdefault(iname, set()).add(pname)
+                    adj.setdefault(pname, set()).add(iname)
     for g in d.get("mechanisms", []):
         for m in g.get("items", []):
             mname = m["name"]
@@ -166,9 +175,14 @@ def alt_note_md(x):
 
 def claim_html(c):
     st = c.get("status") or "博弈中"
+    prev = c.get("prev_status")
+    act = c.get("action")
+    st_lbl = f"{prev}→{st}" if prev and prev != st else st
+    if act:
+        st_lbl += f"·{act}"
     cls = "dom" if st == "主导" else ("con" if st == "博弈中" else "dim")
     return (
-        f'<div class="clm {cls}"><div class="clm-h"><span class="clm-st">{E(st)}</span>'
+        f'<div class="clm {cls}"><div class="clm-h"><span class="clm-st">{E(st_lbl)}</span>'
         f'<span class="clm-id">{E(c.get("claim_id"))}</span>'
         f'<span class="clm-d">截至 {E((c.get("as_of") or "")[5:])}</span></div>'
         f'<p class="clm-t">{E(c.get("thesis"))}</p>'
@@ -358,10 +372,35 @@ h1{font-size:1.4rem}h2{font-size:1.15rem;margin:.2rem 0;display:flex;align-items
         f'共产生 <b>{total_entries}</b> 条节点预期记录（偏离 {total_dev} / 保持 {total_keep}）。'
         f'每个节点三块：<b>参考走势图</b>、<b>当前活跃预期主线</b>、<b>预期变化与保持时间线</b>。支持 <code>--as-of</code> 确定性切片。</div>'
     )
+    brief_html = ""
+    bp = out_dir / "briefing.json"
+    if bp.exists():
+        bd = json.loads(bp.read_text(encoding="utf-8"))
+        if bd.get("as_of") == as_of:
+            d_cards = "".join(
+                f'<div class="clm con"><div class="clm-h"><span class="clm-st">多空分歧</span>'
+                f'<span>{E("、".join(dv.get("nodes", [])))}</span></div>'
+                f'<p class="clm-t">{E(dv.get("title"))}</p>'
+                f'<p class="clm-m"><b>看点：</b>{E(dv.get("watch"))}</p></div>'
+                for dv in bd.get("divergences", [])
+            )
+            u_rows = "".join(
+                f'<tr><td class="nw">{E((m.get("time_bjt") or "")[5:16])}</td><td class="nw">{E(m.get("country"))}</td>'
+                f'<td>{E(m.get("title"))}</td><td class="nw">{E((m.get("forecast") or "—") + (m.get("unit") if m.get("forecast") else ""))}</td></tr>'
+                for m in bd.get("upcoming", [])[:10]
+            )
+            brief_html = (
+                f'<section class="card"><h2>市场分歧与下周看点</h2>'
+                f'{d_cards}'
+                f'<details open><summary>未来一周重点日程（前 10 项，完整版见 briefing.md）</summary>'
+                f'<table><tr><th>北京时间</th><th>地区</th><th>事件</th><th>市场预期</th></tr>{u_rows}</table></details></section>'
+            )
+
     page = (
         f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>快图 v3｜近期预期（截至 {E(as_of)}）</title>{css}</head><body><main>'
         f'<h1>快图 v3：近期预期（截至 {E(as_of)}）</h1>{intro}'
+        f'{brief_html}'
         f'<p class="toc">{"".join(toc)}</p>{"".join(cards)}</main></body></html>'
     )
     (out_dir / "index.html").write_text(page, encoding="utf-8")
