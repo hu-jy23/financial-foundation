@@ -396,10 +396,31 @@ h1{font-size:1.4rem}h2{font-size:1.15rem;margin:.2rem 0;display:flex;align-items
                 f'<table><tr><th>北京时间</th><th>地区</th><th>事件</th><th>市场预期</th></tr>{u_rows}</table></details></section>'
             )
 
+    tasks_html = ""
+    tp = RECENT / "tasks.json"
+    if tp.exists():
+        td = json.loads(tp.read_text(encoding="utf-8"))
+        t_items = []
+        for tk in td.get("tasks", []):
+            pts = "".join(f"<li>{E(x)}</li>" for x in tk.get("details", []))
+            t_items.append(
+                f'<div class="clm"><div class="clm-h"><span class="clm-st">{E(tk.get("status"))}</span>'
+                f'<span class="clm-id">{E(tk.get("id"))}｜优先级：{E(tk.get("priority"))}</span>'
+                f'<span class="clm-d">{E(tk.get("owner"))}</span></div>'
+                f'<p class="clm-t">{E(tk.get("title"))}</p>'
+                f'<ul class="proj" style="margin:.2rem 0 .1rem;padding-left:1.2rem;font-size:.88rem;color:var(--mut)">{pts}</ul></div>'
+            )
+        if t_items:
+            tasks_html = (
+                f'<section class="card"><h2>待办任务板<small style="color:var(--mut);font-weight:400;font-size:.82rem;margin-left:.5rem">更新于 {E(td.get("updated"))}</small></h2>'
+                f'{"".join(t_items)}</section>'
+            )
+
     page = (
         f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
         f'<title>快图 v3｜近期预期（截至 {E(as_of)}）</title>{css}</head><body><main>'
         f'<h1>快图 v3：近期预期（截至 {E(as_of)}）</h1>{intro}'
+        f'{tasks_html}'
         f'{brief_html}'
         f'<p class="toc">{"".join(toc)}</p>{"".join(cards)}</main></body></html>'
     )
