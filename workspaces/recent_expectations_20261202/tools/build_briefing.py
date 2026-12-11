@@ -10,6 +10,7 @@
 """
 import argparse
 import datetime
+import html
 import json
 import pathlib
 import sys
@@ -17,6 +18,10 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 RECENT = ROOT / "graph" / "50_recent"
 WSCN_DIR = ROOT / "workspaces" / "recent_expectations_20261202" / "jobs" / "wscn"
+
+
+def E(s):
+    return html.escape(str(s if s is not None else ""), quote=True)
 
 
 def read_jsonl(path):
@@ -213,7 +218,79 @@ def main():
     lines.append("")
 
     (views_dir / "briefing.md").write_text("\n".join(lines), encoding="utf-8")
-    print(f"已生成「市场分歧与下周看点」（截至 {a.as_of}）：分歧 {len(divs)} 组，重点日程 {len(watch_cal)} 条 -> views/briefing.md")
+
+    # ---- 独立 HTML 简报（报纸质感，亮暗模式自适应） ----
+    div_blocks = []
+    for i, d in enumerate(divs, 1):
+        tags = "".join(f'<span class="tag">{E(n)}</span>' for n in d["nodes"])
+        div_blocks.append(
+            f'<article class="div-card">'
+            f'<div class="div-head"><span class="num">0{i}</span><h3>{E(d["title"])}</h3></div>'
+            f'<div class="tags">{tags}</div>'
+            f'<div class="sides">'
+            f'<div class="side a"><div class="lbl">主线 / 多方逻辑</div><p>{E(d["side_a"])}</p></div>'
+            f'<div class="side b"><div class="lbl">掣肘 / 反方逻辑</div><p>{E(d["side_b"])}</p></div>'
+            f'</div>'
+            f'<div class="watch"><b>破局看点：</b>{E(d["watch"])}</div>'
+            f'</article>'
+        )
+
+    cal_rows_list = []
+    for m in watch_cal:
+        f_txt = f"{m['forecast']}{m['unit']}" if m.get("forecast") else "—"
+        p_txt = f"{m['previous']}{m['unit']}" if m.get("previous") else "—"
+        cal_rows_list.append(
+            f'<tr><td class="nw">{E((m.get("time_bjt") or "")[5:16])}</td>'
+            f'<td class="nw"><span class="cty">{E(m.get("country"))}</span></td>'
+            f'<td>{E(m.get("title"))}</td>'
+            f'<td class="nw numcol">{E(f_txt)}</td>'
+            f'<td class="nw numcol mut">{E(p_txt)}</td></tr>'
+        )
+    cal_rows = "".join(cal_rows_list)
+
+    css = """<style>
+:root{--bg:#f9f7f2;--card:#fff;--fg:#1e1e1e;--mut:#6b6b6b;--line:#e4dfd5;--acc:#1f4e8c;--a-bg:#eef4fb;--b-bg:#fdf3ed;--a-bd:#2b6cb0;--b-bd:#c05621;--w-bg:#f4f1ea}
+@media(prefers-color-scheme:dark){:root{--bg:#151619;--card:#1d1f24;--fg:#e8e5de;--mut:#9aa0a8;--line:#2e3138;--acc:#7aa8f8;--a-bg:rgba(66,133,244,.12);--b-bg:rgba(234,134,76,.12);--a-bd:#63a4ff;--b-bd:#f0945d;--w-bg:#24272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15.5px/1.72 -apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+main{max-width:56rem;margin:0 auto;padding:2rem 18px 4rem}
+header.top{border-bottom:2px solid var(--fg);padding-bottom:1rem;margin-bottom:1.8rem}
+.kicker{font-size:.82rem;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:0 0 .3rem}
+h1{font-size:1.75rem;margin:.1rem 0 .4rem;line-height:1.25}
+.sub{color:var(--mut);font-size:.92rem;margin:0;display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.sub a{color:var(--acc);text-decoration:none;font-weight:500}.sub a:hover{text-decoration:underline}
+h2{font-size:1.2rem;margin:2rem 0 .9rem;padding-left:.6rem;border-left:4px solid var(--acc)}
+.div-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1.1rem 1.25rem;margin-bottom:1rem;box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.div-head{display:flex;align-items:baseline;gap:.6rem}.div-head .num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88rem;color:var(--acc);font-weight:700}
+.div-head h3{margin:0;font-size:1.08rem;line-height:1.4}
+.tags{margin:.45rem 0 .8rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.tag{font-size:.78rem;padding:.1rem .5rem;border-radius:999px;background:var(--w-bg);color:var(--mut);border:1px solid var(--line)}
+.sides{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}@media(max-width:680px){.sides{grid-template-columns:1fr}}
+.side{padding:.65rem .85rem;border-radius:8px;border-left:3px solid var(--line)}.side.a{background:var(--a-bg);border-left-color:var(--a-bd)}.side.b{background:var(--b-bg);border-left-color:var(--b-bd)}
+.side .lbl{font-size:.78rem;font-weight:700;color:var(--mut);margin-bottom:.25rem}.side p{margin:0;font-size:.93rem}
+.watch{margin-top:.8rem;padding:.55rem .8rem;border-radius:6px;background:var(--w-bg);font-size:.92rem}
+.cal-box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.4rem 1rem 1rem;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.82rem;color:var(--mut);font-weight:600}tr:last-child td{border-bottom:none}
+.nw{white-space:nowrap}.numcol{font-variant-numeric:tabular-nums;font-weight:600}.mut{color:var(--mut);font-weight:400}
+.cty{font-size:.78rem;padding:.1rem .4rem;border-radius:4px;background:var(--w-bg);border:1px solid var(--line)}
+footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid var(--line);color:var(--mut);font-size:.84rem}
+</style>"""
+
+    html_doc = (
+        f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        f'<title>市场分歧与下周看点｜截至 {E(a.as_of)}</title>{css}</head><body><main>'
+        f'<header class="top"><p class="kicker">金融认知图谱 · 每周市场简报</p>'
+        f'<h1>市场分歧与下周看点</h1>'
+        f'<p class="sub"><span>数据截至 {E(a.as_of)}</span><span>·</span><span>核心分歧 {len(divs)} 组</span><span>·</span><span>未来 {a.days} 天重点日程 {len(watch_cal)} 项</span><span>·</span><a href="index.html">返回快图总览 →</a></p></header>'
+        f'<section><h2>一、当前市场核心多空分歧</h2>{"".join(div_blocks)}</section>'
+        f'<section><h2>二、未来 {a.days} 天重点日程（北京时间）</h2><div class="cal-box">'
+        f'<table><thead><tr><th>北京时间</th><th>地区</th><th>事件</th><th>市场预期</th><th>前值</th></tr></thead><tbody>{cal_rows}</tbody></table>'
+        f'</div></section>'
+        f'<footer>本简报由 <code>build_briefing.py</code> 基于截至 {E(a.as_of)} 的活跃主线与华尔街见闻日历自动生成。</footer>'
+        f'</main></body></html>'
+    )
+    (views_dir / "briefing.html").write_text(html_doc, encoding="utf-8")
+    print(f"已生成「市场分歧与下周看点」（截至 {a.as_of}）：分歧 {len(divs)} 组，重点日程 {len(watch_cal)} 条 -> views/briefing.html & briefing.md")
 
 
 if __name__ == "__main__":

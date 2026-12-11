@@ -390,9 +390,9 @@ h1{font-size:1.4rem}h2{font-size:1.15rem;margin:.2rem 0;display:flex;align-items
                 for m in bd.get("upcoming", [])[:10]
             )
             brief_html = (
-                f'<section class="card"><h2>市场分歧与下周看点</h2>'
+                f'<section class="card"><h2>市场分歧与下周看点 <a href="briefing.html" style="font-size:.82rem;margin-left:auto;color:var(--acc);font-weight:500">打开独立简报页 →</a></h2>'
                 f'{d_cards}'
-                f'<details open><summary>未来一周重点日程（前 10 项，完整版见 briefing.md）</summary>'
+                f'<details open><summary>未来一周重点日程（前 10 项，完整版见 <a href="briefing.html">briefing.html</a>）</summary>'
                 f'<table><tr><th>北京时间</th><th>地区</th><th>事件</th><th>市场预期</th></tr>{u_rows}</table></details></section>'
             )
 
