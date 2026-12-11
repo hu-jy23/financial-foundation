@@ -1,19 +1,7 @@
 {
   "counts": {
-    "concepts": {
-      "groups": 19,
-      "items": 194,
-      "p0": 21,
-      "complete": 194,
-      "pending": 0
-    },
-    "mechanisms": {
-      "groups": 16,
-      "items": 81,
-      "p0": 21,
-      "complete": 81,
-      "pending": 0
-    },
+    "concepts": 199,
+    "mechanisms": 83,
     "excluded_concepts": {
       "items": 185,
       "moved_to_mechanism": 5
@@ -23,7 +11,8 @@
     },
     "excluded_mechanisms": {
       "items": 106
-    }
+    },
+    "total": 282
   },
   "concepts": [
     {
@@ -74,6 +63,78 @@
           "selection_basis": "159_item_baseline_with_user_adjustments",
           "selection_confirmed_on": "2026-10-25",
           "planned_path": "../10_concepts/投资者注意力.md"
+        },
+        {
+          "id": "C-EVOL-SUB-CN-MACRO",
+          "name": "中国物价与外贸基本面",
+          "scope": "本轮出现 7 条中国物价/进出口/外储真实冲击无法在无国别的抽象「通货膨胀」节点落脚。",
+          "priority": "P1",
+          "status": "complete",
+          "path": "../10_concepts/中国物价与外贸基本面.md",
+          "catalog_anchor": "C-EVOL-SUB-CN-MACRO",
+          "catalog_ref": "CONCEPT_IMPORT_LIST.md#C-EVOL-SUB-CN-MACRO",
+          "role": "domain_objects",
+          "parent_ids": [
+            "C-INF-INFLATION"
+          ],
+          "parent_relation": "regional_macro_subject",
+          "selection_status": "confirmed_fast_feedback",
+          "selection_confirmed_on": "2026-12-11",
+          "planned_path": "../10_concepts/中国物价与外贸基本面.md"
+        },
+        {
+          "id": "C-EVOL-SUB-US-LABOR",
+          "name": "美国劳动力市场与非农就业",
+          "scope": "非农、初请、JOLTS 是驱动美债与美联储定价最频繁的一阶冲击源，独立建子节点后不再被迫寄",
+          "priority": "P1",
+          "status": "complete",
+          "path": "../10_concepts/美国劳动力市场与非农就业.md",
+          "catalog_anchor": "C-EVOL-SUB-US-LABOR",
+          "catalog_ref": "CONCEPT_IMPORT_LIST.md#C-EVOL-SUB-US-LABOR",
+          "role": "domain_objects",
+          "parent_ids": [
+            "C-LABOR-WAGE-POWER"
+          ],
+          "parent_relation": "regional_macro_subject",
+          "selection_status": "confirmed_fast_feedback",
+          "selection_confirmed_on": "2026-12-11",
+          "planned_path": "../10_concepts/美国劳动力市场与非农就业.md"
+        },
+        {
+          "id": "C-EVOL-SUB-ASIC",
+          "name": "定制AI芯片与ASIC",
+          "scope": "定制 AI 芯片（ASIC）已与通用 GPU 形成明显景气与估值分化，值得作为「GPU与A",
+          "priority": "P1",
+          "status": "complete",
+          "path": "../10_concepts/定制AI芯片与ASIC.md",
+          "catalog_anchor": "C-EVOL-SUB-ASIC",
+          "catalog_ref": "CONCEPT_IMPORT_LIST.md#C-EVOL-SUB-ASIC",
+          "role": "domain_objects",
+          "parent_ids": [
+            "C-TECH-02"
+          ],
+          "parent_relation": "instrument_subtype",
+          "selection_status": "confirmed_fast_feedback",
+          "selection_confirmed_on": "2026-12-11",
+          "planned_path": "../10_concepts/定制AI芯片与ASIC.md"
+        },
+        {
+          "id": "C-EVOL-SUB-BROADCOM",
+          "name": "博通",
+          "scope": "博通（Broadcom）是定制 AI 芯片核心龙头，其 Q4 财报与 FY27 AI 收入",
+          "priority": "P1",
+          "status": "complete",
+          "path": "../10_concepts/博通.md",
+          "catalog_anchor": "C-EVOL-SUB-BROADCOM",
+          "catalog_ref": "CONCEPT_IMPORT_LIST.md#C-EVOL-SUB-BROADCOM",
+          "role": "domain_objects",
+          "parent_ids": [
+            "C-EVOL-SUB-ASIC"
+          ],
+          "parent_relation": "concrete_subject",
+          "selection_status": "confirmed_fast_feedback",
+          "selection_confirmed_on": "2026-12-11",
+          "planned_path": "../10_concepts/博通.md"
         }
       ],
       "role": "domain_objects"
@@ -100,6 +161,24 @@
           "selection_confirmed_on": "2026-11-16",
           "last_source_review_on": "2026-11-16",
           "last_source_batch": "wallstreetcn_30_20261116"
+        },
+        {
+          "id": "C-EVOL-SUB-EU-MACRO",
+          "name": "欧元区通胀与工业景气",
+          "scope": "本轮出现 4 条欧元区 PMI/PPI 及德国工业产出冲击落单；欧洲指数影响力偏边缘但纳入",
+          "priority": "P1",
+          "status": "complete",
+          "path": "../10_concepts/欧元区通胀与工业景气.md",
+          "catalog_anchor": "C-EVOL-SUB-EU-MACRO",
+          "catalog_ref": "CONCEPT_IMPORT_LIST.md#C-EVOL-SUB-EU-MACRO",
+          "role": "domain_objects",
+          "parent_ids": [
+            "C-MACRO-11"
+          ],
+          "parent_relation": "regional_macro_subject",
+          "selection_status": "confirmed_fast_feedback",
+          "selection_confirmed_on": "2026-12-11",
+          "planned_path": "../10_concepts/欧元区通胀与工业景气.md"
         }
       ]
     },
@@ -3396,6 +3475,31 @@
               "related_mechanism_ids": []
             }
           ]
+        },
+        {
+          "id": "R-EVOL-MECH-HW-CONTROL",
+          "name": "算力硬件交付与所有权约束",
+          "scope": "12-11 英伟达收紧区域云交付并保留最新系统所有权及最终用户审查，硬件龙头对云客户的非价",
+          "priority": "P1",
+          "node_ids": [
+            "C-TECH-02",
+            "C-TECH-03",
+            "C-TECH-04"
+          ],
+          "related_mechanism_ids": [
+            "R-S2-VENDOR-CREDIT"
+          ],
+          "status": "complete",
+          "path": "../20_mechanisms/算力硬件交付与所有权约束.md",
+          "catalog_anchor": "R-EVOL-MECH-HW-CONTROL",
+          "catalog_ref": "MECHANISM_IMPORT_LIST.md#R-EVOL-MECH-HW-CONTROL",
+          "parent_ids": [
+            "R-S2-VENDOR-CREDIT"
+          ],
+          "parent_relation": "mechanism_subtype",
+          "selection_status": "confirmed_fast_feedback",
+          "selection_confirmed_on": "2026-12-11",
+          "planned_path": "../20_mechanisms/算力硬件交付与所有权约束.md"
         }
       ]
     },
@@ -7950,6 +8054,29 @@
               "related_mechanism_ids": []
             }
           ]
+        },
+        {
+          "id": "R-EVOL-MECH-BTC-SECURITY",
+          "name": "比特币密码安全与升级重定价",
+          "scope": "AI 时代超级智力预期引发密码学与协议安全升级不确定性，12-04 比特币据此发生独立重定",
+          "priority": "P1",
+          "node_ids": [
+            "C-CRYPTO-01"
+          ],
+          "related_mechanism_ids": [
+            "R-CRYPTO-04"
+          ],
+          "status": "complete",
+          "path": "../20_mechanisms/比特币密码安全与升级重定价.md",
+          "catalog_anchor": "R-EVOL-MECH-BTC-SECURITY",
+          "catalog_ref": "MECHANISM_IMPORT_LIST.md#R-EVOL-MECH-BTC-SECURITY",
+          "parent_ids": [
+            "R-CRYPTO-04"
+          ],
+          "parent_relation": "parallel_mechanism",
+          "selection_status": "confirmed_fast_feedback",
+          "selection_confirmed_on": "2026-12-11",
+          "planned_path": "../20_mechanisms/比特币密码安全与升级重定价.md"
         }
       ]
     }
@@ -7973,7 +8100,7 @@
     }
   ],
   "schema_version": 4,
-  "updated": "2026-11-16",
+  "updated": "2026-12-11",
   "notes": [
     "现行图谱194个对象、81个机制，共275节点；Step0、Step1及Step2已采用范围见正文和来源记录。",
     "对象、机制ID及名称以正式目录为准；普通变量保留在正文中解释。",

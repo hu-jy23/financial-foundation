@@ -1,0 +1,7 @@
+
+const cards=[...document.querySelectorAll('.card')];
+const controls=['query-input','theme','asset','overlap','start','end','order'].map(id=>document.getElementById(id));
+function applyFilters(){const [query,theme,asset,overlap,start,end,order]=controls;const q=query.value.trim().toLocaleLowerCase();let count=0;for(const c of cards){const ok=(!q||c.dataset.search.includes(q))&&(!theme.value||JSON.parse(c.dataset.themes).includes(theme.value))&&(!asset.value||JSON.parse(c.dataset.assets).includes(asset.value))&&(!overlap.value||c.dataset.overlap===overlap.value)&&(!start.value||c.dataset.date>=start.value)&&(!end.value||c.dataset.date<=end.value);c.hidden=!ok;if(ok)count++;}const reverse=order.value==='desc';[...cards].sort((a,b)=>reverse?b.dataset.date.localeCompare(a.dataset.date):a.dataset.date.localeCompare(b.dataset.date)).forEach(c=>document.getElementById('events').append(c));document.getElementById('visible').textContent=count;}
+controls.forEach(c=>{c.addEventListener('input',applyFilters);c.addEventListener('change',applyFilters)});
+document.querySelectorAll('.asset').forEach(b=>b.addEventListener('click',()=>{document.getElementById('asset').value=b.dataset.key;document.getElementById('order').value='asc';applyFilters();document.getElementById('filters').scrollIntoView({behavior:'smooth',block:'start'});}));
+document.getElementById('reset').addEventListener('click',()=>{controls.forEach(c=>c.value=c.id==='order'?'asc':'');applyFilters()});applyFilters();

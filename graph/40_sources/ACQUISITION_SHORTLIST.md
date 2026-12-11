@@ -72,7 +72,7 @@ Step0已形成toy graph。这里为Step1搜集能够系统建立、校正金融�
 
 **既有核读记录**：15章课件目录；第4、14章前部模型与例子。课件免费，纸书／电子书需借阅或购买；本轮未读整书。模型假设要跟随机制保存。
 
-**本地取得状态（2026-11-03）**：第1—15章Slides已下载，共15份PDF、797页，已检查文件有效性和封面章节编号。[本地材料目录](<../../materials/reference/International%20Macroeconomics:%20A%20Modern%20Approach2022>)与[下载清单](<../../materials/reference/International%20Macroeconomics:%20A%20Modern%20Approach2022/manifest.json>)保存文件和出处。下载与完整性检查不计作精读。
+**本地取得状态（2026-11-03）**：第1—15章Slides已下载，共15份PDF、797页，已检查文件有效性和封面章节编号。[本地材料目录](<../../materials/reference/International%20Macroeconomics%20-%20A%20Modern%20Approach2022>)与[下载清单](<../../materials/reference/International%20Macroeconomics%20-%20A%20Modern%20Approach2022/manifest.json>)保存文件和出处。下载与完整性检查不计作精读。
 
 ### A4｜The Handbook of China’s Financial System — Amstad、Sun、Xiong 编，2020
 

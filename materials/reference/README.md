@@ -8,7 +8,7 @@
 |---|---|---|
 | A1 | [Introduction to Central Banking — Ulrich Bindseil、Alessio Fotia，2021](<A1_%E4%B8%AD%E5%A4%AE%E9%93%B6%E8%A1%8C%E5%AF%BC%E8%AE%BA_2021>) | 已取得所列原文文件；尚未精读 |
 | A2 | [Economics of Money and Banking — Perry Mehrling](<A2_%E8%B4%A7%E5%B8%81%E4%B8%8E%E9%93%B6%E8%A1%8C%E8%AF%BE%E7%A8%8B_Mehrling>) | 已取得所列原文文件；尚未精读 |
-| A3 | [International Macroeconomics: A Modern Approach（2022）](<International%20Macroeconomics:%20A%20Modern%20Approach2022>) | 第1—15章Slides，共15份PDF、797页；教材正文未取得 |
+| A3 | [International Macroeconomics: A Modern Approach（2022）](<International%20Macroeconomics%20-%20A%20Modern%20Approach2022>) | 第1—15章Slides，共15份PDF、797页；教材正文未取得 |
 | A4 | [The Handbook of China’s Financial System — Amstad、Sun、Xiong 编，2020](<A4_%E4%B8%AD%E5%9B%BD%E9%87%91%E8%9E%8D%E4%BD%93%E7%B3%BB%E6%89%8B%E5%86%8C_2020>) | 已取得目录导论及债市工作稿；未取得整书 |
 | A5 | [Fixed Income Securities: Tools for Today’s Markets，第4版 — Tuckman、Serrat，2022](<A5_%E5%9B%BA%E5%AE%9A%E6%94%B6%E7%9B%8A%E8%AF%81%E5%88%B8_%E7%AC%AC4%E7%89%88_2022>) | 教材正文未取得；书目页直接访问受限 |
 | A6 | [The Economics of Money, Banking, and Financial Markets，第13版Global — Mishkin](<A6_%E8%B4%A7%E5%B8%81%E9%93%B6%E8%A1%8C%E4%B8%8E%E9%87%91%E8%9E%8D%E5%B8%82%E5%9C%BA_%E7%AC%AC13%E7%89%88>) | 仅书目或目录；教材正文未取得 |

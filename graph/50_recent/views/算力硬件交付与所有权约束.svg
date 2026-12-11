@@ -1,0 +1,25 @@
+<svg class="rx" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="算力硬件交付与所有权约束：锚定指标与事件">
+<style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;--l0:#2a6fdb;--l1:#c4631a;--win:#f3efe4;--hi:#c0392b;--mid:#d98a1c;--lo:#8a8f98;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a;--l0:#6ea8ff;--l1:#ffb066;--win:#202127;--hi:#ff8a80;--mid:#ffc766;--lo:#9aa0aa}}</style>
+<rect width="960" height="340" fill="var(--bg)"/>
+<rect x="468.9" y="22" width="473.1" height="284" fill="var(--win)"/>
+<line x1="58" x2="942" y1="306.0" y2="306.0" stroke="var(--grid)"/><text x="52" y="310.0" text-anchor="end" fill="var(--mut)">37.5</text>
+<line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">54.9</text>
+<line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">72.4</text>
+<line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">89.8</text>
+<line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">107.2</text>
+<text x="58.0" y="328" text-anchor="middle" fill="var(--mut)">10-01</text>
+<text x="145.2" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
+<text x="232.3" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
+<text x="319.5" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
+<text x="406.6" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
+<text x="444.0" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
+<text x="531.1" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
+<text x="618.3" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
+<text x="705.4" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
+<text x="792.6" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
+<text x="904.6" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
+<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,76.9 70.5,72.0 107.8,64.1 120.3,63.6 132.7,66.4 145.2,77.5 157.6,79.4 195.0,84.1 207.4,80.6 219.9,92.1 232.3,98.5 244.8,103.5 282.1,98.7 294.6,99.7 307.0,91.0 319.5,106.5 331.9,108.5 369.3,100.5 381.7,97.4 394.2,101.5 406.6,104.2 419.1,118.5 456.4,122.6 468.9,115.3 481.3,125.7 493.8,155.1 506.2,147.1 543.6,159.8 556.0,175.3 568.5,167.6 580.9,179.6 593.4,184.9 630.7,195.6 643.2,196.7 655.6,203.8 668.1,211.7 680.5,244.2 717.9,181.4 730.3,196.8 742.8,206.4 767.7,204.6 805.0,201.3 817.5,194.7 829.9,202.6 842.4,204.4 854.8,223.1 892.2,235.7 904.6,237.3 917.1,232.6 929.5,244.1"/>
+<text x="925.5" y="236.1" text-anchor="end" fill="var(--l0)" font-weight="600">NVIDIA (起点=100)</text>
+<polyline fill="none" stroke="var(--l1)" stroke-width="1.8" points="58.0,76.9 70.5,72.5 107.8,81.8 120.3,63.8 132.7,77.4 145.2,105.8 157.6,103.7 195.0,111.3 207.4,121.4 219.9,171.2 232.3,155.1 244.8,189.4 282.1,190.5 294.6,186.4 307.0,187.6 319.5,213.4 331.9,219.1 369.3,215.1 381.7,197.0 394.2,178.9 406.6,192.1 419.1,216.4 456.4,236.0 468.9,221.1 481.3,243.1 493.8,262.8 506.2,251.5 543.6,240.8 556.0,241.8 568.5,192.0 580.9,209.3 593.4,223.6 630.7,237.1 643.2,237.0 655.6,245.6 668.1,257.7 680.5,280.0 717.9,243.5 730.3,267.2 742.8,267.4 767.7,260.8 805.0,245.0 817.5,232.3 829.9,227.8 842.4,217.5 854.8,245.1 892.2,256.3 904.6,257.8 917.1,249.3 929.5,261.7"/>
+<text x="925.5" y="253.7" text-anchor="end" fill="var(--l1)" font-weight="600">CoreWeave (起点=100)</text>
+<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-11，浅色底为近一月）。图上不标事件。</text></svg>

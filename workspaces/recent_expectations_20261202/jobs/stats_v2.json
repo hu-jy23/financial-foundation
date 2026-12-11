@@ -1,0 +1,132 @@
+{
+ "黄金": {
+  "deviations": 4,
+  "maintained": 0,
+  "numeric_checked": 4,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 0,
+   "转述": 4,
+   "聚合": 0
+  },
+  "baseline_backed": 4,
+  "snapshot_rows": 10
+ },
+ "货币政策冲击的期限结构传导": {
+  "deviations": 4,
+  "maintained": 0,
+  "numeric_checked": 4,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 0,
+   "转述": 4,
+   "聚合": 0
+  },
+  "baseline_backed": 4,
+  "snapshot_rows": 10
+ },
+ "原油供给冲击的宏观传导": {
+  "deviations": 5,
+  "maintained": 1,
+  "numeric_checked": 2,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 1,
+   "转述": 5,
+   "聚合": 0
+  },
+  "baseline_backed": 6,
+  "snapshot_rows": 10
+ },
+ "CoreWeave": {
+  "deviations": 3,
+  "maintained": 0,
+  "numeric_checked": 1,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 0,
+   "转述": 2,
+   "聚合": 1
+  },
+  "baseline_backed": 2,
+  "snapshot_rows": 10
+ },
+ "HBM与存储芯片": {
+  "deviations": 5,
+  "maintained": 0,
+  "numeric_checked": 4,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 0,
+   "转述": 0,
+   "聚合": 5
+  },
+  "baseline_backed": 0,
+  "snapshot_rows": 10
+ },
+ "比特币": {
+  "deviations": 3,
+  "maintained": 0,
+  "numeric_checked": 3,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 0,
+   "转述": 3,
+   "聚合": 0
+  },
+  "baseline_backed": 3,
+  "snapshot_rows": 10
+ },
+ "日本银行与YCC": {
+  "deviations": 2,
+  "maintained": 1,
+  "numeric_checked": 2,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 0,
+   "转述": 3,
+   "聚合": 0
+  },
+  "baseline_backed": 3,
+  "snapshot_rows": 10
+ },
+ "人民币与离岸人民币": {
+  "deviations": 2,
+  "maintained": 1,
+  "numeric_checked": 3,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 0,
+   "转述": 3,
+   "聚合": 0
+  },
+  "baseline_backed": 3,
+  "snapshot_rows": 10
+ },
+ "云服务与超大规模云厂商": {
+  "deviations": 4,
+  "maintained": 1,
+  "numeric_checked": 4,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 2,
+   "转述": 3,
+   "聚合": 0
+  },
+  "baseline_backed": 5,
+  "snapshot_rows": 10
+ },
+ "房地产融资与住房按揭": {
+  "deviations": 0,
+  "maintained": 1,
+  "numeric_checked": 1,
+  "direction_mismatch": 0,
+  "baseline_levels": {
+   "一手": 0,
+   "转述": 0,
+   "聚合": 1
+  },
+  "baseline_backed": 0,
+  "snapshot_rows": 7
+ }
+}
