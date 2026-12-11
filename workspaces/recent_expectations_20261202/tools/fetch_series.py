@@ -38,12 +38,23 @@ ANCHORS = {
     "云服务与超大规模云厂商": [("ORCL", "Oracle 股价", "美元", "yahoo", "ORCL"), ("MSFT", "Microsoft 股价", "美元", "yahoo", "MSFT"),
                      ("META", "Meta 股价", "美元", "yahoo", "META"), ("GOOGL", "Alphabet 股价", "美元", "yahoo", "GOOGL"),
                      ("AMZN", "Amazon 股价", "美元", "yahoo", "AMZN")],
+    "美元与外汇扩展": [("DXY", "美元指数 DXY", "指数", "yahoo", "DX-Y.NYB"), ("EURUSD", "欧元兑美元", "美元", "yahoo", "EURUSD=X")],
+    "美股与大宗扩展": [("SPX", "标普500", "点", "yahoo", "^GSPC"), ("RSP", "标普500等权ETF(RSP)", "美元", "yahoo", "RSP"),
+                ("NDX", "纳斯达克100", "点", "yahoo", "^NDX"), ("SOX", "费城半导体指数SOX", "点", "yahoo", "^SOX"),
+                ("COPPER", "COMEX 铜期货", "美元/磅", "yahoo", "HG=F"),
+                ("HSI", "恒生指数", "点", "yahoo", "^HSI"), ("CSI300", "上证综指", "点", "yahoo", "000001.SS")],
     "房地产融资与住房按揭": [],  # 没有日频价格锚点；月度 70 城数据和 LPR 另行处理
 }
 
 
+import os
+
+
 def curl(url, via_wsl=False):
-    cmd = ["wsl.exe", "-e", "curl", "-s", "-m", "30", "-A", "Mozilla/5.0", url] if via_wsl else ["curl", "-s", "-m", "30", url]
+    if os.name == "posix":
+        cmd = ["curl", "-s", "-m", "30", "-A", "Mozilla/5.0", url] if via_wsl else ["curl", "-s", "-m", "30", url]
+    else:
+        cmd = ["wsl.exe", "-e", "curl", "-s", "-m", "30", "-A", "Mozilla/5.0", url] if via_wsl else ["curl", "-s", "-m", "30", url]
     return subprocess.run(cmd, capture_output=True, timeout=60).stdout.decode("utf-8", "replace")
 
 

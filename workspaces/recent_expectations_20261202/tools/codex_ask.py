@@ -15,17 +15,36 @@
 """
 import argparse
 import json
+import os
 import pathlib
 import re
+import shutil
 import subprocess
 import sys
 import uuid
 
+IS_LINUX = os.name == "posix"
+
+
 def find_codex():
-    """环境变量 CODEX_BIN 优先；否则在 WSL 里用 npm 的全局前缀找（交互式 shell 才有 nvm 和 npm 的路径）。"""
-    import os
+    """环境变量 CODEX_BIN 优先；Linux/WSL 下直找，Windows 下经 wsl.exe 找。"""
     if os.environ.get("CODEX_BIN"):
         return os.environ["CODEX_BIN"]
+    if IS_LINUX:
+        w = shutil.which("codex")
+        if w:
+            return w
+        for cand in [
+            pathlib.Path.home() / ".local/lib/node-v22.22.1-linux-x64/bin/codex",
+            pathlib.Path("/usr/local/bin/codex"),
+        ]:
+            if cand.exists():
+                return str(cand)
+        r = subprocess.run(["bash", "-ic", 'echo "$(npm config get prefix)/bin/codex"'], capture_output=True, timeout=30)
+        lines = [x.strip() for x in r.stdout.decode("utf-8", "replace").splitlines() if x.strip().startswith("/")]
+        if lines and pathlib.Path(lines[-1]).exists():
+            return lines[-1]
+        raise SystemExit("找不到 codex；请设置环境变量 CODEX_BIN")
     r = subprocess.run(["wsl.exe", "-e", "bash", "-ic", 'echo "$(npm config get prefix)/bin/codex"'], capture_output=True, timeout=60)
     lines = [x.strip() for x in r.stdout.decode("utf-8", "replace").replace("\x00", "").splitlines() if x.strip().startswith("/")]
     if not lines:
@@ -43,7 +62,8 @@ def to_wsl(p):
 
 
 def wsl(args, data=None, timeout=60):
-    r = subprocess.run(["wsl.exe", "-e", *args], input=data, capture_output=True, timeout=timeout)
+    cmd = list(args) if IS_LINUX else ["wsl.exe", "-e", *args]
+    r = subprocess.run(cmd, input=data, capture_output=True, timeout=timeout)
     return r.returncode, r.stdout.decode("utf-8", "replace"), r.stderr.decode("utf-8", "replace")
 
 

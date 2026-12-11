@@ -5,10 +5,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "CRWV",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:32:11"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:34:40"
  },
  "NVDA": {
   "node": "CoreWeave",
@@ -16,10 +16,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "NVDA",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:32:17"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:34:41"
  },
  "MU": {
   "node": "HBM与存储芯片",
@@ -27,10 +27,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "MU",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:32:24"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:34:42"
  },
  "SKH": {
   "node": "HBM与存储芯片",
@@ -38,10 +38,10 @@
   "unit": "韩元",
   "source": "yahoo",
   "code": "000660.KS",
-  "rows": 44,
+  "rows": 50,
   "first": "2026-10-01",
-  "last": "2026-12-03",
-  "fetched_at": "2026-12-03T11:32:26"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:34:42"
  },
  "SAMSUNG": {
   "node": "HBM与存储芯片",
@@ -49,10 +49,10 @@
   "unit": "韩元",
   "source": "yahoo",
   "code": "005930.KS",
-  "rows": 44,
+  "rows": 50,
   "first": "2026-10-01",
-  "last": "2026-12-03",
-  "fetched_at": "2026-12-03T11:32:30"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:34:43"
  },
  "DGS2": {
   "node": "货币政策冲击的期限结构传导",
@@ -60,10 +60,10 @@
   "unit": "%",
   "source": "fred",
   "code": "DGS2",
-  "rows": 41,
+  "rows": 47,
   "first": "2026-10-01",
-  "last": "2026-12-01",
-  "fetched_at": "2026-12-03T11:32:33"
+  "last": "2026-12-09",
+  "fetched_at": "2026-12-11T17:34:52"
  },
  "DGS10": {
   "node": "货币政策冲击的期限结构传导",
@@ -71,10 +71,10 @@
   "unit": "%",
   "source": "fred",
   "code": "DGS10",
-  "rows": 41,
+  "rows": 47,
   "first": "2026-10-01",
-  "last": "2026-12-01",
-  "fetched_at": "2026-12-03T11:32:34"
+  "last": "2026-12-09",
+  "fetched_at": "2026-12-11T17:35:04"
  },
  "DFEDTARU": {
   "node": "货币政策冲击的期限结构传导",
@@ -82,10 +82,10 @@
   "unit": "%",
   "source": "fred",
   "code": "DFEDTARU",
-  "rows": 63,
+  "rows": 70,
   "first": "2026-10-01",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:32:37"
+  "last": "2026-12-09",
+  "fetched_at": "2026-12-11T17:35:12"
  },
  "SOFR": {
   "node": "货币政策冲击的期限结构传导",
@@ -93,10 +93,10 @@
   "unit": "%",
   "source": "fred",
   "code": "SOFR",
-  "rows": 41,
+  "rows": 47,
   "first": "2026-10-01",
-  "last": "2026-12-01",
-  "fetched_at": "2026-12-03T11:32:40"
+  "last": "2026-12-09",
+  "fetched_at": "2026-12-11T17:35:21"
  },
  "IORB": {
   "node": "货币政策冲击的期限结构传导",
@@ -104,10 +104,10 @@
   "unit": "%",
   "source": "fred",
   "code": "IORB",
-  "rows": 64,
+  "rows": 72,
   "first": "2026-10-01",
-  "last": "2026-12-03",
-  "fetched_at": "2026-12-03T11:32:43"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:35:30"
  },
  "BRENT_FRED": {
   "node": "原油供给冲击的宏观传导",
@@ -115,10 +115,10 @@
   "unit": "美元/桶",
   "source": "fred",
   "code": "DCOILBRENTEU",
-  "rows": 44,
+  "rows": 49,
   "first": "2026-10-01",
-  "last": "2026-12-01",
-  "fetched_at": "2026-12-03T11:32:44"
+  "last": "2026-12-08",
+  "fetched_at": "2026-12-11T17:35:41"
  },
  "BRENT_FUT": {
   "node": "原油供给冲击的宏观传导",
@@ -126,10 +126,10 @@
   "unit": "美元/桶",
   "source": "yahoo",
   "code": "BZ=F",
-  "rows": 45,
+  "rows": 52,
   "first": "2026-09-29",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:32:45"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:35:42"
  },
  "WTI_FRED": {
   "node": "原油供给冲击的宏观传导",
@@ -137,10 +137,10 @@
   "unit": "美元/桶",
   "source": "fred",
   "code": "DCOILWTICO",
-  "rows": 43,
+  "rows": 48,
   "first": "2026-10-01",
-  "last": "2026-12-01",
-  "fetched_at": "2026-12-03T11:32:45"
+  "last": "2026-12-08",
+  "fetched_at": "2026-12-11T17:35:51"
  },
  "TTF": {
   "node": "原油供给冲击的宏观传导",
@@ -148,10 +148,10 @@
   "unit": "欧元/MWh",
   "source": "yahoo",
   "code": "TTF=F",
-  "rows": 45,
+  "rows": 52,
   "first": "2026-09-29",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:32:46"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:35:52"
  },
  "GOLD_FUT": {
   "node": "黄金",
@@ -159,10 +159,10 @@
   "unit": "美元/盎司",
   "source": "yahoo",
   "code": "GC=F",
-  "rows": 45,
+  "rows": 52,
   "first": "2026-09-29",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:32:49"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:35:53"
  },
  "REAL10": {
   "node": "黄金",
@@ -170,10 +170,10 @@
   "unit": "%",
   "source": "fred",
   "code": "DFII10",
-  "rows": 41,
+  "rows": 47,
   "first": "2026-10-01",
-  "last": "2026-12-01",
-  "fetched_at": "2026-12-03T11:32:51"
+  "last": "2026-12-09",
+  "fetched_at": "2026-12-11T17:36:01"
  },
  "USD_BROAD": {
   "node": "黄金",
@@ -181,10 +181,10 @@
   "unit": "指数",
   "source": "fred",
   "code": "DTWEXBGS",
-  "rows": 39,
+  "rows": 44,
   "first": "2026-10-01",
-  "last": "2026-11-27",
-  "fetched_at": "2026-12-03T11:32:53"
+  "last": "2026-12-04",
+  "fetched_at": "2026-12-11T17:36:12"
  },
  "USDCNY_FRED": {
   "node": "人民币与离岸人民币",
@@ -192,10 +192,10 @@
   "unit": "元",
   "source": "fred",
   "code": "DEXCHUS",
-  "rows": 36,
+  "rows": 44,
   "first": "2026-10-01",
-  "last": "2026-11-23",
-  "fetched_at": "2026-12-03T11:33:59"
+  "last": "2026-12-04",
+  "fetched_at": "2026-12-11T17:36:22"
  },
  "USDJPY": {
   "node": "日本银行与YCC",
@@ -203,10 +203,10 @@
   "unit": "日元",
   "source": "yahoo",
   "code": "JPY=X",
-  "rows": 47,
+  "rows": 53,
   "first": "2026-09-29",
-  "last": "2026-12-03",
-  "fetched_at": "2026-12-03T11:32:58"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:36:24"
  },
  "NIKKEI": {
   "node": "日本银行与YCC",
@@ -214,10 +214,10 @@
   "unit": "点",
   "source": "yahoo",
   "code": "^N225",
-  "rows": 43,
+  "rows": 49,
   "first": "2026-10-01",
-  "last": "2026-12-03",
-  "fetched_at": "2026-12-03T11:33:02"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:36:25"
  },
  "BTC": {
   "node": "比特币",
@@ -225,10 +225,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "BTC-USD",
-  "rows": 64,
+  "rows": 73,
   "first": "2026-09-30",
-  "last": "2026-12-03",
-  "fetched_at": "2026-12-03T11:33:04"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:36:26"
  },
  "IBIT": {
   "node": "比特币",
@@ -236,10 +236,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "IBIT",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:33:07"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:36:27"
  },
  "ORCL": {
   "node": "云服务与超大规模云厂商",
@@ -247,10 +247,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "ORCL",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:33:09"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:36:28"
  },
  "MSFT": {
   "node": "云服务与超大规模云厂商",
@@ -258,10 +258,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "MSFT",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:33:13"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:36:28"
  },
  "META": {
   "node": "云服务与超大规模云厂商",
@@ -269,10 +269,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "META",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:33:14"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:36:29"
  },
  "GOOGL": {
   "node": "云服务与超大规模云厂商",
@@ -280,10 +280,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "GOOGL",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:33:15"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:36:31"
  },
  "AMZN": {
   "node": "云服务与超大规模云厂商",
@@ -291,10 +291,10 @@
   "unit": "美元",
   "source": "yahoo",
   "code": "AMZN",
-  "rows": 45,
+  "rows": 51,
   "first": "2026-09-30",
-  "last": "2026-12-02",
-  "fetched_at": "2026-12-03T11:33:17"
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T17:36:32"
  },
  "USDCNY_YH": {
   "node": "人民币与离岸人民币",
@@ -302,9 +302,108 @@
   "unit": "元",
   "source": "yahoo",
   "code": "CNY=X",
-  "rows": 47,
+  "rows": 53,
   "first": "2026-09-29",
-  "last": "2026-12-03",
-  "fetched_at": "2026-12-03T11:34:01"
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T17:36:23"
+ },
+ "DXY": {
+  "node": "美元与外汇扩展",
+  "name": "美元指数 DXY",
+  "unit": "指数",
+  "source": "yahoo",
+  "code": "DX-Y.NYB",
+  "rows": 52,
+  "first": "2026-09-29",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T18:56:30"
+ },
+ "EURUSD": {
+  "node": "美元与外汇扩展",
+  "name": "欧元兑美元",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "EURUSD=X",
+  "rows": 53,
+  "first": "2026-09-29",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T18:56:31"
+ },
+ "SPX": {
+  "node": "美股与大宗扩展",
+  "name": "标普500",
+  "unit": "点",
+  "source": "yahoo",
+  "code": "^GSPC",
+  "rows": 51,
+  "first": "2026-09-30",
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T18:56:57"
+ },
+ "RSP": {
+  "node": "美股与大宗扩展",
+  "name": "标普500等权ETF(RSP)",
+  "unit": "美元",
+  "source": "yahoo",
+  "code": "RSP",
+  "rows": 51,
+  "first": "2026-09-30",
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T18:56:58"
+ },
+ "NDX": {
+  "node": "美股与大宗扩展",
+  "name": "纳斯达克100",
+  "unit": "点",
+  "source": "yahoo",
+  "code": "^NDX",
+  "rows": 51,
+  "first": "2026-09-30",
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T18:56:59"
+ },
+ "SOX": {
+  "node": "美股与大宗扩展",
+  "name": "费城半导体指数SOX",
+  "unit": "点",
+  "source": "yahoo",
+  "code": "^SOX",
+  "rows": 51,
+  "first": "2026-09-30",
+  "last": "2026-12-10",
+  "fetched_at": "2026-12-11T18:56:59"
+ },
+ "COPPER": {
+  "node": "美股与大宗扩展",
+  "name": "COMEX 铜期货",
+  "unit": "美元/磅",
+  "source": "yahoo",
+  "code": "HG=F",
+  "rows": 52,
+  "first": "2026-09-29",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T18:57:00"
+ },
+ "HSI": {
+  "node": "美股与大宗扩展",
+  "name": "恒生指数",
+  "unit": "点",
+  "source": "yahoo",
+  "code": "^HSI",
+  "rows": 50,
+  "first": "2026-10-02",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T18:57:00"
+ },
+ "CSI300": {
+  "node": "美股与大宗扩展",
+  "name": "上证综指",
+  "unit": "点",
+  "source": "yahoo",
+  "code": "000001.SS",
+  "rows": 47,
+  "first": "2026-10-08",
+  "last": "2026-12-11",
+  "fetched_at": "2026-12-11T18:57:01"
  }
 }

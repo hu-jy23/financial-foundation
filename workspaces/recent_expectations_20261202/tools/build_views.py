@@ -24,16 +24,39 @@ START, WSTART, END = "2026-10-01", "2026-11-03", "2026-12-03"
 
 # 节点 -> (图的序列, 模式, 事件匹配用的锚定序列)
 NODES = {
-    "黄金": (["GOLD_FUT"], "level", ["GOLD_FUT"]),
+    "政策利率与目标区间": (["DFEDTARU", "SOFR"], "level", ["DFEDTARU", "SOFR"]),
+    "美联储与FOMC": (["DFEDTARU"], "level", ["DFEDTARU"]),
+    "通货膨胀": ([], "level", []),
+    "美国国债": (["DGS2", "DGS10"], "level", ["DGS2", "DGS10"]),
     "货币政策冲击的期限结构传导": (["DGS2", "DGS10"], "level", ["DGS2", "DGS10"]),
-    "原油供给冲击的宏观传导": (["BRENT_FUT"], "level", ["BRENT_FUT", "BRENT_FRED"]),
-    "CoreWeave": (["CRWV"], "level", ["CRWV"]),
-    "HBM与存储芯片": (["MU", "SKH"], "rebase", ["MU", "SKH"]),
-    "比特币": (["BTC"], "level", ["BTC"]),
+    "美元": (["DXY"], "level", ["DXY"]),
+    "美元指数DXY与广义美元指数": (["DXY"], "level", ["DXY"]),
     "日本银行与YCC": (["USDJPY", "NIKKEI"], "rebase", ["USDJPY", "NIKKEI"]),
+    "日元": (["USDJPY"], "level", ["USDJPY"]),
+    "欧洲央行与欧元区成员国": (["EURUSD"], "level", ["EURUSD"]),
+    "欧元与欧元体系": (["EURUSD"], "level", ["EURUSD"]),
+    "中国人民银行": (["USDCNY_YH"], "level", ["USDCNY_YH"]),
     "人民币与离岸人民币": (["USDCNY_YH"], "level", ["USDCNY_YH"]),
-    "云服务与超大规模云厂商": (["ORCL", "MSFT"], "rebase", ["ORCL", "MSFT"]),
     "房地产融资与住房按揭": ([], "level", []),
+    "A股市场": (["CSI300"], "level", ["CSI300"]),
+    "港股市场": (["HSI"], "level", ["HSI"]),
+    "黄金": (["GOLD_FUT"], "level", ["GOLD_FUT"]),
+    "央行购金与黄金需求结构": (["GOLD_FUT"], "level", ["GOLD_FUT"]),
+    "原油与Brent/WTI": (["BRENT_FUT"], "level", ["BRENT_FUT"]),
+    "原油供给冲击的宏观传导": (["BRENT_FUT"], "level", ["BRENT_FUT", "BRENT_FRED"]),
+    "铜与工业金属": (["COPPER"], "level", ["COPPER"]),
+    "云服务与超大规模云厂商": (["ORCL", "MSFT"], "rebase", ["ORCL", "MSFT"]),
+    "GPU与AI加速器": (["NVDA"], "level", ["NVDA"]),
+    "HBM与存储芯片": (["MU", "SKH"], "rebase", ["MU", "SKH"]),
+    "CoreWeave": (["CRWV"], "level", ["CRWV"]),
+    "数据中心": (["CRWV", "ORCL"], "rebase", ["CRWV", "ORCL"]),
+    "AI相关企业CDS": (["ORCL", "CRWV"], "rebase", ["ORCL", "CRWV"]),
+    "数据中心项目融资的租户信用传递": (["CRWV", "ORCL"], "rebase", ["CRWV", "ORCL"]),
+    "标普500与等权指数": (["SPX", "RSP"], "rebase", ["SPX", "RSP"]),
+    "纳斯达克100指数": (["NDX"], "level", ["NDX"]),
+    "费城半导体指数SOX": (["SOX"], "level", ["SOX"]),
+    "比特币": (["BTC"], "level", ["BTC"]),
+    "稳定币": ([], "level", []),
 }
 # 每个节点的主预期变量：预期曲线只画指标名匹配这个正则的记录
 KEY = {"黄金": r"金价.*(目标|预测|均价)", "货币政策冲击的期限结构传导": r"12月加息.*概率", "原油供给冲击的宏观传导": r"Brent.*(均价|价格|目标)",
@@ -43,12 +66,14 @@ ALIAS = {"GOLD_FUT": ["黄金", "金价"], "DGS2": ["2年"], "DGS10": ["10年"],
          "BRENT_FRED": ["Brent", "布伦特", "原油", "油价"], "CRWV": ["CoreWeave"], "MU": ["美光", "Micron"], "SKH": ["海力士"],
          "BTC": ["比特币", "BTC", "Bitcoin"], "USDJPY": ["日元"], "NIKKEI": ["日经"], "USDCNY_YH": ["人民币"],
          "ORCL": ["Oracle", "甲骨文"], "MSFT": ["微软", "Microsoft"]}
-NAME = {"BRENT_FRED": "Brent现货", "GOLD_FUT": "COMEX黄金期货", "DGS2": "美国2年期收益率", "DGS10": "美国10年期收益率", "BRENT_FUT": "Brent期货", "CRWV": "CoreWeave",
-        "MU": "美光", "SKH": "SK海力士", "BTC": "比特币", "USDJPY": "美元兑日元", "NIKKEI": "日经225", "USDCNY_YH": "美元兑人民币",
-        "ORCL": "Oracle", "MSFT": "微软"}
-UNIT = {"GOLD_FUT": "美元/盎司", "DGS2": "%", "DGS10": "%", "BRENT_FUT": "美元/桶", "CRWV": "美元", "MU": "美元", "SKH": "韩元",
-        "BTC": "美元", "USDJPY": "日元", "NIKKEI": "点", "USDCNY_YH": "元", "ORCL": "美元", "MSFT": "美元"}
-BP = {"DGS2", "DGS10"}
+NAME = {"BRENT_FRED": "Brent现货", "GOLD_FUT": "COMEX黄金期货", "DGS2": "美国2年期收益率", "DGS10": "美国10年期收益率", "DFEDTARU": "联邦基金目标上限", "SOFR": "SOFR", "BRENT_FUT": "Brent期货", "CRWV": "CoreWeave",
+        "NVDA": "NVIDIA", "MU": "美光", "SKH": "SK海力士", "BTC": "比特币", "USDJPY": "美元兑日元", "NIKKEI": "日经225", "USDCNY_YH": "美元兑人民币",
+        "ORCL": "Oracle", "MSFT": "微软", "DXY": "美元指数DXY", "EURUSD": "欧元兑美元", "SPX": "标普500", "RSP": "标普500等权(RSP)",
+        "NDX": "纳斯达克100", "SOX": "费城半导体SOX", "COPPER": "COMEX铜期货", "HSI": "恒生指数", "CSI300": "上证综指"}
+UNIT = {"GOLD_FUT": "美元/盎司", "DGS2": "%", "DGS10": "%", "DFEDTARU": "%", "SOFR": "%", "BRENT_FUT": "美元/桶", "CRWV": "美元", "NVDA": "美元", "MU": "美元", "SKH": "韩元",
+        "BTC": "美元", "USDJPY": "日元", "NIKKEI": "点", "USDCNY_YH": "元", "ORCL": "美元", "MSFT": "美元",
+        "DXY": "点", "EURUSD": "美元", "SPX": "点", "RSP": "美元", "NDX": "点", "SOX": "点", "COPPER": "美元/磅", "HSI": "点", "CSI300": "点"}
+BP = {"DGS2", "DGS10", "DFEDTARU", "SOFR"}
 OFFICIAL = ("federalreserve.gov", "bls.gov", "bea.gov", "pbc.gov.cn", "boj.or.jp", "sec.gov", "opec.org", "iea.org", "eia.gov", "stats.gov.cn",
             "treasury.gov", "gold.org", "ecb.europa.eu", "bankofengland.co.uk", "investor.", "investors.", "ir.")
 

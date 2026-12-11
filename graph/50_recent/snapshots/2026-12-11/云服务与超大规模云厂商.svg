@@ -1,0 +1,25 @@
+<svg class="rx" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="云服务与超大规模云厂商：锚定指标与事件">
+<style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;--l0:#2a6fdb;--l1:#c4631a;--win:#f3efe4;--hi:#c0392b;--mid:#d98a1c;--lo:#8a8f98;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a;--l0:#6ea8ff;--l1:#ffb066;--win:#202127;--hi:#ff8a80;--mid:#ffc766;--lo:#9aa0aa}}</style>
+<rect width="960" height="340" fill="var(--bg)"/>
+<rect x="468.9" y="22" width="473.1" height="284" fill="var(--win)"/>
+<line x1="58" x2="942" y1="306.0" y2="306.0" stroke="var(--grid)"/><text x="52" y="310.0" text-anchor="end" fill="var(--mut)">63.9</text>
+<line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">75.6</text>
+<line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">87.3</text>
+<line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">99.1</text>
+<line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">110.8</text>
+<text x="58.0" y="328" text-anchor="middle" fill="var(--mut)">10-01</text>
+<text x="145.2" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
+<text x="232.3" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
+<text x="319.5" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
+<text x="406.6" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
+<text x="444.0" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
+<text x="531.1" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
+<text x="618.3" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
+<text x="705.4" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
+<text x="792.6" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
+<text x="904.6" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
+<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,109.3 70.5,92.6 107.8,91.8 120.3,82.8 132.7,87.6 145.2,118.6 157.6,96.1 195.0,111.9 207.4,89.0 219.9,138.9 232.3,123.5 244.8,148.1 282.1,142.7 294.6,136.6 307.0,144.5 319.5,158.7 331.9,156.3 369.3,156.7 381.7,139.0 394.2,83.7 406.6,103.4 419.1,138.5 456.4,183.6 468.9,156.1 481.3,165.8 493.8,199.7 506.2,196.0 543.6,181.4 556.0,188.5 568.5,147.5 580.9,152.5 593.4,159.5 630.7,184.2 643.2,200.3 655.6,204.7 668.1,217.8 680.5,254.8 717.9,205.5 730.3,222.0 742.8,244.2 767.7,231.4 805.0,218.3 817.5,223.1 829.9,231.1 842.4,229.2 854.8,269.3 892.2,280.0 904.6,270.6 917.1,262.1 929.5,272.3"/>
+<text x="925.5" y="264.3" text-anchor="end" fill="var(--l0)" font-weight="600">Oracle (起点=100)</text>
+<polyline fill="none" stroke="var(--l1)" stroke-width="1.8" points="58.0,109.3 70.5,104.2 107.8,96.1 120.3,91.7 132.7,91.2 145.2,98.8 157.6,85.6 195.0,79.1 207.4,76.7 219.9,87.1 232.3,80.9 244.8,92.0 282.1,87.2 294.6,89.0 307.0,87.8 319.5,100.5 331.9,96.8 369.3,88.2 381.7,89.6 394.2,89.9 406.6,90.8 419.1,99.6 456.4,115.3 468.9,100.6 481.3,63.6 493.8,84.7 506.2,90.3 543.6,74.8 556.0,87.6 568.5,100.4 580.9,98.4 593.4,97.5 630.7,103.7 643.2,116.2 655.6,114.0 668.1,124.7 680.5,139.3 717.9,130.8 730.3,127.0 742.8,133.6 767.7,130.5 805.0,136.5 817.5,148.9 829.9,147.8 842.4,157.8 854.8,176.0 892.2,166.9 904.6,147.4 917.1,167.6 929.5,184.9"/>
+<text x="925.5" y="176.9" text-anchor="end" fill="var(--l1)" font-weight="600">微软 (起点=100)</text>
+<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-11，浅色底为近一月）。图上不标事件。</text></svg>
