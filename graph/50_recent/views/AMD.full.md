@@ -48,7 +48,7 @@ AMD公布第三季度营收133.77亿美元，高于Investing.com所列130.6亿�
 
 - 事前预期（共识预测，2026-11-03）：第三季度营收，采用Investing.com所列共识口径：13.06 十亿美元｜[Investing.com](https://www.investing.com/news/transcripts/earnings-call-transcript-amd-tops-q3-2026-estimates-as-stock-jumps-after-hours-93CH-4996894)（转述）
 - 实际：第三季度营收，采用公司原始精度：13.377 十亿美元
-- 偏离：高于预期 0.317 十亿美元。营收与调整后EPS均超所列共识，强化数据中心放量的盈利增长预期。（数值核对一致）
+- 偏离：高于预期 0.317 十亿美元。营收与调整后EPS均超市场共识，强化数据中心放量的盈利增长预期。（数值核对一致）
 - 之后预期（2026-11-04）：第三季度营收确认值；第四季度营收指引为170亿美元、上下浮动3%：13.377 十亿美元｜[AMD](https://ir.amd.com/news-events/press-releases/detail/1303/amd-reports-third-quarter-2026-financial-results)（一手）
 
 ### 11-04｜偏离·高于预期｜公司业绩或指引

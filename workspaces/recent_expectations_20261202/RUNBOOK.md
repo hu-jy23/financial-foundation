@@ -14,8 +14,10 @@
 6. **台账与视图**：`python .../tools/ledger.py`，再 `python .../tools/render.py`（渲染 v2：参考走势加预期时间线），`python .../tools/make_report.py`。输出在 `graph/50_recent/views/`，打开 `index.html`。`wait_and_render.py` 可以等所有任务完成后自动做这一步。`build_views.py` 现在是被 `render.py` 引用的函数库，旧的 `main()` 已经过时，不要直接运行。
 7. **抽查**：见下节，做完再提交。
 
-## 抽查（必须做，Codex 会错）
+## 主力 Worker 与抽查规范（2026-12-12 更新）
 
+- **主力调研 Worker 切换为 Hydrogen**：经 2026-12-12 Batch 1 盲比对照，Hydrogen 在事实深度、精确时间戳、机制洞见与自然新闻语言（GPT 味 0 命中 vs Codex 5 命中）上全面胜出，后续日常滚动调研与批次扩展默认由主 Agent 派 Hydrogen subagent 执行。
+- **去 GPT 味硬性抽查（项目规则）**：凡是 Codex 完成的快图/知识库文本，必须派独立 subagent 做“去 GPT 味”抽查（重点排查 `gist`、`node_note`、`thesis` 中的稻草人否定、防御性尾巴与过程审计日记），通过后再正式入库发布。
 - 随机抽 5 条事件，打开它给的链接，核对时间、数字、归因。已发现的错误类型：把 A 的时间戳安在 B 的数字上；把转载页当原始来源。
 - 看 `views/<节点>.md` 末尾的“大波动日但没有记录到解释”，这是还没覆盖的日子。
 - 看级别分布。`opened` 是 Codex 自己填的，视图里的级别以检索台账为准（`build_views.py` 已按事件流校验）；台账对不上的会降为聚合。
