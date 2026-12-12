@@ -14,7 +14,7 @@ schema: v3
 
 ## 当前活跃预期主线
 
-- **[主导] AI相关企业CDS-信用分化**（截至 2026-12-11）：主导预期是甲骨文等高融资需求主体承受更高信用风险溢价，压力程度须逐家公司核验。
+- **[主导] AI相关企业CDS-信用分化**（截至 2026-12-11）：甲骨文等高融资需求AI企业承受更高信用风险溢价，个券信用压力分化明显。
   - 当前锚：本批最新核实的甲骨文五年CDS为12月4日384.87基点，单日扩大21.27基点；未核实12月11日同口径报价。｜反证：同口径CDS持续显著回落，并伴随资金覆盖、客户回款或自由现金流预期改善。
 
 ## 参考走势：Oracle、CoreWeave（最近 10 个交易日）
@@ -78,5 +78,5 @@ schema: v3
 
 - 事前预期（前日定价，2026-12-03）：甲骨文五年期CDS利差；由当日水平减当日变动计算：363.6 基点｜[Reuters／Investing.com](https://www.investing.com/news/stock-market-news/oracles-fiveyear-cds-widens-to-new-peak-bond-yield-hits-record-high-5067707)（转述）
 - 实际：甲骨文五年期CDS利差：384.87 基点
-- 偏离：高于预期 21.27 基点，相对前日定价。直接上调甲骨文信用风险定价，不能外推为全部AI企业CDS同步扩大。（数值核对一致）
+- 偏离：高于预期 21.27 基点，相对前日定价。甲骨文五年期CDS创纪录走阔至384.87bp，直接推高其信用风险定价。（数值核对一致）
 - 之后预期（2026-12-04）：甲骨文五年期CDS利差：384.87 基点｜[Reuters／Investing.com](https://www.investing.com/news/stock-market-news/oracles-fiveyear-cds-widens-to-new-peak-bond-yield-hits-record-high-5067707)（转述）

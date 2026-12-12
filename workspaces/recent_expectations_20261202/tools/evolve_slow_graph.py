@@ -263,25 +263,26 @@ def backfill_node(name, node_type, shock_ids, shocks, as_of, reason):
                     "level": s.get("source_level", "聚合"),
                     "backed": bool(s.get("source_backed")),
                 },
-                "node_note": s.get("gist") or s.get("event") or "",
-                "gist": s.get("gist") or "",
+                "node_note": s.get("event") or s.get("title") or "",
+                "gist": "",
             }
             added += 1
     if by_sid:
         np.write_text("\n".join(json.dumps(r, ensure_ascii=False) for r in sorted(by_sid.values(), key=lambda x: (x["date"], x["shock_id"]))) + "\n", encoding="utf-8")
-    # 若该节点尚无活跃主线，自动写一条初始主线
+    # 若该节点尚无活跃主线，自动写一条市场事实导向的初始主线（绝不抄建库理由）
     cp = RECENT / "claims" / f"{fn}.jsonl"
     if not cp.exists() and shock_ids:
         latest_sid = sorted(s for s in shock_ids if s in shocks)[-1]
+        ls = shocks[latest_sid]
         c = {
-            "claim_id": f"{name}-初始主线",
+            "claim_id": f"{name}-近期主线",
             "as_of": as_of,
-            "opened_date": shocks[latest_sid]["date"],
+            "opened_date": ls["date"],
             "node": name,
             "node_type": node_type,
-            "thesis": reason,
+            "thesis": ls.get("event") or ls.get("title") or "",
             "status": "博弈中",
-            "key_anchor": shocks[latest_sid].get("title") or "",
+            "key_anchor": ls.get("title") or "",
             "latest_shock_id": latest_sid,
             "falsifier": "后续新数据或事件证伪当前方向。",
             "action": "新立",

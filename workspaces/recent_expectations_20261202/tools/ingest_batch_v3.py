@@ -82,8 +82,9 @@ def write_jsonl(path, rows):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("md_file", help="Codex 输出的 markdown 文件路径")
+    ap.add_argument("md_file", help="Codex 或 Hydrogen 输出的 markdown 文件路径")
     ap.add_argument("--dry-run", action="store_true", help="只解析与检查，不写入正式文件")
+    ap.add_argument("--trust-opened", action="store_true", help="信任 Hydrogen subagent 标注的 opened=true（无 Codex events.jsonl 时）")
     a = ap.parse_args()
 
     md_path = pathlib.Path(a.md_file)
@@ -106,9 +107,11 @@ def main():
         if not sid:
             continue
         src = ((s.get("baseline") or {}).get("source") or {})
-        backed = bool(src.get("opened")) and bool(src.get("url")) and src["url"] in acts
+        backed = bool(src.get("opened")) and bool(src.get("url")) and (a.trust_opened or src["url"] in acts)
         s["source_backed"] = backed
         s["source_level"] = bv.level_of(src.get("url"), backed)
+        if s.get("time_bjt") and "BJT" not in str(s["time_bjt"]):
+            s["time_bjt"] = str(s["time_bjt"]).strip() + " BJT"
         s.setdefault("alt_baselines", [])
         if sid in shocks_map:
             updated_s += 1
@@ -127,7 +130,7 @@ def main():
         e["node_type"] = cat_types[node]
         af = dict(e.get("after") or {})
         asrc = af.get("source") or {}
-        abacked = bool(asrc.get("opened")) and bool(asrc.get("url")) and asrc["url"] in acts
+        abacked = bool(asrc.get("opened")) and bool(asrc.get("url")) and (a.trust_opened or asrc["url"] in acts)
         af["backed"] = abacked
         af["level"] = bv.level_of(asrc.get("url"), abacked)
         e["after"] = af

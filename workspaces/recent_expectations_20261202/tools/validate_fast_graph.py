@@ -6,11 +6,15 @@
 import argparse
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 RECENT = ROOT / "graph" / "50_recent"
 CATALOG = ROOT / "graph" / "00_start" / "catalog_index.json"
+GPT_STYLE_RE = re.compile(
+    r"不能据此|尚不足以|不代表|不等于|不等同于|不能由此|不声称|不挂接|不挂.{0,4}节点|留空|已打开|所开研报|未将.{0,12}写成|不外推|不推定|须逐家|不能将.{0,8}概括|http://|https://"
+)
 
 
 def load_catalog_nodes():
@@ -71,6 +75,9 @@ def main():
             shocks[sid] = s
             if a.as_of and (s.get("date") or "") > a.as_of:
                 errors.append(f"shocks.jsonl:{idx} 超过 as_of({a.as_of}): {sid} ({s.get('date')})")
+            m_gpt = GPT_STYLE_RE.findall(str(s.get("gist") or ""))
+            if m_gpt:
+                warns.append(f"shocks.jsonl:{idx} {sid} gist 含 GPT味/审计词 {m_gpt}")
             b, act, dev = s.get("baseline") or {}, s.get("actual") or {}, s.get("deviation") or {}
             bn, an = num(b.get("value")), num(act.get("value"))
             if bn is not None and an is not None and (b.get("unit") or "") == (act.get("unit") or ""):
@@ -112,6 +119,10 @@ def main():
                     errors.append(f"nodes/{p.name}:{idx} 条目日期({edate})早于冲击日期({sdate})")
             if a.as_of and (r.get("date") or "") > a.as_of:
                 errors.append(f"nodes/{p.name}:{idx} 超过 as_of({a.as_of}): {r.get('date')}")
+            for fld in ("node_note", "gist"):
+                m_gpt = GPT_STYLE_RE.findall(str(r.get(fld) or ""))
+                if m_gpt:
+                    warns.append(f"nodes/{p.name}:{idx} {fld} 含 GPT味/审计词 {m_gpt}")
 
     claim_dir = RECENT / "claims"
     claim_count = 0
@@ -126,6 +137,9 @@ def main():
                 errors.append(f"claims/{p.name}:{idx} latest_shock_id 不存在: {lsid}")
             if a.as_of and (c.get("as_of") or "") > a.as_of:
                 errors.append(f"claims/{p.name}:{idx} 超过 as_of({a.as_of}): {c.get('as_of')}")
+            m_gpt = GPT_STYLE_RE.findall(str(c.get("thesis") or ""))
+            if m_gpt:
+                warns.append(f"claims/{p.name}:{idx} thesis 含 GPT味/审计词 {m_gpt}")
 
     print(f"校验汇总：shocks={len(shocks)}，nodes={node_count}（条目 {entry_count}），claims={claim_count}")
     if warns:

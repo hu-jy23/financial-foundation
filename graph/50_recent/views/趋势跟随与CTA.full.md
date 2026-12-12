@@ -47,5 +47,5 @@ schema: v3
 
 - 事前预期（此前指引，2026-11-19）：野村模型CTA上行触发位：7319 标普500指数点｜[SPXset／Folio，转述Nomura](https://www.spxset.com/folio/spx-premarket-0dte-options-report-2026-12-01)（转述）
 - 实际：标普500收盘值：7344.73 标普500指数点
-- 偏离：方向性偏离 25.73 标普500指数点。仅记录模型加仓条件被触发，不能推广为全部CTA已转多或确定资金流入。
+- 偏离：方向性偏离 25.73 标普500指数点。标普500突破野村模型CTA上行触发位，为趋势资金阶段性回补提供技术条件。
 - 之后预期（2026-12-01）：标普500收于7344.73点，高于转述阈值7319点：未取得｜[SPXset／Folio，转述Nomura](https://www.spxset.com/folio/spx-premarket-0dte-options-report-2026-12-01)（转述）
