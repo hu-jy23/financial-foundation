@@ -21,10 +21,10 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 RECENT = ROOT / "graph" / "50_recent"
 JOBS = ROOT / "workspaces" / "recent_expectations_20261202" / "jobs"
 
-# 典型复盘水文 / 每日大盘行情汇总 / 广告标题特征（直接过滤，避免与管线 A 重复）
+# 典型复盘水文 / 每日大盘行情汇总 / 会员早报 / 广告标题特征（直接过滤，避免与管线 A 重复）
 FLUFF_TITLE_RE = re.compile(
     r"^(?:华尔街见闻早餐|见闻早餐|早盘|午盘|收盘|收评|盘前必读|隔夜市场|美股收|欧股收|港股收|A股收|A股三大股指|创业板.{0,8}(?:反弹|收涨|收跌)|一周前瞻|今日焦点)"
-    r"|早餐FM|见闻历|大师课|会员专享活动|福利放送"
+    r"|早餐FM|见闻历|会员早报|会员专享活动|福利放送|【大师课·实战课】"
     r"|(?:纳指反弹|美股指重挫|A股三大股指).{0,40}(?:中概|恒指|恒科指|金银|航空股)"
 )
 
@@ -38,8 +38,10 @@ DEEP_PROMPT = """你是 Hydrogen 深度研读员（延续 Step 2 慢图建图与
 <<vip_radar>>
 
 【你的两项产出（严格零 GPT 味、自然新闻语言）】
+0. **连续记忆**：开工前先读 `workspaces/recent_expectations_20261202/jobs/deep_read/analyst_memory.md`，承接既有跟踪主线与命名审美；完成后同步更新该记忆本。
 1. **快图深度主线校准（`jsonl:CLAIMS`）**：若长文揭示了某慢层活跃节点的新主导逻辑、机构核心共识或反证条件，输出更新后的 `CLAIMS`（不加“主导：”前缀，禁写防御尾巴与过程审计日记）。
 2. **慢图自演化提案（`jsonl:PROPOSALS`）**：若长文揭示了慢层 `catalog_index.json` 尚未覆盖的新主体/新概念/新机制，或暴露出某条存量慢层机制的明显钝化/锐化条件，输出结构化提案（全部默认 `status: "pending_review"`，写清重要性 `高/中`、挂接父节点与文章依据，交由人拍板后再合入慢图）。
+   - **命名审美红线**：概念、子概念与一级机制须凝练有代表性（理想 2–8 字），不把具体公司/产品或法案工具名硬缝进抽象主题名（如用「国产算力」而非「华为与昇腾国产算力」），不把双主题生拼成「A与B」（如用「后量子加密」而非「网络安全与后量子加密」）；子机制可保留更具体的传导语境。
 
 【输出格式】
 先用不超过 200 字列出本批长文最核心的 2–4 个市场洞见，然后输出以下两个代码块：
@@ -63,6 +65,7 @@ def main():
     ap.add_argument("--date", default=datetime.date.today().isoformat())
     ap.add_argument("--min-chars", type=int, default=600, help="保留深度长文的最小正文字数")
     ap.add_argument("--article-limit", type=int, default=35, help="每个频道抓取条数（默认 35，可覆盖 VIP 深度栏）")
+    ap.add_argument("--vip-pages", type=int, default=3, help="专属 VIP 流抓取页数（每页 20 篇，默认 3 页≈60篇）")
     ap.add_argument("--ignore-seen", action="store_true", help="忽略历史已读记录（用于首次试跑）")
     a = ap.parse_args()
 
@@ -73,7 +76,9 @@ def main():
         "--start", a.date,
         "--end", a.date,
         "--with-articles",
+        "--with-vip",
         "--article-limit", str(a.article_limit),
+        "--vip-pages", str(a.vip_pages),
         "--out", str(raw_out),
     ]
     r = subprocess.run(cmd, cwd=str(ROOT))
@@ -84,8 +89,16 @@ def main():
     seen_path = JOBS / "wscn" / "seen_articles.json"
     seen_ids = set(json.loads(seen_path.read_text(encoding="utf-8"))) if (seen_path.exists() and not a.ignore_seen) else set()
 
+    # 合并 7 频道文章流与专属 VIP 流，按 id 去重（VIP 优先保留已解锁全文版本）
+    merged = {}
+    for art in (data.get("articles") or []) + (data.get("vip_articles") or []):
+        aid = str(art["id"])
+        if aid not in merged or (art.get("full_readable") and not merged[aid].get("full_readable")):
+            merged[aid] = art
+    all_arts = sorted(merged.values(), key=lambda x: x.get("time_bjt") or "", reverse=True)
+
     selected, vip_radar, dropped = [], [], []
-    for art in data.get("articles", []):
+    for art in all_arts:
         aid = str(art["id"])
         title = art.get("title") or ""
         if aid in seen_ids:

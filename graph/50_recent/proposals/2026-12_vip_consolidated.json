@@ -1,0 +1,401 @@
+{
+ "as_of": "2026-12-12",
+ "scope": "2026-12免费深文 + 2026-12全量VIP(52篇)",
+ "count": 27,
+ "proposals": [
+  {
+   "proposal_id": "2026-12-12-deep-cybersecurity-pqc",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "后量子加密",
+   "parent_name": "人工智能算力",
+   "reason": "AI自主攻击与破解公钥密码的现实威胁已催生企业防御刚性支出、美联邦一年替换旧系统令及网安巨头翻倍行情，慢层尚缺独立承接网安与加密迁移的主题节点。 ｜ VIP研报补强结构依据：Anthropic格密码论文（门槛n≥2^29远高于现实256）与谷歌Chrome 2027-03-15弃用P-256将密码估值锚从算法转向“密码敏捷性”与替换入口（证书编排32%+HSM 24%），欧美四条监管线在2028–2032交汇。",
+   "source_articles": [
+    "3787957 网络安全成年度最强主题！美股“网安三巨头”股价全部翻倍",
+    "3787960 特朗普签署备忘录：联邦机构须一年内替换老旧系统，网络安全政策全面升级",
+    "3787958 “量子之父”潘建伟：2035年量子计算机或威胁现行公钥密码，建议尽早迁移加密体系",
+    "3787935 Principal遭网络攻击，致美国运通等企业员工无法访问401(k)退休账户",
+    "3787060 格密码的裂缝：Anthropic\"不改变任何现实\"的论文，为什么能重新定价密码资产？",
+    "3787437 AI霸权的隐患？谁来为AI网络安全买单？",
+    "3787347 网安固然重要，但它不会是下一个Coding"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-deep-huawei-ascend",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "国产算力",
+   "parent_name": "GPU与AI加速器",
+   "reason": "华为2026年营收逼近万亿且昇腾发货突破百万并剑指五年十倍增长，已成为中国算力替代与AIDC供电互联的核心支柱，慢层已有寒武纪与中芯国际却缺失华为昇腾节点。 ｜ VIP研报补强量化依据：DeepSeek开源昇腾950DT生产级推理实现单卡时收117.9元、单位CapEx产出达竞品50.4%，华为以混合键合+4096-DQ定制HBM系统绕行，2026H1国产加速卡出货200.8万颗（份额47%），且中国智算基建转向公用事业化扩张。",
+   "source_articles": [
+    "3787946 华为营收有望首破万亿，昇腾发货超百万，剑指五年十倍增长",
+    "3787158 当国产算力开始用ROI说话：Deepseek和昇腾在用数字告诉我们什么？",
+    "3786958 国产算力破局：国产存算持续迭代？ 算力如何迎来突破？",
+    "3787754 美国AI在去泡沫，而中国AI正被重新定义为公用事业？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip-cybersecurity",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "网络安全",
+   "parent_name": "人工智能算力",
+   "reason": "按拒绝双主题硬拼原则与「后量子加密」独立分立：大摩调研显示29%大企将安全列为AI支出首要障碍，“网络税”正挤压传统SaaS与中小银行预算，AI安全价值在模型智能、传统网安执行平台与基础设施三端重构。",
+   "source_articles": [
+    "3787437 AI霸权的隐患？谁来为AI网络安全买单？",
+    "3787347 网安固然重要，但它不会是下一个Coding",
+    "3787957 网络安全成年度最强主题！美股“网安三巨头”股价全部翻倍"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-deep-eu-derisking",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "欧洲经济安全",
+   "parent_name": "出口管制与技术限制",
+   "reason": "欧盟DiversifyEU将单源依赖超50%的441项战略产品（中国占47%）纳入关税配额、ReadyEU紧急切断及60%反规避审查，标志着欧中供应链博弈进入制度化新阶段。",
+   "source_articles": [
+    "3787948 欧盟供应链去风险升级，哪些产品最先受到影响"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip-chip-testing",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "芯片测试",
+   "parent_name": "半导体设备与材料",
+   "reason": "AI芯片复杂度提升使测试设备以31%增速领跑全球半导体设备（2026年153亿美元），Rubin测试时长达Hopper的6.5倍、HBM测试机用量达传统DRAM的5–6倍且CPO开拓光电融合测试，成为独立产能瓶颈。",
+   "source_articles": [
+    "3787071 AI芯片越强，测试越贵？一个被低估的半导体市场正在崛起",
+    "3787571 三季度收入再创历史新高！ 全球半导体设备为何持续供不应求？",
+    "3787265 六家设备厂订单看不到顶，国产半导体正在加速转向存储？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip-crypto-dat",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "企业财库持币",
+   "parent_name": "比特币",
+   "reason": "以数字资产财库（DAT）模式溢价融资囤币的上市公司已成为加密市场核心边际资金主体，当EV/持币NAV跌破1.0倍且遭遇指数剔除时，其角色会从增量买盘迅速逆转为潜在抛压。",
+   "source_articles": [
+    "3787019 科技反弹，加密为何仍在失血：抛压何时出清？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12b-copper-tc-rc",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "铜冶炼加工费",
+   "parent_name": "铜与工业金属",
+   "reason": "铜精矿长协粗炼费由2025年21美元/干吨降至2026年零值、现货跌至负值，直接迫使中国独立冶炼厂连续8个月缩减开工率并放大国内现货挤仓，是连接上游铜矿短缺与中游精炼铜供给的关键定价枢纽。",
+   "source_articles": [
+    "3787782 全球铜库存大挪移：中国市场历史性挤仓何时缓解？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12b-france-sovereign-debt",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "法国主权债",
+   "parent_name": "主权信用风险与CDS",
+   "reason": "法国作为欧元区核心国已被三大评级机构全部下调至负面展望，利率高于名义增速（r-g逆转）引发债务雪球、150bp法德利差及2027年预算与大选尾部风险，值得独立沉淀为欧元区主权信用观察载体。",
+   "source_articles": [
+    "3786941 标普下调法国展望：欧洲预算走钢丝，尾部风险即将进入视野？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12c-smart-distribution-grid",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "智能配电网",
+   "parent_name": "电力、电网与发电容量",
+   "reason": "中国110千伏及以下配网投资占比已历史性突破50.3%（“十五五”规划约1.9万亿元），且重心从扩容量转向承接分布式光伏、充电桩与算力负荷的自动化强调节（存量改造空间约1575亿元）。现有父节点偏重美国发电与容量拍卖，增设「智能配电网」可独立沉淀国内配网周期、反内卷招标规则与设备盈利弹性。",
+   "source_articles": [
+    "3787798 开始涨价！ 为什么国网配网区域联采价格持续回暖？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-deep-ai-circular-reversal",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "AI循环融资反向运转与新兴云信用分化",
+   "parent_name": "供应商融资的信用风险传递",
+   "reason": "高利率与下游模型层深度亏损使供应商背书的循环融资出现反向运转，Nscale停工迅速传导至戴尔订单、新兴云债券与博通收紧合作门槛，拉大超大规模云与新兴云的极端分化。 ｜ VIP研报补强核心锚点：9家AI企业表外承诺4.89万亿美元（表内负债4倍）、CDS隐含评级低于机构5.3级，CoreWeave 2032债息16.9%/5Y CDS 1534bp且GPU四年寿命与五六年债务久期错配，2027Q1成首轮压力测试窗口。",
+   "source_articles": [
+    "3787941 野村：Nscale停工触发AI循环融资反向运转，做多超大规模云做空新兴云",
+    "3787943 英伟达“以租代售”，Nscale加剧“债务危机”！AI云连续重挫，戴尔也遭拖累",
+    "3787928 戴尔大跌8%！英伟达调整AI硬件供应模式，Nscale数据中心停建影响订单",
+    "3787951 利率与AI，2027年市场的双重考验",
+    "3787892 循环融资遭遇紧缩周期：AI基建的雷曼时刻会否到来？",
+    "3786796 16.9%！算力信用次贷时刻：AI巨头能否撑到现金流兑现？",
+    "3786974 建得贵、借得贵、卖得便宜：美国AI算力能赚回本吗？",
+    "3786967 算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-deep-chip-dollar-fx",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "芯片美元的权益资金流汇率传导",
+   "parent_name": "美元主导地位的形成与维持",
+   "reason": "全球半导体贸易超越油气且外资买美股超买美债两倍，美元支撑正由石油美元固收循环切换为AI权益流入，一旦科技股回调或亚洲提高结汇与对冲比率将反向放大美元下行弹性。",
+   "source_articles": [
+    "3787926 “芯片美元”撑起强势美元，也埋下新软肋：一旦AI股票回调，资金流向或逆转",
+    "3787931 美元或迎七周连涨，创特朗普胜选以来最长周线连涨记录"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-deep-fed-rmp-dual-regime",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "紧缩周期中的准备金管理购债与二元流动性",
+   "parent_name": "QT与准备金、ONRRP及资金市场",
+   "reason": "美联储在加息48小时后即因SOFR冲高与650亿美元SRP动用重启短债购买，暴露常备回购仅作压力温度计、扩表仍是平抑资金波动实质药方的“加息+扩表”二元流动性结构。",
+   "source_articles": [
+    "3787936 周三加息，周五印钞？美联储重启100亿美元短债购买，华尔街认为明年将大幅加码"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip-ai-duration-rotation",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "利率上行与推理通缩驱动AI软硬久期换轨",
+   "parent_name": "模型效率、推理成本与总算力需求",
+   "reason": "加息抬升贴现率集中压制终值占比60%–75%的长久期AI硬件估值，而结构性推理单价暴跌84%缩短应用层现金流久期并推升毛利率，促使资金由重资产算力硬件换轨至手握私有数据与用量计费的应用龙头。",
+   "source_articles": [
+    "3787670 硬件跌倒，软件吃饱：AI应用三季报为什么一枝独秀？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12b-copper-geo-squeeze",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "关税套利下的跨洋库存错配与区域挤仓回流",
+   "parent_name": "库存与便利收益、期货曲线",
+   "reason": "规避关税导致100–200万吨铜库存滞留美国，致中国显性库存跌至4万吨、沪铜爆发14000元/吨历史级挤仓与500美元洋山溢价；但高利率下每年每吨500美元持有成本触发库存逆向回流，因海运滞后6周–2个月与非注册品牌交割错配，呈现国内现货持续逼仓而回流转显性供应反而压制LME金融盘的极端撕裂。",
+   "source_articles": [
+    "3787782 全球铜库存大挪移：中国市场历史性挤仓何时缓解？",
+    "3787510 非农数据爆冷之后： 金属和贵金属在交易哪些新预期？加息还有多少压制空间？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-vip-ai-capex-profit-inflation",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "AI资本开支与企业利润驱动的利率迟钝通胀",
+   "parent_name": "投资扩张的资源挤出与政策约束",
+   "reason": "硬件商即期确认收入而云厂商多年摊销折旧的会计时间差，叠加AI产出集中于低雇佣部门，使生产率跃升4.9%全被企业利润表截留（利润占GDP达13.4%、劳动份额创1947年新低）而非转化为消费通缩，迫使美联储加息踩刹车并在CapEx增速放缓后反噬盈利。 ｜ 本轮美国核心通胀并非由工资推动（单位劳动成本仅涨1.8%、劳动份额52.7%创1947年新低），而是由企业单位利润大涨18.7%及8000亿美元AI资本开支拉动电脑、内存与软件涨价并外溢至黏性服务；高评级云厂商对加息极不敏感，货币紧缩传导长达一至两年，迫使央行靠加息不设顶维系信誉。",
+   "source_articles": [
+    "3787648 AI交出了漂亮的成绩单 “叶公好龙”的沃什却不得不踩刹车",
+    "3787461 AI笼罩下美股的定价困局：很便宜了？还是很贵！？",
+    "3787850 符合预期的CPI 为什么砸了美股？",
+    "3787745 4.6%或只是起点：沃什这轮加息没设顶！？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-vip-ai-jobless-growth",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "AI生产率替代与人口收缩下的无就业增长",
+   "parent_name": "工资—价格反馈",
+   "reason": "美国净移民转负（-62万）触发200多年来首次人口负增长、非农盈亏平衡线骤降至1.5–5万人；同期ISM服务业新订单飙至61.9但就业分项反跌、AI占裁员28%且劳动份额创历史新低，显示AI生产率替代正打破就业扩张推高工资的传统链条，重塑增长与收入分配账本。 ｜ 美国Q3劳动生产率大修至4.9%且非金融单位利润暴增18.7%，同期实际时薪仅增0.7%、11月非农转负、挑战者裁员28%归因AI，且居民宏观失业担忧与个体被裁焦虑罕见背离。AI替代正在切断“产出扩张→工资上涨”的传统传导，需要独立子机制刻画资本盈利集中、无就业扩张与高利率并存的新宏观切片。",
+   "source_articles": [
+    "3787326 美国人口200多年来首次负增长 究竟意味着什么？",
+    "3787279 就业韧性下的加息悬念：ADP略逊，非农能否再超预期？",
+    "3787510 非农数据爆冷之后： 金属和贵金属在交易哪些新预期？加息还有多少压制空间？",
+    "3787327 12月4日会员早报：美国11月裁员创2022年以来同期新高 比特币跌破5.1万美元创两年新低",
+    "3787458 12月7日会员早报：Anthropic、OpenAI封存AI密码学发现 美国11月非农意外减少6000人",
+    "3787545 12月8日会员早报：特斯拉与SpaceX因估值分歧终止合并谈判 美联储：美国家庭焦虑从物价转向就业",
+    "3787645 12月9日会员早报：美国三季度劳动生产率狂奔创六年来最快 Anthropic给 Claude 划下加密红线"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip-ai-regulatory-backlash",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "AI能力跃迁引发的制度反向约束",
+   "parent_name": "投资扩张的资源挤出与政策约束",
+   "reason": "前沿模型突破密码与安全边界并推高地方水电社会成本时，监管审查、研发冷冻期与州级限电审批会随技术成功内生强化，令AI增长上限由商业回报之外额外受制于政治与制度约束。",
+   "source_articles": [
+    "3787438 当AI开始改变世界，世界也将开始改变AI",
+    "3787029 Anthropic破发之后强势回血 但仍面临巨大风险",
+    "3787892 循环融资遭遇紧缩周期：AI基建的雷曼时刻会否到来？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip-dat-flywheel-reversal",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "企业持币飞轮逆转与指数剔除抛压",
+   "parent_name": "指数调整的被动资金效应",
+   "reason": "当财库持币公司估值溢价消失（EV/NAV跌破1倍）并被MSCI等基准指数剔除，被动基金强制抛售与再融资渠道冻结形成负反馈，将其由加密资产边际买方逆转为潜在现货供给方。",
+   "source_articles": [
+    "3787019 科技反弹，加密为何仍在失血：抛压何时出清？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-deep-revise-token-monetization-gap",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "模型效率、推理成本与总算力需求",
+   "parent_name": "",
+   "reason": "机制细化补充：智能体高比例缓存复用（93%）与前沿模型降价使Token用量暴增52倍但付费支出仅增8.4倍，量价剪刀差令模型商营收兑现明显滞后于算力合约承诺。 ｜ VIP研报补强分解与新变量：OpenRouter推理降价84%中81pp源自工程与结构性用法变化（缓存33pp+开源28pp+输入结构16pp），价格弹性跌至1.2使杰文斯悖论弱化；同时递归自我改进（RSI）正把研发自动化变成持续算力消耗层。",
+   "source_articles": [
+    "3787938 马斯克：未来两至三年AI智能体Token消耗量将达人类1000倍",
+    "3787944 四季度企业产品营收比目标低42%！OpenAI承认GPT-6.2 Astra“反响不佳”，寄望于GPT-6.3 Astra",
+    "3787933 OpenAI重磅发布GPT-6.3 Astra！原生音视频感知，性能和成本碾压Fable 5.2",
+    "3787670 硬件跌倒，软件吃饱：AI应用三季报为什么一枝独秀？",
+    "3786974 建得贵、借得贵、卖得便宜：美国AI算力能赚回本吗？",
+    "3787055 DeepMind释放RSI信号，大模型竞争即将进入新阶段？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12b-revise-gold-pricing-east",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "央行购金与黄金需求结构",
+   "parent_name": "",
+   "reason": "机制深化补充：央行隐形场外购金（英国海关数据印证全球约2/3官方购金未公开披露、其中7成流向中国）叠加中国453吨年度供应缺口与衍生品杠杆出清，使黄金定价权东移并对美债实际利率阶段性脱敏；同时比特币密码安全危机驱使避险资金回流实物黄金，定价锚由降息预期切换为加息终点可见度。",
+   "source_articles": [
+    "3787696 缺口托底、央行加码：黄金是否会在加息尾声前抢跑？",
+    "3787278 数字黄金危机、实物黄金回归：安全冲击动摇加密根基？",
+    "3786995 黄金抛售接近尾声？3500黄金坑成色几何？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12c-revise-cn-property-cashflow",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "房地产开发的现金流循环",
+   "parent_name": "",
+   "reason": "机制范式修订：2026年8月封顶预售/优先现房与主办银行新规收紧预售回款调度、禁止开发贷付土地款并把按揭延至竣工备案后发放，迫使现金充裕的央企龙头（如华润置地折价供股233.4亿港元）前置权益资本。需修订节点正文，补充“高周转预售杠杆→项目资本金前置与权益补血→开发销售与商业不动产分层循环”的新范式。",
+   "source_articles": [
+    "3787772 连“一哥”华润置地都要供股，房地产行业的游戏规则变了？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12c-revise-dividend-bond-proxy",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "高股息资产的债券替代效应",
+   "parent_name": "",
+   "reason": "机制渠道补充：12月红利指数修订引入总市值8倍与成交额4倍的可投资权重上限，静态上反而向大市值高流动性银行倾斜；同时七家上市险企在FVOCI准则下将46.2%股票纳入分红损益账户，正把类债红利配置从银行扩散至股息率升至4%+的成熟消费龙头。建议补充会计准则约束与指数流动性上限两条制度通道。",
+   "source_articles": [
+    "3787659 当银行股被逐出红利指数，消费龙头将成为最大赢家？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-deep-revise-intervention-bounds",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "资本流出、储备干预与本币流动性",
+   "parent_name": "",
+   "reason": "机制钝化补充：当美日利差与美国紧缩路径未改时，即便美日联合汇市干预及美财政部口头威慑，其效果也会迅速衰减至数小时内失效，难以对抗基本面利率驱动的汇率方向。",
+   "source_articles": [
+    "3787942 看看谁是庄家？贝森特的日元、美债干预全都失败了"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-deep-revise-ust-buyback-crowding",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "国债供给的定价机制",
+   "parent_name": "",
+   "reason": "机制锐化补充：财政赤字高企叠加超大规模云厂商巨额发债挤出及保险养老金转向私人基建资产，使财政部扩大国债回购在流动性微调之外难以压低10年期长端收益率。",
+   "source_articles": [
+    "3787942 看看谁是庄家？贝森特的日元、美债干预全都失败了",
+    "3787951 利率与AI，2027年市场的双重考验"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12b-revise-fed-warsh-credibility",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "央行公告的政策效应与信息效应",
+   "parent_name": "",
+   "reason": "范式修订补充：沃什任内刻意弱化点阵图与前瞻指引（连续三次拒交预测、压缩发布会至30–40分钟），以加息不设顶与举证责任归通胀的条件标准替代中性利率锚，虽暂借信用背书压低长端美债形成牛平，但也显著放大债市对远期利率路径的分歧度。",
+   "source_articles": [
+    "3787745 4.6%或只是起点：沃什这轮加息没设顶！？",
+    "3787590 CPI缺席、鹰派不缺：美联储会否在1月继续收紧？",
+    "3787512 新主席想缩表，等于从美股牛市脚下抽走一块基石？【胡捷大师课5.3】"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12b-revise-oil-spr-buffer",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "原油供给冲击的宏观传导",
+   "parent_name": "",
+   "reason": "机制临界补充：当美国战略石油储备（SPR）跌至1982年来新低（2.671亿桶、明年上半年探底2.41亿桶且实际抽采能力仅设计值六成）时，常规放油平抑油价机制进入反向临界点——释放本身暴露缓冲枯竭，反而放大无审批门槛的地缘动武威胁向汽油、运费、通胀与联储加息的短链传导。",
+   "source_articles": [
+    "3787553 市场不再怕特朗普的关税 而是怕他手里那个按钮"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-vip12c-revise-margin-spiral",
+   "action": "revise_mechanism_note",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "保证金驱动的流动性螺旋",
+   "parent_name": "",
+   "reason": "机制观测细化：A股融资余额较6月高点收缩31.9%但全市场维持担保比例仍跌至240.56%（3.5%历史分位），且AI链七环节相对融资强度仍高于6月、而消费银行在缩杠杆中上涨。建议补充“总量去杠杆≠风险出清”，强调维持担保比例缓冲与分行业相对融资强度（融资余额/流通市值）两项结构预警指标。",
+   "source_articles": [
+    "3786750 融资盘累计撤退超3成，一半海水一半火焰"
+   ]
+  }
+ ]
+}
