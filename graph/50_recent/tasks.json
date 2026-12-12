@@ -4,13 +4,13 @@
     {
       "id": "T-01",
       "priority": "高",
-      "status": "待讨论（今日下一步）",
-      "title": "细致讨论 Regular Fetch（prepare 阶段）与华尔街见闻多板块适配",
+      "status": "已完成（12-12 实测通过）",
+      "title": "落地双管线 Regular Fetch（prepare 阶段）与华尔街见闻 3 形态多板块适配",
       "owner": "人 + 主 Agent",
       "details": [
-        "校对华尔街见闻 App / API 各板块（全球、美股、A股、商品、外汇、宏观日历等）实际能抓到哪些新闻与字段差异。",
-        "明确不同板块配置不同时，如何设计可迁移的筛选与触发标准（避免单一板块硬编码规则）。",
-        "敲定以 Hydrogen 为主力 worker 的日更触发、搜索域边界与筛选漏斗，在周一（12-14）开盘前落地。"
+        "已完成 fetch_wscn.py 三形态解耦（日历 macrodatas + 7频道去重去噪快讯 lives + 7频道深度长文与 VIP 凭证适配，.wscn_cookie 已纳入 .gitignore）。",
+        "管线 A（daily_update.py）已落地「日历 + 20日2σ行情异动雷达 + 去噪快讯」三桶漏斗并切 Hydrogen 主力；管线 B（deep_read_prepare.py）已落地去水文不限篇数深读准备与 VIP 标题雷达。",
+        "已在 2026-12-12 实测跑通（全量 51 条行情更新、三桶线索与 7 频道深度全文+VIP雷达均验证通过），就绪迎接周一（12-14）滚动更新。"
       ]
     },
     {
