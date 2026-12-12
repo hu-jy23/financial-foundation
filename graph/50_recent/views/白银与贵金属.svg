@@ -1,23 +1,23 @@
 <svg class="rx" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="白银与贵金属：锚定指标与事件">
 <style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;--l0:#2a6fdb;--l1:#c4631a;--win:#f3efe4;--hi:#c0392b;--mid:#d98a1c;--lo:#8a8f98;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a;--l0:#6ea8ff;--l1:#ffb066;--win:#202127;--hi:#ff8a80;--mid:#ffc766;--lo:#9aa0aa}}</style>
 <rect width="960" height="340" fill="var(--bg)"/>
-<rect x="468.9" y="22" width="473.1" height="284" fill="var(--win)"/>
+<rect x="463.2" y="22" width="478.8" height="284" fill="var(--win)"/>
 <line x1="58" x2="942" y1="306.0" y2="306.0" stroke="var(--grid)"/><text x="52" y="310.0" text-anchor="end" fill="var(--mut)">37.5</text>
 <line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">43.8</text>
 <line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">50.0</text>
 <line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">56.2</text>
 <line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">62.5</text>
 <text x="58.0" y="328" text-anchor="middle" fill="var(--mut)">10-01</text>
-<text x="145.2" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
-<text x="232.3" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
-<text x="319.5" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
-<text x="406.6" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
-<text x="444.0" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
-<text x="531.1" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
-<text x="618.3" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
-<text x="705.4" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
-<text x="792.6" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
-<text x="904.6" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
-<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,75.8 95.4,66.6 107.8,63.6 120.3,76.6 132.7,85.1 145.2,68.7 182.5,74.1 195.0,84.1 207.4,121.2 219.9,108.0 232.3,106.3 269.7,106.6 282.1,99.1 294.6,102.0 307.0,129.2 319.5,140.0 356.8,135.9 369.3,134.0 381.7,142.6 394.2,155.6 406.6,187.3 456.4,170.7 468.9,182.3 481.3,156.3 493.8,155.2 506.2,159.6 543.6,151.8 556.0,166.8 568.5,158.8 580.9,178.3 593.4,188.0 630.7,211.0 643.2,205.8 655.6,229.3 668.1,236.3 680.5,269.9 717.9,248.3 730.3,272.8 742.8,280.0 767.7,248.1 805.0,250.6 817.5,251.9 829.9,237.1 842.4,219.8 854.8,222.3 892.2,233.1 904.6,230.1 917.1,224.5 929.5,240.5 942.0,243.0"/>
-<text x="938.0" y="235.0" text-anchor="end" fill="var(--l0)" font-weight="600">COMEX白银期货</text>
-<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-11，浅色底为近一月）。图上不标事件。</text></svg>
+<text x="143.9" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
+<text x="229.9" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
+<text x="315.8" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
+<text x="401.8" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
+<text x="438.6" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
+<text x="524.6" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
+<text x="610.5" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
+<text x="696.4" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
+<text x="782.4" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
+<text x="892.9" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
+<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,75.8 94.8,66.6 107.1,63.6 119.4,76.6 131.7,85.1 143.9,68.7 180.8,74.1 193.1,84.1 205.3,121.2 217.6,108.0 229.9,106.3 266.7,106.6 279.0,99.1 291.3,102.0 303.6,129.2 315.8,140.0 352.7,135.9 364.9,134.0 377.2,142.6 389.5,155.6 401.8,187.3 450.9,170.7 463.2,182.3 475.4,156.3 487.7,155.2 500.0,159.6 536.8,151.8 549.1,166.8 561.4,158.8 573.7,178.3 585.9,188.0 622.8,211.0 635.1,205.8 647.3,229.3 659.6,236.3 671.9,269.9 708.7,248.3 721.0,272.8 733.3,280.0 757.8,248.1 794.7,250.6 806.9,251.9 819.2,237.1 831.5,219.8 843.8,222.3 880.6,233.1 892.9,230.1 905.2,224.5 917.4,240.5 929.7,246.8"/>
+<text x="925.7" y="238.8" text-anchor="end" fill="var(--l0)" font-weight="600">COMEX白银期货</text>
+<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-12，浅色底为近一月）。图上不标事件。</text></svg>

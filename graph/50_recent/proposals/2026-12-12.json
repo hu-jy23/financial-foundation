@@ -1,0 +1,172 @@
+{
+ "as_of": "2026-12-12",
+ "orphan_count": 3,
+ "orphans": [
+  {
+   "shock_id": "2026-12-12-eu-russia-22nd-sanctions",
+   "date": "2026-12-12",
+   "title": "欧盟达成第22轮对俄制裁并延3年"
+  },
+  {
+   "shock_id": "2026-12-12-openai-gpt63-q4-miss",
+   "date": "2026-12-12",
+   "title": "OpenAI企业营收逊目标发6.3"
+  },
+  {
+   "shock_id": "2026-12-12-us-cyber-nspm19-maryland",
+   "date": "2026-12-12",
+   "title": "美签NSPM-19升级联邦网安"
+  }
+ ],
+ "proposals": [
+  {
+   "proposal_id": "2026-12-12-sub-us-labor",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "美国劳动力市场与非农就业",
+   "parent_name": "雇主工资制定权",
+   "parent_relation": "regional_macro_subject",
+   "group_code": "PRICE_LABOR",
+   "reason": "非农、初请、JOLTS 是驱动美债与美联储定价最频繁的一阶冲击源，独立建子节点后不再被迫寄居在「政策利率与目标区间」中。",
+   "evidence_shocks": [
+    "2026-11-06-us-nfp-oct",
+    "2026-12-01-us-jolts-oct",
+    "2026-12-03-us-initial-claims",
+    "2026-12-04-us-nfp-nov"
+   ],
+   "backfill_shocks": [
+    "2026-11-03-us-jolts-sep",
+    "2026-11-06-us-nfp-oct",
+    "2026-12-01-us-jolts-oct",
+    "2026-12-03-us-initial-claims",
+    "2026-12-04-us-nfp-nov"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-sub-asic",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "定制AI芯片与ASIC",
+   "parent_name": "GPU与AI加速器",
+   "parent_relation": "instrument_subtype",
+   "group_code": "TECH_AI",
+   "reason": "定制 AI 芯片（ASIC）已与通用 GPU 形成明显景气与估值分化，值得作为「GPU与AI加速器」下的独立子概念持续追踪。",
+   "evidence_shocks": [
+    "2026-12-10-avgo-fy27-ai",
+    "2026-12-10-avgo-q4-ai"
+   ],
+   "backfill_shocks": [
+    "2026-12-10-avgo-fy27-ai",
+    "2026-12-10-avgo-q4-ai"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-sub-broadcom",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "博通",
+   "parent_name": "定制AI芯片与ASIC",
+   "parent_relation": "concrete_subject",
+   "group_code": "TECH_AI",
+   "reason": "博通（Broadcom）是定制 AI 芯片核心龙头，其 Q4 财报与 FY27 AI 收入指引上修独立牵动半导体与云算力预期，适合独立建主体子节点。",
+   "evidence_shocks": [
+    "2026-12-10-avgo-fy27-ai",
+    "2026-12-10-avgo-q1-consensus",
+    "2026-12-10-avgo-q4-ai",
+    "2026-12-10-broadcom-earnings-beat"
+   ],
+   "backfill_shocks": [
+    "2026-12-10-avgo-fy27-ai",
+    "2026-12-10-avgo-q1-consensus",
+    "2026-12-10-avgo-q4-ai",
+    "2026-12-10-broadcom-earnings-beat"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-mech-hw-control",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "算力硬件交付与所有权约束",
+   "parent_name": "供应商融资的信用风险传递",
+   "parent_relation": "mechanism_subtype",
+   "linked_nodes": [
+    "GPU与AI加速器",
+    "云服务与超大规模云厂商",
+    "数据中心"
+   ],
+   "group_code": "TECH_AI",
+   "reason": "12-11 英伟达收紧区域云交付并保留最新系统所有权及最终用户审查，硬件龙头对云客户的非价格治理与所有权约束成为新的行业变量。",
+   "evidence_shocks": [
+    "2026-12-05-nvidia-controls",
+    "2026-12-11-nvidia-regional-cloud"
+   ],
+   "backfill_shocks": [
+    "2026-12-11-nvidia-regional-cloud"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-mech-btc-security",
+   "action": "add_sub_mechanism",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "比特币密码安全与升级重定价",
+   "parent_name": "永续合约的强平瀑布",
+   "parent_relation": "parallel_mechanism",
+   "linked_nodes": [
+    "比特币"
+   ],
+   "group_code": "CRYPTO",
+   "reason": "AI 时代超级智力预期引发密码学与协议安全升级不确定性，12-04 比特币据此发生独立重定价，超出慢层现有的杠杆强平单一机制。",
+   "evidence_shocks": [
+    "2026-12-04-btc-security-repricing"
+   ],
+   "backfill_shocks": [
+    "2026-12-04-btc-security-repricing"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-12-revise-credit-split",
+   "action": "revise_mechanism_note",
+   "gate": "agent_review_auto",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "数据中心项目融资的租户信用传递",
+   "parent_name": "",
+   "parent_relation": "existing_mechanism_update",
+   "group_code": "TECH_AI",
+   "reason": "12月初出现明显的“资产层 vs 母公司层”信用分化：CoreWeave 贷款降价且客户预付款上修，但同期甲骨文 CDS 创纪录，表明可融资客户合同可在资产层压低利差，同时母公司整体信用利差仍可能走阔。",
+   "evidence_shocks": [
+    "2026-12-03-coreweave-loan",
+    "2026-12-04-oracle-cds",
+    "2026-12-07-coreweave-prepayments"
+   ],
+   "backfill_shocks": []
+  },
+  {
+   "proposal_id": "2026-12-12-revise-boj-damping",
+   "action": "revise_mechanism_note",
+   "gate": "agent_review_auto",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "日元套息交易的平仓反馈",
+   "parent_name": "",
+   "parent_relation": "existing_mechanism_update",
+   "group_code": "FX",
+   "reason": "机制钝化案例：日元在多数阶段表现为被动货币，当美联储维持鹰派指引、美日绝对利差仍居高位时，日银单次加息信号（如 12-18 会议 25bp 已充分定价）对日元的提振明显钝化，未必自动触发套息平仓与日元升值。",
+   "evidence_shocks": [
+    "2026-12-11-usdjpy-rise",
+    "2026-12-09-us-fomc"
+   ],
+   "backfill_shocks": []
+  }
+ ]
+}
