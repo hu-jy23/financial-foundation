@@ -1,23 +1,23 @@
 <svg class="rx" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="日元：锚定指标与事件">
 <style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;--l0:#2a6fdb;--l1:#c4631a;--win:#f3efe4;--hi:#c0392b;--mid:#d98a1c;--lo:#8a8f98;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a;--l0:#6ea8ff;--l1:#ffb066;--win:#202127;--hi:#ff8a80;--mid:#ffc766;--lo:#9aa0aa}}</style>
 <rect width="960" height="340" fill="var(--bg)"/>
-<rect x="468.9" y="22" width="473.1" height="284" fill="var(--win)"/>
+<rect x="463.2" y="22" width="478.8" height="284" fill="var(--win)"/>
 <line x1="58" x2="942" y1="306.0" y2="306.0" stroke="var(--grid)"/><text x="52" y="310.0" text-anchor="end" fill="var(--mut)">155.9</text>
-<line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">157.3</text>
-<line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">158.7</text>
-<line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">160.0</text>
-<line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">161.4</text>
+<line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">157.4</text>
+<line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">158.9</text>
+<line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">160.4</text>
+<line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">161.9</text>
 <text x="58.0" y="328" text-anchor="middle" fill="var(--mut)">10-01</text>
-<text x="145.2" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
-<text x="232.3" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
-<text x="319.5" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
-<text x="406.6" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
-<text x="444.0" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
-<text x="531.1" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
-<text x="618.3" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
-<text x="705.4" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
-<text x="792.6" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
-<text x="904.6" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
-<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,212.6 95.4,221.7 107.8,210.9 120.3,195.2 132.7,206.3 145.2,206.2 182.5,199.6 195.0,184.7 207.4,194.0 219.9,211.2 232.3,202.4 269.7,218.3 282.1,184.5 294.6,196.5 307.0,202.9 319.5,280.0 369.3,264.2 381.7,231.4 394.2,209.5 406.6,217.0 419.1,218.4 456.4,224.4 468.9,213.2 481.3,187.1 493.8,192.4 506.2,232.8 543.6,195.4 556.0,210.0 568.5,176.0 580.9,127.6 593.4,120.9 630.7,125.4 643.2,137.5 655.6,138.4 668.1,144.2 680.5,128.8 717.9,165.3 730.3,161.7 742.8,149.8 755.2,152.0 767.7,148.9 805.0,135.7 817.5,133.3 829.9,81.6 842.4,87.8 854.8,71.0 892.2,80.2 904.6,99.4 917.1,80.5 929.5,63.6 942.0,64.8"/>
-<text x="938.0" y="56.8" text-anchor="end" fill="var(--l0)" font-weight="600">美元兑日元</text>
-<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-11，浅色底为近一月）。图上不标事件。</text></svg>
+<text x="143.9" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
+<text x="229.9" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
+<text x="315.8" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
+<text x="401.8" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
+<text x="438.6" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
+<text x="524.6" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
+<text x="610.5" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
+<text x="696.4" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
+<text x="782.4" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
+<text x="892.9" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
+<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,218.8 94.8,227.0 107.1,217.3 119.4,203.0 131.7,213.1 143.9,213.0 180.8,207.0 193.1,193.5 205.3,201.9 217.6,217.5 229.9,209.6 266.7,224.0 279.0,193.3 291.3,204.2 303.6,210.0 315.8,280.0 364.9,265.7 377.2,235.8 389.5,216.0 401.8,222.8 414.1,224.0 450.9,229.5 463.2,219.3 475.4,195.6 487.7,200.4 500.0,237.1 536.8,203.2 549.1,216.4 561.4,185.6 573.7,141.6 585.9,135.6 622.8,139.6 635.1,150.6 647.3,151.4 659.6,156.7 671.9,142.7 708.7,175.9 721.0,172.6 733.3,161.8 745.6,163.8 757.8,160.9 794.7,149.0 806.9,146.8 819.2,99.9 831.5,105.5 843.8,90.3 880.6,98.6 892.9,116.0 905.2,98.9 917.4,83.5 929.7,63.6"/>
+<text x="925.7" y="55.6" text-anchor="end" fill="var(--l0)" font-weight="600">美元兑日元</text>
+<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-12，浅色底为近一月）。图上不标事件。</text></svg>

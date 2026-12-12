@@ -57,6 +57,8 @@ def load_upcoming_calendar(as_of, days=7):
             data = json.loads(p.read_text(encoding="utf-8"))
         except Exception:
             continue
+        if not isinstance(data, dict):
+            continue
         for m in data.get("macro", []):
             md = m.get("date") or ""
             if not (as_of < md <= d1):

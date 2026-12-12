@@ -207,15 +207,21 @@ def main():
     bv.END = as_of
     shocks = load_shocks(as_of)
 
-    # 收集所有待渲染节点（保持 bv.NODES 顺序，再补任何新增 nodes/*.jsonl）
+    # 收集所有待渲染节点（保持 bv.NODES 顺序，再补任何新增 nodes/*.jsonl 或仅由深度主线激活的 claims/*.jsonl）
     node_files = {p.stem.replace("／", "/"): p for p in sorted((RECENT / "nodes").glob("*.jsonl"))}
-    ordered_nodes = [n for n in bv.NODES if n in node_files] + [n for n in node_files if n not in bv.NODES]
+    claim_only_nodes = {
+        p.stem.replace("／", "/")
+        for p in sorted((RECENT / "claims").glob("*.jsonl"))
+        if any((c.get("as_of") or "") <= as_of for c in read_jsonl(p))
+    }
+    all_active = set(node_files) | claim_only_nodes
+    ordered_nodes = [n for n in bv.NODES if n in all_active] + sorted(n for n in all_active if n not in bv.NODES)
     slow_adj = load_slow_adjacency()
 
     # 预先解析全部活跃节点的条目，供顺慢图投影使用
     resolved_by_node = {}
     for node in ordered_nodes:
-        raw_entries = [e for e in read_jsonl(node_files[node]) if (e.get("date") or "") <= as_of]
+        raw_entries = [e for e in read_jsonl(node_files[node]) if (e.get("date") or "") <= as_of] if node in node_files else []
         exs = [resolve_entry(e, shocks[e["shock_id"]]) for e in raw_entries if e.get("shock_id") in shocks]
         exs.sort(key=lambda r: (r.get("date") or "", r.get("shock_id") or ""))
         resolved_by_node[node] = exs
