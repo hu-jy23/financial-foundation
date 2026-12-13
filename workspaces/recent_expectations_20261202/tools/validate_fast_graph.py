@@ -1,4 +1,4 @@
-"""校验快图 v3（shocks.jsonl + nodes/*.jsonl + claims/*.jsonl）的拓扑、外键、数值与时间一致性。
+"""校验快图 v3（shocks.jsonl + nodes/*.jsonl + claims/*.jsonl + expectations/*.jsonl）的拓扑、外键、数值与时间一致性。
 
 用法（在 wt-recent 根目录）：
   python3 workspaces/recent_expectations_20261202/tools/validate_fast_graph.py [--as-of 2026-12-03]
@@ -140,8 +140,71 @@ def main():
             m_gpt = GPT_STYLE_RE.findall(str(c.get("thesis") or ""))
             if m_gpt:
                 warns.append(f"claims/{p.name}:{idx} thesis 含 GPT味/审计词 {m_gpt}")
+            ws = c.get("watch_signals")
+            if ws is not None and not (isinstance(ws, list) and all(isinstance(x, str) for x in ws)):
+                errors.append(f"claims/{p.name}:{idx} watch_signals 须为字符串列表")
 
-    print(f"校验汇总：shocks={len(shocks)}，nodes={node_count}（条目 {entry_count}），claims={claim_count}")
+    VALID_EXP_TYPES = {"共识与目标", "市场隐含", "情景阈值", "催化窗口"}
+    VALID_HOLDER_TYPES = {"机构/研究观点", "公司指引/目标", "市场报价隐含", "卖方共识", "公司目标"}
+    exp_dir = RECENT / "expectations"
+    exp_count = 0
+    for p in sorted(exp_dir.glob("*.jsonl")) if exp_dir.exists() else []:
+        node_name = p.stem.replace("／", "/")
+        if node_name not in cat_nodes:
+            errors.append(f"expectations/{p.name}: 节点名({node_name})不在慢层 catalog_index.json 中")
+        expected_type = cat_nodes.get(node_name)
+        seen_e = set()
+        for idx, ex in read_jsonl(p):
+            exp_count += 1
+            eid = ex.get("exp_id")
+            if not eid:
+                errors.append(f"expectations/{p.name}:{idx} 缺少 exp_id")
+            elif (eid, ex.get("as_of")) in seen_e:
+                errors.append(f"expectations/{p.name}:{idx} (exp_id, as_of) 重复: {eid}@{ex.get('as_of')}")
+            seen_e.add((eid, ex.get("as_of")))
+            if ex.get("node") != node_name:
+                errors.append(f"expectations/{p.name}:{idx} node 字段({ex.get('node')})与文件名不一致")
+            if expected_type and ex.get("node_type") != expected_type:
+                errors.append(f"expectations/{p.name}:{idx} node_type({ex.get('node_type')})与慢层({expected_type})不一致")
+            etp = ex.get("type")
+            if etp not in VALID_EXP_TYPES:
+                errors.append(f"expectations/{p.name}:{idx} 非法 type: {etp}（须为 {sorted(VALID_EXP_TYPES)}）")
+            if a.as_of and (ex.get("as_of") or "") > a.as_of:
+                errors.append(f"expectations/{p.name}:{idx} 超过 as_of({a.as_of}): {ex.get('as_of')}")
+            sdate = (ex.get("source_date") or "").strip()
+            if not sdate:
+                errors.append(f"expectations/{p.name}:{idx} {eid} 缺少原始发布日 source_date")
+            elif ex.get("as_of") and sdate > ex["as_of"]:
+                errors.append(f"expectations/{p.name}:{idx} {eid} source_date({sdate})晚于 as_of({ex['as_of']})")
+            src = ex.get("source")
+            if not isinstance(src, dict) or not (src.get("article_id") or src.get("url")) or not src.get("title"):
+                errors.append(f"expectations/{p.name}:{idx} {eid} 缺少独立 source 对象（须含 title 及 article_id 或 url）")
+            # 按 4 类分别检查核心非空字段（防止空壳预期通过校验）
+            if etp == "共识与目标":
+                for req in ("scope", "metric", "expected", "holder"):
+                    if not str(ex.get(req) or "").strip():
+                        errors.append(f"expectations/{p.name}:{idx} {eid} 共识与目标缺少必填字段 {req}")
+                ht = ex.get("holder_type")
+                if ht and ht not in VALID_HOLDER_TYPES:
+                    errors.append(f"expectations/{p.name}:{idx} {eid} 非法 holder_type: {ht}")
+            elif etp == "市场隐含":
+                for req in ("metric", "priced_in"):
+                    if not str(ex.get(req) or "").strip():
+                        errors.append(f"expectations/{p.name}:{idx} {eid} 市场隐含缺少必填字段 {req}")
+            elif etp == "情景阈值":
+                for req in ("metric", "condition", "expected_impact"):
+                    if not str(ex.get(req) or "").strip():
+                        errors.append(f"expectations/{p.name}:{idx} {eid} 情景阈值缺少必填字段 {req}")
+            elif etp == "催化窗口":
+                for req in ("window_date", "event_desc"):
+                    if not str(ex.get(req) or "").strip():
+                        errors.append(f"expectations/{p.name}:{idx} {eid} 催化窗口缺少必填字段 {req}")
+            for fld in ("expected", "priced_in", "condition", "expected_impact", "event_desc", "key_focus", "revision_note", "divergence"):
+                m_gpt = GPT_STYLE_RE.findall(str(ex.get(fld) or ""))
+                if m_gpt:
+                    warns.append(f"expectations/{p.name}:{idx} {fld} 含 GPT味/审计词 {m_gpt}")
+
+    print(f"校验汇总：shocks={len(shocks)}，nodes={node_count}（条目 {entry_count}），claims={claim_count}，expectations={exp_count}")
     if warns:
         print(f"警告 {len(warns)} 条：")
         for w in warns:

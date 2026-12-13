@@ -103,6 +103,20 @@ def load_claims(node, as_of):
     return sorted(latest.values(), key=lambda x: (order.get(x.get("status"), 9), x.get("claim_id", "")))
 
 
+def load_expectations(node, as_of):
+    """按 exp_id 聚合非日历市场预期，严格只取 as_of <= 截点 的最新版本。"""
+    latest = {}
+    for ex in read_jsonl(RECENT / "expectations" / f"{safe_fname(node)}.jsonl"):
+        if as_of and (ex.get("as_of") or "") > as_of:
+            continue
+        eid = ex["exp_id"]
+        prev = latest.get(eid)
+        if prev is None or (ex.get("as_of") or "") >= (prev.get("as_of") or ""):
+            latest[eid] = ex
+    t_order = {"共识与目标": 0, "市场隐含": 1, "情景阈值": 2, "催化窗口": 3}
+    return sorted(latest.values(), key=lambda x: (t_order.get(x.get("type"), 9), x.get("window_date") or x.get("horizon") or "", x.get("exp_id", "")))
+
+
 def resolve_entry(entry, shock):
     """将节点记录与单源 shock 合并成渲染用的统一字典（保留原 v2 快讯展示能力）。"""
     af = entry.get("after") or {}
@@ -181,12 +195,72 @@ def claim_html(c):
     if act:
         st_lbl += f"·{act}"
     cls = "dom" if st == "主导" else ("con" if st == "博弈中" else "dim")
+    ws = c.get("watch_signals") or []
+    ws_html = (
+        '<p class="clm-w"><b>观测哨兵：</b>' + "".join(f'<span class="ws-pill">{E(w)}</span>' for w in ws) + "</p>"
+        if ws else ""
+    )
     return (
         f'<div class="clm {cls}"><div class="clm-h"><span class="clm-st">{E(st_lbl)}</span>'
         f'<span class="clm-id">{E(c.get("claim_id"))}</span>'
         f'<span class="clm-d">截至 {E((c.get("as_of") or "")[5:])}</span></div>'
         f'<p class="clm-t">{E(c.get("thesis"))}</p>'
-        f'<p class="clm-m"><b>当前锚：</b>{E(c.get("key_anchor"))}｜<b>反证：</b>{E(c.get("falsifier"))}</p></div>'
+        f'<p class="clm-m"><b>当前锚：</b>{E(c.get("key_anchor"))}｜<b>反证：</b>{E(c.get("falsifier"))}</p>{ws_html}</div>'
+    )
+
+
+def exp_md_line(ex):
+    tp = ex.get("type") or "共识与目标"
+    st = ex.get("status") or "活跃"
+    sdate = (ex.get("source_date") or ex.get("as_of") or "")[5:]
+    src = ex.get("source") or {}
+    aid = f"#{src['article_id']}" if src.get("article_id") else ""
+    tag = f"`[原判 {sdate}{(' ' + aid) if aid else ''}]`"
+    if tp == "共识与目标":
+        sc = f"[{ex['scope']}] " if ex.get("scope") else ""
+        ht = f"（{ex.get('holder_type') or '机构/研究观点'}｜{ex.get('holder') or ''}）"
+        div = f"｜分歧：{ex['divergence']}" if ex.get("divergence") else ""
+        return f"- **[共识与目标·{st}]** {sc}**{ex.get('metric')}**（{ex.get('horizon') or '—'}）：{ex.get('expected')}{ht}{div} {tag}"
+    if tp == "市场隐含":
+        mv = "｜".join(p for p in [ex.get("market_venue"), ex.get("holder")] if p)
+        mv_s = f"（{mv}）" if mv else ""
+        return f"- **[市场隐含·{st}]** **{ex.get('metric')}**{mv_s}：{ex.get('priced_in')} {tag}"
+    if tp == "情景阈值":
+        hz = f"（{ex.get('horizon')}）" if ex.get("horizon") else ""
+        hd = f"（{ex['holder']}）" if ex.get("holder") else ""
+        return f"- **[情景阈值·{st}]** **{ex.get('metric')}**{hz}：若 {ex.get('condition')} → {ex.get('expected_impact')}{hd} {tag}"
+    hd = f"（{ex['holder']}）" if ex.get("holder") else ""
+    return f"- **[催化窗口·{st}]** `{ex.get('window_date') or '待定'}` **{ex.get('event_desc')}**｜关注：{ex.get('key_focus') or '—'}{hd} {tag}"
+
+
+def exp_html(ex):
+    tp = ex.get("type") or "共识与目标"
+    st = ex.get("status") or "活跃"
+    cls = {"共识与目标": "e1", "市场隐含": "e2", "情景阈值": "e3", "催化窗口": "e4"}.get(tp, "e1")
+    sdate = (ex.get("source_date") or ex.get("as_of") or "")[5:]
+    src = ex.get("source") or {}
+    src_lbl = f"原判 {sdate}" + (f" · #{src['article_id']}" if src.get("article_id") else "")
+    if tp == "共识与目标":
+        sc = f'<span class="exp-sc">{E(ex["scope"])}</span>' if ex.get("scope") else ""
+        body = f'{sc}<b>{E(ex.get("metric"))}</b>（{E(ex.get("horizon") or "—")}）：{E(ex.get("expected"))}'
+        sub_parts = [p for p in [ex.get("holder_type"), ex.get("holder"), (f"分歧：{ex['divergence']}" if ex.get("divergence") else "")] if p]
+        sub = "｜".join(sub_parts)
+    elif tp == "市场隐含":
+        mv = f"（{ex['market_venue']}）" if ex.get("market_venue") else ""
+        body = f'<b>{E(ex.get("metric"))}</b>{E(mv)}：{E(ex.get("priced_in"))}'
+        sub = "｜".join(p for p in [ex.get("holder"), ex.get("revision_note")] if p)
+    elif tp == "情景阈值":
+        hz = f"（{ex['horizon']}）" if ex.get("horizon") else ""
+        body = f'<b>{E(ex.get("metric"))}</b>{E(hz)}：若 {E(ex.get("condition"))} → {E(ex.get("expected_impact"))}'
+        sub = ex.get("holder") or ""
+    else:
+        body = f'<code>{E(ex.get("window_date") or "待定")}</code> <b>{E(ex.get("event_desc"))}</b>'
+        sub = "｜".join(p for p in [(f"关注：{ex['key_focus']}" if ex.get("key_focus") else ""), ex.get("holder")] if p)
+    sub_html = f'<div class="exp-s">{E(sub)}</div>' if sub else ""
+    return (
+        f'<div class="exp {cls}"><div class="exp-h"><span class="exp-tp">{E(tp)}·{E(st)}</span>'
+        f'<span class="exp-d">{E(src_lbl)}</span></div>'
+        f'<div class="exp-b">{body}</div>{sub_html}</div>'
     )
 
 
@@ -207,14 +281,19 @@ def main():
     bv.END = as_of
     shocks = load_shocks(as_of)
 
-    # 收集所有待渲染节点（保持 bv.NODES 顺序，再补任何新增 nodes/*.jsonl 或仅由深度主线激活的 claims/*.jsonl）
+    # 收集所有待渲染节点（保持 bv.NODES 顺序，再补任何新增 nodes/*.jsonl / claims/*.jsonl / expectations/*.jsonl）
     node_files = {p.stem.replace("／", "/"): p for p in sorted((RECENT / "nodes").glob("*.jsonl"))}
     claim_only_nodes = {
         p.stem.replace("／", "/")
         for p in sorted((RECENT / "claims").glob("*.jsonl"))
         if any((c.get("as_of") or "") <= as_of for c in read_jsonl(p))
     }
-    all_active = set(node_files) | claim_only_nodes
+    exp_only_nodes = {
+        p.stem.replace("／", "/")
+        for p in sorted((RECENT / "expectations").glob("*.jsonl"))
+        if any((ex.get("as_of") or "") <= as_of for ex in read_jsonl(p))
+    } if (RECENT / "expectations").exists() else set()
+    all_active = set(node_files) | claim_only_nodes | exp_only_nodes
     ordered_nodes = [n for n in bv.NODES if n in all_active] + sorted(n for n in all_active if n not in bv.NODES)
     slow_adj = load_slow_adjacency()
 
@@ -247,7 +326,8 @@ def main():
         proj = proj[:8]
 
         claims = load_claims(node, as_of)
-        node_type = (exs[0]["node_type"] if exs else (claims[0]["node_type"] if claims else "对象"))
+        exps = load_expectations(node, as_of)
+        node_type = (exs[0]["node_type"] if exs else (claims[0]["node_type"] if claims else (exps[0]["node_type"] if exps else "对象")))
 
         fn = safe_fname(node)
         csids, mode, _ = bv.NODES.get(node, ([], "level", []))
@@ -283,9 +363,15 @@ def main():
             for c in claims:
                 clm_lines.append(f"- **[{c.get('status')}] {c.get('claim_id')}**（截至 {c.get('as_of')}）：{c.get('thesis')}")
                 clm_lines.append(f"  - 当前锚：{c.get('key_anchor')}｜反证：{c.get('falsifier')}")
+                if c.get("watch_signals"):
+                    clm_lines.append(f"  - 观测哨兵：{'；'.join(c['watch_signals'])}")
         else:
             clm_lines.append("暂无活跃主线。")
         clm_md = "\n".join(clm_lines) + "\n\n"
+
+        exp_md = ""
+        if exps:
+            exp_md = f"## 市场共识与情景锚（非日历预期，共 {len(exps)} 条）\n\n" + "\n".join(exp_md_line(ex) for ex in exps) + "\n\n"
 
         rows = ["| 日期 | 收盘 | 日变动 |", "|---|---|---|"]
         s0 = s_all[-11:]
@@ -314,7 +400,7 @@ def main():
             sm += [f"| {(r['date'] or '')[5:10]} | {r['holder']} | {r['metric']} | {r['now']} {r['unit'] or ''} | {r['horizon'] or ''} | {r['level']} |" for r in snap]
             snap_md = "\n".join(sm) + "\n"
 
-        compact = head + clm_md + price_md + tl_md + proj_md + snap_md
+        compact = head + clm_md + exp_md + price_md + tl_md + proj_md + snap_md
         (out_dir / f"{fn}.md").write_text(compact, encoding="utf-8")
 
         tl_full = "## 预期时间线详情（单源冲击 + 本节点影响）\n\n" + (
@@ -339,10 +425,16 @@ def main():
         chg_t = f"；窗口内变动 {chg:+.1f}%" if chg is not None else ""
         badge = f'<span class="nt {"rel" if node_type == "关系" else "obj"}">{E(node_type)}节点</span>'
         clm_html = "".join(claim_html(c) for c in claims) if claims else '<p class="meta">暂无活跃主线。</p>'
+        exps_html = (
+            f'<h3>市场共识与情景锚<small>非日历预期 {len(exps)} 条（共识与目标 / 市场隐含 / 情景阈值 / 催化窗口）</small></h3>'
+            + "".join(exp_html(ex) for ex in exps)
+            if exps else ""
+        )
         cards.append(
             f'<section class="card" id="n{len(cards)}"><h2>{E(node)} {badge}</h2>'
             f'<p class="meta">参考指标：{E(anchors)}{chg_t}</p>{svg}'
             f'<h3>当前活跃预期主线</h3>{clm_html}'
+            f'{exps_html}'
             f'<h3>预期变化与保持时间线<small>偏离 {n_dev} 个，保持 {n_keep} 个（引用全局单源 shocks.jsonl）</small></h3>'
             + ("".join(flash_html_v3(x) for x in reversed(exs)) if exs else '<p class="meta">暂无记录。</p>')
             + proj_html
@@ -359,7 +451,12 @@ h1{font-size:1.4rem}h2{font-size:1.15rem;margin:.2rem 0;display:flex;align-items
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.9rem 1.1rem;margin:1.2rem 0}.meta{color:var(--mut);font-size:.88rem;margin:.2rem 0 .5rem}.box{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:.75rem 1rem;margin:.8rem 0}
 .toc a{display:inline-block;margin:.15rem .6rem .15rem 0;color:inherit}svg{width:100%;height:auto}
 .clm{border-left:4px solid var(--acc);background:rgba(43,94,167,.06);padding:.5rem .75rem;margin:.5rem 0;border-radius:0 6px 6px 0}.clm.con{border-color:var(--mix);background:rgba(184,134,11,.06)}.clm.dim{border-color:var(--keep)}
-.clm-h{display:flex;gap:.5rem;align-items:center;font-size:.82rem;color:var(--mut)}.clm-st{font-weight:700;color:var(--fg);padding:0 .35rem;border:1px solid var(--line);border-radius:3px}.clm-d{margin-left:auto}.clm-t{margin:.25rem 0;font-weight:500}.clm-m{margin:.15rem 0;font-size:.86rem;color:var(--mut)}
+.clm-h{display:flex;gap:.5rem;align-items:center;font-size:.82rem;color:var(--mut)}.clm-st{font-weight:700;color:var(--fg);padding:0 .35rem;border:1px solid var(--line);border-radius:3px}.clm-d{margin-left:auto}.clm-t{margin:.25rem 0;font-weight:500}.clm-m{margin:.15rem 0;font-size:.86rem;color:var(--mut)}.clm-w{margin:.25rem 0 0;font-size:.82rem;color:var(--mut)}
+.ws-pill{display:inline-block;padding:.05rem .45rem;margin:.1rem .3rem .1rem 0;border-radius:10px;background:rgba(43,94,167,.1);color:var(--acc);font-size:.8rem}
+.exp{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:6px;padding:.45rem .7rem;margin:.35rem 0;font-size:.9rem}
+.exp.e2{border-left-color:var(--up)}.exp.e3{border-left-color:var(--mix)}.exp.e4{border-left-color:var(--down)}
+.exp-h{display:flex;justify-content:space-between;font-size:.8rem;margin-bottom:.15rem}.exp-tp{font-weight:600;color:var(--acc)}.exp.e2 .exp-tp{color:var(--up)}.exp.e3 .exp-tp{color:var(--mix)}.exp.e4 .exp-tp{color:var(--down)}
+.exp-d,.exp-s{color:var(--mut);font-size:.82rem}.exp-s{margin-top:.15rem}.exp-sc{display:inline-block;padding:0 .35rem;margin-right:.35rem;border-radius:4px;background:rgba(128,128,128,.12);font-size:.8rem}
 .ex{border-left:4px solid var(--keep);padding:.4rem .7rem;margin:.7rem 0;background:rgba(127,127,127,.06);border-radius:0 6px 6px 0}.ex.up{border-color:var(--up)}.ex.down{border-color:var(--down)}.ex.mix{border-color:var(--mix)}
 .ex header{display:flex;flex-wrap:wrap;gap:.5rem;align-items:baseline}.ex .d{font-weight:600}.ex .tag{font-size:.8rem;padding:0 .4rem;border:1px solid var(--line);border-radius:3px}.ex .k{color:var(--mut);font-size:.85rem}
 .tri{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:.5rem;margin:.4rem 0}.tri h4{margin:0;font-size:.8rem;color:var(--mut)}.tri h4 small{margin-left:.4rem;font-weight:400}.tri p{margin:.1rem 0}.tri .v{font-weight:600}.tri .s{font-size:.8rem;color:var(--mut)}.ar{align-self:center;color:var(--mut)}
