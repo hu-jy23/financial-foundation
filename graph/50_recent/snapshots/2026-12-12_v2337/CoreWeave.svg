@@ -1,0 +1,23 @@
+<svg class="rx" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="CoreWeave：锚定指标与事件">
+<style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;--l0:#2a6fdb;--l1:#c4631a;--win:#f3efe4;--hi:#c0392b;--mid:#d98a1c;--lo:#8a8f98;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a;--l0:#6ea8ff;--l1:#ffb066;--win:#202127;--hi:#ff8a80;--mid:#ffc766;--lo:#9aa0aa}}</style>
+<rect width="960" height="340" fill="var(--bg)"/>
+<rect x="463.2" y="22" width="478.8" height="284" fill="var(--win)"/>
+<line x1="58" x2="942" y1="306.0" y2="306.0" stroke="var(--grid)"/><text x="52" y="310.0" text-anchor="end" fill="var(--mut)">33.2</text>
+<line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">48.7</text>
+<line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">64.1</text>
+<line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">79.5</text>
+<line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">94.9</text>
+<text x="58.0" y="328" text-anchor="middle" fill="var(--mut)">10-01</text>
+<text x="143.9" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
+<text x="229.9" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
+<text x="315.8" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
+<text x="401.8" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
+<text x="438.6" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
+<text x="524.6" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
+<text x="610.5" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
+<text x="696.4" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
+<text x="782.4" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
+<text x="892.9" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
+<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,76.6 70.3,72.3 107.1,81.5 119.4,63.6 131.7,77.1 143.9,105.6 156.2,103.5 193.1,111.1 205.3,121.2 217.6,171.1 229.9,154.9 242.2,189.3 279.0,190.4 291.3,186.2 303.6,187.5 315.8,213.3 328.1,219.0 364.9,215.0 377.2,196.9 389.5,178.8 401.8,192.0 414.1,216.3 450.9,235.9 463.2,221.0 475.4,243.1 487.7,262.8 500.0,251.5 536.8,240.8 549.1,241.8 561.4,191.9 573.7,209.2 585.9,223.6 622.8,237.0 635.1,237.0 647.3,245.5 659.6,257.6 671.9,280.0 708.7,243.5 721.0,267.2 733.3,267.3 757.8,260.8 794.7,245.0 806.9,232.3 819.2,227.8 831.5,217.4 843.8,245.1 880.6,256.3 892.9,257.8 905.2,249.2 917.4,261.7 929.7,274.9"/>
+<text x="925.7" y="266.9" text-anchor="end" fill="var(--l0)" font-weight="600">CoreWeave</text>
+<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-12，浅色底为近一月）。图上不标事件。</text></svg>
