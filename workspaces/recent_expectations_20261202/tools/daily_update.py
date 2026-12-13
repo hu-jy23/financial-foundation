@@ -204,8 +204,12 @@ def do_run_codex(day, effort="medium"):
     print("⚠ 项目规则提醒：Codex 输出必须经独立 subagent 去 GPT 味抽查后才可执行 --step commit。")
 
 
-def do_snapshot(day):
+def do_snapshot(day, force=False):
     snap_dir = RECENT / "snapshots" / day
+    if snap_dir.exists() and not force:
+        ts = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%H%M")
+        snap_dir = RECENT / "snapshots" / f"{day}_v{ts}"
+        print(f"提示：历史快照 snapshots/{day} 已锁定保护，本次另存版本快照至 {snap_dir}（如需覆盖请显式传 --force）")
     run_py("render_v3.py", ["--as-of", day, "--out", str(snap_dir)])
     bh = RECENT / "views" / "briefing.html"
     if bh.exists():
@@ -235,6 +239,7 @@ def main():
     ap.add_argument("--worker", default="hydrogen", choices=["hydrogen", "codex"])
     ap.add_argument("--effort", default="medium")
     ap.add_argument("--skip-series", action="store_true", help="prepare 时跳过拉行情")
+    ap.add_argument("--force", action="store_true", help="snapshot 时允许覆盖已有同日快照")
     a = ap.parse_args()
 
     if a.step == "prepare":
@@ -244,7 +249,7 @@ def main():
     elif a.step == "commit":
         do_commit(a.date, a.worker)
     elif a.step == "snapshot":
-        do_snapshot(a.date)
+        do_snapshot(a.date, force=a.force)
 
 
 if __name__ == "__main__":

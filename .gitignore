@@ -9,6 +9,10 @@ credentials.json
 secrets.json
 .wscn_cookie
 
+# Personal paid VIP raw archives (keep scripts/catalog/manifests tracked, exclude paid raw bodies/images)
+materials/wallstreetcn_vip/SourcePost/
+materials/wallstreetcn_vip/维护/library.sqlite
+
 # OS and editor files
 .DS_Store
 Thumbs.db

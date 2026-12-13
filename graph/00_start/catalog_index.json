@@ -1,7 +1,7 @@
 {
   "counts": {
-    "concepts": 199,
-    "mechanisms": 83,
+    "concepts": 213,
+    "mechanisms": 92,
     "excluded_concepts": {
       "items": 185,
       "moved_to_mechanism": 5
@@ -12,7 +12,7 @@
     "excluded_mechanisms": {
       "items": 106
     },
-    "total": 282
+    "total": 305
   },
   "concepts": [
     {
@@ -630,6 +630,18 @@
           "selection_basis": "159_item_baseline_with_user_adjustments",
           "selection_confirmed_on": "2026-10-25",
           "planned_path": "../10_concepts/债务上限与政府停摆.md"
+        },
+        {
+          "id": "C-S3-FRANCE-SOV",
+          "name": "法国主权债",
+          "scope": "欧元区核心国r-g逆转、法德利差与2027预算/大选尾部风险",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/法国主权债.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/法国主权债.md"
         }
       ],
       "role": "domain_objects"
@@ -799,6 +811,18 @@
           "planned_path": "../10_concepts/金融周期.md",
           "last_source_review_on": "2026-11-03",
           "last_source_batch": "T1_T2_20261103"
+        },
+        {
+          "id": "C-S3-SOFTBANK",
+          "name": "软银",
+          "scope": "Stargate资本方与亚洲AI信用债/CDS传导枢纽",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/软银.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/软银.md"
         }
       ],
       "role": "domain_objects"
@@ -1863,6 +1887,18 @@
           "selection_confirmed_on": "2026-11-16",
           "last_source_review_on": "2026-11-16",
           "last_source_batch": "wallstreetcn_30_20261116"
+        },
+        {
+          "id": "C-S3-COPPER-TCRC",
+          "name": "铜冶炼加工费",
+          "scope": "铜精矿TC/RC跌至零/负值对冶炼减产与挤仓的传导",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/铜冶炼加工费.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/铜冶炼加工费.md"
         }
       ],
       "role": "domain_objects"
@@ -2566,6 +2602,18 @@
           "selection_basis": "159_item_baseline_with_user_adjustments",
           "selection_confirmed_on": "2026-10-25",
           "planned_path": "../10_concepts/国际支付与清算体系.md"
+        },
+        {
+          "id": "C-S3-EU-ECON-SEC",
+          "name": "欧洲经济安全",
+          "scope": "欧盟单源依赖红线与供应链去风险制度框架",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/欧洲经济安全.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/欧洲经济安全.md"
         }
       ],
       "role": "domain_objects"
@@ -3164,6 +3212,114 @@
           "selection_confirmed_on": "2026-11-16",
           "last_source_review_on": "2026-11-16",
           "last_source_batch": "wallstreetcn_30_20261116"
+        },
+        {
+          "id": "C-S3-FRONTIER-LLM",
+          "name": "前沿大模型",
+          "scope": "大模型能力跃迁、Token定价与算力需求源头",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/前沿大模型.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/前沿大模型.md"
+        },
+        {
+          "id": "C-S3-OPENAI",
+          "name": "OpenAI",
+          "scope": "前沿大模型微观主体、表外算力承诺与商业化锚",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/OpenAI.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/OpenAI.md"
+        },
+        {
+          "id": "C-S3-ANTHROPIC",
+          "name": "Anthropic",
+          "scope": "纳指100前沿模型主体、算力账单与安全合规锚",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/Anthropic.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/Anthropic.md"
+        },
+        {
+          "id": "C-S3-DELL",
+          "name": "戴尔",
+          "scope": "AI服务器OEM与循环融资订单传导口",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/戴尔.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/戴尔.md"
+        },
+        {
+          "id": "C-S3-PQC",
+          "name": "后量子加密",
+          "scope": "公钥密码迁移、密码敏捷性与联邦替换周期",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/后量子加密.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/后量子加密.md"
+        },
+        {
+          "id": "C-S3-CN-COMPUTE",
+          "name": "国产算力",
+          "scope": "华为昇腾生态、国产存算突破与智算公用事业化",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/国产算力.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/国产算力.md"
+        },
+        {
+          "id": "C-S3-CYBERSECURITY",
+          "name": "网络安全",
+          "scope": "AI自主攻击防御刚性支出与“网络税”预算重构",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/网络安全.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/网络安全.md"
+        },
+        {
+          "id": "C-S3-CHIP-TESTING",
+          "name": "芯片测试",
+          "scope": "AI芯片测试时长扩张、HBM与CPO光电融合测试瓶颈",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/芯片测试.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/芯片测试.md"
+        },
+        {
+          "id": "C-S3-SMART-GRID",
+          "name": "智能配电网",
+          "scope": "中国配网投资占比突破与分布式新能源/算力负荷调节",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/智能配电网.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/智能配电网.md"
         }
       ],
       "role": "domain_objects"
@@ -3417,6 +3573,18 @@
           "selection_basis": "159_item_baseline_with_user_adjustments",
           "selection_confirmed_on": "2026-10-25",
           "planned_path": "../10_concepts/比特币挖矿、区块奖励与矿工.md"
+        },
+        {
+          "id": "C-S3-CRYPTO-DAT",
+          "name": "企业财库持币",
+          "scope": "DAT溢价融资囤币主体与EV/NAV溢价逆转",
+          "priority": "P1",
+          "status": "active",
+          "path": "../10_concepts/企业财库持币.md",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../10_concepts/企业财库持币.md"
         }
       ],
       "role": "domain_objects"
@@ -3500,6 +3668,17 @@
           "selection_status": "confirmed_fast_feedback",
           "selection_confirmed_on": "2026-12-11",
           "planned_path": "../20_mechanisms/算力硬件交付与所有权约束.md"
+        },
+        {
+          "id": "R-S3-FED-RMP-DUAL",
+          "name": "紧缩周期中的准备金管理购债与二元流动性",
+          "scope": "加息与短债RMP扩表并存的二元流动性结构",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/紧缩周期中的准备金管理购债与二元流动性.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/紧缩周期中的准备金管理购债与二元流动性.md"
         }
       ]
     },
@@ -4149,6 +4328,28 @@
           "selection_confirmed_on": "2026-11-16",
           "last_source_review_on": "2026-11-16",
           "last_source_batch": "wallstreetcn_30_20261116"
+        },
+        {
+          "id": "R-S3-AI-PROFIT-INFLATION",
+          "name": "AI资本开支与企业利润驱动的利率迟钝通胀",
+          "scope": "企业利润与AI CapEx拉动通胀、对加息迟钝迫使联储不设顶",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/AI资本开支与企业利润驱动的利率迟钝通胀.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/AI资本开支与企业利润驱动的利率迟钝通胀.md"
+        },
+        {
+          "id": "R-S3-AI-JOBLESS-GROWTH",
+          "name": "AI生产率替代与人口收缩下的无就业增长",
+          "scope": "生产率跃升与非农转负并存，切断产出扩张向工资传导",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/AI生产率替代与人口收缩下的无就业增长.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/AI生产率替代与人口收缩下的无就业增长.md"
         }
       ]
     },
@@ -5771,6 +5972,17 @@
               ]
             }
           ]
+        },
+        {
+          "id": "R-S3-CHIP-DOLLAR-FX",
+          "name": "芯片美元的权益资金流汇率传导",
+          "scope": "AI权益资金流替代石油固收循环成为美元支撑与脆弱点",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/芯片美元的权益资金流汇率传导.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/芯片美元的权益资金流汇率传导.md"
         }
       ]
     },
@@ -6336,6 +6548,17 @@
           "selection_confirmed_on": "2026-11-16",
           "last_source_review_on": "2026-11-16",
           "last_source_batch": "wallstreetcn_30_20261116"
+        },
+        {
+          "id": "R-S3-DAT-FLYWHEEL-REVERSAL",
+          "name": "企业持币飞轮逆转与指数剔除抛压",
+          "scope": "DAT溢价归零叠加指数剔除引发被动抛售负反馈",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/企业持币飞轮逆转与指数剔除抛压.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/企业持币飞轮逆转与指数剔除抛压.md"
         }
       ]
     },
@@ -7198,6 +7421,17 @@
               ]
             }
           ]
+        },
+        {
+          "id": "R-S3-COPPER-GEO-SQUEEZE",
+          "name": "关税套利下的跨洋库存错配与区域挤仓回流",
+          "scope": "美铜滞留引发沪铜挤仓与高利率滞后回流撕裂LME",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/关税套利下的跨洋库存错配与区域挤仓回流.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/关税套利下的跨洋库存错配与区域挤仓回流.md"
         }
       ]
     },
@@ -7803,6 +8037,39 @@
           "editing_status": "step2_reviewed",
           "last_source_review_on": "2026-11-16",
           "last_source_batch": "wallstreetcn_30_20261116"
+        },
+        {
+          "id": "R-S3-AI-CIRCULAR-REVERSAL",
+          "name": "AI循环融资反向运转与新兴云信用分化",
+          "scope": "高利率下循环融资逆转与超大规模云/新云信用分化",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/AI循环融资反向运转与新兴云信用分化.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/AI循环融资反向运转与新兴云信用分化.md"
+        },
+        {
+          "id": "R-S3-AI-DURATION-ROTATION",
+          "name": "利率上行与推理通缩驱动AI软硬久期换轨",
+          "scope": "高贴现率压制硬件长久期、推理降价84%推升软件毛利",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/利率上行与推理通缩驱动AI软硬久期换轨.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/利率上行与推理通缩驱动AI软硬久期换轨.md"
+        },
+        {
+          "id": "R-S3-AI-REG-BACKLASH",
+          "name": "AI能力跃迁引发的制度反向约束",
+          "scope": "密码安全红线与地方水电成本触发内生监管收紧",
+          "priority": "P1",
+          "status": "active",
+          "path": "../20_mechanisms/AI能力跃迁引发的制度反向约束.md",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-13",
+          "planned_path": "../20_mechanisms/AI能力跃迁引发的制度反向约束.md"
         }
       ]
     },

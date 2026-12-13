@@ -21,10 +21,10 @@ TOOLS = pathlib.Path(__file__).resolve().parent
 RECENT = ROOT / "graph" / "50_recent"
 JOBS = ROOT / "workspaces" / "recent_expectations_20261202" / "jobs"
 
-# 典型复盘水文 / 每日大盘行情汇总 / 广告标题特征（直接过滤，避免与管线 A 重复）
+# 典型复盘水文 / 每日大盘行情汇总 / 会员早报 / 广告标题特征（直接过滤，避免与管线 A 重复）
 FLUFF_TITLE_RE = re.compile(
     r"^(?:华尔街见闻早餐|见闻早餐|早盘|午盘|收盘|收评|盘前必读|隔夜市场|美股收|欧股收|港股收|A股收|A股三大股指|创业板.{0,8}(?:反弹|收涨|收跌)|一周前瞻|今日焦点)"
-    r"|早餐FM|见闻历|大师课|会员专享活动|福利放送"
+    r"|早餐FM|见闻历|会员早报|会员专享活动|福利放送|【大师课·实战课】"
     r"|(?:纳指反弹|美股指重挫|A股三大股指).{0,40}(?:中概|恒指|恒科指|金银|航空股)"
 )
 
@@ -37,15 +37,32 @@ DEEP_PROMPT = """你是 Hydrogen 深度研读员（延续 Step 2 慢图建图与
 【同期 VIP 选题雷达（未解锁正文，仅作热点提示；如有高度重要议题可另搜公开一手源核实）】
 <<vip_radar>>
 
-【你的两项产出（严格零 GPT 味、自然新闻语言）】
-1. **快图深度主线校准（`jsonl:CLAIMS`）**：若长文揭示了某慢层活跃节点的新主导逻辑、机构核心共识或反证条件，输出更新后的 `CLAIMS`（不加“主导：”前缀，禁写防御尾巴与过程审计日记）。
-2. **慢图自演化提案（`jsonl:PROPOSALS`）**：若长文揭示了慢层 `catalog_index.json` 尚未覆盖的新主体/新概念/新机制，或暴露出某条存量慢层机制的明显钝化/锐化条件，输出结构化提案（全部默认 `status: "pending_review"`，写清重要性 `高/中`、挂接父节点与文章依据，交由人拍板后再合入慢图）。
+【你的四槽位产出（严格零 GPT 味、自然新闻语言；单批精读严控 3–5 篇防压缩丢失）】
+0. **连续记忆与防旧预期回流**：开工前先读 `workspaces/recent_expectations_20261202/jobs/deep_read/analyst_memory.md`，并核对目标节点既有的 `graph/50_recent/nodes/<节点>.jsonl` 与 `expectations/<节点>.jsonl`——若节点已有更新日期的修订，旧研报数字不得覆写活跃卡！
+1. **快图非日历市场预期（`jsonl:EXPECTATIONS`，最优先）**：逐条抽取文中所有非日历机构共识、市场隐含定价、情景阈值与催化窗口，严守忠实性铁律（不跨机构拼接区间端点、不把独立 OR 风险捆成 AND、不把模型假设写成成本线）与 4 形态边界：
+   - 所有条目**必填 `source_date`（原文/判断公开日期 YYYY-MM-DD）与独立 `source` 对象**（`article_id`, `title`, `author`, `url`）；
+   - `共识与目标`（必填 `scope` + `metric` + `expected` + `holder` + `holder_type` 枚举：`机构/研究观点|公司指引/目标|市场报价隐含`，可选 `divergence`）；
+   - `市场隐含`（必填 `metric` + `priced_in` + `holder` 写清是客观报价还是作者基于价格的解读）；
+   - `情景阈值`（仅收快图 1–8 季度内带硬阈值或明确时限的 If-Then 规则；跨周期机理归 `SLOW_UPDATES`）；
+   - `催化窗口`（仅收外部离散硬窗口：财报日/听证会/法规大限/待定价大额融资；分析师推演的“拐点/最差季度”归 `共识与目标`）。
+2. **快图深度主线校准（`jsonl:CLAIMS`）**：仅当节点定性主线发生新立/强化/削弱/转向时更新（不加“主导：”前缀，禁写防御尾巴与过程审计日记），可附 `watch_signals` 字符串数组记录连续型高频观测指标与当前读数。
+3. **慢图存量节点正文补丁（`jsonl:SLOW_UPDATES`）**：凡文章对**已有**慢层节点补充了跨周期机理、估值框架、商业模式或先行指标，输出存量正文增量补丁（审阅后合入慢层 `.md`）。
+4. **慢图拓扑演化提案（`jsonl:PROPOSALS`）**：仅当存量节点确实装不下时再提新建子概念/子机制（默认 `status: "pending_review"`, `gate: "human_approve"`）。
+   - **命名审美红线**：概念、子概念与一级机制须凝练有代表性（理想 2–8 字），不把具体公司/产品或法案工具名硬缝进抽象主题名（如用「国产算力」而非「华为与昇腾国产算力」），不把双主题生拼成「A与B」（如用「后量子加密」「网络安全」分立）；子机制可保留具象传导语境。
 
 【输出格式】
-先用不超过 200 字列出本批长文最核心的 2–4 个市场洞见，然后输出以下两个代码块：
+先用不超过 200 字列出本批长文最核心的 2–4 个市场洞见，然后输出以下四个代码块（无内容可留空）：
+
+```jsonl:EXPECTATIONS
+{"exp_id": "节点名-短名", "as_of": "<<date>>", "source_date": "原文公开日YYYY-MM-DD", "node": "慢层准确中文节点名", "node_type": "对象|关系", "type": "共识与目标|市场隐含|情景阈值|催化窗口", "scope": "仅共识与目标必填：对象+口径", "metric": "指标或议题名", "horizon": "时间窗口", "expected": "共识与目标值", "holder_type": "机构/研究观点|公司指引/目标|市场报价隐含", "holder": "机构或作者名", "divergence": "可选机构分歧", "priced_in": "仅市场隐含必填", "market_venue": "美股|债市|CDS|现货|一级融资", "condition": "仅情景阈值必填", "expected_impact": "仅情景阈值必填", "window_date": "仅催化窗口必填", "event_desc": "仅催化窗口必填", "key_focus": "仅催化窗口必填", "status": "活跃|已上修|已下修|已兑现|已失效", "source": {"article_id": "文章ID", "title": "文章标题", "author": "作者", "publisher": "华尔街见闻VIP", "url": "链接"}}
+```
 
 ```jsonl:CLAIMS
-{"claim_id": "节点名-主线短名", "as_of": "<<date>>", "opened_date": "<<date>>", "node": "慢层准确中文节点名", "node_type": "对象|关系", "action": "强化|削弱|维持|转向|新立", "prev_status": "旧状态或null", "status": "主导|博弈中|边缘化", "thesis": "≤55字自然正面主线", "key_anchor": "最新关键锚", "latest_shock_id": "", "falsifier": "反证条件"}
+{"claim_id": "节点名-主线短名", "as_of": "<<date>>", "opened_date": "<<date>>", "node": "慢层准确中文节点名", "node_type": "对象|关系", "action": "强化|削弱|维持|转向|新立", "prev_status": "旧状态或null", "status": "主导|博弈中|边缘化", "thesis": "≤55字自然正面主线", "key_anchor": "最新关键锚", "latest_shock_id": "", "falsifier": "反证条件", "watch_signals": ["连续型高频指标+当前读数"]}
+```
+
+```jsonl:SLOW_UPDATES
+{"update_id": "<<date>>-节点名-slug", "target_node": "已有慢层准确中文节点名", "node_type": "对象|关系", "section_hint": "建议补充位置", "patch_summary": "一句话概括要沉淀的跨周期机制或框架", "source_articles": ["文章id与标题"]}
 ```
 
 ```jsonl:PROPOSALS
@@ -63,6 +80,8 @@ def main():
     ap.add_argument("--date", default=datetime.date.today().isoformat())
     ap.add_argument("--min-chars", type=int, default=600, help="保留深度长文的最小正文字数")
     ap.add_argument("--article-limit", type=int, default=35, help="每个频道抓取条数（默认 35，可覆盖 VIP 深度栏）")
+    ap.add_argument("--vip-pages", type=int, default=3, help="专属 VIP 流抓取页数（每页 20 篇，默认 3 页≈60篇）")
+    ap.add_argument("--batch-size", type=int, default=4, help="自动物理切分批次大小（默认 4 篇/批，严控 3–5 篇）")
     ap.add_argument("--ignore-seen", action="store_true", help="忽略历史已读记录（用于首次试跑）")
     a = ap.parse_args()
 
@@ -73,7 +92,9 @@ def main():
         "--start", a.date,
         "--end", a.date,
         "--with-articles",
+        "--with-vip",
         "--article-limit", str(a.article_limit),
+        "--vip-pages", str(a.vip_pages),
         "--out", str(raw_out),
     ]
     r = subprocess.run(cmd, cwd=str(ROOT))
@@ -84,8 +105,16 @@ def main():
     seen_path = JOBS / "wscn" / "seen_articles.json"
     seen_ids = set(json.loads(seen_path.read_text(encoding="utf-8"))) if (seen_path.exists() and not a.ignore_seen) else set()
 
+    # 合并 7 频道文章流与专属 VIP 流，按 id 去重（VIP 优先保留已解锁全文版本）
+    merged = {}
+    for art in (data.get("articles") or []) + (data.get("vip_articles") or []):
+        aid = str(art["id"])
+        if aid not in merged or (art.get("full_readable") and not merged[aid].get("full_readable")):
+            merged[aid] = art
+    all_arts = sorted(merged.values(), key=lambda x: x.get("time_bjt") or "", reverse=True)
+
     selected, vip_radar, dropped = [], [], []
-    for art in data.get("articles", []):
+    for art in all_arts:
         aid = str(art["id"])
         title = art.get("title") or ""
         if aid in seen_ids:
@@ -134,6 +163,27 @@ def main():
         .replace("<<vip_radar>>", "\n".join(vip_lines) or "（无未解锁 VIP 标题）"),
         encoding="utf-8",
     )
+
+    # 工程化物理切分 3–5 篇/批，配合 commit_deep_read.py --batch-file 安全逐批提交
+    batch_dir = out_dir / "batches"
+    batch_dir.mkdir(parents=True, exist_ok=True)
+    bsz = max(1, a.batch_size)
+    batch_files = []
+    for bi in range(0, len(selected), bsz):
+        chunk = selected[bi:bi + bsz]
+        chunk_lines = art_lines[bi:bi + bsz]
+        bnum = bi // bsz + 1
+        bf = batch_dir / f"batch_{bnum:02d}.json"
+        bf.write_text(json.dumps({"date": a.date, "batch": bnum, "articles": [{"id": x["id"], "time_bjt": x["time_bjt"], "title": x["title"], "body_chars": x["body_chars"]} for x in chunk]}, ensure_ascii=False, indent=1), encoding="utf-8")
+        bp = batch_dir / f"batch_{bnum:02d}_prompt.md"
+        bp.write_text(
+            DEEP_PROMPT.replace("<<date>>", a.date)
+            .replace("<<n_full>>", str(len(chunk)))
+            .replace("<<article_list>>", "\n".join(chunk_lines))
+            .replace("<<vip_radar>>", "\n".join(vip_lines) if bnum == 1 else "（见第 1 批）"),
+            encoding="utf-8",
+        )
+        batch_files.append(str(bf))
 
     manifest = {
         "date": a.date,
