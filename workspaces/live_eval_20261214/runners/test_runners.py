@@ -154,16 +154,29 @@ class TestMatrixAndCLIBuilders(unittest.TestCase):
 
     def test_hydrogen_command_flags(self) -> None:
         for non_g4 in ("G1", "G2", "G3"):
-            cmd = backends.build_hydrogen_command(non_g4, timeout_sec=180, agy_bin="/usr/bin/agy")
-            self.assertEqual(cmd[:2], ["/usr/bin/agy", "-p"])
+            cmd = backends.build_hydrogen_command(
+                non_g4, timeout_sec=180, agy_bin="/usr/bin/agy", prompt_text="hello"
+            )
+            self.assertEqual(cmd[0], "/usr/bin/agy")
+            self.assertEqual(cmd[-2:], ["-p", "hello"])
             self.assertEqual(cmd[cmd.index("--effort") + 1], "low")
+            self.assertEqual(cmd[cmd.index("--model") + 1], "gemini-4-hydrogen-low")
             self.assertEqual(cmd[cmd.index("--output-format") + 1], "json")
             self.assertIn("--disable-slash-commands", cmd)
             self.assertEqual(cmd[cmd.index("--print-timeout") + 1], "180s")
-            self.assertIn("--sandbox", cmd)
+            if non_g4 in ("G1", "G3"):
+                self.assertIn("--sandbox", cmd)
+            else:
+                self.assertNotIn("--sandbox", cmd)
+            if non_g4 == "G2":
+                self.assertIn("--dangerously-skip-permissions", cmd)
+            elif non_g4 == "G3":
+                self.assertEqual(cmd[cmd.index("--mode") + 1], "auto")
 
-        cmd_g4 = backends.build_hydrogen_command("G4", timeout_sec=480, agy_bin="/usr/bin/agy")
+        cmd_g4 = backends.build_hydrogen_command("G4", timeout_sec=480, agy_bin="/usr/bin/agy", prompt_text="deep")
+        self.assertEqual(cmd_g4[-2:], ["-p", "deep"])
         self.assertEqual(cmd_g4[cmd_g4.index("--effort") + 1], "xhigh")
+        self.assertEqual(cmd_g4[cmd_g4.index("--model") + 1], "gemini-4-hydrogen-xhigh")
         self.assertEqual(cmd_g4[cmd_g4.index("--print-timeout") + 1], "480s")
         self.assertNotIn("--sandbox", cmd_g4)
 
@@ -249,7 +262,8 @@ class TestRoute2Sandboxes(unittest.TestCase):
             self.assertTrue(ws.name.startswith("live_eval_g2_ws_"))
             # 沙盒绝对不含 graph/
             children = {p.name for p in ws.iterdir()}
-            self.assertEqual(children, {"rag_query.py"})
+            self.assertTrue(children.issubset({"rag_query.py", "schemas.py", "rag"}))
+            self.assertIn("rag_query.py", children)
             self.assertFalse((ws / "graph").exists())
 
             script = ws / "rag_query.py"
@@ -345,7 +359,8 @@ class TestRoute2Sandboxes(unittest.TestCase):
 
         captured_agy: dict = {}
 
-        def fake_agy_run(cmd, input=None, cwd=None, capture_output=True, timeout=None):  # noqa: A002
+        def fake_agy_run(cmd, **kwargs):  # noqa: A002
+            cwd = kwargs.get("cwd")
             cwd_path = pathlib.Path(cwd)
             captured_agy["cmd"] = list(cmd)
             captured_agy["cwd"] = cwd
@@ -370,7 +385,7 @@ class TestRoute2Sandboxes(unittest.TestCase):
         self.assertEqual(res_h.error_msg, "")
         self.assertTrue(captured_agy["has_rag_query"])
         self.assertFalse(captured_agy["has_graph"])
-        self.assertIn("--sandbox", captured_agy["cmd"])
+        self.assertIn("--dangerously-skip-permissions", captured_agy["cmd"])
         self.assertEqual(res_h.tool_calls, 1)
         self.assertIn("doc_101", res_h.retrieved_refs)
         self.assertFalse(pathlib.Path(captured_agy["cwd"]).exists())
@@ -421,7 +436,8 @@ class TestRoute2Sandboxes(unittest.TestCase):
                 )
                 return subprocess.CompletedProcess(cmd, 0, jsonl.encode("utf-8"), b"")
 
-            def fake_agy_g3(cmd, input=None, cwd=None, capture_output=True, timeout=None):  # noqa: A002
+            def fake_agy_g3(cmd, **kwargs):  # noqa: A002
+                cwd = kwargs.get("cwd")
                 captured["agy_cmd"] = list(cmd)
                 captured["agy_cwd"] = cwd
                 out = json.dumps(

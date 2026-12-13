@@ -50,28 +50,45 @@ def ensure_store_dirs() -> None:
 
 
 def load_secret(filename: str, env_var: Optional[str] = None) -> str:
-    """按环境变量优先、其次从 SECRETS_DIR 读取单行/多行 key 文件，提取第一个非空有效 token/key。"""
+    """按环境变量优先、其次从 SECRETS_DIR 读取凭证文件，稳健提取纯 ASCII Token/API Key。
+
+    兼容中文说明行、全角冒号 `：`、多行注释以及 `KEY=xxx` / `sk-xxx` / `tvly-xxx` / `id.secret` 等常见格式。
+    """
     if env_var and os.environ.get(env_var, "").strip():
         return os.environ[env_var].strip()
     p = SECRETS_DIR / filename
     if not p.exists():
         raise FileNotFoundError(f"找不到凭证文件：{p}（或设置环境变量 {env_var}）")
-    raw = p.read_text(encoding="utf-8", errors="ignore").strip()
-    # 兼容 `sk-xxx` / `KEY=xxx` / `API Key: xxx` 等常见写法
+    raw = p.read_text(encoding="utf-8", errors="ignore")
+    # 1. 优先匹配常见前缀的高置信度 API Key（sk- / tvly- / AIza / ghp_ /Bearer token）
+    m_pref = re.search(r"(?<![A-Za-z0-9_\-\.])(?:sk-|tvly-|AIza|ghp_)[A-Za-z0-9_\-\.]{16,}", raw)
+    if m_pref:
+        return m_pref.group(0).strip()
+    # 2. 次选：逐行去除 URL/邮箱后提取长度 >= 20 的纯 ASCII token（支持智谱 id.secret 等格式）
     for line in raw.splitlines():
         s = line.strip()
         if not s or s.startswith("#"):
             continue
+        cleaned = re.sub(r"https?://\S+", " ", s)
+        cleaned = re.sub(r"\S+@\S+", " ", cleaned)
+        for cand in re.findall(r"[A-Za-z0-9][A-Za-z0-9_\-\.]{19,}", cleaned):
+            if cand.isascii():
+                return cand
+    # 3. 最后兜底：兼容传统单行 ASCII KEY=VALUE
+    for line in raw.splitlines():
+        s = line.strip()
+        if not s or s.startswith("#") or not s.isascii():
+            continue
         if ":" in s and not s.startswith("http"):
             cand = s.split(":", 1)[1].strip().strip('"\'')
-            if cand:
+            if cand and cand.isascii():
                 return cand
         if "=" in s and not s.startswith("http"):
             cand = s.split("=", 1)[1].strip().strip('"\'')
-            if cand:
+            if cand and cand.isascii():
                 return cand
         return s.strip('"\'')
-    raise ValueError(f"凭证文件为空：{p}")
+    raise ValueError(f"凭证文件未提取到有效 ASCII Key：{p}")
 
 
 @dataclass

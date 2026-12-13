@@ -87,8 +87,10 @@ BACKEND_CONFIG: Dict[str, Any] = {
         "sandbox": "read-only",
     },
     "hydrogen": {
-        # 可选显式指定 --model（留空则沿用 agy 默认配置 + --effort 控制强度）
+        # 显式锁定 Hydrogen 模型，避免沿用 IDE 默认模型（可由 AGY_MODEL 覆盖）
         "model": os.environ.get("AGY_MODEL", ""),
+        "model_non_g4": os.environ.get("AGY_MODEL_NON_G4", "gemini-4-hydrogen-low"),
+        "model_g4": os.environ.get("AGY_MODEL_G4", "gemini-4-hydrogen-xhigh"),
         "effort_non_g4": "low",
         "effort_g4": "xhigh",
         "sandbox_non_g4": True,
@@ -332,18 +334,30 @@ def _extract_context_bundle(raw: Any, default_backend: str) -> Tuple[str, List[s
 # 路线 2 沙盒构造器：G2（固定 cutoff_ts 的只读 RAG 沙盒） & G3（冻结只读图谱沙盒）
 # =============================================================================
 
-_RAG_QUERY_SCRIPT_TEMPLATE = '''#!/usr/bin/env python3
+_RAG_QUERY_SCRIPT_TEMPLATE = '''#!{preferred_python_shebang}
 """G2 路线 2 只读同源 RAG 检索包装脚本（cutoff_ts 由评测框架硬性锁定，严禁篡改）。"""
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+import urllib.request
 
 LOCKED_CUTOFF_TS = {locked_cutoff_literal}
 LIVE_EVAL_ROOT = {live_eval_root_literal}
+SERVER_URL = {server_url_literal}
+PREFERRED_PYTHON = {preferred_python_literal}
 DEFAULT_TOP_K = {default_top_k}
 DEFAULT_MAX_CHARS = {default_max_chars}
+
+if (
+    not SERVER_URL
+    and PREFERRED_PYTHON
+    and os.path.exists(PREFERRED_PYTHON)
+    and os.path.realpath(sys.executable) != os.path.realpath(PREFERRED_PYTHON)
+):
+    os.execv(PREFERRED_PYTHON, [PREFERRED_PYTHON, *sys.argv])
 
 
 def _reject_cutoff_override(argv: list[str]) -> None:
@@ -376,17 +390,21 @@ def main(argv: list[str] | None = None) -> int:
     top_k = max(1, min(12, int(args.top_k)))
     max_chars = max(500, min(12000, int(args.max_chars)))
 
-    if LIVE_EVAL_ROOT not in sys.path:
-        sys.path.insert(0, LIVE_EVAL_ROOT)
-
-    from rag import retriever  # noqa: E402
-
-    res = retriever.retrieve(
-        query=query,
-        cutoff_ts=LOCKED_CUTOFF_TS,
-        top_k=top_k,
-        max_chars=max_chars,
-    )
+    if SERVER_URL:
+        payload = json.dumps({{"query": query, "top_k": top_k, "max_chars": max_chars}}, ensure_ascii=False).encode("utf-8")
+        req = urllib.request.Request(SERVER_URL, data=payload, headers={{"Content-Type": "application/json"}})
+        with urllib.request.urlopen(req, timeout=45) as resp:
+            res = json.loads(resp.read().decode("utf-8"))
+    else:
+        if LIVE_EVAL_ROOT not in sys.path:
+            sys.path.insert(0, LIVE_EVAL_ROOT)
+        from rag import retriever  # noqa: E402
+        res = retriever.retrieve(
+            query=query,
+            cutoff_ts=LOCKED_CUTOFF_TS,
+            top_k=top_k,
+            max_chars=max_chars,
+        )
     if args.as_json:
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
@@ -414,6 +432,63 @@ def _default_tmp_root(base_dir: Optional[str] = None) -> str:
     return tempfile.gettempdir()
 
 
+class _LocalRagServer:
+    """单次 G2 运行专用的本机回环只读检索服务（宿主侧锁死 cutoff_ts，沙盒零依赖纯 stdlib 访问）。"""
+
+    def __init__(self, cutoff_ts: str) -> None:
+        import http.server
+        import threading
+
+        self.cutoff_ts = str(cutoff_ts or "").strip() or schemas.now_bjt_iso()
+        self.call_count = 0
+        self.refs: List[str] = []
+        self._lock = threading.Lock()
+        parent = self
+
+        class _Handler(http.server.BaseHTTPRequestHandler):
+            def do_POST(self) -> None:  # noqa: N802
+                try:
+                    ln = int(self.headers.get("Content-Length", "0"))
+                    body = json.loads(self.rfile.read(ln).decode("utf-8"))
+                    q = str(body.get("query") or "").strip()
+                    tk = max(1, min(12, int(body.get("top_k") or 6)))
+                    mc = max(500, min(12000, int(body.get("max_chars") or 8000)))
+                    from rag import retriever as _rag_ret
+                    res = _rag_ret.retrieve(query=q, cutoff_ts=parent.cutoff_ts, top_k=tk, max_chars=mc)
+                    with parent._lock:
+                        parent.call_count += 1
+                        for rf in (res.get("refs") or []):
+                            if rf:
+                                parent.refs.append(str(rf))
+                    data = json.dumps(res, ensure_ascii=False).encode("utf-8")
+                    self.send_response(200)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(data)
+                except Exception as exc:
+                    err = json.dumps({"error": str(exc)}, ensure_ascii=False).encode("utf-8")
+                    self.send_response(500)
+                    self.send_header("Content-Type", "application/json")
+                    self.end_headers()
+                    self.wfile.write(err)
+
+            def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
+                return
+
+        self._srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+        self.port = int(self._srv.server_address[1])
+        self.url = f"http://127.0.0.1:{self.port}/query"
+        self._thread = threading.Thread(target=self._srv.serve_forever, daemon=True)
+        self._thread.start()
+
+    def close(self) -> None:
+        try:
+            self._srv.shutdown()
+            self._srv.server_close()
+        except Exception:
+            pass
+
+
 def build_g2_rag_workspace(
     cutoff_ts: str,
     *,
@@ -421,9 +496,10 @@ def build_g2_rag_workspace(
     default_top_k: int = 6,
     default_max_chars: int = 8000,
     base_dir: Optional[str] = None,
+    server_url: str = "",
 ) -> pathlib.Path:
     """创建 G2 独立临时沙盒 `/tmp/live_eval_g2_ws_<id>/`（绝对不含 `graph/`），
-    写入硬编码 `cutoff_ts` 的只读 CLI 脚本 `rag_query.py`。
+    仅写入硬编码 `cutoff_ts` 的只读 CLI 脚本 `rag_query.py`。
     """
     locked_cutoff = str(cutoff_ts or "").strip() or schemas.now_bjt_iso()
     root_path = pathlib.Path(live_eval_root or _LIVE_EVAL_ROOT).resolve()
@@ -431,6 +507,9 @@ def build_g2_rag_workspace(
         tempfile.mkdtemp(prefix="live_eval_g2_ws_", dir=_default_tmp_root(base_dir))
     )
     script_content = _RAG_QUERY_SCRIPT_TEMPLATE.format(
+        preferred_python_shebang="/usr/bin/env python3" if server_url else sys.executable,
+        preferred_python_literal=json.dumps("" if server_url else sys.executable, ensure_ascii=False),
+        server_url_literal=json.dumps(str(server_url or ""), ensure_ascii=False),
         locked_cutoff_literal=json.dumps(locked_cutoff, ensure_ascii=False),
         live_eval_root_literal=json.dumps(str(root_path), ensure_ascii=False),
         default_top_k=int(default_top_k),
@@ -593,14 +672,15 @@ def build_hydrogen_command(
     timeout_sec: int,
     agy_bin: str = "agy",
     config: Optional[Dict[str, Any]] = None,
+    prompt_text: Optional[str] = None,
+    add_dirs: Optional[Sequence[str]] = None,
 ) -> List[str]:
-    """构造 `agy -p` 无头命令行（G1/G2/G3 使用 `--effort low --sandbox`；G4 使用 `--effort xhigh` 放开联网）。"""
+    """构造 `agy -p` 无头命令行（注意：agy 的 `-p` 必须携带 prompt 文本参数，放在标志末尾）。"""
     cfg = (config or BACKEND_CONFIG).get("hydrogen", BACKEND_CONFIG["hydrogen"])
     m = mode.upper()
     effort = cfg["effort_g4"] if m == "G4" else cfg["effort_non_g4"]
     cmd = [
         agy_bin,
-        "-p",
         "--effort",
         str(effort),
         "--output-format",
@@ -609,11 +689,28 @@ def build_hydrogen_command(
     if cfg.get("disable_slash_commands", True):
         cmd.append("--disable-slash-commands")
     cmd += ["--print-timeout", f"{max(1, int(timeout_sec))}s"]
-    if m != "G4" and cfg.get("sandbox_non_g4", True):
+    if m == "G2":
+        # G2 沙盒仅含只读 rag_query.py（通过本机回环只读检索服务访问 RAG，零图谱/零密钥暴露）
+        cmd.append("--dangerously-skip-permissions")
+    elif m in ("G3", "G4"):
+        # 非交互模式下自动批准只读读图/联网工具，避免阻塞审批
+        cmd += ["--mode", "auto"]
+    # 注意：G2 的 rag_query.py 需访问本地 rag.sqlite 与智谱向量 API，G1/G3 保持 --sandbox 强隔离
+    if m in ("G1", "G3") and cfg.get("sandbox_non_g4", True):
         cmd.append("--sandbox")
-    model_override = str(cfg.get("model") or "").strip()
+    for ad in (add_dirs or []):
+        if str(ad).strip():
+            cmd += ["--add-dir", str(ad)]
+    model_override = str(
+        cfg.get("model")
+        or (cfg.get("model_g4") if m == "G4" else cfg.get("model_non_g4"))
+        or ""
+    ).strip()
     if model_override:
         cmd += ["--model", model_override]
+    cmd.append("-p")
+    if prompt_text is not None:
+        cmd.append(prompt_text)
     return cmd
 
 
@@ -1937,6 +2034,11 @@ def parse_agy_json_output(stdout_text: str) -> Tuple[str, int, int, int, List[st
                     tool_calls += 1
             refs.extend(_extract_refs_from_obj(obj))
 
+        # agy --output-format json 紧凑返回 num_turns（多轮工具调用时 num_turns >= 2）
+        nt = obj.get("num_turns")
+        if tool_calls == 0 and isinstance(nt, int) and nt > 1:
+            tool_calls = nt - 1
+
         for rkey in ("citations", "sources", "retrieved_refs", "urls", "search_results"):
             rv = obj.get(rkey)
             if isinstance(rv, list):
@@ -1977,32 +2079,50 @@ def run_hydrogen(
     except Exception as exc:
         return BackendResult("", 0, 0, 0, [], str(exc))
 
-    tmp_cwd, owned_cwd, ws_err = _prepare_cli_workspace(
-        cli_tag="agy",
-        mode=m,
-        event=event,
-        workspace_dir=workspace_dir,
-        graph_workspace_builder=graph_workspace_builder,
-    )
+    rag_srv: Optional[_LocalRagServer] = None
+    if m == "G2" and not workspace_dir:
+        cutoff_ts = str((event or {}).get("detected_at") or "").strip() or schemas.now_bjt_iso()
+        rag_srv = _LocalRagServer(cutoff_ts)
+        tmp_cwd = str(build_g2_rag_workspace(cutoff_ts, server_url=rag_srv.url))
+        owned_cwd = True
+        ws_err = ""
+    else:
+        tmp_cwd, owned_cwd, ws_err = _prepare_cli_workspace(
+            cli_tag="agy",
+            mode=m,
+            event=event,
+            workspace_dir=workspace_dir,
+            graph_workspace_builder=graph_workspace_builder,
+        )
     if ws_err:
+        if rag_srv is not None:
+            rag_srv.close()
         return BackendResult("", 0, 0, 0, [], ws_err)
 
     final_prompt = (G1_ISOLATION_GUARD + prompt) if m == "G1" else prompt
-    cmd = build_hydrogen_command(mode=m, timeout_sec=budget, agy_bin=agy_bin, config=config)
+    cmd = build_hydrogen_command(
+        mode=m,
+        timeout_sec=budget,
+        agy_bin=agy_bin,
+        config=config,
+        prompt_text=final_prompt,
+    )
 
     try:
         proc = subprocess.run(
             cmd,
-            input=final_prompt.encode("utf-8"),
+            stdin=subprocess.DEVNULL,
             cwd=tmp_cwd,
             capture_output=True,
-            timeout=budget + 15,  # --print-timeout 先行优雅退出，subprocess 超时作硬兜底
+            timeout=budget + 15,
         )
     except subprocess.TimeoutExpired:
         return BackendResult("", 0, 0, 0, [], f"timeout running agy -p after {budget}s")
     except Exception as exc:
         return BackendResult("", 0, 0, 0, [], redact_secrets(f"agy -p error: {exc}"))
     finally:
+        if rag_srv is not None:
+            rag_srv.close()
         if owned_cwd:
             if m == "G3":
                 cleanup_g3_graph_workspace(tmp_cwd)
@@ -2013,6 +2133,11 @@ def run_hydrogen(
     stderr_str = proc.stderr.decode("utf-8", errors="replace")
 
     raw_text, pt, ct, tool_calls, refs = parse_agy_json_output(stdout_str)
+    if rag_srv is not None:
+        if rag_srv.call_count > 0:
+            tool_calls = max(tool_calls, rag_srv.call_count)
+        if rag_srv.refs:
+            refs = _dedup_preserve_order(list(refs) + list(rag_srv.refs))
 
     error_msg = ""
     if proc.returncode != 0:
