@@ -1,44 +1,47 @@
 {
- "as_of": "2026-12-12",
- "count": 3,
- "updates": [
-  {
-   "update_id": "2026-12-12-CoreWeave-financing-tiering",
-   "target_node": "CoreWeave",
-   "target_section": "融资结构与信用分化",
-   "action": "append_mechanism",
-   "summary": "同一家新云内部融资条件可显著分化：母公司无担保债收益率飙升至16.9%–18%导致管理层不愿新发无担保债，但有大客户长约背书的项目贷款（如DDTL较推介收窄25bp）仍可落地。评估新云流动性改善时，需区分是“有合约支撑的项目层融资”还是“母公司无担保信用修复”。",
-   "source_articles": [
-    "3786006",
-    "3787892",
-    "shock:2026-12-03-coreweave-loan"
-   ],
-   "status": "pending_review"
-  },
-  {
-   "update_id": "2026-12-12-CoreWeave-collateral-mismatch",
-   "target_node": "数据中心项目融资的租户信用传递",
-   "target_section": "抵押品残值与债务摊还错配",
-   "action": "append_mechanism",
-   "summary": "除建设到收款的现金流时间差外，算力抵押融资还存在“抵押品先贬值、债务尚未摊还完”的错配：当GPU现货租金与二手残值加速下行时，未偿债务本金仍处高位，会直接压缩下一次再融资的可借额度（LTV约束）；续租价格、贷款摊还速度与租户合同保障共同决定再融资压力。",
-   "source_articles": [
-    "3786006",
-    "3786796",
-    "3786967"
-   ],
-   "status": "pending_review"
-  },
-  {
-   "update_id": "2026-12-12-GPU-rental-to-app-margin",
-   "target_node": "GPU与AI加速器",
-   "target_section": "算力租金向应用端毛利传导",
-   "action": "append_mechanism",
-   "summary": "当大模型API与推理服务降价速度快于算力租赁成本下降时，在长约合同期内租金相对刚性、若单位算力有效产出未同步提升，应用端毛利率会率先承压。跟踪算力经济性需同时看每单位服务收入、每卡有效产出与长约续租窗口。",
-   "source_articles": [
-    "3786967",
-    "3787158"
-   ],
-   "status": "pending_review"
-  }
- ]
+  "as_of": "2026-12-12",
+  "count": 3,
+  "updates": [
+    {
+      "update_id": "2026-12-12-CoreWeave-financing-tiering",
+      "target_node": "CoreWeave",
+      "target_section": "融资结构与信用分化",
+      "action": "append_mechanism",
+      "summary": "同一家新云内部融资条件可显著分化：母公司无担保债收益率飙升至16.9%–18%导致管理层不愿新发无担保债，但有大客户长约背书的项目贷款（如DDTL较推介收窄25bp）仍可落地。评估新云流动性改善时，需区分是“有合约支撑的项目层融资”还是“母公司无担保信用修复”。",
+      "source_articles": [
+        "3786006",
+        "3787892",
+        "shock:2026-12-03-coreweave-loan"
+      ],
+      "status": "approved_and_landed",
+      "landed_on": "2026-12-13"
+    },
+    {
+      "update_id": "2026-12-12-CoreWeave-collateral-mismatch",
+      "target_node": "数据中心项目融资的租户信用传递",
+      "target_section": "抵押品残值与债务摊还错配",
+      "action": "append_mechanism",
+      "summary": "除建设到收款的现金流时间差外，算力抵押融资还存在“抵押品先贬值、债务尚未摊还完”的错配：当GPU现货租金与二手残值加速下行时，未偿债务本金仍处高位，会直接压缩下一次再融资的可借额度（LTV约束）；续租价格、贷款摊还速度与租户合同保障共同决定再融资压力。",
+      "source_articles": [
+        "3786006",
+        "3786796",
+        "3786967"
+      ],
+      "status": "approved_and_landed",
+      "landed_on": "2026-12-13"
+    },
+    {
+      "update_id": "2026-12-12-GPU-rental-to-app-margin",
+      "target_node": "GPU与AI加速器",
+      "target_section": "算力租金向应用端毛利传导",
+      "action": "append_mechanism",
+      "summary": "当大模型API与推理服务降价速度快于算力租赁成本下降时，在长约合同期内租金相对刚性、若单位算力有效产出未同步提升，应用端毛利率会率先承压。跟踪算力经济性需同时看每单位服务收入、每卡有效产出与长约续租窗口。",
+      "source_articles": [
+        "3786967",
+        "3787158"
+      ],
+      "status": "approved_and_landed",
+      "landed_on": "2026-12-13"
+    }
+  ]
 }
