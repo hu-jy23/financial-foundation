@@ -684,7 +684,7 @@ def build_hydrogen_command(
         "--effort",
         str(effort),
         "--output-format",
-        "json",
+        "stream-json",
     ]
     if cfg.get("disable_slash_commands", True):
         cmd.append("--disable-slash-commands")
@@ -1976,10 +1976,48 @@ def parse_agy_json_output(stdout_text: str) -> Tuple[str, int, int, int, List[st
     texts: List[str] = []
     prompt_tokens = 0
     completion_tokens = 0
+    stream_step_pt = 0
+    stream_step_ct = 0
+    stream_result_usage: Optional[Tuple[int, int]] = None
     tool_calls = 0
     refs: List[str] = []
 
     for obj in objs:
+        stream_ev = str(obj.get("event") or "").lower()
+        # agy --output-format stream-json 原生事件流（init / step_update / result）
+        if stream_ev == "init":
+            continue
+        if stream_ev == "step_update" and isinstance(obj.get("step_update"), dict):
+            su = obj["step_update"]
+            stype = str(su.get("step_type") or "").lower()
+            state = str(su.get("state") or "").upper()
+            if stype == "tool" and state == "DONE":
+                tool_calls += 1
+                tool_info = su.get("tool_info")
+                if tool_info is not None:
+                    refs.extend(_extract_refs_from_obj(tool_info))
+            elif stype == "agent_response" and state == "DONE":
+                u = su.get("usage")
+                if isinstance(u, dict):
+                    spt, sct = _extract_usage_from_dict(u)
+                    stream_step_pt += spt
+                    stream_step_ct += sct
+            continue
+        if stream_ev == "result" and isinstance(obj.get("result"), dict):
+            res_obj = obj["result"]
+            rtxt = _extract_text_from_agy_obj(res_obj)
+            if rtxt:
+                texts.append(rtxt)
+            u = res_obj.get("usage")
+            if isinstance(u, dict):
+                rpt, rct = _extract_usage_from_dict(u)
+                if rpt or rct:
+                    stream_result_usage = (rpt, rct)
+            nt = res_obj.get("num_turns")
+            if tool_calls == 0 and isinstance(nt, int) and nt > 1:
+                tool_calls = nt - 1
+            continue
+
         txt = _extract_text_from_agy_obj(obj)
         if txt:
             texts.append(txt)
@@ -2047,6 +2085,11 @@ def parse_agy_json_output(stdout_text: str) -> Tuple[str, int, int, int, List[st
                         refs.append(item.strip())
                     elif isinstance(item, dict) and item.get("url"):
                         refs.append(str(item["url"]))
+
+    if stream_result_usage is not None:
+        prompt_tokens, completion_tokens = stream_result_usage
+    elif prompt_tokens == 0 and completion_tokens == 0 and (stream_step_pt or stream_step_ct):
+        prompt_tokens, completion_tokens = stream_step_pt, stream_step_ct
 
     raw_text = texts[-1] if texts else s
     return raw_text, prompt_tokens, completion_tokens, tool_calls, _dedup_preserve_order(refs)

@@ -215,6 +215,43 @@ class TestTickerMap(unittest.TestCase):
         self.assertEqual(resolve_ticker("global pharma")["ticker"], "")
         self.assertEqual(resolve_ticker("industrial metal")["ticker"], "")
 
+    def test_china_equity_bond_and_hint_precedence_regressions(self) -> None:
+        # 1) 显式交易所后缀代码优先于弱子串命中（如“长江电力”不应被“电力”劫持为 XLU）
+        r_cyp = resolve_ticker("长江电力", hint_ticker="600900.SS")
+        self.assertEqual(r_cyp["ticker"], "600900.SS")
+        self.assertEqual(resolve_ticker("中证红利ETF", hint_ticker="515080.SS")["ticker"], "515080.SS")
+        # .SH 自动归一为 Yahoo .SS
+        self.assertEqual(resolve_ticker("贵州茅台", hint_ticker="600519.SH")["ticker"], "600519.SS")
+
+        # 2) 非 Yahoo 后缀（如 .CSI）不得透传为原始 ticker 导致 404，应回退到红利低波 ETF
+        r_div = resolve_ticker("红利低波指数", hint_ticker="H30269.CSI")
+        self.assertEqual(r_div["ticker"], "512890.SS")
+        self.assertEqual(resolve_ticker("未知指数", hint_ticker="H99999.CSI")["ticker"], "")
+
+        # 3) 中金所国债期货简称 T/TL/TF/TS 在债券语境下绝不误映射为美股 AT&T (T)
+        r_cn_long = resolve_ticker("中国长期国债", hint_ticker="T")
+        self.assertEqual(r_cn_long["ticker"], "511090.SS")
+        self.assertFalse(r_cn_long["invert_yield"])
+        r_cn_rate = resolve_ticker("中国长期利率债")
+        self.assertEqual(r_cn_rate["ticker"], "511090.SS")
+        self.assertFalse(r_cn_rate["invert_yield"])
+        r_cn_10y = resolve_ticker("中国10年期国债（长端利率债）")
+        self.assertEqual(r_cn_10y["ticker"], "511260.SS")
+        self.assertFalse(r_cn_10y["invert_yield"])
+        # 收益率语境下债券 ETF 正确标注 invert_yield=True
+        r_cn_10y_y = resolve_ticker("中国10年期国债收益率", hint_ticker="511260.SS")
+        self.assertEqual(r_cn_10y_y["ticker"], "511260.SS")
+        self.assertTrue(r_cn_10y_y["invert_yield"])
+
+        # 4) A股核心行业与信用债 ETF 映射（不误映射到 NVDA / XLU）
+        self.assertEqual(resolve_ticker("中短期限高等级信用债")["ticker"], "511030.SS")
+        self.assertEqual(resolve_ticker("白酒")["ticker"], "512690.SS")
+        self.assertEqual(resolve_ticker("食品饮料（消费龙头）")["ticker"], "159928.SZ")
+        self.assertEqual(resolve_ticker("家用电器")["ticker"], "159996.SZ")
+        self.assertEqual(resolve_ticker("证券板块（券商）")["ticker"], "512000.SS")
+        self.assertEqual(resolve_ticker("A股AI算力链")["ticker"], "588000.SS")
+        self.assertEqual(resolve_ticker("红利/高股息资产（银行、公用事业、运营商）")["ticker"], "510880.SS")
+
 
 class TestQuoteTrackerOffline(unittest.TestCase):
     def test_entry_next_minute_open_and_multi_window_returns(self) -> None:

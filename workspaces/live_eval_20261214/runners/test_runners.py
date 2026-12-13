@@ -161,7 +161,7 @@ class TestMatrixAndCLIBuilders(unittest.TestCase):
             self.assertEqual(cmd[-2:], ["-p", "hello"])
             self.assertEqual(cmd[cmd.index("--effort") + 1], "low")
             self.assertEqual(cmd[cmd.index("--model") + 1], "gemini-4-hydrogen-low")
-            self.assertEqual(cmd[cmd.index("--output-format") + 1], "json")
+            self.assertEqual(cmd[cmd.index("--output-format") + 1], "stream-json")
             self.assertIn("--disable-slash-commands", cmd)
             self.assertEqual(cmd[cmd.index("--print-timeout") + 1], "180s")
             if non_g4 in ("G1", "G3"):
@@ -245,6 +245,96 @@ class TestMatrixAndCLIBuilders(unittest.TestCase):
         self.assertEqual((apt, act, atc), (900, 220, 2))
         self.assertIn("50_recent/views/甲骨文.md", arefs)
         self.assertIn("20_mechanisms/AI算力传导.md", arefs)
+
+        # agy --output-format stream-json 真实事件流解析（去重 ACTIVE/DONE，不重复叠加 usage）
+        agy_stream_json = "\n".join(
+            [
+                json.dumps(
+                    {
+                        "event": "init",
+                        "init": {"model": "gemini-4-hydrogen-low", "tools": ["read_file", "search_web"]},
+                    },
+                    ensure_ascii=False,
+                ),
+                json.dumps(
+                    {
+                        "event": "step_update",
+                        "step_update": {
+                            "step_index": 2,
+                            "state": "ACTIVE",
+                            "step_type": "tool",
+                            "tool_name": "read_file",
+                            "tool_info": {"name": "read_file", "parameters": {"Path": "/tmp/ws/50_recent/views/黄金.md"}},
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                json.dumps(
+                    {
+                        "event": "step_update",
+                        "step_update": {
+                            "step_index": 2,
+                            "state": "DONE",
+                            "step_type": "tool",
+                            "tool_name": "read_file",
+                            "tool_info": {
+                                "name": "read_file",
+                                "parameters": {"Path": "/tmp/ws/50_recent/views/黄金.md"},
+                                "output": "120 lines",
+                            },
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                json.dumps(
+                    {
+                        "event": "step_update",
+                        "step_update": {
+                            "step_index": 3,
+                            "state": "DONE",
+                            "step_type": "tool",
+                            "tool_name": "search_web",
+                            "tool_info": {
+                                "name": "search_web",
+                                "parameters": {"query": "FOMC rate decision"},
+                                "output": "Source: https://www.reuters.com/markets/fed-2026",
+                            },
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                json.dumps(
+                    {
+                        "event": "step_update",
+                        "step_update": {
+                            "step_index": 4,
+                            "state": "DONE",
+                            "step_type": "agent_response",
+                            "text_delta": "final",
+                            "usage": {"input_tokens": 5000, "output_tokens": 300},
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+                json.dumps(
+                    {
+                        "event": "result",
+                        "result": {
+                            "status": "SUCCESS",
+                            "response": _sample_valid_pred_json("低于预期"),
+                            "num_turns": 1,
+                            "usage": {"input_tokens": 18000, "output_tokens": 950},
+                        },
+                    },
+                    ensure_ascii=False,
+                ),
+            ]
+        )
+        stxt, spt, sct, stc, srefs = backends.parse_agy_json_output(agy_stream_json)
+        self.assertIn("低于预期", stxt)
+        self.assertEqual((spt, sct, stc), (18000, 950, 2))
+        self.assertIn("50_recent/views/黄金.md", srefs)
+        self.assertIn("https://www.reuters.com/markets/fed-2026", srefs)
 
         # 密钥脱敏测试
         leaked = "Error with sk-1234567890abcdef and tvly-abcdef1234567890 and Bearer tok_secret_value_xyz"

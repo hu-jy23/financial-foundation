@@ -319,6 +319,48 @@ TICKER_CATALOG: Dict[str, Dict[str, Any]] = {
         "asset_class": "equity",
         "is_24h": False,
         "canonical_name": "红利资产 ETF (510880.SS)",
+        "alt_tickers": ["512890.SS", "515080.SS"],
+    },
+    "512890.SS": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "红利低波 ETF (512890.SS)",
+        "alt_tickers": ["510880.SS"],
+    },
+    "588000.SS": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "科创50 ETF (588000.SS)",
+        "alt_tickers": ["000688.SS"],
+    },
+    "159928.SZ": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "中证主要消费 ETF (159928.SZ)",
+        "alt_tickers": [],
+    },
+    "512690.SS": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "中证酒 ETF (512690.SS)",
+        "alt_tickers": ["159928.SZ"],
+    },
+    "159996.SZ": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "家用电器 ETF (159996.SZ)",
+        "alt_tickers": [],
+    },
+    "512000.SS": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "券商 ETF (512000.SS)",
+        "alt_tickers": [],
+    },
+    "512800.SS": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "中证银行 ETF (512800.SS)",
         "alt_tickers": [],
     },
     "^HSI": {
@@ -507,7 +549,25 @@ TICKER_CATALOG: Dict[str, Dict[str, Any]] = {
         "asset_class": "equity",
         "is_24h": False,
         "canonical_name": "中国债券 ETF (CBON)",
-        "alt_tickers": [],
+        "alt_tickers": ["511260.SS", "511090.SS"],
+    },
+    "511260.SS": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "10年国债 ETF (511260.SS)",
+        "alt_tickers": ["511090.SS", "CBON"],
+    },
+    "511090.SS": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "30年国债 ETF (511090.SS)",
+        "alt_tickers": ["511260.SS", "CBON"],
+    },
+    "511030.SS": {
+        "asset_class": "equity",
+        "is_24h": False,
+        "canonical_name": "公司债 ETF (511030.SS)",
+        "alt_tickers": ["CBON"],
     },
     # === 大宗商品 / 能源 / 行业 ETF ===
     "GC=F": {
@@ -616,7 +676,7 @@ TICKER_CATALOG: Dict[str, Dict[str, Any]] = {
 }
 
 YIELD_TICKERS = {"^TNX", "^TYX", "^FVX", "^IRX"}
-BOND_PRICE_TICKERS = {"ZN=F", "ZT=F", "ZB=F", "ZF=F", "TLT", "IEF", "SHY", "TIP"}
+BOND_PRICE_TICKERS = {"ZN=F", "ZT=F", "ZB=F", "ZF=F", "TLT", "IEF", "SHY", "TIP", "CBON", "511260.SS", "511090.SS", "511030.SS"}
 
 # 当资产名为以下连续期货优先指数时，即使模型 hint 了现货指数代码，也优先用连续期货做 24h 追踪
 FUTURES_PREFERRED_OVERRIDES = {
@@ -705,7 +765,23 @@ ALIAS_SPECS: List[Tuple[str, bool, bool, List[str]]] = [
     ("000001.SS", False, False, ["上证综指", "上证指数", "沪指", "000001.SS"]),
     ("000688.SS", False, False, ["科创50", "科创50指数", "000688.SS"]),
     ("399006.SZ", False, False, ["创业板指", "创业板", "399006.SZ"]),
-    ("510880.SS", False, False, ["红利资产", "红利资产与高股息指数", "红利ETF", "高股息", "高股息指数", "A股红利", "510880.SS", "510880"]),
+    ("510880.SS", False, False, [
+        "红利资产", "红利资产与高股息指数", "红利ETF", "高股息", "高股息资产", "高股息指数",
+        "A股红利", "中国红利股票", "中国高股息股票", "510880.SS", "510880",
+    ]),
+    ("512890.SS", False, False, ["红利低波", "红利低波指数", "中证红利低波", "红利低波ETF", "512890.SS"]),
+    ("588000.SS", False, False, [
+        "科创50ETF", "中国科技成长股", "中国AI科技股", "A股AI算力链", "A股AI及科技成长",
+        "A股AI", "A股科技", "588000.SS",
+    ]),
+    ("159928.SZ", False, False, [
+        "消费ETF", "中证主要消费ETF", "主要消费", "食品饮料", "消费龙头", "消费龙头股",
+        "A股消费", "159928.SZ",
+    ]),
+    ("512690.SS", False, False, ["白酒", "中证白酒", "中证白酒指数", "白酒板块", "酒ETF", "512690.SS"]),
+    ("159996.SZ", False, False, ["家用电器", "白色家电", "家电板块", "家电ETF", "159996.SZ"]),
+    ("512000.SS", False, False, ["券商ETF", "证券板块", "券商板块", "券商", "512000.SS"]),
+    ("512800.SS", False, False, ["中证银行", "中证银行指数", "A股银行", "A股银行板块", "银行ETF", "512800.SS"]),
     ("^HSI", False, False, ["恒生指数", "恒指", "港股", "港股市场", "恒生指数与恒生科技指数", "HSI", "^HSI", "香港股市"]),
     ("3033.HK", False, False, ["恒生科技", "恒生科技指数", "HSTECH", "3033.HK"]),
     ("KWEB", False, False, ["中概互联", "中概股", "KWEB"]),
@@ -759,6 +835,17 @@ ALIAS_SPECS: List[Tuple[str, bool, bool, List[str]]] = [
     ("HYG", False, False, ["高收益债", "美国高收益债", "垃圾债", "高收益信用债", "高收益债ETF", "HYG", "JNK", "信用利差", "AI相关企业CDS"]),
     ("LQD", False, False, ["投资级公司债", "投资级债", "IG债", "LQD"]),
     ("CBON", False, False, ["中国国债", "中国债券", "中国国债与政策性金融债", "中国债券ETF", "CBON"]),
+    ("511260.SS", False, False, [
+        "10年国债ETF", "中国10年期国债", "10年期国债期货", "中国10Y国债", "中国国债10Y", "511260.SS",
+    ]),
+    ("511090.SS", False, False, [
+        "30年国债ETF", "30年期中国国债ETF", "中国30年期国债", "30年期国债期货",
+        "中国长期国债", "中国长期利率债", "长期利率债", "511090.SS",
+    ]),
+    ("511030.SS", False, False, [
+        "公司债ETF", "中高等级公司债ETF", "中国高等级信用债", "中短期限高等级信用债",
+        "中短久期高等级信用债", "高等级信用债", "中国高等级中短期信用债", "511030.SS",
+    ]),
     # --- 大宗商品 / 能源 / 行业 ETF ---
     ("GC=F", False, False, [
         "黄金", "现货黄金", "COMEX黄金", "COMEX黄金期货", "黄金期货", "国际金价", "金价",
@@ -797,10 +884,18 @@ ALIAS_SPECS: List[Tuple[str, bool, bool, List[str]]] = [
 ]
 
 _YIELD_KEYWORDS = ("收益率", "利率", "yield", "rate", "bps", "利差", "oas")
-_BOND_PRICE_KEYWORDS = ("国债", "美债", "债券", "treasury", "bond", "note", "债价", "债期")
-_VALID_YAHOO_RE = re.compile(
-    r"^(?:\^[A-Z0-9.\-]{1,12}|[A-Z0-9]{1,6}(?:=[FX]|-USD|-USDT|\.[A-Z]{1,4})?|[0-9]{4,6}\.(?:SS|SZ|HK|T|KS|TW)|DX-Y\.NYB)$"
+_BOND_PRICE_KEYWORDS = ("国债", "美债", "债券", "treasury", "bond", "note", "债价", "债期", "利率债", "信用债")
+_YAHOO_EXCHANGE_SUFFIXES = (
+    "SS|SZ|HK|T|KS|KQ|TW|TWO|L|DE|PA|AS|MI|MC|SW|TO|AX|SI|NS|BO|NYB|CBT|CMX|NYM"
 )
+_VALID_YAHOO_RE = re.compile(
+    rf"^(?:\^[A-Z0-9.\-]{{1,12}}|[A-Z0-9]{{1,6}}(?:=[FX]|-USD|-USDT|\.(?:{_YAHOO_EXCHANGE_SUFFIXES}))?|[0-9]{{4,6}}\.(?:SS|SZ|HK|T|KS|TW)|DX-Y\.NYB)$"
+)
+_EXPLICIT_EXCHANGE_TICKER_RE = re.compile(
+    rf"^(?:\^[A-Z0-9.\-]{{1,12}}|[A-Z0-9]{{1,6}}(?:=[FX]|-USD|-USDT|\.(?:{_YAHOO_EXCHANGE_SUFFIXES}))|[0-9]{{4,6}}\.(?:SS|SZ|HK|T|KS|TW)|DX-Y\.NYB)$"
+)
+# 中金所国债期货简称（T/TL/TF/TS）易与美股代码（如 T=AT&T）冲突，命中债券语境时禁止作为美股 raw ticker
+_CFFEX_BOND_FUTURES_CODES = frozenset({"T", "TL", "TF", "TS"})
 
 
 def _norm(text: str) -> str:
@@ -875,7 +970,9 @@ def _infer_ticker_meta(ticker: str) -> Dict[str, Any]:
 def _infer_invert_yield(ticker: str, asset_name: str, default_invert: bool) -> bool:
     """精确区分收益率代码（^TNX）与债价表述，避免“看多债券=看空收益率”方向算反。"""
     low = (asset_name or "").strip().lower()
-    has_yield_kw = any(k in low for k in _YIELD_KEYWORDS)
+    # “利率债”指国债/政金债等债券价格品种，不应触发“利率”收益率关键词
+    low_for_yield = low.replace("利率债", "")
+    has_yield_kw = any(k in low_for_yield for k in _YIELD_KEYWORDS)
     has_bond_kw = any(k in low for k in _BOND_PRICE_KEYWORDS)
     if ticker in YIELD_TICKERS:
         if has_yield_kw:
@@ -914,6 +1011,9 @@ def _clean_hint_ticker(hint_ticker: str) -> str:
     # 去掉常见前缀如 "NASDAQ:NVDA" / "NYSE:ORCL"
     if ":" in s and not s.startswith("^"):
         s = s.split(":", 1)[1].strip()
+    # 上交所代码常见写法 600519.SH -> Yahoo Finance 标准 600519.SS
+    if re.match(r"^[0-9]{6}\.SH$", s):
+        s = s[:-3] + ".SS"
     return s
 
 
@@ -979,7 +1079,13 @@ def resolve_ticker(asset_name: str, hint_ticker: str = "") -> Dict[str, Any]:
             if hh:
                 hint_hit = (hh[0], hh[1], hh[2], "hint_alias")
             elif _VALID_YAHOO_RE.match(hint):
-                hint_hit = (hint, False, False, "hint_raw_ticker")
+                name_low = name.lower()
+                is_cffex_collision = (
+                    hint in _CFFEX_BOND_FUTURES_CODES
+                    and any(k in name_low for k in _BOND_PRICE_KEYWORDS)
+                )
+                if not is_cffex_collision:
+                    hint_hit = (hint, False, False, "hint_raw_ticker")
 
     chosen_ticker = ""
     default_iy = False
@@ -995,10 +1101,13 @@ def resolve_ticker(asset_name: str, hint_ticker: str = "") -> Dict[str, Any]:
         # 2) 明确指定美债期货（如 hint=ZN=F / ZT=F）且名称命中美债，尊重期货代码以获 24h 追踪
         elif h_ticker in BOND_PRICE_TICKERS and n_ticker in YIELD_TICKERS:
             chosen_ticker, default_iy, default_ifx, matched_by = h_ticker, False, False, f"{h_src}+bond_futures"
-        # 3) 名称精确/标准命中 catalog 时优先名称（防止模型幻觉写错代码），子串弱命中则优先 catalog 中的 hint
+        # 3) 名称精确/标准命中 catalog 时优先名称（防止模型幻觉写错代码），
+        #    若名称仅是弱子串命中（如“长江电力”弱匹配“电力”->XLU），优先显式交易所后缀代码或 catalog hint
         elif n_src in {"exact_alias", "normalized_alias", "paren_alias"}:
             chosen_ticker, default_iy, default_ifx, matched_by = n_ticker, n_iy, n_ifx, n_src
-        elif h_src == "hint_catalog":
+        elif h_src == "hint_catalog" or (
+            h_src == "hint_raw_ticker" and bool(_EXPLICIT_EXCHANGE_TICKER_RE.match(h_ticker))
+        ):
             chosen_ticker, default_iy, default_ifx, matched_by = h_ticker, h_iy, h_ifx, h_src
         else:
             chosen_ticker, default_iy, default_ifx, matched_by = n_ticker, n_iy, n_ifx, n_src
