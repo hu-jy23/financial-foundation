@@ -556,6 +556,47 @@ class TestQuoteTrackerOffline(unittest.TestCase):
             self.assertEqual(bf4["skipped_complete"], 1)
             self.assertEqual(bf4["updated"], 0)
 
+    def test_backfill_shares_cache_across_events(self) -> None:
+        nvda_bars = _make_bars("2026-12-14T22:25:00+08:00", minutes=120, start_price=120.0, step=0.05)
+        calls: Dict[str, int] = {}
+
+        def counting_fetcher(ticker: str, range_str: str) -> List[Dict[str, Any]]:
+            calls[ticker] = calls.get(ticker, 0) + 1
+            return list(nvda_bars)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            races_dir = root / "races"
+            quotes_dir = root / "quotes"
+            races_dir.mkdir(parents=True)
+            for idx in (1, 2, 3):
+                eid = f"live-20261214-22300{idx}-test"
+                payload = {
+                    "event_id": eid,
+                    "runs": [{
+                        "event_id": eid,
+                        "run_id": "deepseek__G1",
+                        "model_family": "deepseek",
+                        "mode": "G1",
+                        "finished_at": "2026-12-14T22:30:10+08:00",
+                        "status": "ok",
+                        "prediction": {
+                            "surprise_verdict": "高于预期",
+                            "affected_assets": [{"asset": "英伟达", "ticker": "NVDA", "direction": "bullish"}],
+                        },
+                    }],
+                }
+                (races_dir / f"{eid}.json").write_text(json.dumps(payload), encoding="utf-8")
+
+            bf = backfill_all_races(
+                races_dir=races_dir,
+                quotes_dir=quotes_dir,
+                as_of_utc=parse_iso_to_utc("2026-12-14T23:10:00+08:00"),
+                fetcher=counting_fetcher,
+            )
+            self.assertEqual(bf["updated"], 3)
+            self.assertEqual(calls.get("NVDA"), 1)
+
 
 def run_online_connectivity_check() -> bool:
     """在线实测拉取 NVDA、GC=F、BTC-USD 的 1m K 线，打印最近 3 根 K 线时间与价格。"""

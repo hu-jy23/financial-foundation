@@ -190,6 +190,26 @@ class Isolated(unittest.TestCase):
             encoder.return_value.encode.side_effect=vectors.Unavailable('offline')
             self.assertEqual(retriever.retrieve('新增',AT)['backend'],'tfidf')
 
+    def test_transient_outage_auto_recovers_remote_backend(self):
+        def encode(texts):
+            return np.array([[1.,0.] for _ in texts],dtype='f')
+        with patch.object(vectors,'Encoder') as encoder:
+            encoder.return_value.batch=8
+            encoder.return_value.encode.side_effect=encode
+            self.assertEqual(self.build([doc('p1',OLD,'初版')],'zhipu')['backend'],'zhipu')
+            # 模拟一次网络瞬断：sync 降级到 tfidf，但不永久抹除 preferred_backend
+            encoder.return_value.encode.side_effect=vectors.Unavailable('transport unavailable')
+            self.append('p2','瞬断期间新增')
+            s1=self.sync()
+            self.assertEqual(s1['backend'],'tfidf')
+            self.assertIn('zhipu',s1.get('fallback',{}))
+            # 网络恢复后，下一次 sync_stream('auto') 自动恢复 zhipu 并补齐缺失向量
+            encoder.return_value.encode.side_effect=encode
+            self.append('p3','恢复后新增')
+            s2=self.sync()
+            self.assertEqual(s2['backend'],'zhipu')
+            self.assertEqual(s2['vectors_added'],2)
+
 
 class Smoke(unittest.TestCase):
     def test_live_archive(self):

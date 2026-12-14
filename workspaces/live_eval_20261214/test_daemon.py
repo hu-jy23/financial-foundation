@@ -131,6 +131,57 @@ class TestLiveDaemonOrchestrator(unittest.TestCase):
             finally:
                 orch.shutdown()
 
+    def test_daemon_tick_non_blocking_backfill_does_not_starve_heartbeat(self):
+        import threading
+        import time
+
+        with tempfile.TemporaryDirectory(prefix="test_daemon_nb_") as td:
+            store = pathlib.Path(td)
+            (store / "races").mkdir(parents=True, exist_ok=True)
+            (store / "races" / "dummy.json").write_text("{}", encoding="utf-8")
+
+            started = threading.Event()
+            release = threading.Event()
+            bf_count = 0
+
+            def slow_backfill(**_kw):
+                nonlocal bf_count
+                bf_count += 1
+                started.set()
+                release.wait(timeout=2.0)
+                return {"scanned": 1, "updated": 1, "errors": 0}
+
+            orch = live_daemon.LiveEvalOrchestrator(
+                store_dir=store,
+                backfill_interval=30,
+                watcher=_FakeWatcher(store, [], corpus_added=0),
+                backfill_fn=slow_backfill,
+                dashboard_fn=lambda **kw: None,
+            )
+            try:
+                t0 = time.monotonic()
+                res1 = orch.tick(wait_races=False, trigger_races=False, force_backfill=False)
+                elapsed1 = time.monotonic() - t0
+                self.assertLess(elapsed1, 0.35)
+                self.assertEqual(res1["backfill"], {"scheduled": True})
+                self.assertTrue((store / "daemon_heartbeat.json").exists())
+                self.assertTrue(started.wait(timeout=1.0))
+
+                # 在途期间再次 tick：不得阻塞，也不得重入调度第二个 backfill
+                res2 = orch.tick(wait_races=False, trigger_races=False, force_backfill=False)
+                self.assertEqual(res2["backfill"], {"scheduled": False, "already_in_flight": True})
+
+                release.set()
+                orch._backfill_future.result(timeout=2.0)
+                self.assertEqual(bf_count, 1)
+
+                # 完成后的下一次 tick 在 backfill_interval 内不得立即触发第二次
+                res3 = orch.tick(wait_races=False, trigger_races=False, force_backfill=False)
+                self.assertIsNone(res3["backfill"])
+            finally:
+                release.set()
+                orch.shutdown()
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

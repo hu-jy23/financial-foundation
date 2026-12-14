@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import bisect
+import concurrent.futures
 import datetime
 import hashlib
 import json
@@ -30,6 +31,7 @@ import pathlib
 import random
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -70,6 +72,7 @@ WINDOWS_SEC: Dict[str, int] = {
 DEFAULT_1M_CACHE_TTL_SEC = 45
 DEFAULT_1D_CACHE_TTL_SEC = 1800
 _MEM_CACHE: Dict[Tuple[str, str, str, Optional[int], Optional[int]], Tuple[float, List[Dict[str, Any]]]] = {}
+_MEM_CACHE_LOCK = threading.Lock()
 
 
 def _default_cache_dir() -> pathlib.Path:
@@ -81,7 +84,8 @@ def _default_cache_dir() -> pathlib.Path:
 
 def clear_quote_cache(clear_disk: bool = False, cache_dir: Optional[pathlib.Path] = None) -> None:
     """清空内存缓存（可选同时清理磁盘短缓存）。"""
-    _MEM_CACHE.clear()
+    with _MEM_CACHE_LOCK:
+        _MEM_CACHE.clear()
     if clear_disk:
         cdir = cache_dir or _default_cache_dir()
         if cdir.exists():
@@ -150,7 +154,7 @@ def _read_disk_cache(path: pathlib.Path, ttl_sec: int) -> Optional[List[Dict[str
 def _write_disk_cache(path: pathlib.Path, bars: List[Dict[str, Any]]) -> None:
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_suffix(".tmp")
+        tmp = path.with_suffix(f".tmp.{os.getpid()}.{threading.get_ident()}")
         tmp.write_text(
             json.dumps({"cached_at": now_bjt_iso(), "bars": bars}, ensure_ascii=False),
             encoding="utf-8",
@@ -254,14 +258,16 @@ def fetch_bars(
     now = time.time()
 
     if use_cache:
-        mem_hit = _MEM_CACHE.get(cache_key)
+        with _MEM_CACHE_LOCK:
+            mem_hit = _MEM_CACHE.get(cache_key)
         if mem_hit and (now - mem_hit[0]) <= ttl:
             return [dict(b) for b in mem_hit[1]]
         cdir = cache_dir or _default_cache_dir()
         cfile = _cache_file_path(cdir, cache_key)
         disk_hit = _read_disk_cache(cfile, ttl)
         if disk_hit is not None:
-            _MEM_CACHE[cache_key] = (now, disk_hit)
+            with _MEM_CACHE_LOCK:
+                _MEM_CACHE[cache_key] = (now, disk_hit)
             return [dict(b) for b in disk_hit]
     else:
         cfile = None
@@ -296,7 +302,8 @@ def fetch_bars(
             payload = json.loads(raw)
             bars = _parse_yahoo_chart_payload(payload, include_date=(interval == "1d"))
             if use_cache:
-                _MEM_CACHE[cache_key] = (time.time(), bars)
+                with _MEM_CACHE_LOCK:
+                    _MEM_CACHE[cache_key] = (time.time(), bars)
                 if cfile is not None:
                     _write_disk_cache(cfile, bars)
             return [dict(b) for b in bars]
@@ -952,7 +959,7 @@ def _summarize_run_assets(assets: List[Dict[str, Any]]) -> Dict[str, Any]:
 
 def _atomic_write_json(path: pathlib.Path, data: Dict[str, Any]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_suffix(".json.tmp")
+    tmp = path.with_suffix(f".json.tmp.{os.getpid()}.{threading.get_ident()}")
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     os.replace(tmp, path)
 
@@ -968,6 +975,9 @@ def evaluate_race_quotes(
     save: bool = True,
     fetcher: Optional[Callable[[str, str], List[Dict[str, Any]]]] = None,
     daily_fetcher: Optional[Callable[[str], List[Dict[str, Any]]]] = None,
+    bars_1m_cache: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+    bars_1d_cache: Optional[Dict[str, List[Dict[str, Any]]]] = None,
+    fetch_errors: Optional[Dict[str, str]] = None,
 ) -> Dict[str, Any]:
     """评估指定事件全部赛跑选手的入场成本价与多窗口收益率，并落盘 store/quotes/<event_id>.json。"""
     r_dir = races_dir or RACES_DIR
@@ -987,9 +997,12 @@ def evaluate_race_quotes(
         except Exception:
             prior_map = {}
 
-    bars_1m_cache: Dict[str, List[Dict[str, Any]]] = {}
-    bars_1d_cache: Dict[str, List[Dict[str, Any]]] = {}
-    fetch_errors: Dict[str, str] = {}
+    if bars_1m_cache is None:
+        bars_1m_cache = {}
+    if bars_1d_cache is None:
+        bars_1d_cache = {}
+    if fetch_errors is None:
+        fetch_errors = {}
 
     bars_fn = fetcher or (lambda tk, rg: fetch_1m_bars(tk, range_str=rg, use_cache=use_cache))
     d_fn = daily_fetcher or (lambda tk: fetch_daily_bars(tk, range_str="1mo", use_cache=use_cache))
@@ -1168,6 +1181,58 @@ def evaluate_race_quotes(
     return result
 
 
+def _collect_pending_tickers_for_event(
+    event_id: str,
+    r_dir: pathlib.Path,
+    q_dir: pathlib.Path,
+) -> List[str]:
+    """收集单个事件在本次 backfill 中仍需拉取 1m 行情的唯一 Ticker 列表。"""
+    records = _load_race_records(event_id, r_dir)
+    quote_path = q_dir / f"{event_id}.json"
+    prior_map: Dict[Tuple[str, int], Dict[str, Any]] = {}
+    if quote_path.exists():
+        try:
+            old = json.loads(quote_path.read_text(encoding="utf-8"))
+            for old_run in old.get("runs") or []:
+                rid = str(old_run.get("run_id") or "")
+                for a_idx, old_a in enumerate(old_run.get("assets") or []):
+                    prior_map[(rid, a_idx)] = old_a
+        except Exception:
+            prior_map = {}
+
+    tickers: List[str] = []
+    seen: set = set()
+    for rec in records:
+        rid = str(rec.get("run_id") or "")
+        pred = rec.get("prediction") if isinstance(rec.get("prediction"), dict) else None
+        raw_assets = (pred.get("affected_assets") or []) if pred else []
+        t_done_iso = str(rec.get("finished_at") or rec.get("cutoff_ts") or "")
+        if not t_done_iso:
+            continue
+        for a_idx, call in enumerate(raw_assets):
+            if not isinstance(call, dict):
+                continue
+            resolved = resolve_ticker(str(call.get("asset") or "").strip(), str(call.get("ticker") or "").strip())
+            ticker = resolved["ticker"]
+            if not ticker:
+                continue
+            prior_a = prior_map.get((rid, a_idx))
+            if prior_a and prior_a.get("ticker") != ticker:
+                prior_a = None
+            all_prior_done = bool(
+                prior_a
+                and prior_a.get("entry_status") == "filled"
+                and all(
+                    ((prior_a.get("windows") or {}).get(w) or {}).get("status") == "filled"
+                    for w in WINDOWS_SEC
+                )
+            )
+            if not all_prior_done and ticker not in seen:
+                seen.add(ticker)
+                tickers.append(ticker)
+    return tickers
+
+
 def backfill_all_races(
     *,
     races_dir: Optional[pathlib.Path] = None,
@@ -1178,8 +1243,9 @@ def backfill_all_races(
     as_of_utc: Optional[float] = None,
     fetcher: Optional[Callable[[str, str], List[Dict[str, Any]]]] = None,
     daily_fetcher: Optional[Callable[[str], List[Dict[str, Any]]]] = None,
+    max_fetch_workers: int = 6,
 ) -> Dict[str, Any]:
-    """扫描 store/races/ 下所有事件，自动回填尚未补齐的入场价与 +30m/+2h/+1d 窗口。"""
+    """扫描 store/races/ 下所有事件，自动回填尚未补齐的入场价与多窗口收益率。"""
     r_dir = races_dir or RACES_DIR
     q_dir = quotes_dir or QUOTES_DIR
     event_ids = _discover_race_event_ids(r_dir)
@@ -1190,6 +1256,7 @@ def backfill_all_races(
     still_pending = 0
     errors = 0
 
+    pending_eids: List[str] = []
     for eid in event_ids:
         q_path = q_dir / f"{eid}.json"
         if not force and q_path.exists():
@@ -1212,7 +1279,38 @@ def backfill_all_races(
                     continue
             except Exception:
                 pass
+        pending_eids.append(eid)
 
+    # 共享本轮 pass 级 1m/1d 缓存与错误记录，避免跨事件重复拉取与 45s TTL 中途失效
+    shared_1m_cache: Dict[str, List[Dict[str, Any]]] = {}
+    shared_1d_cache: Dict[str, List[Dict[str, Any]]] = {}
+    shared_errors: Dict[str, str] = {}
+
+    if pending_eids and fetcher is None:
+        unique_tickers: List[str] = []
+        seen_tk: set = set()
+        for eid in pending_eids:
+            for tk in _collect_pending_tickers_for_event(eid, r_dir, q_dir):
+                if tk not in seen_tk:
+                    seen_tk.add(tk)
+                    unique_tickers.append(tk)
+        if unique_tickers:
+            workers = max(1, min(int(max_fetch_workers), len(unique_tickers)))
+            def _prefetch(tk: str) -> Tuple[str, Optional[List[Dict[str, Any]]], str]:
+                try:
+                    return tk, fetch_1m_bars(tk, range_str=range_str, use_cache=use_cache), ""
+                except Exception as exc:
+                    return tk, None, str(exc)
+
+            with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as pool:
+                for tk, bars, err in pool.map(_prefetch, unique_tickers):
+                    if err:
+                        shared_errors[tk] = err
+                        shared_1m_cache[tk] = []
+                    else:
+                        shared_1m_cache[tk] = bars or []
+
+    for eid in pending_eids:
         try:
             res = evaluate_race_quotes(
                 eid,
@@ -1224,6 +1322,9 @@ def backfill_all_races(
                 save=True,
                 fetcher=fetcher,
                 daily_fetcher=daily_fetcher,
+                bars_1m_cache=shared_1m_cache,
+                bars_1d_cache=shared_1d_cache,
+                fetch_errors=shared_errors,
             )
             updated += 1
             if res["pending_count"] > 0:

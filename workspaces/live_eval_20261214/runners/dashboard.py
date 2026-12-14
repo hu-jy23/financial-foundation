@@ -25,6 +25,7 @@ import json
 import os
 import pathlib
 import sys
+import threading
 from typing import Any, Dict, List, Optional, Tuple, Union
 
 _LIVE_EVAL_ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -1226,7 +1227,7 @@ def build_dashboard(
     data = collect_dashboard_data(store_dir=sdir)
     html_text = render_dashboard_html(data)
 
-    tmp_path = out_path.with_suffix(out_path.suffix + f".{os.getpid()}.tmp")
+    tmp_path = out_path.with_suffix(out_path.suffix + f".{os.getpid()}.{threading.get_ident()}.tmp")
     tmp_path.write_text(html_text, encoding="utf-8")
     os.replace(tmp_path, out_path)
     return out_path, data

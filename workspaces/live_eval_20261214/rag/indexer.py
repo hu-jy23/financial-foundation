@@ -137,15 +137,31 @@ def index(action='build', dense_backend='auto', *, root=None, stream=None, docum
                 stats['duplicates'] = sum(1-put(db,d) for d in source)
             stats['stream_added']=read_stream(db,stream)
             prev = get_meta(db,'backend','tfidf')
+            preferred = get_meta(db,'preferred_backend','')
+            if not preferred:
+                if prev != 'tfidf':
+                    preferred = prev
+                else:
+                    preferred = next(
+                        (svc for svc in vectors.SERVICES if (root / svc / 'embeddings.npz').exists()),
+                        'tfidf',
+                    )
             # Publish the immediately searchable local index before any remote work.
             if build:
                 set_meta(db,'backend','tfidf')
+                if dense_backend != 'auto':
+                    set_meta(db,'preferred_backend',dense_backend)
+                    preferred = dense_backend
+            elif dense_backend != 'auto':
+                set_meta(db,'preferred_backend',dense_backend)
+                preferred = dense_backend
             db.commit()
             if build:
                 db.execute('PRAGMA wal_checkpoint(TRUNCATE)')
             stats['ingest_ms']=round((time.perf_counter()-start)*1000,2)
             if dense_backend=='auto':
-                choices = list(vectors.BACKENDS[1:]) if build else [prev,'tfidf']
+                raw_choices = list(vectors.BACKENDS[1:]) if build else [preferred,'tfidf']
+                choices = list(dict.fromkeys(raw_choices))
             else:
                 choices = [dense_backend]
             for name in choices:
@@ -157,8 +173,12 @@ def index(action='build', dense_backend='auto', *, root=None, stream=None, docum
                             raise
                         stats.setdefault('fallback',{})[name]=str(e)
                         continue
+                if build and dense_backend == 'auto' and name != 'tfidf':
+                    set_meta(db,'preferred_backend',name)
                 if get_meta(db,'backend') != name:
                     set_meta(db,'backend',name)
+                    db.commit()
+                elif build and dense_backend == 'auto' and name != 'tfidf':
                     db.commit()
                 stats['backend']=name
                 break

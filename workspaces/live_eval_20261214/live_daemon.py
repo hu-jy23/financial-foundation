@@ -139,10 +139,17 @@ class LiveEvalOrchestrator:
             max_workers=max(1, int(max_concurrent_races)),
             thread_name_prefix="live-race",
         )
+        self._backfill_pool = concurrent.futures.ThreadPoolExecutor(
+            max_workers=1,
+            thread_name_prefix="live-backfill",
+        )
         self._lock = threading.Lock()
+        self._dashboard_lock = threading.Lock()
         self._in_flight: Set[str] = set()
         self._futures: List[concurrent.futures.Future] = []
-        self._last_backfill_ts: float = 0.0
+        self._last_backfill_ts: Optional[float] = None
+        self._backfill_in_flight: bool = False
+        self._backfill_future: Optional[concurrent.futures.Future] = None
         self._ticks: int = 0
         self._races_submitted: int = 0
         self._races_finished: int = 0
@@ -189,13 +196,7 @@ class LiveEvalOrchestrator:
             self._futures = [f for f in self._futures if not f.done()]
         return True
 
-    def _run_backfill_and_dashboard(self, force: bool = False) -> Optional[Dict[str, Any]]:
-        if self.dry_run:
-            return None
-        now_m = time.monotonic()
-        if not force and (now_m - self._last_backfill_ts) < self.backfill_interval:
-            return None
-        self._last_backfill_ts = now_m
+    def _execute_backfill_and_dashboard(self) -> Dict[str, Any]:
         races_dir = self.store_dir / "races"
         quotes_dir = self.store_dir / "quotes"
         summary: Dict[str, Any] = {"scanned": 0, "updated": 0, "errors": 0}
@@ -210,10 +211,55 @@ class LiveEvalOrchestrator:
             self.logger.warning("[MARKET BACKFILL] 异常：%s", exc)
             summary["error"] = str(exc)
         try:
-            self._dashboard_fn(store_dir=self.store_dir)
+            with self._dashboard_lock:
+                self._dashboard_fn(store_dir=self.store_dir)
         except Exception as exc:
             self.logger.warning("[DASHBOARD] 刷新异常：%s", exc)
+        finally:
+            with self._lock:
+                self._last_backfill_ts = time.monotonic()
+                self._backfill_in_flight = False
         return summary
+
+    def _run_backfill_and_dashboard(self, force: bool = False, wait: bool = True) -> Optional[Dict[str, Any]]:
+        if self.dry_run:
+            return None
+        now_m = time.monotonic()
+        with self._lock:
+            in_flight = self._backfill_in_flight
+            fut = self._backfill_future
+            due = (
+                force
+                or (self._last_backfill_ts is None)
+                or ((now_m - self._last_backfill_ts) >= self.backfill_interval)
+            )
+        if not due and not (wait and in_flight):
+            return None
+
+        if wait:
+            if in_flight and fut is not None:
+                try:
+                    res = fut.result()
+                except Exception as exc:
+                    res = {"error": str(exc)}
+                if not force:
+                    return res
+            with self._lock:
+                if self._backfill_in_flight and self._backfill_future is not None:
+                    fut2 = self._backfill_future
+                else:
+                    self._backfill_in_flight = True
+                    fut2 = None
+            if fut2 is not None:
+                return fut2.result()
+            return self._execute_backfill_and_dashboard()
+
+        with self._lock:
+            if self._backfill_in_flight:
+                return {"scheduled": False, "already_in_flight": True}
+            self._backfill_in_flight = True
+            self._backfill_future = self._backfill_pool.submit(self._execute_backfill_and_dashboard)
+        return {"scheduled": True}
 
     def _write_heartbeat(self, last_report: Dict[str, Any]) -> None:
         if self.dry_run:
@@ -279,7 +325,11 @@ class LiveEvalOrchestrator:
                 futs = list(self._futures)
             concurrent.futures.wait(futs)
 
-        bf_res = self._run_backfill_and_dashboard(force=force_backfill or (wait_races and bool(dispatched)))
+        wait_bf = bool(wait_races or force_backfill)
+        bf_res = self._run_backfill_and_dashboard(
+            force=force_backfill or (wait_races and bool(dispatched)),
+            wait=wait_bf,
+        )
         self._write_heartbeat(report)
         return {
             "tick": self._ticks,
@@ -335,6 +385,7 @@ class LiveEvalOrchestrator:
 
     def shutdown(self) -> None:
         self._race_pool.shutdown(wait=True)
+        self._backfill_pool.shutdown(wait=True)
         pid_file = self.store_dir / "daemon.pid"
         if not self.dry_run and pid_file.exists():
             try:
