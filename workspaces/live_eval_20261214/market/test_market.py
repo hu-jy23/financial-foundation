@@ -504,7 +504,7 @@ class TestQuoteTrackerOffline(unittest.TestCase):
                 fetcher=fake_fetcher,
             )
             self.assertEqual(res1["status"], "pending")
-            self.assertEqual(res1["pending_count"], 14)
+            self.assertEqual(res1["pending_count"], 22)
             self.assertTrue((quotes_dir / f"{event_id}.json").exists())
             locked_nvda_entry = res1["runs"][0]["assets"][0]["entry_price"]
             self.assertAlmostEqual(locked_nvda_entry, 120.3, places=6)
@@ -521,23 +521,34 @@ class TestQuoteTrackerOffline(unittest.TestCase):
             q2 = json.loads((quotes_dir / f"{event_id}.json").read_text(encoding="utf-8"))
             self.assertEqual(q2["status"], "partial")
             self.assertEqual(q2["completed_windows"], 2)
-            self.assertEqual(q2["pending_count"], 12)
+            self.assertEqual(q2["pending_count"], 20)
             # 确认组合策略收益为正（NVDA 上涨 + 美国国债收益率下行）
             win30_summary = q2["runs"][0]["summary"]["by_window"]["30m"]
             self.assertGreater(win30_summary["mean_signed_ret"], 0)
             self.assertEqual(win30_summary["directional_count"], 2)
             self.assertEqual(win30_summary["hit_rate"], 1.0)
 
-            # Stage 3：26 小时后 backfill，即使早期 1m K 线已滚动裁剪，仍保留先前锁定的 entry_price 并补齐全部窗口
+            # Stage 3：8 天后 backfill，即使早期 1m K 线已滚动裁剪，仍保留先前锁定的 entry_price 并经日线兜底补齐 2d/3d/4d/1w 全部窗口
             def rolled_fetcher(ticker: str, range_str: str) -> List[Dict[str, Any]]:
                 # 丢弃最早 60 分钟 K 线模拟历史滚动过期
                 return list(fake_db[ticker][60:])
 
+            def fake_daily_fetcher(ticker: str) -> List[Dict[str, Any]]:
+                base_p = 140.0 if ticker == "NVDA" else 4.20
+                step = 1.5 if ticker == "NVDA" else -0.05
+                out = []
+                for day_off in range(0, 10):
+                    ts = int(parse_iso_to_utc("2026-12-14T22:30:00+08:00")) + day_off * 86400
+                    px = round(base_p + step * day_off, 4)
+                    out.append({"ts_utc": ts, "open": px, "high": px, "low": px, "close": px, "volume": 1000})
+                return out
+
             bf3 = backfill_all_races(
                 races_dir=races_dir,
                 quotes_dir=quotes_dir,
-                as_of_utc=parse_iso_to_utc("2026-12-16T01:00:00+08:00"),
+                as_of_utc=parse_iso_to_utc("2026-12-23T01:00:00+08:00"),
                 fetcher=rolled_fetcher,
+                daily_fetcher=fake_daily_fetcher,
             )
             self.assertEqual(bf3["updated"], 1)
             self.assertEqual(bf3["still_pending"], 0)
@@ -545,13 +556,16 @@ class TestQuoteTrackerOffline(unittest.TestCase):
             self.assertEqual(q3["status"], "complete")
             self.assertEqual(q3["pending_count"], 0)
             self.assertAlmostEqual(q3["runs"][0]["assets"][0]["entry_price"], locked_nvda_entry, places=6)
+            for wname in ("2d", "3d", "4d", "1w"):
+                self.assertEqual(q3["runs"][0]["assets"][0]["windows"][wname]["status"], "filled")
 
             # Stage 4：再次 backfill 应跳过已完成的事件
             bf4 = backfill_all_races(
                 races_dir=races_dir,
                 quotes_dir=quotes_dir,
-                as_of_utc=parse_iso_to_utc("2026-12-16T02:00:00+08:00"),
+                as_of_utc=parse_iso_to_utc("2026-12-23T02:00:00+08:00"),
                 fetcher=rolled_fetcher,
+                daily_fetcher=fake_daily_fetcher,
             )
             self.assertEqual(bf4["skipped_complete"], 1)
             self.assertEqual(bf4["updated"], 0)

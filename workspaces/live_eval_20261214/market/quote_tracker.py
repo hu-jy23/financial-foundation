@@ -57,7 +57,7 @@ YAHOO_HOSTS = (
 )
 YAHOO_USER_AGENT = "Mozilla/5.0"
 
-# 默认评估窗口（秒）：覆盖 30m / 1h / 2h / 4h / 6h / 12h / 1d 七档
+# 默认评估窗口（秒）：覆盖 30m / 1h / 2h / 4h / 6h / 12h / 1d / 2d / 3d / 4d / 1w 十一档
 WINDOWS_SEC: Dict[str, int] = {
     "30m": 30 * 60,
     "1h": 1 * 3600,
@@ -66,6 +66,10 @@ WINDOWS_SEC: Dict[str, int] = {
     "6h": 6 * 3600,
     "12h": 12 * 3600,
     "1d": 24 * 3600,
+    "2d": 2 * 24 * 3600,
+    "3d": 3 * 24 * 3600,
+    "4d": 4 * 24 * 3600,
+    "1w": 7 * 24 * 3600,
 }
 
 # 缓存配置（默认短缓存，避免频繁并发请求触发 Yahoo 限流）
@@ -519,7 +523,7 @@ def _resolve_window_exit(
 
     idx = bisect.bisect_left(ts_list, target_ts)
 
-    if window_name != "1d":
+    if delta_sec < 86400:
         if idx >= len(bars_1m):
             return base_pending
         exit_bar = bars_1m[idx]
@@ -534,7 +538,7 @@ def _resolve_window_exit(
             "exit_basis": basis,
         }
 
-    # ---- +1d 窗口：24h 或次一交易日收盘 ----
+    # ---- >=1d 多日窗口（+1d / +2d / +3d / +4d / +1w）：精确 1m、次一交易日收盘或日线兜底 ----
     if idx < len(bars_1m):
         bar_at = bars_1m[idx]
         delay_after_target = bar_at["ts_utc"] - target_ts
@@ -585,8 +589,8 @@ def _resolve_window_exit(
         entry_date_bjt = datetime.datetime.fromtimestamp(entry_ts_utc, tz=BJT).date()
         for db in norm_daily:
             db_date_bjt = datetime.datetime.fromtimestamp(db["ts_utc"], tz=BJT).date()
-            # 寻找严格晚于入场日期、且不早于 target_ts - 12h 的已收盘日线
-            if db["ts_utc"] >= entry_ts_utc + 43200 and db_date_bjt > entry_date_bjt:
+            # 寻找严格晚于入场日期、且不早于 target_ts - 12h 的已收盘日线（适配 1d/2d/3d/4d/1w）
+            if db["ts_utc"] >= max(entry_ts_utc + 43200, target_ts - 43200) and db_date_bjt > entry_date_bjt:
                 # 确认该日线大概率已收盘（距其开盘时间至少 8 小时或已到次日）
                 if as_of_utc >= db["ts_utc"] + 28800:
                     return {
@@ -785,12 +789,16 @@ def evaluate_signal(
     bars_fn = fetcher or (lambda tk, rg: fetch_1m_bars(tk, range_str=rg, use_cache=use_cache))
     bars_1m = bars_fn(ticker, range_str)
 
-    # 若 t_done 距今已超 1 天且 1m 不足覆盖 +1d，按需拉取日线兜底
+    # 若存在已到期的 >=1d 窗口且 1m K 线未覆盖，按需拉取日线兜底
     daily_bars: Optional[List[Dict[str, Any]]] = None
     now_ref = float(as_of_utc) if as_of_utc is not None else now_utc_ts()
     t_done_utc = parse_iso_to_utc(t_done_iso)
-    if now_ref - t_done_utc >= 86400:
-        if not bars_1m or bars_1m[-1]["ts_utc"] < t_done_utc + 86400:
+    matured_multi_day = [
+        d for d in WINDOWS_SEC.values() if d >= 86400 and (now_ref - t_done_utc >= d)
+    ]
+    if matured_multi_day:
+        max_matured = max(matured_multi_day)
+        if not bars_1m or bars_1m[-1]["ts_utc"] < t_done_utc + max_matured:
             try:
                 d_fn = daily_fetcher or (lambda tk: fetch_daily_bars(tk, range_str="1mo", use_cache=use_cache))
                 daily_bars = d_fn(ticker)
@@ -1084,11 +1092,14 @@ def evaluate_race_quotes(
                 bars_1m = bars_1m_cache.get(ticker, [])
                 err_msg = fetch_errors.get(ticker, "")
 
-                # 若已超过 +1d 且 1m 未覆盖，尝试日线兜底
+                # 若存在已到期的 >=1d 窗口且 1m 未覆盖，尝试日线兜底
                 t_done_utc = parse_iso_to_utc(t_done_iso)
-                need_daily = (
-                    (now_ref - t_done_utc >= 86400)
-                    and (not bars_1m or bars_1m[-1]["ts_utc"] < t_done_utc + 86400)
+                matured_multi_day = [
+                    d for d in WINDOWS_SEC.values() if d >= 86400 and (now_ref - t_done_utc >= d)
+                ]
+                need_daily = bool(
+                    matured_multi_day
+                    and (not bars_1m or bars_1m[-1]["ts_utc"] < t_done_utc + max(matured_multi_day))
                 )
                 if need_daily:
                     if ticker not in bars_1d_cache:
