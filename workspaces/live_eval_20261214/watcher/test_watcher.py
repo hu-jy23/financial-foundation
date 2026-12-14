@@ -613,6 +613,50 @@ class TestLiveWatcherSandbox(unittest.TestCase):
         self.assertTrue(real_snap)
         self.assertTrue(pathlib.Path(real_snap).is_dir())
 
+    def test_cross_channel_flash_dedup_handles_bracket_title_and_whitespace_variants(self) -> None:
+        # 复现 3214877/3214878（【标题】前缀改写）与 3214927/3214930（英文前后空格增删导致 [:80] 截断错位）
+        lives = [
+            {
+                "id": "8001",
+                "title": "海光信息：正式发布新一代DCU产品“深算四号（DCU-4G）”",
+                "body": "海光信息公告，深算四号采用多芯粒架构，主要面向大模型训练、高通量推理及多智能体协作等应用场景，支持与海光CPU一致性互联。",
+                "score": 2,
+                "channel": "a-stock-channel",
+                "published_at": "2026-12-14T21:20:00+08:00",
+            },
+            {
+                "id": "8002",
+                "title": "",
+                "body": "【海光信息：正式发布新一代DCU产品“深算四号（DCU-4G）”】海光信息公告，深算四号采用多芯粒架构，主要面向大模型训练、高通量推理及多智能体协作等应用场景，支持与海光CPU一致性互联。",
+                "score": 2,
+                "channel": "global-channel",
+                "published_at": "2026-12-14T21:20:30+08:00",
+            },
+            {
+                "id": "8003",
+                "title": "DeepSeek更新Flash模型版本",
+                "body": "DeepSeek官网消息，DeepSeek V4.1 Flash 通过英伟达和昇腾 950DT 联合训练，现已迭代至最新版本 DeepSeek-V4.1-Flash-1214，官方网页端、APP 与 API 模型已同步变更。",
+                "score": 2,
+                "channel": "tech-channel",
+                "published_at": "2026-12-14T21:21:00+08:00",
+            },
+            {
+                "id": "8004",
+                "title": "DeepSeek更新Flash模型版本",
+                "body": "DeepSeek官网消息，DeepSeek V4.1 Flash通过英伟达和昇腾950DT联合训练，现已迭代至最新版本DeepSeek-V4.1-Flash-1214，官方网页端、APP与API模型已同步变更。",
+                "score": 2,
+                "channel": "global-channel",
+                "published_at": "2026-12-14T21:25:00+08:00",
+            },
+        ]
+        w = self._make_watcher(lives, [], [])
+        rep = w.poll_once()
+        self.assertEqual(rep["lives"]["new"], 4)
+        self.assertEqual(rep["lives"]["valid_for_corpus"], 2)
+        self.assertEqual(rep["lives"]["triggered"], 2)
+        self.assertEqual(len(rep["triggered_events"]), 2)
+        self.assertEqual([e["source_id"] for e in rep["triggered_events"]], ["8001", "8003"])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
