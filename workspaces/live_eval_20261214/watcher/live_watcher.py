@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime
+import hashlib
 import html
 import json
 import logging
@@ -476,6 +477,7 @@ def _trim_ordered(ids: List[str], max_len: int) -> List[str]:
 @dataclass
 class WatcherState:
     live_ids: List[str] = field(default_factory=list)
+    live_content_hashes: List[str] = field(default_factory=list)
     macro_ids: List[str] = field(default_factory=list)
     macro_pending_ids: List[str] = field(default_factory=list)
     vip_ids: List[str] = field(default_factory=list)
@@ -497,6 +499,7 @@ class WatcherState:
             raw = json.loads(path.read_text(encoding="utf-8"))
             st = cls(
                 live_ids=[str(x) for x in raw.get("live_ids", [])],
+                live_content_hashes=[str(x) for x in raw.get("live_content_hashes", [])],
                 macro_ids=[str(x) for x in raw.get("macro_ids", [])],
                 macro_pending_ids=[str(x) for x in raw.get("macro_pending_ids", [])],
                 vip_ids=[str(x) for x in raw.get("vip_ids", [])],
@@ -512,6 +515,7 @@ class WatcherState:
 
     def save(self, path: pathlib.Path) -> None:
         self.live_ids = _trim_ordered(self.live_ids, MAX_LIVE_STATE_IDS)
+        self.live_content_hashes = _trim_ordered(self.live_content_hashes, MAX_LIVE_STATE_IDS)
         self.macro_ids = _trim_ordered(self.macro_ids, MAX_MACRO_STATE_IDS)
         self.macro_pending_ids = _trim_ordered(self.macro_pending_ids, MAX_MACRO_STATE_IDS)
         self.vip_ids = _trim_ordered(self.vip_ids, MAX_VIP_STATE_IDS)
@@ -520,6 +524,7 @@ class WatcherState:
             "version": 1,
             "updated_at": self.updated_at,
             "live_ids": self.live_ids,
+            "live_content_hashes": self.live_content_hashes,
             "macro_ids": self.macro_ids,
             "macro_pending_ids": self.macro_pending_ids,
             "vip_ids": self.vip_ids,
@@ -543,6 +548,7 @@ class WatcherConfig:
     callback_timeout: int = 300
     callback_async: bool = False
     http_timeout: int = 15
+    use_agent_gate: bool = False  # True 时对通过初筛的候选快讯追加 deepseek-flash (~0.9s) 智能把关
 
     @property
     def state_path(self) -> pathlib.Path:
@@ -771,6 +777,13 @@ class LiveWatcher:
                 live_noise_count += 1
                 continue
 
+            # 跨频道内容哈希去重（防华尔街见闻不同频道对同条新闻分配不同 ID 导致重复触发）
+            norm_sig = re.sub(r"\s+", "", (derive_short_title(title, body_text) + body_text[:80]))
+            content_hash = hashlib.sha1(norm_sig.encode("utf-8", errors="ignore")).hexdigest()[:16]
+            if content_hash in self.state.live_content_hashes:
+                continue
+            self.state.live_content_hashes.append(content_hash)
+
             live_valid_count += 1
             corpus_batch.append(
                 {
@@ -784,7 +797,33 @@ class LiveWatcher:
                 }
             )
 
-            if decision.triggered:
+            # Code 初筛放行后，若开启 use_agent_gate，由 deepseek-flash (~0.9s) 做最终一手突发把关
+            should_trigger = decision.triggered
+            trigger_reason = decision.trigger_reason
+            if should_trigger and self.config.use_agent_gate and not self._is_too_old_for_race(published_at, now_dt):
+                try:
+                    from watcher import agent_gate as _ag
+                    verdict = _ag.judge_flash_with_agent(
+                        title=derive_short_title(title, body_text),
+                        body=body_text,
+                        score=score,
+                        rule_hint=trigger_reason,
+                        candidate_nodes=decision.candidate_nodes,
+                    )
+                    if verdict.get("ok"):
+                        if not verdict.get("trigger"):
+                            should_trigger = False
+                            logger.info(
+                                "[AGENT GATE REJECT] sid=%s (%.2fs) %s | %s",
+                                sid, verdict.get("latency_sec", 0.0), verdict.get("reason", ""),
+                                derive_short_title(title, body_text)[:40],
+                            )
+                        else:
+                            trigger_reason = f"{trigger_reason}+agent:{verdict.get('category','ok')}"
+                except Exception as exc:
+                    logger.warning("[AGENT GATE] 调用异常，回退代码规则：%s", exc)
+
+            if should_trigger:
                 if self._is_too_old_for_race(published_at, now_dt):
                     live_stale_skipped += 1
                     continue
@@ -796,7 +835,7 @@ class LiveWatcher:
                     body=body_text,
                     published_at=published_at,
                     detected_at=detected_iso,
-                    trigger_reason=decision.trigger_reason,
+                    trigger_reason=trigger_reason,
                     channel=str(item.get("channel") or ""),
                     url=str(item.get("url") or f"https://wallstreetcn.com/livenews/{sid}"),
                     calendar_meta={},

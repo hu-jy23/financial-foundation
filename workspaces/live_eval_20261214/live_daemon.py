@@ -126,6 +126,7 @@ class LiveEvalOrchestrator:
                 dry_run=dry_run,
                 max_age_minutes=max_age_minutes,
                 skip_vip=skip_vip,
+                use_agent_gate=(not mock and not dry_run),
             )
             self.watcher = LiveWatcher(wcfg)
 

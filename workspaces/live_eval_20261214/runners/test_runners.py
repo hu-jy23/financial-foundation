@@ -1014,7 +1014,7 @@ class TestDeepSeekRoute2FCAndFallback(unittest.TestCase):
 
         def fake_post(url, headers=None, json=None, timeout=None):  # noqa: A002
             call_log.append((url, json))
-            if "deepseek.com" in url and json["model"] == "deepseek-chat":
+            if "deepseek.com" in url and json["model"] == "deepseek-v4-pro" and (json.get("thinking") or {}).get("type") == "disabled":
                 return _FakeHTTPResp(
                     200,
                     {
@@ -1039,7 +1039,7 @@ class TestDeepSeekRoute2FCAndFallback(unittest.TestCase):
                         ],
                     },
                 )
-            if "deepseek.com" in url and json["model"] == "deepseek-reasoner":
+            if "deepseek.com" in url and json["model"] == "deepseek-v4-pro" and (json.get("thinking") or {}).get("type") == "enabled":
                 self.assertNotIn("temperature", json)
                 return _FakeHTTPResp(
                     200,

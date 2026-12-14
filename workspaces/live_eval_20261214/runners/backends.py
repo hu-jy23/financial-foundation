@@ -58,8 +58,11 @@ DEFAULT_TIMEOUT_DEEP = 480   # G4 Deep Research 默认超时（秒）
 BACKEND_CONFIG: Dict[str, Any] = {
     "deepseek": {
         "base_url": "https://api.deepseek.com/chat/completions",
-        "chat_model": "deepseek-chat",
-        "reasoner_model": "deepseek-reasoner",
+        # 严格单一基座模型对照：G1/G2/G3 与 G4 均固定为 deepseek-v4-pro，仅通过 thinking 开关控制思考深度
+        "chat_model": os.environ.get("DEEPSEEK_BASE_MODEL", "deepseek-v4-pro"),
+        "reasoner_model": os.environ.get("DEEPSEEK_BASE_MODEL", "deepseek-v4-pro"),
+        "thinking_non_g4": {"type": "disabled"},
+        "thinking_g4": {"type": "enabled"},
         "temperature": 0.2,
         "max_fc_rounds": 5,
         "fc_round_timeout_sec": 45.0,
@@ -852,6 +855,7 @@ def _deepseek_post_chat_raw(
     base_url: str = "https://api.deepseek.com/chat/completions",
     tools: Optional[List[Dict[str, Any]]] = None,
     tool_choice: Optional[Any] = None,
+    thinking: Optional[Dict[str, Any]] = None,
 ) -> Tuple[Dict[str, Any], int, int, str]:
     """调用 DeepSeek Chat Completions API，返回 (message_dict, prompt_tokens, completion_tokens, err)。"""
     headers = {
@@ -863,7 +867,10 @@ def _deepseek_post_chat_raw(
         "messages": messages,
         "stream": False,
     }
-    if temperature is not None and "reasoner" not in model:
+    thinking_enabled = isinstance(thinking, dict) and str(thinking.get("type") or "").lower() == "enabled"
+    if thinking is not None:
+        payload["thinking"] = thinking
+    if temperature is not None and "reasoner" not in model and not thinking_enabled:
         payload["temperature"] = temperature
     if tools:
         payload["tools"] = tools
@@ -908,6 +915,7 @@ def _deepseek_post_chat(
     timeout_sec: float,
     temperature: Optional[float] = 0.2,
     base_url: str = "https://api.deepseek.com/chat/completions",
+    thinking: Optional[Dict[str, Any]] = None,
 ) -> Tuple[str, int, int, str]:
     """调用 DeepSeek Chat Completions API（纯文本便捷封装）。"""
     msg, pt, ct, err = _deepseek_post_chat_raw(
@@ -917,6 +925,7 @@ def _deepseek_post_chat(
         timeout_sec=timeout_sec,
         temperature=temperature,
         base_url=base_url,
+        thinking=thinking,
     )
     if err:
         return "", pt, ct, err
@@ -1138,6 +1147,7 @@ def _run_deepseek_route1_fallback(
         timeout_sec=max(10.0, float(timeout_sec)),
         temperature=dcfg.get("temperature", 0.2),
         base_url=dcfg["base_url"],
+        thinking=dcfg.get("thinking_non_g4", {"type": "disabled"}),
     )
     merged_refs = _dedup_preserve_order([*prior_refs, *fb_refs])
     final_err = redact_secrets(api_err or (ctx_err if not raw_text else ""), [api_key])
@@ -1213,6 +1223,7 @@ def _run_deepseek_agentic_fc(
             base_url=dcfg["base_url"],
             tools=tools,
             tool_choice="auto",
+            thinking=dcfg.get("thinking_non_g4", {"type": "disabled"}),
         )
         total_pt += pt
         total_ct += ct
@@ -1501,6 +1512,7 @@ def run_deepseek(
             timeout_sec=budget,
             temperature=dcfg.get("temperature", 0.2),
             base_url=dcfg["base_url"],
+            thinking=dcfg.get("thinking_non_g4", {"type": "disabled"}),
         )
         return BackendResult(raw_text, pt, ct, 0, [], redact_secrets(err, [ds_key]), "chat", 0)
 
@@ -1566,6 +1578,7 @@ def run_deepseek(
         timeout_sec=min(45.0, rem),
         temperature=dcfg.get("temperature", 0.2),
         base_url=dcfg["base_url"],
+        thinking=dcfg.get("thinking_non_g4", {"type": "disabled"}),
     )
     total_pt += pt1
     total_ct += ct1
@@ -1631,6 +1644,7 @@ def run_deepseek(
         timeout_sec=rem,
         temperature=None,
         base_url=dcfg["base_url"],
+        thinking=dcfg.get("thinking_g4", {"type": "enabled"}),
     )
     total_pt += pt2
     total_ct += ct2

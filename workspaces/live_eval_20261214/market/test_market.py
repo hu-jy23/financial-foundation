@@ -495,7 +495,7 @@ class TestQuoteTrackerOffline(unittest.TestCase):
                 json.dumps(race_payload, ensure_ascii=False), encoding="utf-8"
             )
 
-            # Stage 1：赛跑结束 10 分钟后评估 → 入场价已锁定，全部 6 个窗口（2标的 × 3窗口）均 pending
+            # Stage 1：赛跑结束 10 分钟后评估 → 入场价已锁定，全部 14 个窗口（2标的 × 7窗口）均 pending
             res1 = evaluate_race_quotes(
                 event_id,
                 races_dir=races_dir,
@@ -504,7 +504,7 @@ class TestQuoteTrackerOffline(unittest.TestCase):
                 fetcher=fake_fetcher,
             )
             self.assertEqual(res1["status"], "pending")
-            self.assertEqual(res1["pending_count"], 6)
+            self.assertEqual(res1["pending_count"], 14)
             self.assertTrue((quotes_dir / f"{event_id}.json").exists())
             locked_nvda_entry = res1["runs"][0]["assets"][0]["entry_price"]
             self.assertAlmostEqual(locked_nvda_entry, 120.3, places=6)
@@ -521,7 +521,7 @@ class TestQuoteTrackerOffline(unittest.TestCase):
             q2 = json.loads((quotes_dir / f"{event_id}.json").read_text(encoding="utf-8"))
             self.assertEqual(q2["status"], "partial")
             self.assertEqual(q2["completed_windows"], 2)
-            self.assertEqual(q2["pending_count"], 4)
+            self.assertEqual(q2["pending_count"], 12)
             # 确认一阶与二阶策略收益均为正（NVDA 上涨 + 美国国债收益率下行）
             win30_summary = q2["runs"][0]["summary"]["by_window"]["30m"]
             self.assertGreater(win30_summary["first_order_mean_signed_ret"], 0)
