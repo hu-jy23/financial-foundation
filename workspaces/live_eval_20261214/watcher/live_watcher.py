@@ -111,17 +111,17 @@ def derive_short_title(title: str, body: str, max_len: int = 48) -> str:
 
 
 def flash_content_hash(title: str, body_text: str) -> str:
-    """生成快讯跨频道/轻微改写去重指纹：先剥离首部【标题】前缀与所有空白，再截取前 80 字求 SHA-1。"""
+    """生成快讯跨频道/轻微改写去重指纹：先剥离首部【标题】前缀与所有空白，再截取前 40 字求 SHA-1（防尾部增删“分析师”等字词绕过）。"""
     raw_body = (body_text or "").strip()
     stripped_body = re.sub(r"^【[^】]{4,120}】\s*", "", raw_body)
     core_body = stripped_body or raw_body
     norm_body = re.sub(r"\s+", "", core_body)
     if len(norm_body) >= 24:
-        norm_sig = norm_body[:80]
+        norm_sig = norm_body[:40]
     else:
         clean_title = re.sub(r"^【([^】]+)】", r"\1", (title or "").strip())
         norm_title = re.sub(r"\s+", "", clean_title)
-        norm_sig = (norm_title + norm_body)[:80]
+        norm_sig = (norm_title + norm_body)[:40]
     return hashlib.sha1(norm_sig.encode("utf-8", errors="ignore")).hexdigest()[:16]
 
 

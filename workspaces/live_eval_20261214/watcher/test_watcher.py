@@ -648,14 +648,31 @@ class TestLiveWatcherSandbox(unittest.TestCase):
                 "channel": "global-channel",
                 "published_at": "2026-12-14T21:25:00+08:00",
             },
+            # 复现 3215147/3215148：同条甲骨文财报在 49 字后插入“分析师”三字
+            {
+                "id": "8005",
+                "title": "甲骨文第二财季云基建营收100.4亿美元，分析师预期90.6亿美元",
+                "body": "甲骨文第二财季云基建营收100.4亿美元，分析师预期90.6亿美元。第二财季营收220.9亿美元，预期213.1亿美元。",
+                "score": 2,
+                "channel": "global-channel",
+                "published_at": "2026-12-15T05:05:34+08:00",
+            },
+            {
+                "id": "8006",
+                "title": "甲骨文第二财季云基建营收100.4亿美元，分析师预期90.6亿美元",
+                "body": "甲骨文第二财季云基建营收100.4亿美元，分析师预期90.6亿美元。 第二财季营收220.9亿美元，分析师预期213.1亿美元。",
+                "score": 2,
+                "channel": "a-stock-channel",
+                "published_at": "2026-12-15T05:06:17+08:00",
+            },
         ]
         w = self._make_watcher(lives, [], [])
         rep = w.poll_once()
-        self.assertEqual(rep["lives"]["new"], 4)
-        self.assertEqual(rep["lives"]["valid_for_corpus"], 2)
-        self.assertEqual(rep["lives"]["triggered"], 2)
-        self.assertEqual(len(rep["triggered_events"]), 2)
-        self.assertEqual([e["source_id"] for e in rep["triggered_events"]], ["8001", "8003"])
+        self.assertEqual(rep["lives"]["new"], 6)
+        self.assertEqual(rep["lives"]["valid_for_corpus"], 3)
+        self.assertEqual(rep["lives"]["triggered"], 3)
+        self.assertEqual(len(rep["triggered_events"]), 3)
+        self.assertEqual([e["source_id"] for e in rep["triggered_events"]], ["8001", "8003", "8005"])
 
 
 if __name__ == "__main__":
