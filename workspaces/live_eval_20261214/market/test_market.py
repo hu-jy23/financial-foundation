@@ -522,10 +522,10 @@ class TestQuoteTrackerOffline(unittest.TestCase):
             self.assertEqual(q2["status"], "partial")
             self.assertEqual(q2["completed_windows"], 2)
             self.assertEqual(q2["pending_count"], 12)
-            # 确认一阶与二阶策略收益均为正（NVDA 上涨 + 美国国债收益率下行）
+            # 确认组合策略收益为正（NVDA 上涨 + 美国国债收益率下行）
             win30_summary = q2["runs"][0]["summary"]["by_window"]["30m"]
-            self.assertGreater(win30_summary["first_order_mean_signed_ret"], 0)
-            self.assertGreater(win30_summary["second_order_mean_signed_ret"], 0)
+            self.assertGreater(win30_summary["mean_signed_ret"], 0)
+            self.assertEqual(win30_summary["directional_count"], 2)
             self.assertEqual(win30_summary["hit_rate"], 1.0)
 
             # Stage 3：26 小时后 backfill，即使早期 1m K 线已滚动裁剪，仍保留先前锁定的 entry_price 并补齐全部窗口

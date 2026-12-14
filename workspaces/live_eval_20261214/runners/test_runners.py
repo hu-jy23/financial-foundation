@@ -493,11 +493,17 @@ class TestRoute2Sandboxes(unittest.TestCase):
 
             ev = _make_sample_event(snapshot_dir="/tmp/fake_snapshot_20261214")
             prompt = schemas.build_eval_prompt(ev, "G3", agentic_hint=backends.build_agentic_hint("codex_6luna", "G3"))
-            self.assertIn("README_AGENT.md", prompt)
-            self.assertIn("00_start/catalog_index.json", prompt)
             self.assertIn("50_recent/views/", prompt)
             self.assertIn("10_concepts/", prompt)
             self.assertIn("20_mechanisms/", prompt)
+            self.assertNotIn('"tier"', prompt)
+            # 验证 codex fork 命令构造
+            fork_cmd = backends.build_codex_command(
+                "codex_6luna", "G3", str(g3_ws), "/tmp/out.md", fork_session_id="sid-test-123"
+            )
+            self.assertIn("fork", fork_cmd)
+            self.assertIn("sid-test-123", fork_cmd)
+            self.assertIn("--ephemeral", fork_cmd)
 
             builder_calls = []
 

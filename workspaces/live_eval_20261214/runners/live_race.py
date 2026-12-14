@@ -367,9 +367,6 @@ def _normalize_prediction(pred: Optional[Dict[str, Any]]) -> Optional[Dict[str, 
                     direction = "bearish"
                 else:
                     direction = "neutral"
-            tier = str(item.get("tier") or "first_order").strip().lower()
-            if tier not in ("first_order", "second_order"):
-                tier = "second_order" if ("second" in tier or "2" in tier or "二" in tier) else "first_order"
             try:
                 conf = float(item.get("confidence", 0.5))
             except (TypeError, ValueError):
@@ -379,7 +376,6 @@ def _normalize_prediction(pred: Optional[Dict[str, Any]]) -> Optional[Dict[str, 
                 {
                     "asset": str(item.get("asset") or "").strip(),
                     "ticker": str(item.get("ticker") or "").strip().upper(),
-                    "tier": tier,
                     "direction": direction,
                     "confidence": conf,
                     "horizon": str(item.get("horizon") or "1d").strip(),

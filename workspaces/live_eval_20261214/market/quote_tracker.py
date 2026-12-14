@@ -902,8 +902,6 @@ def _summarize_run_assets(assets: List[Dict[str, Any]]) -> Dict[str, Any]:
         weighted_num = 0.0
         weighted_den = 0.0
         hits: List[bool] = []
-        first_order_rets: List[float] = []
-        second_order_rets: List[float] = []
         intraday_rets: List[float] = []
         overnight_rets: List[float] = []
         filled_cnt = 0
@@ -924,11 +922,6 @@ def _summarize_run_assets(assets: List[Dict[str, Any]]) -> Dict[str, Any]:
                     weighted_den += conf
                     if w.get("hit") is not None:
                         hits.append(bool(w["hit"]))
-                    tier = a.get("tier")
-                    if tier == "first_order":
-                        first_order_rets.append(sret_f)
-                    elif tier == "second_order":
-                        second_order_rets.append(sret_f)
                     stype = a.get("session_type")
                     if stype == "continuous_intraday":
                         intraday_rets.append(sret_f)
@@ -944,8 +937,6 @@ def _summarize_run_assets(assets: List[Dict[str, Any]]) -> Dict[str, Any]:
             "mean_signed_ret": _mean_or_none(filled_rets),
             "confidence_weighted_signed_ret": round(weighted_num / weighted_den, 6) if weighted_den > 0 else None,
             "hit_rate": round(sum(1 for h in hits if h) / len(hits), 4) if hits else None,
-            "first_order_mean_signed_ret": _mean_or_none(first_order_rets),
-            "second_order_mean_signed_ret": _mean_or_none(second_order_rets),
             "continuous_intraday_mean_signed_ret": _mean_or_none(intraday_rets),
             "overnight_next_open_mean_signed_ret": _mean_or_none(overnight_rets),
         }
@@ -1027,7 +1018,6 @@ def evaluate_race_quotes(
             asset_name = str(call.get("asset") or "").strip()
             hint_ticker = str(call.get("ticker") or "").strip()
             direction = str(call.get("direction") or "neutral")
-            tier = str(call.get("tier") or "first_order")
             confidence = call.get("confidence", 0.5)
             horizon = str(call.get("horizon") or "1d")
             rationale = str(call.get("rationale") or "")
@@ -1050,7 +1040,6 @@ def evaluate_race_quotes(
                     "invert_fx": resolved["invert_fx"],
                     "canonical_name": resolved["canonical_name"],
                     "matched_by": resolved["matched_by"],
-                    "tier": tier,
                     "direction": normalize_direction(direction),
                     "confidence": confidence,
                     "horizon": horizon,
@@ -1127,7 +1116,6 @@ def evaluate_race_quotes(
                 "hint_ticker": hint_ticker,
                 "canonical_name": resolved["canonical_name"],
                 "matched_by": resolved["matched_by"],
-                "tier": tier,
                 "confidence": confidence,
                 "horizon": horizon,
                 "rationale": rationale,

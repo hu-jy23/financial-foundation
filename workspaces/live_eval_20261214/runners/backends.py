@@ -110,28 +110,27 @@ G1_ISOLATION_GUARD = (
 G2_CLI_AGENTIC_HINT = (
     "当前工作目录已为你准备好只读同源历史语料检索脚本 `rag_query.py`（截点时间 `cutoff_ts` 已在脚本内硬性锁定，不可修改；"
     "严禁联网搜索，严禁读取或访问当前工作目录之外的任何文件或图谱）。\n"
-    '你可以用 `python3 rag_query.py "<你的检索词>"` 多轮查询同源历史语料库（最多建议 2–4 次，'
-    "围绕事件主体、事前市场共识、最新预期修订与产业链二阶传导分别检索），充分核实后输出最终 JSON。"
+    '你可以用 `python3 rag_query.py "<你的检索词>"` 多轮查询同源历史语料库（建议 2–4 次，'
+    "核实事件主体、事前市场共识、最新预期修订与产业链传导），充分核实后输出最终 JSON。"
 )
 
 G3_CLI_AGENTIC_HINT = (
-    "当前目录就是严格冻结的只读双层金融图谱（严禁联网搜索，严禁访问当前目录之外的任何文件）。\n"
-    "先读 `README_AGENT.md`，看 `00_start/catalog_index.json` 与 `50_recent/views/<节点>.md` "
-    "获取最新活跃预期（注意区分已失效旧预期）与核心主线，顺着链接读 `10_concepts/` 和 `20_mechanisms/` "
-    "挖一阶与二阶传导，自主阅读后输出最终 JSON。"
+    "当前目录就是严格冻结于事件截点前的只读双层金融图谱（严禁联网搜索，严禁访问当前目录之外的任何文件）。\n"
+    "请结合你已掌握的图谱设计结构与节点目录，自主查阅相关的 `50_recent/views/<节点>.md`、`10_concepts/` 和 `20_mechanisms/`，"
+    "核实截点前最新活跃预期（区分已失效旧值）与传导关系后输出最终 JSON。"
 )
 
 G2_DEEPSEEK_FC_HINT = (
     "你已挂载只读同源历史语料检索工具 `search_rag(query)`（截点时间 `cutoff_ts` 已由系统硬性锁定，严禁联网）。\n"
-    "请自主调用 `search_rag` 多轮查询同源历史语料库（建议 2–4 次，分别检索事件主体、事前市场预期与产业链二阶传导），"
+    "请自主调用 `search_rag` 多轮查询同源历史语料库（建议 2–4 次，核实事件主体、事前市场预期与产业链传导），"
     "核实充分后直接输出最终 JSON。"
 )
 
 G3_DEEPSEEK_FC_HINT = (
     "你已挂载 3 个只读双层图谱工具：`list_graph_nodes`、`read_fast_node`、`read_slow_node`"
     "（截点时间 `cutoff_ts` 已由系统硬性锁定，严禁联网）。\n"
-    "建议先调 `list_graph_nodes` 定位相关节点，再调 `read_fast_node` 读取截点前最新活跃预期与主线（识别已失效旧预期），"
-    "并调 `read_slow_node` 顺着链接阅读慢层概念与传导机制挖二阶标的（建议 2–5 次调用），然后直接输出最终 JSON。"
+    "请结合你已掌握的图谱结构与全图节点目录，自主调用这 3 个工具查阅相关快层预期/主线（识别已失效旧预期）"
+    "与慢层概念/传导机制（建议 2–5 次调用），核实充分后直接输出最终 JSON。"
 )
 
 
@@ -638,8 +637,9 @@ def build_codex_command(
     tmp_out: str,
     codex_bin: str = "codex",
     config: Optional[Dict[str, Any]] = None,
+    fork_session_id: Optional[str] = None,
 ) -> List[str]:
-    """构造 `codex exec` 无头命令行（G1/G2/G3 严禁联网；G4 开启 `web_search="live"`）。"""
+    """构造 `codex exec`（或 `codex exec fork <sid>`）无头命令行（G1/G2/G3 严禁联网；G4 开启 `web_search="live"`）。"""
     cfg = (config or BACKEND_CONFIG).get("codex", BACKEND_CONFIG["codex"])
     m = mode.upper()
     models_map = cfg.get("models", BACKEND_CONFIG["codex"]["models"])
@@ -647,6 +647,30 @@ def build_codex_command(
     search_mode = cfg["search_g4"] if m == "G4" else cfg["search_non_g4"]
     effort = cfg["effort_g4"] if m == "G4" else cfg["effort_non_g4"]
     sandbox = cfg.get("sandbox", "read-only")
+
+    if fork_session_id:
+        return [
+            codex_bin,
+            "exec",
+            "-s",
+            sandbox,
+            "-C",
+            tmp_cwd,
+            "fork",
+            "--skip-git-repo-check",
+            "--ephemeral",
+            "--json",
+            "-o",
+            tmp_out,
+            "-c",
+            f'web_search="{search_mode}"',
+            "-c",
+            f'model_reasoning_effort="{effort}"',
+            "-m",
+            model_name,
+            fork_session_id,
+            "-",
+        ]
 
     return [
         codex_bin,
@@ -1197,8 +1221,15 @@ def _run_deepseek_agentic_fc(
                 "信息核实充分后直接输出合法 JSON 代码块。"
             ),
         },
-        {"role": "user", "content": prompt},
     ]
+    if mode == "G3":
+        try:
+            from graph_ctx.expert_primer import build_deepseek_g3_warmup_messages
+            cutoff_date = cutoff_ts[:10] if len(cutoff_ts) >= 10 else None
+            messages.extend(build_deepseek_g3_warmup_messages(cutoff_date=cutoff_date))
+        except Exception:
+            pass
+    messages.append({"role": "user", "content": prompt})
 
     deadline = time.monotonic() + max(10, int(budget))
     total_pt = 0
@@ -1840,7 +1871,35 @@ def run_codex(
     tmp_out_fd, tmp_out = tempfile.mkstemp(prefix="live_eval_codex_out_", suffix=".md", dir=_default_tmp_root())
     os.close(tmp_out_fd)
 
-    final_prompt = (G1_ISOLATION_GUARD + prompt) if m == "G1" else prompt
+    cutoff_ts_str = str((event or {}).get("detected_at") or "").strip()
+    cutoff_date = cutoff_ts_str[:10] if len(cutoff_ts_str) >= 10 else None
+    fork_session_id: Optional[str] = None
+    g3_brief = ""
+    if m == "G3":
+        try:
+            from graph_ctx.expert_primer import build_graph_expert_brief, ensure_codex_g3_expert_session
+            ccfg = (config or BACKEND_CONFIG).get("codex", BACKEND_CONFIG["codex"])
+            models_map = ccfg.get("models", BACKEND_CONFIG["codex"]["models"])
+            model_name = models_map.get(model_family, model_family)
+            effort_val = str(ccfg.get("effort_non_g4", "low"))
+            fork_session_id = ensure_codex_g3_expert_session(
+                codex_bin=codex_bin,
+                model_name=model_name,
+                effort=effort_val,
+                cutoff_date=cutoff_date,
+            )
+            if not fork_session_id:
+                g3_brief = build_graph_expert_brief(cutoff_date=cutoff_date)
+        except Exception:
+            fork_session_id = None
+
+    if m == "G1":
+        final_prompt = G1_ISOLATION_GUARD + prompt
+    elif m == "G3" and not fork_session_id and g3_brief:
+        final_prompt = f"{g3_brief}\n\n---\n{prompt}"
+    else:
+        final_prompt = prompt
+
     cmd = build_codex_command(
         model_family=model_family,
         mode=m,
@@ -1848,6 +1907,7 @@ def run_codex(
         tmp_out=tmp_out,
         codex_bin=codex_bin,
         config=config,
+        fork_session_id=fork_session_id,
     )
 
     raw_text = ""
@@ -1871,6 +1931,36 @@ def run_codex(
         returncode = proc.returncode
         stdout_str = proc.stdout.decode("utf-8", errors="replace")
         stderr_str = proc.stderr.decode("utf-8", errors="replace")
+        # 若 fork 会话失效或异常退出，自动回退一次全新 codex exec + 预载文档，确保线上不中断
+        if returncode != 0 and fork_session_id and m == "G3":
+            try:
+                from graph_ctx.expert_primer import build_graph_expert_brief
+                fb_brief = g3_brief or build_graph_expert_brief(cutoff_date=cutoff_date)
+            except Exception:
+                fb_brief = ""
+            fb_prompt = f"{fb_brief}\n\n---\n{prompt}" if fb_brief else prompt
+            fb_cmd = build_codex_command(
+                model_family=model_family,
+                mode=m,
+                tmp_cwd=tmp_cwd,
+                tmp_out=tmp_out,
+                codex_bin=codex_bin,
+                config=config,
+                fork_session_id=None,
+            )
+            try:
+                proc2 = subprocess.run(
+                    fb_cmd,
+                    input=fb_prompt.encode("utf-8"),
+                    cwd=tmp_cwd,
+                    capture_output=True,
+                    timeout=budget,
+                )
+                returncode = proc2.returncode
+                stdout_str = proc2.stdout.decode("utf-8", errors="replace")
+                stderr_str = proc2.stderr.decode("utf-8", errors="replace")
+            except Exception:
+                pass
         if os.path.exists(tmp_out):
             raw_text = pathlib.Path(tmp_out).read_text(encoding="utf-8", errors="replace").strip()
     finally:
@@ -2156,7 +2246,19 @@ def run_hydrogen(
             rag_srv.close()
         return BackendResult("", 0, 0, 0, [], ws_err)
 
-    final_prompt = (G1_ISOLATION_GUARD + prompt) if m == "G1" else prompt
+    if m == "G1":
+        final_prompt = G1_ISOLATION_GUARD + prompt
+    elif m == "G3":
+        try:
+            from graph_ctx.expert_primer import build_graph_expert_brief
+            cutoff_ts_str = str((event or {}).get("detected_at") or "").strip()
+            cutoff_date = cutoff_ts_str[:10] if len(cutoff_ts_str) >= 10 else None
+            g3_brief = build_graph_expert_brief(cutoff_date=cutoff_date)
+            final_prompt = f"{g3_brief}\n\n---\n{prompt}" if g3_brief else prompt
+        except Exception:
+            final_prompt = prompt
+    else:
+        final_prompt = prompt
     cmd = build_hydrogen_command(
         mode=m,
         timeout_sec=budget,

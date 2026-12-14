@@ -416,19 +416,15 @@ def _build_readme_agent(
         "- 本目录全部数据均严格冻结于截点之前且只读，严禁越界访问目录外文件或猜想截点后的行情与新闻。\n"
         "\n"
         "## 目录结构\n"
-        "1. `00_start/catalog_index.json`：全量慢层节点总目录（ID、名称、类别、相对路径与范围）。\n"
-        "2. `50_recent/views/INDEX.md` 与 `50_recent/views/<节点>.md`：各节点最新活跃非日历预期、活跃主线（含反证与观测哨兵）及近期预期变化时间线。\n"
-        "3. `50_recent/{expectations,claims,nodes}/` 与 `shocks.jsonl`：同口径严格截断的结构化快层明细。\n"
-        "4. `10_concepts/<概念>.md` 与 `20_mechanisms/<机制>.md`：慢层结构定义、因果传导链、生效边界及 Markdown 相对链接。\n"
-        "\n"
-        "## 推荐 3 步自主游走流程\n"
-        "1. **定位一阶节点**：检索 `00_start/catalog_index.json` 或 `50_recent/views/INDEX.md`，锁定事件直接命中的 1–3 个核心概念/标的。\n"
-        "2. **核验最新事前预期**：先读 `50_recent/views/<节点>.md`，区分「活跃预期」与「⚠️已失效/已上修旧值」，确认主导叙事与反证条件。\n"
-        "3. **顺图展开 1–2 跳二阶传导**：沿慢层页中的 Markdown 相对链接（`../10_concepts/`、`../20_mechanisms/`）追踪关联机制与未直接提及的二阶受益/受损标的，再回查这些二阶标的的 `50_recent/views/<节点>.md`。\n"
+        "1. `00_start/node_directory.md` 与 `00_start/catalog_index.json`：全量慢层节点目录（前者为按板块分组的中文速查清单，后者含完整元数据）。\n"
+        "2. `00_start/README.md`、`50_recent/README.md`、`50_recent/SCHEMA.md`：双层图谱设计说明与快层字段/修订规则。\n"
+        "3. `50_recent/views/INDEX.md` 与 `50_recent/views/<节点>.md`：各节点截点前最新活跃预期、活跃主线（含反证与观测哨兵）及近期预期变化时间线。\n"
+        "4. `50_recent/{expectations,claims,nodes}/` 与 `shocks.jsonl`：同口径严格截断的结构化快层明细。\n"
+        "5. `10_concepts/<概念>.md` 与 `20_mechanisms/<机制>.md`：慢层结构定义、因果传导链、生效边界及 Markdown 相对链接。\n"
         "\n"
         "## 研究纪律\n"
         "- 仅以本工作区内证据与事件原文为依据，明确标注所引用的事前预期基准及日期。\n"
-        "- 若旧预期已被上修/覆盖，严禁引用旧值；信息不足时直接标明，禁止编造。\n"
+        "- 严格区分最新有效预期与已失效/已上修旧值；信息不足时直接标明，禁止编造。\n"
     )
 
 
@@ -518,6 +514,18 @@ def build_readonly_graph_workspace(
         json.dumps(filtered_catalog, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    # 写入现成设计文档与精简板块节点目录（只读副本，便于 Agent 随时回查）
+    from .expert_primer import build_compact_node_directory
+
+    for rel in ("00_start/README.md", "50_recent/README.md", "50_recent/SCHEMA.md"):
+        src_doc = gr / rel
+        if src_doc.is_file():
+            dst_doc = ws / rel
+            dst_doc.parent.mkdir(parents=True, exist_ok=True)
+            dst_doc.write_text(src_doc.read_text(encoding="utf-8"), encoding="utf-8")
+    compact_dir_text = build_compact_node_directory(cutoff_date=cutoff_date, graph_root=gr)
+    if compact_dir_text:
+        (dir_start / "node_directory.md").write_text(compact_dir_text + "\n", encoding="utf-8")
 
     # 3) 并发写入经截点脱敏的 10_concepts/ 与 20_mechanisms/ 独立副本（不指向沙盒外软链）
     avail_nodes = [compiler.nodes[nid] for nid in avail_ids]

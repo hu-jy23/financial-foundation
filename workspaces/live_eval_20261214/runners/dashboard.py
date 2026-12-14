@@ -633,9 +633,6 @@ def _render_matrix_cell(cell: Optional[Dict[str, Any]], excluded: bool = False) 
 def _render_asset_row(ac: Dict[str, Any]) -> str:
     asset = html.escape(str(ac.get("asset") or "—"))
     ticker = html.escape(str(ac.get("ticker") or ""))
-    tier = str(ac.get("tier") or "first_order")
-    tier_label = "1阶" if tier == "first_order" else "2阶"
-    tier_cls = "tier-1" if tier == "first_order" else "tier-2"
 
     direction = str(ac.get("direction") or "neutral").lower()
     dir_map = {"bullish": ("看多", "dir-bull"), "bearish": ("看空", "dir-bear"), "neutral": ("中性", "dir-neu")}
@@ -661,7 +658,7 @@ def _render_asset_row(ac: Dict[str, Any]) -> str:
     ticker_html = f' <span class="ticker">{ticker}</span>' if ticker else ""
     return (
         f'<tr>'
-        f'  <td><span class="badge {tier_cls}">{tier_label}</span> <strong>{asset}</strong>{ticker_html}</td>'
+        f'  <td><strong>{asset}</strong>{ticker_html}</td>'
         f'  <td><span class="badge {dir_cls}">{dir_label}</span></td>'
         f'  <td class="num">{conf_str} / {horizon}</td>'
         f'  <td class="num muted">{entry_str}</td>'
@@ -694,8 +691,7 @@ def _render_run_card(run: Dict[str, Any]) -> str:
     err_msg = html.escape(str(run.get("error_msg") or ""))
 
     assets_view = run.get("assets_view") or []
-    first_cnt = sum(1 for a in assets_view if a.get("tier") == "first_order")
-    second_cnt = sum(1 for a in assets_view if a.get("tier") == "second_order")
+    asset_cnt = len(assets_view)
 
     ret_pills = []
     for hz in HORIZONS:
@@ -752,7 +748,7 @@ def _render_run_card(run: Dict[str, Any]) -> str:
         f'  </div>'
         f'  <div class="run-verdict-bar">'
         f'    <span class="verdict-pill">预期差结论：{verdict}</span>'
-        f'    <span class="asset-count">标的：1阶 {first_cnt} · 2阶 {second_cnt}</span>'
+        f'    <span class="asset-count">标的：{asset_cnt} 个</span>'
         f'    <span class="ret-strip">{"".join(ret_pills)}</span>'
         f'  </div>'
         + (f'  <div class="run-text"><strong>事前预期锚：</strong>{anchor}</div>' if anchor else '')

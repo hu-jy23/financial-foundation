@@ -117,7 +117,6 @@ class AssetCall:
     """选手给出的单个受影响标的判断。"""
     asset: str                        # 标的中文名或代码（如 "甲骨文" / "ORCL" / "黄金" / "10Y美债"）
     ticker: str = ""                  # 建议 Yahoo Finance Ticker（可为空，由 market/ 映射补全）
-    tier: str = "first_order"         # "first_order" | "second_order"
     direction: str = "neutral"        # "bullish" | "bearish" | "neutral"
     confidence: float = 0.5           # 0.0 ~ 1.0
     horizon: str = "1d"               # "30m" | "2h" | "1d" | "1w"
@@ -167,12 +166,11 @@ class RaceRunRecord:
 PREDICTION_SCHEMA_HINT = """{
   "surprise_verdict": "高于预期 | 低于预期 | 符合预期 | 方向性偏离 | 信息不足",
   "prior_expectation_anchor": "简述你判断所依据的事前最新预期基准（标明数字/观点及日期）",
-  "core_transmission": "用2-3句清晰说明事件的一阶与二阶市场传导机制",
+  "core_transmission": "用2-3句清晰说明事件的市场传导逻辑",
   "affected_assets": [
     {
       "asset": "标的名称（如 甲骨文 / CoreWeave / 戴尔 / 博通 / 黄金 / 铜 / 美元 / 美债10Y / 比特币）",
       "ticker": "Yahoo Finance代码（若知道请填，如 ORCL / CRWV / DELL / AVGO / GC=F / HG=F / DX-Y.NYB / BTC-USD，不确定可留空）",
-      "tier": "first_order | second_order",
       "direction": "bullish | bearish | neutral",
       "confidence": 0.8,
       "horizon": "30m | 2h | 1d",
@@ -216,14 +214,14 @@ def build_eval_prompt(
             ctx_part = f"\n【双层状态化金融图谱先验（G3，严格早于 {event.get('detected_at')}）】\n{context_block or '（无命中节点）'}\n"
     else:  # G4
         ctx_part = (
-            "\n【研究模式（G4 深度联网 Deep Research）】请使用你的联网搜索能力充分检索背景预期、最新共识修订、历史类比与产业链二阶传导，"
+            "\n【研究模式（G4 深度联网 Deep Research）】请使用你的联网搜索能力充分检索背景预期、最新共识修订、历史类比与产业链传导，"
             "然后给出综合研判。\n"
         )
     footer = (
         "\n【真实资金交易研判纪律与输出要求】\n"
         "1. 这是一份真金白银的事件驱动交易研判报告：如果你缺少充分的事前预期基准或明确的因果传导依据、对交易方向没有足够把握（confidence < 0.6），"
         "请诚实将 `surprise_verdict` 判为 `信息不足`，并允许 `affected_assets` 返回空列表 `[]`（空仓观望），**严禁为了凑数量而猜测交易方向**；\n"
-        "2. 凡给出 `bullish` 或 `bearish` 交易方向的标的（可包含一阶 `first_order` 与逻辑直连的二阶 `second_order`，宁缺毋滥，通常 0–6 个高把握标的），"
+        "2. 凡给出 `bullish` 或 `bearish` 交易方向的标的（宁缺毋滥，通常 0–6 个高把握标的），"
         "**必须在 `rationale` 中写清具体可验证的因果传导逻辑与相对事前预期的边际变化**，否则投资人不会为你买单；\n"
         "3. 严格区分最新有效预期与已失效旧预期；\n"
         "4. 最终只输出一个合法 JSON 代码块（```json ... ```），必须严格遵循以下字段结构：\n"
