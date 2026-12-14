@@ -21,7 +21,7 @@ if str(_LIVE_EVAL_ROOT) not in sys.path:
 import schemas  # type: ignore  # noqa: E402
 
 DEEPSEEK_URL = "https://api.deepseek.com/chat/completions"
-GATE_MODEL = "deepseek-flash"
+GATE_MODEL = "deepseek-v4-pro"
 
 GATE_SYSTEM_PROMPT = """你是量化宏观与跨资产事件驱动交易系统的“实时突发事件把关员”。
 你的唯一职责：判断一条刚到达的财经快讯，是否值得立即拉起 12 路 AI 研究员并发做真金白银的交易研判评测。
