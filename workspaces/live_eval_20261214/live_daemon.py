@@ -1,8 +1,8 @@
-"""24/7 实时监听、同源 RAG 增量同步、G1–G4 并发赛跑与分钟级收益回填总控守护进程。
+"""24/7 实时监听、同源 RAG 增量同步、G1–G5 并发赛跑与分钟级收益回填总控守护进程。
 
 完整串联三段式架构：
   Part 1 (watcher)   -> 60s 轮询华尔街见闻 7 频道快讯 + 宏观日历 + 新 VIP 流
-  Part 2 (rag/race)  -> corpus_stream 增量同步至同源 RAG；高冲击一手事件非阻塞并发拉起 G1–G4 赛跑
+  Part 2 (rag/race)  -> corpus_stream 增量同步至同源 RAG；高冲击一手事件非阻塞并发拉起 G1–G5 赛跑
                         （VIP 长研报绝不触发赛跑，仅入语料流与管线 B 演化队列）
   Part 2B (market)   -> 每 5 分钟自动按 t_done + 1m Open 回填 +30m / +2h / +1d 收益率并刷新 dashboard.html
   Part 3 (evolution) -> 赛跑完成后自动入队 evolution_queue.jsonl，供管线 A / 管线 B 异步编译
@@ -157,7 +157,7 @@ class LiveEvalOrchestrator:
 
     def _run_one_race(self, event_path: pathlib.Path, event_id: str) -> Dict[str, Any]:
         t0 = time.monotonic()
-        self.logger.info("[RACE START] %s (models=%s, modes=%s)", event_id, self.models or "ALL", self.modes or "G1-G4")
+        self.logger.info("[RACE START] %s (models=%s, modes=%s)", event_id, self.models or "ALL", self.modes or "G1-G5")
         try:
             res = self._race_fn(
                 event=event_path,
@@ -275,7 +275,7 @@ class LiveEvalOrchestrator:
             "poll_interval": self.poll_interval,
             "backfill_interval": self.backfill_interval,
             "models": self.models or "ALL",
-            "modes": self.modes or "G1,G2,G3,G4",
+            "modes": self.modes or "G1,G2,G3,G4,G5",
             "races_submitted": submitted,
             "races_finished": finished,
             "in_flight_events": in_flight,
@@ -313,7 +313,7 @@ class LiveEvalOrchestrator:
         dispatched: List[str] = []
         if not self.dry_run and trigger_races:
             for ev, p_str in zip(triggered_events, triggered_paths):
-                # 铁律二次防线：VIP 长研报绝不进入 G1-G4 实时赛跑
+                # 铁律二次防线：VIP 长研报绝不进入 G1-G5 实时赛跑
                 if ev.get("source_kind") == "vip_article":
                     self.logger.warning("[GUARD] 跳过 VIP 研报赛跑：%s", ev.get("event_id"))
                     continue
@@ -364,7 +364,7 @@ class LiveEvalOrchestrator:
         self.logger.info(
             "=== 24/7 Live Eval Daemon 启动 (pid=%d, poll=%ds, backfill=%ds, max_age=%dm, models=%s, modes=%s) ===",
             os.getpid(), self.poll_interval, self.backfill_interval, self.max_age_minutes,
-            self.models or "ALL", self.modes or "G1-G4",
+            self.models or "ALL", self.modes or "G1-G5",
         )
         backoff = 0
         try:
@@ -440,8 +440,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--poll-interval", type=int, default=60, help="daemon 轮询间隔秒数（默认 60）")
     ap.add_argument("--backfill-interval", type=int, default=300, help="行情收益回填间隔秒数（默认 300）")
     ap.add_argument("--max-age-minutes", type=int, default=30, help="只赛跑最近 N 分钟内发布的一手事件（--once 默认可设为 0）")
-    ap.add_argument("--models", default="", help="筛选参赛模型，如 deepseek,hydrogen,codex_6luna,codex_63astra（空表示全 15 选手）")
-    ap.add_argument("--modes", default="", help="筛选参赛模式，如 G1,G2,G3,G4（空表示全 4 模式）")
+    ap.add_argument("--models", default="", help="筛选参赛模型，如 deepseek,hydrogen,codex_6luna,codex_63astra（空表示全 18 选手）")
+    ap.add_argument("--modes", default="", help="筛选参赛模式，如 G1,G2,G3,G4,G5（空表示全 5 模式）")
     ap.add_argument("--ds-fallback-route1", action="store_true", help="仅对 DeepSeek 强制启用路线 1 注入兜底")
     ap.add_argument("--mock", action="store_true", help="使用 mock 后端跑全链路（零 API 消耗）")
     ap.add_argument("--dry-run", action="store_true", help="只读空跑 watcher，绝不写 store/ 或调用赛跑")

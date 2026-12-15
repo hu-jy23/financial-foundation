@@ -1,8 +1,8 @@
-"""多路线同起跑线并发赛跑调度器（Part 2D 核心引擎 · G1/G2/G3/G4 + 路线 2 Agentic 自主查库/翻图）。
+"""多路线同起跑线并发赛跑调度器（Part 2D 核心引擎 · G1/G2/G3/G4/G5 + 路线 2 Agentic 自主查库/翻图）。
 
 工作流：
 1. 读取单个 `LiveEvent`（JSON 路径 / LiveEvent / dict），冻结截点 `cutoff_ts = detected_at`；
-2. 模式口径（共 15 位选手，6.3-Astra 不参跑 G4）：
+2. 模式口径（共 18 位选手，6.3-Astra 不参跑 G4/G5）：
    - `G1`（裸 LLM / Base）：空临时目录 + 禁联网，仅事件原文（4 选手）；
    - `G2`（同源 Hybrid RAG · 路线 2）：Hydrogen/Codex 在无 `graph/` 的 `/tmp/live_eval_g2_ws_<id>/`
      沙盒自主多轮调用写死 `cutoff_ts` 的 `rag_query.py`；DeepSeek 默认走 Function Calling（最多 5 轮），
@@ -12,6 +12,7 @@
      DeepSeek 默认走 Function Calling 调 `graph_ctx.tools_api` 三只读工具，支持显式/自动回退路线 1（4 选手）；
    - `G4`（Deep Research）：DeepSeek（Tavily + Reasoner）、Hydrogen（`xhigh` + 联网）、
      Codex 6-Luna（`xhigh`/`max` + `web_search="live"`）（3 选手）；
+   - G5（图谱 + Deep Research）共享 G3 沙盒与预热，使用 G4 的联网和推理配置（3 选手）。
 3. 使用 `ThreadPoolExecutor` 同秒并发拉起所选 `Model × Mode` 矩阵选手，隔离单选手超时/异常；
 4. 原子落盘 `store/races/<event_id>.json`；
 5. 赛跑完全落盘后，立即刷新 `store/dashboard.html`，并将事件入队 `evolution_queue.jsonl`
@@ -44,7 +45,7 @@ else:
     from runners import backends, post_race_router  # type: ignore
 
 # -----------------------------------------------------------------------------
-# 默认参赛矩阵（严格对应拍板配置：G1/G2/G3 各 4 + G4 3 = 15 选手，6.3-Astra 不跑 G4）
+# 默认参赛矩阵（严格对应拍板配置：G1/G2/G3 各 4 + G4/G5 各 3 = 18 选手，6.3-Astra 不跑 G4/G5）
 # -----------------------------------------------------------------------------
 DEFAULT_MATRIX: List[Tuple[str, str]] = [
     # G1: 裸 LLM（Base）（4）
@@ -66,10 +67,14 @@ DEFAULT_MATRIX: List[Tuple[str, str]] = [
     ("deepseek", "G4"),
     ("hydrogen", "G4"),
     ("codex_6luna", "G4"),
+    ("deepseek", "G5"),
+    ("hydrogen", "G5"),
+    ("codex_6luna", "G5"),
 ]
 
 ALL_MODELS: Tuple[str, ...] = ("deepseek", "hydrogen", "codex_6luna", "codex_63astra")
-ALL_MODES: Tuple[str, ...] = ("G1", "G2", "G3", "G4")
+DEFAULT_ENTRANTS = DEFAULT_MATRIX
+ALL_MODES: Tuple[str, ...] = ("G1", "G2", "G3", "G4", "G5")
 CLI_MODELS = frozenset({"hydrogen", "codex_6luna", "codex_63astra"})
 
 
@@ -560,7 +565,7 @@ def run_race(
     g3_cli_ws_owned = False
     g3_cli_ws_prep_sec = 0.0
     g3_cli_ws_error = ""
-    has_g3_cli = any(mf in CLI_MODELS and md == "G3" for mf, md in entrants)
+    has_g3_cli = any(mf in CLI_MODELS and md in ("G3", "G5") for mf, md in entrants)
     if has_g3_cli and (not mock or graph_workspace_builder is not None):
         try:
             g3_cli_ws_path, g3_meta = backends.build_g3_graph_workspace(
@@ -593,6 +598,7 @@ def run_race(
             round(g3_cli_ws_prep_sec, 4),
             g3_cli_ws_error,
         ),
+        "G5": ("graph_plus_live_web", "readonly_graph_ws + live_web", round(g3_cli_ws_prep_sec, 4), g3_cli_ws_error),
         "G4": ("deep_research_live_web", "live_web", 0.0, ""),
     }
     context_meta: Dict[str, Dict[str, Any]] = {}
@@ -606,22 +612,22 @@ def run_race(
             "backend": backend_desc,
             "latency_sec": prep_lat,
             "ds_fallback_route1": bool(ds_fallback_route1 and md in ("G2", "G3")),
-            "g3_workspace_dir": str(g3_cli_ws_path) if (md == "G3" and g3_cli_ws_path) else "",
+            "g3_workspace_dir": str(g3_cli_ws_path) if (md in ("G3", "G5") and g3_cli_ws_path) else "",
             "prompt_chars": len(sample_prompt),
             "prompt_sha256": _sha256_text(sample_prompt),
             "warning": warn,
         }
 
     # 2) 使用 ThreadPoolExecutor 同秒并发拉起全部选手（赛后清理本场创建的临时冻结图谱沙盒）
-    workers = max_workers if max_workers is not None else min(16, max(1, len(entrants)))
+    workers = max_workers if max_workers is not None else max(1, len(entrants))
     results_by_run_id: Dict[str, schemas.RaceRunRecord] = {}
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as executor:
             future_map = {}
             for model_family, mode in entrants:
                 run_id = f"{model_family}__{mode}"
-                timeout_sec = timeout_deep if mode == "G4" else timeout_fast
-                is_g3_cli = (mode == "G3" and model_family in CLI_MODELS)
+                timeout_sec = timeout_deep if mode in ("G4", "G5") else timeout_fast
+                is_g3_cli = (mode in ("G3", "G5") and model_family in CLI_MODELS)
                 fut = executor.submit(
                     _run_single_entrant,
                     event=event_dict,
@@ -718,7 +724,7 @@ def run_race(
 
 
 def _build_cli() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(description="多模型 × 多模式同起跑线并发赛跑调度器（G1/G2/G3/G4 · 路线 2）")
+    ap = argparse.ArgumentParser(description="多模型 × 多模式同起跑线并发赛跑调度器（G1/G2/G3/G4/G5 · 路线 2）")
     ap.add_argument("--event", required=True, help="LiveEvent JSON 文件路径")
     ap.add_argument(
         "--models",
@@ -728,7 +734,7 @@ def _build_cli() -> argparse.ArgumentParser:
     ap.add_argument(
         "--modes",
         default=None,
-        help="逗号分隔筛选模式子集，如 G1,G2,G3,G4",
+        help="逗号分隔筛选模式子集，如 G1,G2,G3,G4,G5",
     )
     ap.add_argument("--mock", action="store_true", help="启用零成本离线 Mock 赛跑")
     ap.add_argument(
@@ -737,8 +743,8 @@ def _build_cli() -> argparse.ArgumentParser:
         help="仅对 DeepSeek 在 G2/G3 显式跳过 Function Calling 直接回退路线 1 注入兜底（标记 effort=chat_fc_fallback_r1）",
     )
     ap.add_argument("--timeout-fast", type=int, default=backends.DEFAULT_TIMEOUT_FAST, help="G1/G2/G3 单选手超时秒数")
-    ap.add_argument("--timeout-deep", type=int, default=backends.DEFAULT_TIMEOUT_DEEP, help="G4 单选手超时秒数")
-    ap.add_argument("--max-workers", type=int, default=None, help="并发线程数（默认等于参赛人数，上限 16）")
+    ap.add_argument("--timeout-deep", type=int, default=backends.DEFAULT_TIMEOUT_DEEP, help="G4/G5 单选手超时秒数")
+    ap.add_argument("--max-workers", type=int, default=None, help="并发线程数（默认等于参赛人数）")
     ap.add_argument("--store-dir", default=None, help="自定义 store 目录（默认 schemas.STORE_DIR）")
     ap.add_argument("--no-dashboard", action="store_true", help="跳过赛后刷新 dashboard.html")
     ap.add_argument("--no-evolution", action="store_true", help="跳过赛后入队 evolution_queue.jsonl")

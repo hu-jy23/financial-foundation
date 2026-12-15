@@ -1,14 +1,14 @@
-"""runners/ 独立隔离自动化测试套件（零 API 消耗、临时沙盒运行 · G1/G2/G3/G4 + 路线 2）。
+"""runners/ 独立隔离自动化测试套件（零 API 消耗、临时沙盒运行 · G1/G2/G3/G4/G5 + 路线 2）。
 
 覆盖：
-1. 默认 15 选手矩阵（G1/G2/G3 各 4 + G4 3，无 codex_63astra__G4，彻底清除旧 G0）与子集筛选；
+1. 默认 18 选手矩阵（G1/G2/G3 各 4 + G4/G5 各 3，无 codex_63astra__G4，彻底清除旧 G0）与子集筛选；
 2. Codex CLI / Hydrogen CLI 命令参数、JSONL/JSON 真实 `tool_calls` 解析与密钥脱敏；
 3. G2 沙盒 `/tmp/live_eval_g2_ws_<id>/`：写死 `cutoff_ts` 的 `rag_query.py`、拒绝 `--cutoff` 篡改、绝对不含 `graph/`；
 4. G3 沙盒：`cwd` / `-C` 严格指向冻结只读图谱目录、禁联网、统计真实读图 `tool_calls`；
 5. DeepSeek G2/G3 路线 2 Multi-turn Function Calling 多轮工具循环（含截点防篡改校验），
    以及 FC 报错 / 超过最大 5 轮未出有效 JSON 时**仅对 DeepSeek 自动回退路线 1** 补跑成功并标记 `effort="chat_fc_fallback_r1"`；
 6. DeepSeek G4 2 轮 Tavily + Reasoner 流程；
-7. 15 选手真并发 `--mock` 赛跑、故障隔离、`post_race_router`、零 CDN `dashboard.html`（G1/G2/G3/G4 + tool_calls + DS 回退标记）；
+7. 18 选手真并发 `--mock` 赛跑、故障隔离、`post_race_router`、零 CDN `dashboard.html`（G1/G2/G3/G4/G5 + tool_calls + DS 回退标记）；
 8. CLI 端到端烟雾测试（含 `--ds-fallback-route1`）。
 """
 from __future__ import annotations
@@ -100,13 +100,66 @@ class _FakeHTTPResp:
         return self._payload
 
 
+class TestG5(unittest.TestCase):
+    def test_shared_fork_and_deep_flags(self):
+        ev = _make_sample_event()
+        with tempfile.TemporaryDirectory() as ws, mock.patch(
+            "graph_ctx.expert_primer.ensure_codex_g3_expert_session", return_value="shared"
+        ) as warm, mock.patch.object(backends, "find_codex_bin", return_value="codex"), mock.patch.object(
+            backends.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, b"", b"")
+        ) as cli:
+            for mode in ("G3", "G5"):
+                backends.run_codex("question", "codex_6luna", mode, event=ev, workspace_dir=ws)
+            self.assertEqual(warm.call_args_list[0], warm.call_args_list[1])
+            cmd = cli.call_args.args[0]
+            self.assertEqual(cmd[cmd.index("-C")+1], ws)
+            self.assertEqual(cli.call_args.kwargs["timeout"], 480)
+            for flag in ("fork", "shared", 'web_search="live"', 'model_reasoning_effort="xhigh"'):
+                self.assertIn(flag, cmd)
+        agy = backends.build_hydrogen_command("G5", 480)
+        self.assertIn("xhigh", agy)
+        self.assertNotIn("--sandbox", agy)
+
+    def test_thinking_graph_and_web(self):
+        ev = _make_sample_event()
+        calls = [dict(id=str(i), type="function", function=dict(name=name, arguments=json.dumps(args)))
+                 for i, (name, args) in enumerate([
+                     ("read_fast_node", {"node": "甲骨文"}), ("search_web", {"query": "ORCL"})])]
+        messages = [({"tool_calls": calls, "reasoning_content": "carry"}, 5, 1, ""),
+                    ({"content": _sample_valid_pred_json()}, 8, 2, "")]
+        with mock.patch.object(schemas, "load_secret", return_value=""), mock.patch.object(
+            backends, "_deepseek_post_chat_raw", side_effect=messages
+        ) as post, mock.patch.object(backends, "_invoke_graph_tool", return_value=("graph", ["graph:ORCL"])) as graph, mock.patch.object(
+            backends, "_tavily_search", return_value=({"results": [{"url": "https://example.org"}]}, "")
+        ):
+            r = backends.run_deepseek("question", "G5", event=ev)
+        self.assertEqual(graph.call_args.kwargs["cutoff_ts"], ev["detected_at"])
+        self.assertEqual(r.retrieved_refs, ["graph:ORCL", "https://example.org"])
+        self.assertEqual((r.tool_calls, r.prompt_tokens, r.completion_tokens), (2, 13, 3))
+        kwargs = post.call_args.kwargs
+        self.assertEqual(kwargs["thinking"], {"type": "enabled"})
+        self.assertEqual(kwargs["messages"][-3]["reasoning_content"], "carry")
+        self.assertEqual({t["function"]["name"] for t in kwargs["tools"]},
+                         {"list_graph_nodes", "read_fast_node", "read_slow_node", "search_web"})
+
+    def test_mixed_dashboard(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = pathlib.Path(td)
+            for key, modes in [("old", "G1,G2,G3,G4"), ("new", "G1,G2,G3,G4,G5")]:
+                live_race.run_race(event=_make_sample_event(event_id=key), models="deepseek",
+                                   modes=modes, mock=True, store_dir=root)
+            page, stats = dashboard.build_dashboard(store_dir=root)
+            self.assertEqual(stats["overall"]["total"], 9)
+            self.assertIn('data-mode-filter="G5"', page.read_text())
+
+
 class TestMatrixAndCLIBuilders(unittest.TestCase):
-    def test_default_matrix_exact_15_entrants_no_g0(self) -> None:
-        self.assertEqual(live_race.ALL_MODES, ("G1", "G2", "G3", "G4"))
-        self.assertEqual(dashboard.CANONICAL_MODES, ("G1", "G2", "G3", "G4"))
-        self.assertEqual(len(live_race.DEFAULT_MATRIX), 15)
+    def test_default_matrix_exact_18_entrants_no_g0(self) -> None:
+        self.assertEqual(live_race.ALL_MODES, ("G1", "G2", "G3", "G4", "G5"))
+        self.assertEqual(dashboard.CANONICAL_MODES, ("G1", "G2", "G3", "G4", "G5"))
+        self.assertEqual(len(live_race.DEFAULT_MATRIX), 18)
         run_ids = [f"{m}__{md}" for m, md in live_race.DEFAULT_MATRIX]
-        self.assertEqual(len(set(run_ids)), 15)
+        self.assertEqual(len(set(run_ids)), 18)
         self.assertFalse(any("__G0" in rid for rid in run_ids))
 
         for mode in ("G1", "G2", "G3"):
@@ -1072,7 +1125,7 @@ class TestDeepSeekRoute2FCAndFallback(unittest.TestCase):
 
 
 class TestConcurrentRaceRouterAndDashboard(unittest.TestCase):
-    def test_full_15_entrant_mock_race_and_dashboard_g1_g2_g3_g4(self) -> None:
+    def test_full_18_entrant_mock_race_and_dashboard_g1_g2_g3_g4_g5(self) -> None:
         with tempfile.TemporaryDirectory(prefix="live_eval_test_") as td:
             store_dir = pathlib.Path(td) / "store"
             ev = _make_sample_event()
@@ -1086,17 +1139,17 @@ class TestConcurrentRaceRouterAndDashboard(unittest.TestCase):
             )
             wall_sec = time.monotonic() - t_start
 
-            # 1) 验证真并发：15 选手各睡 0.08s（串行需 >= 1.2s），并发应在远小于 0.9s 内完成
+            # 1) 验证真并发：18 选手各睡 0.08s（串行需 >= 1.2s），并发应在远小于 0.9s 内完成
             self.assertLess(wall_sec, 0.9, f"Expected concurrent execution, got wall_sec={wall_sec:.3f}s")
 
-            # 2) 验证全部 15 位选手成功且模式命名严格为 G1/G2/G3/G4
-            self.assertEqual(race["entrants_count"], 15)
-            self.assertEqual(race["ok_count"], 15)
+            # 2) 验证全部 18 位选手成功且模式命名严格为 G1/G2/G3/G4/G5
+            self.assertEqual(race["entrants_count"], 18)
+            self.assertEqual(race["ok_count"], 18)
             self.assertEqual(race["timeout_count"], 0)
             self.assertEqual(race["error_count"], 0)
 
             runs = race["runs"]
-            self.assertEqual(len(runs), 15)
+            self.assertEqual(len(runs), 18)
             g1_runs = [r for r in runs if r["mode"] == "G1"]
             g2_runs = [r for r in runs if r["mode"] == "G2"]
             g3_runs = [r for r in runs if r["mode"] == "G3"]
@@ -1105,6 +1158,11 @@ class TestConcurrentRaceRouterAndDashboard(unittest.TestCase):
             self.assertEqual(len(g2_runs), 4)
             self.assertEqual(len(g3_runs), 4)
             self.assertEqual(len(g4_runs), 3)
+            g5 = [r for r in runs if r["mode"] == "G5"]
+            self.assertEqual({r["model_family"] for r in g5}, {"deepseek","hydrogen","codex_6luna"})
+            for r in g5:
+                self.assertNotIn('"tier"', json.dumps(r["prediction"]))
+                self.assertTrue(any(ref.startswith("https://") for ref in r["retrieved_refs"]))
             self.assertNotIn("codex_63astra__G4", {r["run_id"] for r in runs})
 
             self.assertTrue(all(r["tool_calls"] == 0 for r in g1_runs))
@@ -1189,7 +1247,7 @@ class TestConcurrentRaceRouterAndDashboard(unittest.TestCase):
             self.assertNotIn('<script>alert("xss")</script>', html_content)
             self.assertIn("&lt;script&gt;alert(&quot;xss&quot;)&lt;/script&gt;", html_content)
 
-            # 统一口径 G1/G2/G3/G4、无 G0、展示 tool_calls 与 DS 路线1回退标记
+            # 统一口径 G1/G2/G3/G4/G5、无 G0、展示 tool_calls 与 DS 路线1回退标记
             self.assertIn("G1 (裸LLM)", html_content)
             self.assertIn("G2 (同源RAG)", html_content)
             self.assertIn("G3 (双层图谱)", html_content)
@@ -1203,8 +1261,8 @@ class TestConcurrentRaceRouterAndDashboard(unittest.TestCase):
             # 核心聚合统计校验
             self.assertEqual(stats["events_count"], 2)
             self.assertEqual(stats["completed_races_count"], 2)
-            self.assertEqual(stats["overall"]["total"], 17)  # 15 + 2
-            self.assertEqual(stats["overall"]["ok"], 17)
+            self.assertEqual(stats["overall"]["total"], 20)  # 18 + 2
+            self.assertEqual(stats["overall"]["ok"], 20)
             self.assertEqual(stats["overall"]["fallback_r1_count"], 2)
             self.assertIsNotNone(stats["by_mode"]["G3"]["avg_returns"]["30m"])
             self.assertGreater(stats["by_mode"]["G3"]["avg_returns"]["30m"], 0.0)
@@ -1228,8 +1286,8 @@ class TestConcurrentRaceRouterAndDashboard(unittest.TestCase):
                 mock_behavior=faults,
                 store_dir=store_dir,
             )
-            self.assertEqual(race["entrants_count"], 15)
-            self.assertEqual(race["ok_count"], 12)
+            self.assertEqual(race["entrants_count"], 18)
+            self.assertEqual(race["ok_count"], 15)
             self.assertEqual(race["timeout_count"], 1)
             self.assertEqual(race["error_count"], 2)
 
@@ -1243,7 +1301,7 @@ class TestConcurrentRaceRouterAndDashboard(unittest.TestCase):
             self.assertIsNotNone(by_id["deepseek__G3"]["prediction"])
 
             _, stats = dashboard.build_dashboard(store_dir=store_dir)
-            self.assertAlmostEqual(stats["overall"]["json_compliance"], 12 / 15, places=4)
+            self.assertAlmostEqual(stats["overall"]["json_compliance"], 15 / 18, places=4)
 
     def test_post_race_router_routes_dedup_and_consume(self) -> None:
         with tempfile.TemporaryDirectory(prefix="live_eval_router_") as td:

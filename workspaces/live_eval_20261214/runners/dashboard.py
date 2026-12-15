@@ -1,4 +1,4 @@
-"""实时单文件 HTML 评测看板生成器（零外部 CDN 依赖 · G1/G2/G3/G4 统一口径）。
+"""实时单文件 HTML 评测看板生成器（零外部 CDN 依赖 · G1/G2/G3/G4/G5 统一口径）。
 
 读取：
 - `store/events/*.json`
@@ -10,7 +10,7 @@
 
 展示内容：
 1. 顶部汇总卡片：已捕获事件数、总完成赛跑数、各模式
-   `G1 (裸LLM) / G2 (同源RAG) / G3 (双层图谱) / G4 (DeepResearch)`
+   `G1 (裸LLM) / G2 (同源RAG) / G3 (双层图谱) / G4 (DeepResearch) / G5 (图谱 + DeepResearch)`
    平均响应延迟与平均自主查图/检索轮数（`tool_calls`）、JSON 合规率、DS 路线 1 回退计数，
    以及基于 `t_done + 1m Open` 的 `+30m / +2h / +1d` 平均策略收益率与方向胜率；
 2. `Model × Mode` 二维对比矩阵表（含每格自主工具轮数、DS 路线 1 回退标记与各模式均值汇总行）；
@@ -35,7 +35,7 @@ if str(_LIVE_EVAL_ROOT) not in sys.path:
 import schemas  # noqa: E402
 
 CANONICAL_MODELS: Tuple[str, ...] = ("deepseek", "hydrogen", "codex_6luna", "codex_63astra")
-CANONICAL_MODES: Tuple[str, ...] = ("G1", "G2", "G3", "G4")
+CANONICAL_MODES: Tuple[str, ...] = ("G1", "G2", "G3", "G4", "G5")
 HORIZONS: Tuple[str, ...] = ("30m", "2h", "1d")
 
 MODEL_LABELS: Dict[str, str] = {
@@ -50,6 +50,7 @@ MODE_LABELS: Dict[str, str] = {
     "G2": "G2 (同源RAG)",
     "G3": "G3 (双层图谱)",
     "G4": "G4 (DeepResearch)",
+    "G5": "G5 (图谱 + DeepResearch)",
 }
 
 MODE_SHORT_DESC: Dict[str, str] = {
@@ -57,10 +58,11 @@ MODE_SHORT_DESC: Dict[str, str] = {
     "G2": "同源RAG",
     "G3": "双层图谱",
     "G4": "DeepResearch",
+    "G5": "图谱 + DeepResearch",
 }
 
 # 默认不参跑的格子（用于矩阵明确标注）
-EXCLUDED_CELLS = {("codex_63astra", "G4")}
+EXCLUDED_CELLS = {("codex_63astra", "G4"), ("codex_63astra", "G5")}
 
 
 def _is_ds_fallback_r1(run: Dict[str, Any]) -> bool:
@@ -874,7 +876,7 @@ def render_dashboard_html(data: Dict[str, Any]) -> str:
             f'</div>'
         )
 
-    # 顶部各窗口策略收益 + 胜率条（汇总 + 按 G1/G2/G3/G4 模式）
+    # 顶部各窗口策略收益 + 胜率条（汇总 + 按 G1/G2/G3/G4/G5 模式）
     horizon_cards = []
     for hz in HORIZONS:
         ov_ret = ov["avg_returns"][hz]
@@ -931,7 +933,7 @@ def render_dashboard_html(data: Dict[str, Any]) -> str:
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Live Eval 实时多路线并发评测看板（G1/G2/G3/G4）</title>
+<title>Live Eval 实时多路线并发评测看板（G1/G2/G3/G4/G5）</title>
 <style>
   :root {{
     --bg: #f5f7fb;
@@ -950,6 +952,7 @@ def render_dashboard_html(data: Dict[str, Any]) -> str:
     --g2: #0284c7;
     --g3: #7c3aed;
     --g4: #ea580c;
+    --g5: #087e83;
   }}
   * {{ box-sizing: border-box; }}
   body {{
@@ -1083,6 +1086,7 @@ def render_dashboard_html(data: Dict[str, Any]) -> str:
   .mode-g2 {{ background: var(--g2); }}
   .mode-g3 {{ background: var(--g3); }}
   .mode-g4 {{ background: var(--g4); }}
+  .mode-g5 {{ background: var(--g5); }}
 
   .st-ok {{ background: var(--pos-bg); color: var(--pos); }}
   .st-timeout {{ background: var(--warn-bg); color: var(--warn); }}
@@ -1108,7 +1112,7 @@ def render_dashboard_html(data: Dict[str, Any]) -> str:
   <div class="header">
     <div>
       <h1>24/7 实时事件驱动多路线并发评测看板</h1>
-      <div class="subtitle">同起跑线对比 G1 (裸LLM) / G2 (同源RAG · 路线2) / G3 (双层图谱 · 路线2) / G4 (DeepResearch) · 入场价口径：t_done + 1m Open</div>
+      <div class="subtitle">同起跑线对比 G1 (裸LLM) / G2 (同源RAG · 路线2) / G3 (双层图谱 · 路线2) / G4 (DeepResearch) / G5 (图谱 + DeepResearch) · 入场价口径：t_done + 1m Open</div>
     </div>
     <div class="ts-badge">刷新时间：{html.escape(data["generated_at"])}</div>
   </div>
@@ -1148,6 +1152,7 @@ def render_dashboard_html(data: Dict[str, Any]) -> str:
             <th><span class="mode-tag mode-g2">G2</span> 同源RAG</th>
             <th><span class="mode-tag mode-g3">G3</span> 双层图谱</th>
             <th><span class="mode-tag mode-g4">G4</span> DeepResearch</th>
+            <th><span class="mode-tag mode-g5">G5</span> 图谱 + DeepResearch</th>
           </tr>
         </thead>
         <tbody>
@@ -1168,6 +1173,7 @@ def render_dashboard_html(data: Dict[str, Any]) -> str:
         <button class="btn" data-mode-filter="G2" onclick="setModeFilter('G2', this)">G2 (同源RAG)</button>
         <button class="btn" data-mode-filter="G3" onclick="setModeFilter('G3', this)">G3 (双层图谱)</button>
         <button class="btn" data-mode-filter="G4" onclick="setModeFilter('G4', this)">G4 (DeepResearch)</button>
+        <button class="btn" data-mode-filter="G5" onclick="setModeFilter('G5', this)">G5 (图谱 + DeepResearch)</button>
         <button class="btn" data-mode-filter="FALLBACK_R1" onclick="setModeFilter('FALLBACK_R1', this)">仅看 DS 路线1回退</button>
         <button class="btn" onclick="toggleAllEvents(true)">全部展开</button>
         <button class="btn" onclick="toggleAllEvents(false)">全部折叠</button>
@@ -1230,7 +1236,7 @@ def build_dashboard(
 
 
 def _build_cli() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(description="生成单文件零 CDN 实时 HTML 评测看板（G1/G2/G3/G4）")
+    ap = argparse.ArgumentParser(description="生成单文件零 CDN 实时 HTML 评测看板（G1/G2/G3/G4/G5）")
     ap.add_argument("--store-dir", default=None, help="自定义 store 目录（默认 schemas.STORE_DIR）")
     ap.add_argument("--out", default=None, help="输出 HTML 路径（默认 <store_dir>/dashboard.html）")
     return ap

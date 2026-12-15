@@ -1,6 +1,6 @@
 """三家模型后端统一适配器（DeepSeek API + Tavily G4 / Codex CLI / Hydrogen CLI）。
 
-模式统一口径（G1 / G2 / G3 / G4，彻底移除旧 G0）：
+模式统一口径（G1 / G2 / G3 / G4 / G5，彻底移除旧 G0）：
 - G1（裸 LLM / Base）：空临时目录 + 禁联网，仅事件原文；
 - G2（同源 Hybrid RAG · 路线 2）：
   - Hydrogen (`agy -p`) & Codex (`codex exec`)：在独立临时沙盒 `/tmp/live_eval_g2_ws_<id>/`
@@ -15,6 +15,8 @@
     三只读工具 `list_graph_nodes` / `read_fast_node` / `read_slow_node`，支持显式/自动回退路线 1；
 - G4（Deep Research · 深度联网）：
   - DeepSeek（Tavily + `deepseek-reasoner`）、Hydrogen（`xhigh` + 联网）、Codex 6-Luna（`xhigh`/`max` + `web_search="live"`）。
+
+- G5 共享 G3 的冻结图谱和预热专家，使用 G4 的推理与联网配置，DeepSeek 同轮挂载图谱和 Tavily。
 
 所有适配器统一返回 `BackendResult`（前 6 项兼容旧契约，额外附带 `effort_override` 与 `context_chars`）：
     (raw_text, prompt_tokens, completion_tokens, tool_calls, retrieved_refs, error_msg, effort_override, context_chars)
@@ -52,7 +54,7 @@ if str(_LIVE_EVAL_ROOT) not in sys.path:
 import schemas  # noqa: E402
 
 DEFAULT_TIMEOUT_FAST = 180   # G1 / G2 / G3 默认超时（秒；兼容路线 2 多轮查库/翻图）
-DEFAULT_TIMEOUT_DEEP = 480   # G4 Deep Research 默认超时（秒）
+DEFAULT_TIMEOUT_DEEP = 480   # G4/G5 Deep Research 默认超时（秒）
 
 # 可集中调整的三家后端配置表
 BACKEND_CONFIG: Dict[str, Any] = {
@@ -134,11 +136,30 @@ G3_DEEPSEEK_FC_HINT = (
 )
 
 
+G5_CLI_AGENTIC_HINT = (
+    "只读查阅当前目录的 50_recent/views、10_concepts、20_mechanisms，禁止读取目录外文件。"
+    "随后用联网搜索查证，打开原始来源。"
+)
+G5_DEEPSEEK_FC_HINT = (
+    "先用 list_graph_nodes、read_fast_node、read_slow_node 查阅冻结图谱，再用 search_web 核验公开来源。"
+)
+WEB_TOOL = {
+    "type": "function",
+    "function": {
+        "name": "search_web", "description": "Tavily 搜索公开网页，需核对发布时间",
+        "parameters": {"type": "object", "properties": {"query": {"type": "string"}},
+                       "required": ["query"], "additionalProperties": False},
+    },
+}
+
+
 def build_agentic_hint(model_family: str, mode: str) -> str:
-    """为路线 2（G2 / G3）按模型家族生成对应的 Agentic 自主查库/翻图指令。"""
+    """为路线 2（G2 / G3 / G5）按模型家族生成对应的 Agentic 自主查库/翻图指令。"""
     m = mode.upper()
     if m == "G2":
         return G2_DEEPSEEK_FC_HINT if model_family == "deepseek" else G2_CLI_AGENTIC_HINT
+    if m == "G5":
+        return G5_DEEPSEEK_FC_HINT if model_family == "deepseek" else G5_CLI_AGENTIC_HINT
     if m == "G3":
         return G3_DEEPSEEK_FC_HINT if model_family == "deepseek" else G3_CLI_AGENTIC_HINT
     return ""
@@ -190,7 +211,7 @@ def redact_secrets(text: str, extra_secrets: Sequence[str] = ()) -> str:
 
 
 def default_timeout_for_mode(mode: str) -> int:
-    return DEFAULT_TIMEOUT_DEEP if mode.upper() == "G4" else DEFAULT_TIMEOUT_FAST
+    return DEFAULT_TIMEOUT_DEEP if mode.upper() in ("G4", "G5") else DEFAULT_TIMEOUT_FAST
 
 
 def effort_label_for(
@@ -203,17 +224,17 @@ def effort_label_for(
     cfg = config or BACKEND_CONFIG
     m = mode.upper()
     if model_family == "deepseek":
-        if m == "G4":
+        if m in ("G4", "G5"):
             return "reasoner"
         if m in ("G2", "G3"):
             return "chat_fc_fallback_r1" if ds_fallback_route1 else "chat_fc"
         return "chat"
     if model_family == "hydrogen":
         hcfg = cfg.get("hydrogen", BACKEND_CONFIG["hydrogen"])
-        return str(hcfg["effort_g4"] if m == "G4" else hcfg["effort_non_g4"])
+        return str(hcfg["effort_g4"] if m in ("G4", "G5") else hcfg["effort_non_g4"])
     if model_family.startswith("codex"):
         ccfg = cfg.get("codex", BACKEND_CONFIG["codex"])
-        return str(ccfg["effort_g4"] if m == "G4" else ccfg["effort_non_g4"])
+        return str(ccfg["effort_g4"] if m in ("G4", "G5") else ccfg["effort_non_g4"])
     return "low"
 
 
@@ -639,13 +660,13 @@ def build_codex_command(
     config: Optional[Dict[str, Any]] = None,
     fork_session_id: Optional[str] = None,
 ) -> List[str]:
-    """构造 `codex exec`（或 `codex exec fork <sid>`）无头命令行（G1/G2/G3 严禁联网；G4 开启 `web_search="live"`）。"""
+    """构造 `codex exec`（或 `codex exec fork <sid>`）无头命令行（G1/G2/G3 严禁联网；G4/G5 开启 `web_search="live"`）。"""
     cfg = (config or BACKEND_CONFIG).get("codex", BACKEND_CONFIG["codex"])
     m = mode.upper()
     models_map = cfg.get("models", BACKEND_CONFIG["codex"]["models"])
     model_name = models_map.get(model_family, model_family)
-    search_mode = cfg["search_g4"] if m == "G4" else cfg["search_non_g4"]
-    effort = cfg["effort_g4"] if m == "G4" else cfg["effort_non_g4"]
+    search_mode = cfg["search_g4"] if m in ("G4", "G5") else cfg["search_non_g4"]
+    effort = cfg["effort_g4"] if m in ("G4", "G5") else cfg["effort_non_g4"]
     sandbox = cfg.get("sandbox", "read-only")
 
     if fork_session_id:
@@ -705,7 +726,7 @@ def build_hydrogen_command(
     """构造 `agy -p` 无头命令行（注意：agy 的 `-p` 必须携带 prompt 文本参数，放在标志末尾）。"""
     cfg = (config or BACKEND_CONFIG).get("hydrogen", BACKEND_CONFIG["hydrogen"])
     m = mode.upper()
-    effort = cfg["effort_g4"] if m == "G4" else cfg["effort_non_g4"]
+    effort = cfg["effort_g4"] if m in ("G4", "G5") else cfg["effort_non_g4"]
     cmd = [
         agy_bin,
         "--effort",
@@ -719,7 +740,7 @@ def build_hydrogen_command(
     if m == "G2":
         # G2 沙盒仅含只读 rag_query.py（通过本机回环只读检索服务访问 RAG，零图谱/零密钥暴露）
         cmd.append("--dangerously-skip-permissions")
-    elif m in ("G3", "G4"):
+    elif m in ("G3", "G4", "G5"):
         # 非交互模式下自动批准只读读图/联网工具，避免阻塞审批
         cmd += ["--mode", "auto"]
     # 注意：G2 的 rag_query.py 需访问本地 rag.sqlite 与智谱向量 API，G1/G3 保持 --sandbox 强隔离
@@ -730,7 +751,7 @@ def build_hydrogen_command(
             cmd += ["--add-dir", str(ad)]
     model_override = str(
         cfg.get("model")
-        or (cfg.get("model_g4") if m == "G4" else cfg.get("model_non_g4"))
+        or (cfg.get("model_g4") if m in ("G4", "G5") else cfg.get("model_non_g4"))
         or ""
     ).strip()
     if model_override:
@@ -1213,6 +1234,16 @@ def _run_deepseek_agentic_fc(
 
     tools = copy.deepcopy(DEEPSEEK_G2_TOOLS) if mode == "G2" else _load_g3_tool_schemas()
 
+    deep = mode == "G5"
+    err = ""
+    if deep:
+        tools.append(copy.deepcopy(WEB_TOOL))
+        round_timeout = budget
+        try:
+            web_key = schemas.load_secret("Tavily API Key.txt", "TAVILY_API_KEY")
+        except Exception:
+            return BackendResult("", 0, 0, 0, [], "G5 Tavily unavailable")
+
     messages: List[Dict[str, Any]] = [
         {
             "role": "system",
@@ -1222,7 +1253,7 @@ def _run_deepseek_agentic_fc(
             ),
         },
     ]
-    if mode == "G3":
+    if mode in ("G3", "G5"):
         try:
             from graph_ctx.expert_primer import build_deepseek_g3_warmup_messages
             cutoff_date = cutoff_ts[:10] if len(cutoff_ts) >= 10 else None
@@ -1247,14 +1278,14 @@ def _run_deepseek_agentic_fc(
 
         msg, pt, ct, err = _deepseek_post_chat_raw(
             api_key=api_key,
-            model=dcfg["chat_model"],
+            model=dcfg["reasoner_model" if deep else "chat_model"],
             messages=messages,
             timeout_sec=min(round_timeout, rem),
             temperature=dcfg.get("temperature", 0.2),
             base_url=dcfg["base_url"],
             tools=tools,
             tool_choice="auto",
-            thinking=dcfg.get("thinking_non_g4", {"type": "disabled"}),
+            thinking=dcfg.get("thinking_g4", {"type": "enabled"}) if deep else dcfg.get("thinking_non_g4", {"type": "disabled"}),
         )
         total_pt += pt
         total_ct += ct
@@ -1272,6 +1303,7 @@ def _run_deepseek_agentic_fc(
                     "role": "assistant",
                     "content": content,
                     "tool_calls": tcalls,
+                    **({"reasoning_content": msg["reasoning_content"]} if deep and "reasoning_content" in msg else {}),
                 }
             )
             fatal_tool_failure = False
@@ -1312,7 +1344,21 @@ def _run_deepseek_agentic_fc(
                         )
                         collected_refs.extend(refs)
                         out_str = ctx_chunk or "（截点前无命中历史语料片段）"
-                    elif mode == "G3" and fn_name in ("list_graph_nodes", "read_fast_node", "read_slow_node"):
+                    elif deep and fn_name == "search_web":
+                        q = str(parsed_args.get("query") or "").strip()
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 5 or not q:
+                            raise ValueError("search budget exhausted or missing query")
+                        result, search_error = _tavily_search(
+                            web_key, q, min(remaining, 45), depth=dcfg.get("tavily_depth", "advanced"),
+                            max_results=dcfg.get("tavily_max_results", 5),
+                            tavily_url=dcfg.get("tavily_url", BACKEND_CONFIG["deepseek"]["tavily_url"]),
+                        )
+                        out_str, refs = _format_tavily_dossier([(q, result)], max_tool_chars)
+                        collected_refs.extend(refs)
+                        if search_error:
+                            out_str = search_error
+                    elif mode in ("G3", "G5") and fn_name in ("list_graph_nodes", "read_fast_node", "read_slow_node"):
                         out_str, refs = _invoke_graph_tool(
                             tool_name=fn_name,
                             arguments=parsed_args,
@@ -1363,7 +1409,7 @@ def _run_deepseek_agentic_fc(
                 tool_calls=total_tool_calls,
                 retrieved_refs=_dedup_preserve_order(collected_refs),
                 error_msg="",
-                effort_override="chat_fc",
+                effort_override="reasoner" if deep else "chat_fc",
                 context_chars=tool_ctx_chars,
             )
 
@@ -1375,6 +1421,10 @@ def _run_deepseek_agentic_fc(
         # 跑满 max_rounds（默认 5 轮）仍未输出最终 JSON -> 自动回退路线 1
         fc_need_fallback = True
 
+    if deep:
+        return BackendResult("", total_pt, total_ct, total_tool_calls, _dedup_preserve_order(collected_refs),
+                             redact_secrets(err or "G5 FC exhausted without prediction", [api_key, web_key]),
+                             "reasoner", tool_ctx_chars)
     if fc_need_fallback:
         rem_fb = max(20.0, deadline - time.monotonic())
         return _run_deepseek_route1_fallback(
@@ -1507,6 +1557,7 @@ def run_deepseek(
     - G1：单轮 deepseek-chat；
     - G2/G3：默认走路线 2 Multi-turn Function Calling（最多 5 轮）；显式 `--ds-fallback-route1`
       或 FC 报错/超轮次未出合法 JSON 时自动回退路线 1 注入补跑（标记 `effort="chat_fc_fallback_r1"`）；
+    - G5：复用 G3 冻结图谱与专家底座，叠加 G4 深度推理和联网。
     - G4：2 轮 Tavily + deepseek-reasoner。
     """
     m = mode.upper()
@@ -1547,8 +1598,8 @@ def run_deepseek(
         )
         return BackendResult(raw_text, pt, ct, 0, [], redact_secrets(err, [ds_key]), "chat", 0)
 
-    if m in ("G2", "G3"):
-        if ds_fallback_route1:
+    if m in ("G2", "G3", "G5"):
+        if ds_fallback_route1 and m != "G5":
             return _run_deepseek_route1_fallback(
                 api_key=ds_key,
                 mode=m,
@@ -1813,7 +1864,7 @@ def _prepare_cli_workspace(
         ws_path = build_g2_rag_workspace(cutoff_ts=cutoff_ts)
         return str(ws_path), True, ""
 
-    if m == "G3":
+    if m in ("G3", "G5"):
         try:
             ws_path, g3_meta = build_g3_graph_workspace(
                 cutoff_ts=cutoff_ts,
@@ -1846,6 +1897,7 @@ def run_codex(
     - G1：空临时目录 + `web_search="disabled"` + `G1_ISOLATION_GUARD`；
     - G2：`/tmp/live_eval_g2_ws_<id>/`（含写死 `cutoff_ts` 的 `rag_query.py`，绝对不含 `graph/`）+ 禁联网；
     - G3：冻结只读图谱目录 `-C <g3_ws>` + 禁联网；
+    - G5：复用 G3 冻结图谱与专家底座，叠加 G4 深度推理和联网。
     - G4：空临时目录 + `web_search="live"` + `effort="xhigh"/"max"`。
     """
     m = mode.upper()
@@ -1875,7 +1927,7 @@ def run_codex(
     cutoff_date = cutoff_ts_str[:10] if len(cutoff_ts_str) >= 10 else None
     fork_session_id: Optional[str] = None
     g3_brief = ""
-    if m == "G3":
+    if m in ("G3", "G5"):
         try:
             from graph_ctx.expert_primer import build_graph_expert_brief, ensure_codex_g3_expert_session
             ccfg = (config or BACKEND_CONFIG).get("codex", BACKEND_CONFIG["codex"])
@@ -1895,7 +1947,7 @@ def run_codex(
 
     if m == "G1":
         final_prompt = G1_ISOLATION_GUARD + prompt
-    elif m == "G3" and not fork_session_id and g3_brief:
+    elif m in ("G3", "G5") and not fork_session_id and g3_brief:
         final_prompt = f"{g3_brief}\n\n---\n{prompt}"
     else:
         final_prompt = prompt
@@ -1932,7 +1984,7 @@ def run_codex(
         stdout_str = proc.stdout.decode("utf-8", errors="replace")
         stderr_str = proc.stderr.decode("utf-8", errors="replace")
         # 若 fork 会话失效或异常退出，自动回退一次全新 codex exec + 预载文档，确保线上不中断
-        if returncode != 0 and fork_session_id and m == "G3":
+        if returncode != 0 and fork_session_id and m in ("G3", "G5"):
             try:
                 from graph_ctx.expert_primer import build_graph_expert_brief
                 fb_brief = g3_brief or build_graph_expert_brief(cutoff_date=cutoff_date)
@@ -1965,7 +2017,7 @@ def run_codex(
             raw_text = pathlib.Path(tmp_out).read_text(encoding="utf-8", errors="replace").strip()
     finally:
         if owned_cwd:
-            if m == "G3":
+            if m in ("G3", "G5"):
                 cleanup_g3_graph_workspace(tmp_cwd)
             else:
                 _safe_rmtree(tmp_cwd)
@@ -2214,6 +2266,7 @@ def run_hydrogen(
     - G1：空临时目录 + `--effort low --sandbox` + `G1_ISOLATION_GUARD`；
     - G2：`/tmp/live_eval_g2_ws_<id>/`（含写死 `cutoff_ts` 的 `rag_query.py`，绝对不含 `graph/`）+ `--sandbox`；
     - G3：冻结只读图谱目录 `cwd=<g3_ws>` + `--sandbox`；
+    - G5：复用 G3 冻结图谱与专家底座，叠加 G4 深度推理和联网。
     - G4：空临时目录 + `--effort xhigh`（放开联网）。
     """
     m = mode.upper()
@@ -2248,7 +2301,7 @@ def run_hydrogen(
 
     if m == "G1":
         final_prompt = G1_ISOLATION_GUARD + prompt
-    elif m == "G3":
+    elif m in ("G3", "G5"):
         try:
             from graph_ctx.expert_primer import build_graph_expert_brief
             cutoff_ts_str = str((event or {}).get("detected_at") or "").strip()
@@ -2283,7 +2336,7 @@ def run_hydrogen(
         if rag_srv is not None:
             rag_srv.close()
         if owned_cwd:
-            if m == "G3":
+            if m in ("G3", "G5"):
                 cleanup_g3_graph_workspace(tmp_cwd)
             else:
                 _safe_rmtree(tmp_cwd)
@@ -2311,21 +2364,21 @@ def run_hydrogen(
 
 
 # =============================================================================
-# 统一调度入口与零成本 Mock 后端（已统一为 G1 / G2 / G3 / G4）
+# 统一调度入口与零成本 Mock 后端（已统一为 G1 / G2 / G3 / G4 / G5）
 # =============================================================================
 
-_MOCK_ASSET_CATALOG: List[Tuple[str, str, str, List[str]]] = [
-    ("甲骨文", "ORCL", "first_order", ["甲骨文", "orcl", "oracle", "云", "算力", "cds"]),
-    ("CoreWeave", "CRWV", "second_order", ["甲骨文", "coreweave", "算力", "gpu", "ai", "英伟达"]),
-    ("英伟达", "NVDA", "first_order", ["英伟达", "nvda", "gpu", "算力", "ai", "华为", "昇腾"]),
-    ("戴尔", "DELL", "second_order", ["甲骨文", "戴尔", "dell", "服务器", "算力", "ai"]),
-    ("美光科技", "MU", "first_order", ["美光", "mu", "hbm", "存储", "dram", "英伟达"]),
-    ("博通", "AVGO", "second_order", ["博通", "avgo", "asic", "ai", "算力", "数据中心"]),
-    ("黄金", "GC=F", "first_order", ["黄金", "金价", "降息", "加息", "美联储", "通胀", "cpi", "避险", "预算"]),
-    ("铜", "HG=F", "second_order", ["铜", "通胀", "pmi", "财政", "电力", "数据中心", "工业"]),
-    ("美元指数", "DX-Y.NYB", "second_order", ["美元", "美联储", "非农", "cpi", "通胀", "欧元", "法国", "日元"]),
-    ("10Y美债收益率", "^TNX", "second_order", ["美债", "美联储", "cpi", "通胀", "加息", "降息", "预算"]),
-    ("比特币", "BTC-USD", "second_order", ["比特币", "btc", "流动性", "降息", "风险偏好"]),
+_MOCK_ASSET_CATALOG: List[Tuple[str, str, List[str]]] = [
+    ("甲骨文", "ORCL", ["甲骨文", "orcl", "oracle", "云", "算力", "cds"]),
+    ("CoreWeave", "CRWV", ["甲骨文", "coreweave", "算力", "gpu", "ai", "英伟达"]),
+    ("英伟达", "NVDA", ["英伟达", "nvda", "gpu", "算力", "ai", "华为", "昇腾"]),
+    ("戴尔", "DELL", ["甲骨文", "戴尔", "dell", "服务器", "算力", "ai"]),
+    ("美光科技", "MU", ["美光", "mu", "hbm", "存储", "dram", "英伟达"]),
+    ("博通", "AVGO", ["博通", "avgo", "asic", "ai", "算力", "数据中心"]),
+    ("黄金", "GC=F", ["黄金", "金价", "降息", "加息", "美联储", "通胀", "cpi", "避险", "预算"]),
+    ("铜", "HG=F", ["铜", "通胀", "pmi", "财政", "电力", "数据中心", "工业"]),
+    ("美元指数", "DX-Y.NYB", ["美元", "美联储", "非农", "cpi", "通胀", "欧元", "法国", "日元"]),
+    ("10Y美债收益率", "^TNX", ["美债", "美联储", "cpi", "通胀", "加息", "降息", "预算"]),
+    ("比特币", "BTC-USD", ["比特币", "btc", "流动性", "降息", "风险偏好"]),
 ]
 
 
@@ -2336,22 +2389,20 @@ def _pick_mock_assets(prompt: str, mode: str, seed_int: int) -> List[Dict[str, A
 
     base_dir = "bearish" if (bearish_cues and not bullish_cues) else "bullish"
     matched = []
-    for name, ticker, default_tier, kws in _MOCK_ASSET_CATALOG:
+    for name, ticker, kws in _MOCK_ASSET_CATALOG:
         if any(kw in pl for kw in kws):
-            matched.append((name, ticker, default_tier))
+            matched.append((name, ticker))
     if len(matched) < 4:
         for item in _MOCK_ASSET_CATALOG:
-            if item[:3] not in matched:
-                matched.append(item[:3])
+            if item[:2] not in matched:
+                matched.append(item[:2])
             if len(matched) >= 5:
                 break
 
-    # G3（双层图谱）/ G4 覆盖更丰富的二阶传导标的，G1（裸 LLM）更偏向一阶
     limit = 3 if mode == "G1" else (4 if mode == "G2" else 5)
     chosen = matched[:limit]
     calls: List[Dict[str, Any]] = []
-    for idx, (name, ticker, default_tier) in enumerate(chosen):
-        tier = "first_order" if idx < 2 else ("second_order" if mode in ("G2", "G3", "G4") else default_tier)
+    for idx, (name, ticker) in enumerate(chosen):
         if ticker in ("GC=F", "^TNX") and base_dir == "bearish":
             direction = "bullish" if ticker == "GC=F" else "bearish"
         elif ticker == "DX-Y.NYB":
@@ -2361,7 +2412,7 @@ def _pick_mock_assets(prompt: str, mode: str, seed_int: int) -> List[Dict[str, A
         conf = round(
             min(
                 0.95,
-                0.58 + (0.08 if mode == "G3" else 0.05 if mode == "G4" else 0.03 if mode == "G2" else 0.0)
+                0.58 + (0.08 if mode in ("G3", "G5") else 0.05 if mode == "G4" else 0.03 if mode == "G2" else 0.0)
                 + ((seed_int + idx) % 15) * 0.01,
             ),
             2,
@@ -2370,7 +2421,6 @@ def _pick_mock_assets(prompt: str, mode: str, seed_int: int) -> List[Dict[str, A
             {
                 "asset": name,
                 "ticker": ticker,
-                "tier": tier,
                 "direction": direction,
                 "confidence": conf,
                 "horizon": "2h" if idx % 2 == 0 else "1d",
@@ -2448,9 +2498,12 @@ def _run_mock_backend(
         tool_calls = 0 if is_ds_r1 else int(effective.get("mock_tool_calls", 2))
         refs = ["wscn-vip-3786006", "wscn-free-3786412"]
         ctx_chars = 3600
-    elif mode == "G3":
+    elif mode in ("G3", "G5"):
         tool_calls = 0 if is_ds_r1 else int(effective.get("mock_tool_calls", 3))
         refs = ["00_start/catalog_index.json", "50_recent/views/甲骨文.md", "20_mechanisms/AI算力资本开支传导.md"]
+        if mode == "G5":
+            refs.append("https://mock.research.local/graph-web")
+            tool_calls += 1
         ctx_chars = 4200
     else:  # G4
         tool_calls = int(effective.get("mock_tool_calls", 3))
