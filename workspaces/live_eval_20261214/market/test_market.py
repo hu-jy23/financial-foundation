@@ -62,6 +62,13 @@ def _make_bars(
 
 
 class TestTickerMap(unittest.TestCase):
+    def test_uk_index_and_bond_hints(self):
+        for name in ("英国富时100指数", "富时100指数", "FTSE 100"):
+            row = resolve_ticker(name, "FTSE")
+            self.assertEqual((row["ticker"], row["asset_class"]), ("^FTSE", "index"))
+        self.assertNotEqual(resolve_ticker("富时中国A50指数期货")["ticker"], "^FTSE")
+        self.assertEqual(resolve_ticker("英国10年期国债", "GB10YT=X")["ticker"], "")
+
     def test_audit_symbols(self):
         for name, hint, code, inv in [
             ("加元", "CAD=X", "CAD=X", True), ("美元/加元","","CAD=X",False),
@@ -269,6 +276,23 @@ class TestTickerMap(unittest.TestCase):
 
 
 class TestQuoteTrackerOffline(unittest.TestCase):
+    def test_as_of_bounds_entry_session_and_cached_prices(self):
+        t = 1800000000
+        opened = t + 86400 + 7200
+        bars = [dict(ts_utc=x, open=10, close=11)
+                for x in (t, opened, opened + 60, opened + 10800)]
+
+        def evaluate(now, prior=None):
+            return evaluate_signal_on_bars(ts_to_bjt_iso(t - 30), "bullish", bars,
+                                           as_of_utc=now, prior_eval=prior)
+
+        later = evaluate(opened + 10800)
+        self.assertEqual(later["windows"]["1d"]["exit_ts_utc"], opened + 60)
+        for prior in (None, later):
+            self.assertEqual(evaluate(t - 1, prior)["entry_status"], "pending")
+            for now in (opened, opened + 60):
+                self.assertEqual(evaluate(now, prior)["windows"]["1d"]["status"], "pending")
+
     def test_closed_daily_and_entry_maturity(self):
         from market.quote_tracker import _resolve_window_exit, _need_daily
         entry = 1800000000

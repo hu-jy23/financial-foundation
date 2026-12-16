@@ -255,6 +255,12 @@ TICKER_CATALOG: Dict[str, Dict[str, Any]] = {
         "canonical_name": "标普500期货 (ES=F)",
         "alt_tickers": ["^GSPC", "SPY", "RSP"],
     },
+    "^FTSE": {
+        "asset_class": "index",
+        "is_24h": False,
+        "canonical_name": "英国富时100指数 (^FTSE)",
+        "alt_tickers": [],
+    },
     "^GSPC": {
         "asset_class": "index",
         "is_24h": False,
@@ -1073,7 +1079,13 @@ def resolve_ticker(asset_name: str, hint_ticker: str = "") -> Dict[str, Any]:
     name = (asset_name or "").strip()
     hint = _clean_hint_ticker(hint_ticker)
 
+    # GB10YT=X 返回 404，不能按 =X 规则当成外汇。
+    if hint == "GB10YT=X":
+        hint = ""
+
     name_hit = _lookup_name(name)
+    if re.fullmatch(r"(?:英国)?(?:富时|FTSE)\s*100(?:指数)?", name, re.I):
+        name_hit = ("^FTSE", False, False, "exact_alias")
     hint_hit: Optional[Tuple[str, bool, bool, str]] = None
     if hint:
         if hint in TICKER_CATALOG:

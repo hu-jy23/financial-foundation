@@ -572,7 +572,7 @@ def _resolve_window_exit(
         # 非 24h 标的跨休市：取次一交易日收盘
         end_idx = _find_session_end_index(bars_1m, idx, gap_sec=3600)
         end_bar = bars_1m[end_idx]
-        session_closed = (end_idx + 1 < len(bars_1m)) or (as_of_utc - end_bar["ts_utc"] >= 3600)
+        session_closed = as_of_utc - end_bar["ts_utc"] >= 3600
         if session_closed:
             return {
                 "status": "filled",
@@ -627,12 +627,14 @@ def evaluate_signal_on_bars(
     now_ref = float(as_of_utc) if as_of_utc is not None else now_utc_ts()
     norm_dir = normalize_direction(direction)
     win_spec = windows or WINDOWS_SEC
-    bars = _normalize_bars(bars_1m)
+    bars = [b for b in _normalize_bars(bars_1m) if b["ts_utc"] <= now_ref]
     ts_list = [b["ts_utc"] for b in bars]
 
     # 1) 锁定或复用入场成本价
     entry_info: Dict[str, Any]
-    if prior_eval and prior_eval.get("entry_status") == "filled" and prior_eval.get("entry_price") is not None:
+    if (prior_eval and prior_eval.get("entry_status") == "filled"
+            and prior_eval.get("entry_price") is not None
+            and prior_eval["entry_ts_utc"] <= now_ref):
         entry_info = {
             "status": "filled",
             "entry_price": float(prior_eval["entry_price"]),
@@ -646,6 +648,8 @@ def evaluate_signal_on_bars(
 
     win_results: Dict[str, Dict[str, Any]] = {}
     prior_windows = (prior_eval or {}).get("windows") or {}
+    if prior_eval and prior_eval.get("entry_ts_utc") != entry_info["entry_ts_utc"]:
+        prior_windows = {}
 
     if entry_info["status"] != "filled":
         for wname in win_spec:
@@ -666,8 +670,13 @@ def evaluate_signal_on_bars(
         entry_price = float(entry_info["entry_price"])
         entry_ts_utc = int(entry_info["entry_ts_utc"])
         for wname, delta_sec in win_spec.items():
-            prev_w = prior_windows.get(wname)
-            if isinstance(prev_w, dict) and prev_w.get("status") == "filled" and prev_w.get("exit_price") is not None:
+            prev_w = prior_windows.get(wname) or {}
+            # 回放较早截点时，缓存的跨市收盘和日线也须满足原有确认等待期。
+            delay = {"next_trading_day_close": 3600, "daily_fallback": 86400}.get(
+                prev_w.get("exit_basis"), 0)
+            if (prev_w.get("status") == "filled" and prev_w.get("exit_price") is not None
+                    and prev_w.get("exit_ts_utc") is not None
+                    and prev_w["exit_ts_utc"] + delay <= now_ref):
                 # 保留已锁定出场价，但按最新方向参数重算 signed_ret 以防映射修正
                 exit_p = float(prev_w["exit_price"])
                 raw_ret = round((exit_p - entry_price) / entry_price, 6)
