@@ -3,14 +3,14 @@ id: RXV-定制AI芯片与ASIC
 type: recent_expectations_view
 node: 定制AI芯片与ASIC
 node_type: 对象
-as_of: 2026-12-12
+as_of: 2026-12-16
 generated: true
 schema: v3
 ---
 
 # 定制AI芯片与ASIC（对象节点）：近期预期
 
-生成文件（截点 2026-12-12），不要手改。底层数据来自单源 `shocks.jsonl` + 节点同构记录 + 活跃主线。
+生成文件（截点 2026-12-16），不要手改。底层数据来自单源 `shocks.jsonl` + 节点同构记录 + 活跃主线。
 
 ## 当前活跃预期主线
 
@@ -41,12 +41,12 @@ schema: v3
 
 ## 关联节点传导（顺慢层图谱自动投影，不重复写入本节点）
 
+- 12-16｜来自**GPU与AI加速器**（直连「GPU与AI加速器」）｜国芯超节点与MiniMax M4落地（方向性偏离） `[shock:2026-12-16-cn-ai-chip-model-wave]`
+- 12-16｜来自**模型效率、推理成本与总算力需求**（经「GPU与AI加速器」连至「模型效率、推理成本与总算力需求」）｜谷歌推Decision2模型输出免费（符合预期 0 美元/百万输入Token） `[shock:2026-12-16-google-gemini-decision2]`
+- 12-15｜来自**供应商融资的信用风险传递**（经「GPU与AI加速器」连至「供应商融资的信用风险传递」）｜英伟达放宽亚马逊芯片账期至364天（方向性偏离） `[shock:2026-12-15-nvidia-extended-payment-terms]`
+- 12-14｜来自**GPU与AI加速器**（直连「GPU与AI加速器」）｜海光发布深算四号及超节点方案并送样（方向性偏离） `[shock:2026-12-14-hygon-dcu4g-launch]`
+- 12-14｜来自**GPU与AI加速器**（直连「GPU与AI加速器」）｜DeepSeek披露昇腾联合训练（方向性偏离） `[shock:2026-12-14-deepseek-v41-ascend]`
 - 12-12｜来自**GPU与AI加速器**（直连「GPU与AI加速器」）｜华为昇腾年发货破百万超预期（方向性偏离） `[shock:2026-12-12-huawei-ascend-1m]`
 - 12-12｜来自**博通**（直连「博通」）｜博通大涨8.7%引领SOX反弹（高于预期 28.14 美元） `[shock:2026-12-12-avgo-sox-rebound]`
 - 12-12｜来自**供应商融资的信用风险传递**（经「GPU与AI加速器」连至「供应商融资的信用风险传递」）｜AI循环融资逆转重挫戴尔新云（方向性偏离） `[shock:2026-12-12-neocloud-credit-dell-selloff]`
-- 12-11｜来自**GPU与AI加速器**（直连「GPU与AI加速器」）｜英伟达收紧区域云交付（方向性偏离） `[shock:2026-12-11-nvidia-regional-cloud]`
-- 12-11｜来自**算力硬件交付与所有权约束**（经「GPU与AI加速器」连至「算力硬件交付与所有权约束」）｜英伟达收紧区域云交付（方向性偏离） `[shock:2026-12-11-nvidia-regional-cloud]`
-- 12-10｜来自**GPU与AI加速器**（直连「GPU与AI加速器」）｜英伟达10-Q收入保持（符合预期 0 十亿美元） `[shock:2026-12-10-nvidia-revenue-hold]`
-- 12-10｜来自**GPU与AI加速器**（直连「GPU与AI加速器」）｜博通下季指引超共识（高于预期 1.49 十亿美元） `[shock:2026-12-10-avgo-q1-consensus]`
-- 12-10｜来自**博通**（直连「博通」）｜博通营收超共识（高于预期 5.52 亿美元） `[shock:2026-12-10-broadcom-earnings-beat]`
 

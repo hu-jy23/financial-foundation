@@ -1,0 +1,73 @@
+{
+ "as_of": "2026-12-16",
+ "source": "pipeline_b_deep_read",
+ "proposals": [
+  {
+   "proposal_id": "2026-12-16-deep-us-housing-market",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "美国住房市场",
+   "parent_name": "房地产开发与物业",
+   "reason": "中国已单设房地产融资与现金流循环节点，而美国7%以上按揭利率、300bp锁定利差与成屋去化月数直接钝化美联储加息传导并拖累居民消费与建筑就业，需要独立国别子节点承载美国量价与负担指标。",
+   "source_articles": [
+    "3788126 7%利率冰封美国楼市：美地产市场是否已摇摇欲坠？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-16-deep-highspeed-pcb",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "高速PCB",
+   "parent_name": "GPU与AI加速器",
+   "reason": "AI服务器从铜缆互联转向Rubin 44层Midplane与78层正交背板，推动单柜PCB价值量两年增逾六倍并暴露电子布、M9覆铜板与球形硅微粉供给卡点，独立立项可系统跟踪PCB与上游材料长协周期。",
+   "source_articles": [
+    "3787243 PCB 领跑 AI 硬件：为什么这条产业链格外坚挺？"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-16-deep-humanoid-robotics",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "人形机器人",
+   "parent_name": "人工智能算力",
+   "reason": "人形机器人正从短时演示迈向连续重载工业作业，催生以关节执行器与灵巧手为核心的百亿级热管理及精密机电增量需求（高配置单机散热1.16万元中运动部件占95%），现有算力与个股节点无法完整沉淀物理AI硬件BOM及量产渗透主线。",
+   "source_articles": [
+    "3788015 AI散热的第二条成长曲线，为什么指向人形机器人？",
+    "3788137 解码未来产业：为什么你需要一张投资地图【中信建投大师课导论】"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-16-deep-bci",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "高",
+   "target_name": "脑机接口",
+   "parent_name": "人工智能算力",
+   "reason": "全球首张侵入式注册证落地（博睿康NEO）与Neuralink获批LINK关键性试验推动产业进入2027临床与商业化检验期，且上游电极与芯片（8%企业拿38.2%附加值、高通道芯片国产化率18%）与A股中下游标的存在显著估值错配，存量节点无法独立承接生物医疗信号解码与医保支付链条。",
+   "source_articles": [
+    "3787567 脑机接口临门一脚？ 产业和政策推进到什么程度了",
+    "3788137 解码未来产业：为什么你需要一张投资地图【中信建投大师课导论】"
+   ]
+  },
+  {
+   "proposal_id": "2026-12-16-deep-pharma-sector",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "pending_review",
+   "importance": "中",
+   "target_name": "医药生物",
+   "parent_name": "A股市场",
+   "reason": "存量305节点在行业板块中缺失医药载体，难以沉淀国家药监局中药创新药优先审评与注射剂存量评价、2026版基药目录准入及成熟药企高分红现金流反哺研发的行业机制。",
+   "source_articles": [
+    "3787354 中药行业，也要迎来一场创新药革命？"
+   ]
+  }
+ ]
+}
