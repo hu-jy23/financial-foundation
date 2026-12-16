@@ -1,6 +1,7 @@
 'use strict';
 const $=s=>document.querySelector(s), esc=x=>String(x??'—').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'), enc=encodeURIComponent;
-const modes=['G1','G2','G3','G4','G5'],names=['裸 LLM','同源 RAG','双层图谱','Deep Research','图谱 + Deep Research'],colors=['#61788d','#2870c7','#008474','#8059ac','#087e83'],wins=['30m','1h','2h','4h','6h','12h','1d'];
+const label={continuous_intraday:'盘中连续',overnight_next_open:'隔夜开盘',pending:'待入场',no_intraday_coverage:'无分钟行情',unresolved:'未匹配'};
+const modes=['G1','G2','G3','G4','G5'],names=['裸 LLM','同源 RAG','双层图谱','Deep Research','图谱 + Deep Research'],colors=['#61788d','#2870c7','#008474','#8059ac','#087e83'],wins=['30m','1h','2h','4h','6h','12h','1d','2d','3d','4d','1w'];
 let overview={},data,tab,id,seq=0,ageAt,opened='',last,session='all',windowKey='30m';
 const num=(v,n=1)=>Number.isFinite(v)?v.toFixed(n):'—',pct=x=>Number.isFinite(x)?num(x*100,2)+'%':'—';
 const tag=(s,c='')=>`<span class="tag ${c}">${esc(s)}</span>`, ret=x=>`<b class="${x>0?'pos':x<0?'neg':''}">${pct(x)}</b>`;
@@ -22,14 +23,15 @@ function header(){
  $('#kpi').innerHTML=[['语料流',overview.corpus,'Watcher 累计消息'],['触发事件',overview.recent.length,'在途 '+(h.in_flight_events?.length||0)],['已交卷 / 终态',overview.total,'其中 '+overview.recent.reduce((s,x)=>s+(x.ok||0),0)+' 次成功返回'],['行情窗口',overview.recent.reduce((s,x)=>s+(x.quote.completed_windows||0),0),'已回填 / 共 '+overview.recent.reduce((s,x)=>s+(x.quote.total_windows||0),0)]].map(([k,v,s])=>`<div class="metric">${k}<b>${v}</b><small>${s}</small></div>`).join('')
 }
 function table(groups){
- return `<div class="scroll"><table><thead><tr><th>选手 / 模式</th><th>Runs</th><th>耗时 s</th><th>工具</th><th>Token</th><th>JSON</th>${wins.map(w=>`<th>+${w} 收益 · 胜率 · n</th>`).join('')}<th>一阶 数 / 收益</th><th>二阶 数 / 收益</th><th>R1 回退</th></tr></thead><tbody>`+
- groups.map(([k,g])=>`<tr><td><b>${esc(k)}</b></td><td>${g.n}</td><td>${num(g.lat)}</td><td>${num(g.tools)}</td><td>${num(g.tokens,0)}</td><td>${pct(g.valid)}</td>${wins.map(w=>{let [r,h,n]=g.perf[w];return `<td>${ret(r)} · ${pct(h)} <small>${n}</small></td>`}).join('')}${['first_order','second_order'].map(t=>`<td>${num(g[t].count)} / ${ret(g[t].perf[windowKey][0])}</td>`).join('')}<td>${g.fallback||'—'}</td></tr>`).join('')+'</tbody></table></div>'
+ const tiers=groups.some(([,g])=>g.has_tier);
+ return `<div class="scroll"><table><thead><tr><th>选手 / 模式</th><th>Runs</th><th>耗时 s</th><th>工具</th><th>Token</th><th>JSON</th>${wins.map(w=>`<th>+${w} 收益 · 胜率 · n</th>`).join('')}${tiers?'<th>一阶 数 / 收益</th><th>二阶 数 / 收益</th>':''}<th>R1 回退</th></tr></thead><tbody>`+
+ groups.map(([k,g])=>`<tr><td><b>${esc(k)}</b></td><td>${g.n}</td><td>${num(g.lat)}</td><td>${num(g.tools)}</td><td>${num(g.tokens,0)}</td><td>${pct(g.valid)}</td>${wins.map(w=>{let [r,h,n]=g.perf[w];return `<td>${ret(r)} · ${pct(h)} <small>${n}</small></td>`}).join('')}${(tiers?['first_order','second_order']:[]).map(t=>`<td>${num(g[t].count)} / ${ret(g[t].perf[windowKey][0])}</td>`).join('')}<td>${g.fallback||'—'}</td></tr>`).join('')+'</tbody></table></div>'
 }
 function home(){
  let all=Object.entries(overview.groups[session]),groups=all.filter(([k])=>modes.includes(k)),models=all.filter(([k])=>!modes.includes(k));
  let max=Math.max(1,...groups.map(([,g])=>g.lat)),scale=Math.max(.00001,...groups.map(([,g])=>Math.abs(g.perf[windowKey][0])));
  return `<div class="pair"><div class="panel"><h3>平均交卷耗时 · 秒</h3>${groups.map(([k,g],i)=>`<div class="race"><span>${k}　${names[modes.indexOf(k)]}</span><div class="rail"><b style="width:${100*g.lat/max}%;background:${colors[modes.indexOf(k)]}"></b></div><b>${num(g.lat,2)} s</b></div>`).join('')}</div><div class="panel"><h3>平均策略收益 · +${windowKey}</h3>${groups.map(([k,g],i)=>{let r=g.perf[windowKey][0],p=r*50/scale;return `<div class="race"><span>${k}　${names[modes.indexOf(k)]}</span><div class="rail"><b style="left:${50+Math.min(0,p)}%;width:${Math.abs(p)}%;background:${p<0?'#c85252':'#008474'}"></b></div>${ret(r)}</div>`}).join('')}</div></div>
- <div class="panel"><h2>模式表现</h2>${table(groups)}<footer>耗时、工具与 Token 按交卷取均值。JSON 为成功且包含五项预测字段的比例。收益为已回填标的等权 signed_ret，n 为样本数。分时段筛选仅影响标的与收益，一二阶数量按每次交卷平均，收益取 +${windowKey}。</footer></div>
+ <div class="panel"><h2>模式表现</h2>${table(groups)}<footer>耗时、工具与 Token 按交卷取均值。JSON 为成功且包含五项预测字段的比例。收益为已回填标的等权 signed_ret，n 为样本数。分时段筛选仅影响标的与收益。</footer></div>
  <div class="panel"><h2>模型 × 模式</h2>${table(models)}</div><div class="panel list"><h2>最近触发</h2>${overview.recent.map(r=>`<a href="${eventLink(r.id)}"><small>${date(r.time)}</small>　${tag(r.n?r.ok+'/'+r.n+' 成功':'等待交卷')} ${esc(r.title)}</a>`).join('')||empty}</div>`
 }
 function feed(){
@@ -38,8 +40,8 @@ function feed(){
  return intake()+`<p class="muted">${rows.length} 条匹配消息 · 发布时间倒序</p>`+rows.slice(0,limit).map(d=>`<article data-doc="${esc(d.doc_id||d.event_id)}" class="flash ${d.event_id?'focus':''}"><details><summary><small>${date(d.published_at)}　${esc(d.source_kind)}　${esc(d.author||d.channel)}</small> ${d.event_id?`<a href="${eventLink(d.event_id)}">${tag((d.event_id.startsWith('replay-')?'V2 回放':'查看赛跑')+' · '+d.done+' 份交卷 →','good')}</a>`:d.vip?tag('VIP → B','warn'):tag('仅语料')}<b>${esc(d.title)}</b></summary>${d.event_id?esc(d.trigger_reason)+' '+(d.candidate_nodes||[]).map(x=>tag(x)).join(''):''}<div class="body">${esc(d.body_text||d.body)}</div>${link(d.url)}</details></article>`).join('')+(rows.length>limit?'<button id="more">再看 60 条</button>':'')
 }
 function asset(a,full){
- return `<div class="asset">${tag(({first_order:'一阶',second_order:'二阶'})[a.tier]||a.tier)}${tag(({bullish:'看多',bearish:'看空',neutral:'中性'})[a.direction]||a.direction,a.direction==='bullish'?'good':'')} <b>${esc(a.asset)} ${esc(a.ticker||'')}</b>
- <div>入场 ${esc(a.entry_price??a.entry_status??'待回填')} · 延迟 ${num(a.entry_delay_sec,0)}s</div>
+ return `<div class="asset">${a.tier?tag(({first_order:'一阶',second_order:'二阶'})[a.tier]||a.tier):''}${tag(({bullish:'看多',bearish:'看空',neutral:'中性'})[a.direction]||a.direction,a.direction==='bullish'?'good':'')} <b>${esc(a.asset)} ${esc(a.ticker||'')}</b>
+ <div>入场 ${esc(a.entry_price??label[a.entry_status]??a.entry_status??'待回填')} · 延迟 ${num(a.entry_delay_sec,0)}s</div>
  ${wins.map(w=>{let v=a.windows?.[w];return `<small>+${w}</small> ${ret(v?.signed_ret)} `}).join('')}
  ${full?`<p>${esc(a.session_type)}　${date(a.entry_ts_iso)}　置信度 ${esc(a.confidence)} · ${esc(a.horizon)}</p>${esc(a.rationale)}<div>${esc(a.error||'')}</div><details><summary>各窗口原始行情</summary><pre>${pretty(a.windows)}</pre></details>`:''}</div>`
 }
@@ -107,7 +109,6 @@ function submissions(){
 function market(){
  let q=data.quote||{},all=(data.runs||[]).flatMap(r=>r.assets.map(a=>({a,r})));
  let list=all.filter(({a,r})=>(!$('#mode').value||$('#mode').value===r.mode)&&(!$('#trade').value||a.session_type===$('#trade').value)&&(!$('#symbol').value||[a.asset,a.ticker,r.model_family].join(' ').toLowerCase().includes($('#symbol').value.toLowerCase())));
- const label={continuous_intraday:'盘中连续',overnight_next_open:'隔夜开盘',pending:'待入场',unresolved:'未匹配'};
  const summary=w=>{
  let ws=list.map(x=>x.a.windows?.[w]).filter(v=>v?.status==='filled'&&Number.isFinite(v.signed_ret)),hits=ws.filter(v=>v.hit!=null);
  return `<div><small>+${w} · 已回填 ${ws.length} / ${list.length}</small><b>${ret(ws.length?ws.reduce((t,v)=>t+v.signed_ret,0)/ws.length:null)}</b>　胜率 ${pct(hits.length?hits.filter(v=>v.hit).length/hits.length:null)}</div>`};
@@ -116,7 +117,7 @@ function market(){
  <div class="rail"><b style="background:#008474;width:${q.total_windows?100*q.completed_windows/q.total_windows:0}%"></b></div><p class="muted">初始成本采用交卷后下一分钟开盘价。休市时顺延到可交易时点。下方按筛选后的已回填标的等权计算方向调整收益。</p>
  <div class="stage">${wins.map(summary).join('')}</div></section>
  <section class="panel"><h3>标的回测 · ${list.length} 条</h3><div class="scroll"><table class="sheet"><thead><tr><th>选手 · 交卷时间</th><th>标的 / 方向</th><th>入场价 / 时间</th><th>延迟 / 时段</th>${wins.map(w=>`<th>+${w} 策略 / 标的</th>`).join('')}</tr></thead><tbody>
- ${list.map(({r,a})=>`<tr><td>${runBtn(r)}<small>${date(r.finished_at)}</small></td><td>${esc(a.asset)} · ${esc(a.ticker)}<small>${esc(a.tier)} / ${esc(a.direction)}</small></td><td>${esc(a.entry_price??a.entry_status)}<small>${date(a.entry_ts_iso)}</small></td><td>${num(a.entry_delay_sec)}s<small>${esc(label[a.session_type]||a.session_type)}</small></td>${wins.map(w=>{let v=a.windows?.[w];return `<td>${v?.status==='filled'?ret(v.signed_ret)+' / '+pct(v.raw_ret):tag(v?.status||'等待回填')}<small>${date(v?.exit_ts_iso||v?.target_ts_iso)}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>${list.length?'':empty}</section>`
+ ${list.map(({r,a})=>`<tr><td>${runBtn(r)}<small>${date(r.finished_at)}</small></td><td>${esc(a.asset)} · ${esc(a.ticker)}<small>${a.tier?esc(a.tier)+' / ':''}${esc(a.direction)}</small></td><td>${esc(a.entry_price??label[a.entry_status]??a.entry_status)}<small>${date(a.entry_ts_iso)}</small></td><td>${num(a.entry_delay_sec)}s<small>${esc(label[a.session_type]||a.session_type)}</small></td>${wins.map(w=>{let v=a.windows?.[w];return `<td>${v?.status==='filled'?ret(v.signed_ret)+' / '+pct(v.raw_ret):tag(v?.status||'等待回填')}<small>${date(v?.exit_ts_iso||v?.target_ts_iso)}</small></td>`}).join('')}</tr>`).join('')}</tbody></table></div>${list.length?'':empty}</section>`
 }
 
 let limit=60;
@@ -170,7 +171,7 @@ async function refresh(reset=false){
  if(reset||tab==='event'||(!key&&tab==='market'&&!$('#win'))){
  let search='<input id="q" placeholder="搜索关键词" type="search">';
  $('#controls').innerHTML={
- home:select('session',[['all','全部交易时段'],['continuous_intraday','盘中连续'],['overnight_next_open','隔夜开盘']])+select('win',wins.map(w=>[w,'一二阶收益 +'+w])),
+ home:select('session',[['all','全部交易时段'],['continuous_intraday','盘中连续'],['overnight_next_open','隔夜开盘']])+select('win',wins.map(w=>[w,'收益 +'+w])),
  event:select('choose',ov.recent.map(x=>[x.id,x.title])),
  market:select('choose',ov.recent.map(x=>[x.id,x.title]))+select('mode',[['','全部模式'],...activeModes().map(m=>[m,m])])+select('trade',[['','全部时段'],['continuous_intraday','盘中连续'],['overnight_next_open','隔夜开盘'],['pending','待入场'],['unresolved','未匹配']])+'<input id="symbol" type="search" placeholder="标的、代码或模型">',
  feed:search+select('route',[['','全部去向'],['race','已触发'],['only','仅语料'],['vip','VIP → B']])+select('kind',[['','全部类型'],...new Set((tab==='feed'?data:[]).map(x=>x.source_kind))].map(x=>Array.isArray(x)?x:[x,x])),

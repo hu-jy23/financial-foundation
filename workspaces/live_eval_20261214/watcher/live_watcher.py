@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import datetime
-import hashlib
+import unicodedata
 import html
 import json
 import logging
@@ -110,19 +110,21 @@ def derive_short_title(title: str, body: str, max_len: int = 48) -> str:
     return cand
 
 
-def flash_content_hash(title: str, body_text: str) -> str:
-    """生成快讯跨频道/轻微改写去重指纹：先剥离首部【标题】前缀与所有空白，再截取前 40 字求 SHA-1（防尾部增删“分析师”等字词绕过）。"""
-    raw_body = (body_text or "").strip()
-    stripped_body = re.sub(r"^【[^】]{4,120}】\s*", "", raw_body)
-    core_body = stripped_body or raw_body
-    norm_body = re.sub(r"\s+", "", core_body)
-    if len(norm_body) >= 24:
-        norm_sig = norm_body[:40]
-    else:
-        clean_title = re.sub(r"^【([^】]+)】", r"\1", (title or "").strip())
-        norm_title = re.sub(r"\s+", "", clean_title)
-        norm_sig = (norm_title + norm_body)[:40]
-    return hashlib.sha1(norm_sig.encode("utf-8", errors="ignore")).hexdigest()[:16]
+def normalized_flash(body: str) -> str:
+    text = unicodedata.normalize("NFKC", body).strip().lower()
+    prefix = r"^(?:【[^】]+】|(?:财联社|新华社|中新社|央视新闻|华尔街见闻)?(?:\d{4}年)?\d{1,2}月\d{1,2}日(?:讯|电)?|(?:财联社|新华社|央视新闻|华尔街见闻)[讯:])[\s,:。]*"
+    for _ in range(3):
+        text = re.sub(prefix, "", text)
+    return re.sub(r"[\W_]", "", text)
+
+
+def duplicate_flash(a: str, b: str) -> bool:
+    if not a or not b:
+        return False
+    if a[:40] == b[:40] and set(re.findall(r"\d+", a)) == set(re.findall(r"\d+", b)):
+        return True
+    left, right = ({x[i:i+3] for i in range(len(x)-2)} for x in (a, b))
+    return bool(left and right and len(left & right) >= .85 * len(left | right))
 
 
 def ts_to_bjt_iso(ts: Any) -> str:
@@ -492,7 +494,7 @@ def _trim_ordered(ids: List[str], max_len: int) -> List[str]:
 @dataclass
 class WatcherState:
     live_ids: List[str] = field(default_factory=list)
-    live_content_hashes: List[str] = field(default_factory=list)
+    recent_triggers: List[Dict[str, Any]] = field(default_factory=list)
     macro_ids: List[str] = field(default_factory=list)
     macro_pending_ids: List[str] = field(default_factory=list)
     vip_ids: List[str] = field(default_factory=list)
@@ -514,7 +516,7 @@ class WatcherState:
             raw = json.loads(path.read_text(encoding="utf-8"))
             st = cls(
                 live_ids=[str(x) for x in raw.get("live_ids", [])],
-                live_content_hashes=[str(x) for x in raw.get("live_content_hashes", [])],
+                recent_triggers=raw.get("recent_triggers", []),
                 macro_ids=[str(x) for x in raw.get("macro_ids", [])],
                 macro_pending_ids=[str(x) for x in raw.get("macro_pending_ids", [])],
                 vip_ids=[str(x) for x in raw.get("vip_ids", [])],
@@ -530,7 +532,6 @@ class WatcherState:
 
     def save(self, path: pathlib.Path) -> None:
         self.live_ids = _trim_ordered(self.live_ids, MAX_LIVE_STATE_IDS)
-        self.live_content_hashes = _trim_ordered(self.live_content_hashes, MAX_LIVE_STATE_IDS)
         self.macro_ids = _trim_ordered(self.macro_ids, MAX_MACRO_STATE_IDS)
         self.macro_pending_ids = _trim_ordered(self.macro_pending_ids, MAX_MACRO_STATE_IDS)
         self.vip_ids = _trim_ordered(self.vip_ids, MAX_VIP_STATE_IDS)
@@ -539,7 +540,7 @@ class WatcherState:
             "version": 1,
             "updated_at": self.updated_at,
             "live_ids": self.live_ids,
-            "live_content_hashes": self.live_content_hashes,
+            "recent_triggers": self.recent_triggers,
             "macro_ids": self.macro_ids,
             "macro_pending_ids": self.macro_pending_ids,
             "vip_ids": self.vip_ids,
@@ -761,7 +762,11 @@ class LiveWatcher:
 
         # ---- 1. 7 频道实时快讯 ----
         live_new_count = 0
-        live_noise_count = 0
+        live_noise_count = gate_errors = duplicates = 0
+        now_ts = now_dt.timestamp()
+        recent = self.state.recent_triggers = [
+            x for x in self.state.recent_triggers if 0 <= now_ts - x["ts"] <= 900
+        ]
         live_digest_skipped = 0
         live_valid_count = 0
         live_stale_skipped = 0
@@ -783,7 +788,6 @@ class LiveWatcher:
             decision: TriggerDecision = evaluate_flash_trigger(title, body, score, self.catalog)
             if decision.is_noise:
                 live_noise_count += 1
-                continue
             if decision.rule == "digest_or_preview":
                 live_digest_skipped += 1
 
@@ -791,12 +795,6 @@ class LiveWatcher:
             if not body_text:
                 live_noise_count += 1
                 continue
-
-            # 跨频道内容哈希去重（防华尔街见闻不同频道对同条新闻分配不同 ID 或加【标题】/增删空格后重复触发）
-            content_hash = flash_content_hash(title, body_text)
-            if content_hash in self.state.live_content_hashes:
-                continue
-            self.state.live_content_hashes.append(content_hash)
 
             live_valid_count += 1
             corpus_batch.append(
@@ -812,7 +810,11 @@ class LiveWatcher:
             )
 
             # Code 初筛放行后，若开启 use_agent_gate，由 deepseek-flash (~0.9s) 做最终一手突发把关
-            should_trigger = decision.triggered
+            should_trigger = decision.triggered and not decision.is_noise
+            normalized = normalized_flash(body_text)
+            if should_trigger and any(duplicate_flash(normalized, x["body"]) for x in recent):
+                duplicates += 1
+                continue
             trigger_reason = decision.trigger_reason
             if should_trigger and self.config.use_agent_gate and not self._is_too_old_for_race(published_at, now_dt):
                 try:
@@ -824,7 +826,11 @@ class LiveWatcher:
                         rule_hint=trigger_reason,
                         candidate_nodes=decision.candidate_nodes,
                     )
-                    if verdict.get("ok"):
+                    if not verdict.get("ok") or not isinstance(verdict.get("trigger"), bool):
+                        gate_errors += 1
+                        should_trigger = False
+                        logger.warning("gate_error sid=%s reason=%s", sid, verdict.get("reason", "invalid"))
+                    else:
                         if not verdict.get("trigger"):
                             should_trigger = False
                             logger.info(
@@ -835,7 +841,9 @@ class LiveWatcher:
                         else:
                             trigger_reason = f"{trigger_reason}+agent:{verdict.get('category','ok')}"
                 except Exception as exc:
-                    logger.warning("[AGENT GATE] 调用异常，回退代码规则：%s", exc)
+                    gate_errors += 1
+                    should_trigger = False
+                    logger.warning("gate_error sid=%s type=%s", sid, type(exc).__name__)
 
             if should_trigger:
                 if self._is_too_old_for_race(published_at, now_dt):
@@ -857,6 +865,7 @@ class LiveWatcher:
                     snapshot_dir=snapshot_dir,
                 )
                 triggered_events.append(ev)
+                recent.append({"ts": now_ts, "body": normalized})
                 live_triggered_count += 1
 
         # ---- 2. 全球宏观日历（当日 + 次日，捕获 actual 由空变非空落地瞬间） ----
@@ -1049,6 +1058,8 @@ class LiveWatcher:
                 "fetched": len(lives_raw),
                 "new": live_new_count,
                 "noise_filtered": live_noise_count,
+                "gate_error": gate_errors,
+                "duplicate_skipped": duplicates,
                 "digest_skipped": live_digest_skipped,
                 "valid_for_corpus": live_valid_count,
                 "stale_skipped": live_stale_skipped,

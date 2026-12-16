@@ -17,6 +17,7 @@ import datetime
 import hashlib
 import json
 import os
+import re
 import pathlib
 import subprocess
 import tempfile
@@ -78,7 +79,7 @@ def build_compact_node_directory(
             names: List[str] = []
             for it in grp.get("items", []):
                 iid = str(it.get("id") or "")
-                if avail_ids is not None and iid and iid not in avail_ids:
+                if avail_ids is not None and iid not in avail_ids:
                     continue
                 nm = str(it.get("name") or "").strip()
                 if nm:
@@ -88,6 +89,14 @@ def build_compact_node_directory(
                 lines.append(f"- **{gname}**（{len(names)}）：" + "、".join(names))
         lines.append(f"（小计：{total} 个）\n")
     return "\n".join(lines).strip()
+
+
+def _static_doc(path: Path, cutoff_date: Optional[str]) -> str:
+    text = _read_text_safe(path)
+    if not cutoff_date:
+        return text
+    return "\n".join(line for line in text.splitlines()
+                     if all(day <= cutoff_date for day in re.findall(r"\d{4}-\d\d-\d\d", line)))
 
 
 def build_graph_expert_brief(
@@ -108,7 +117,7 @@ def build_graph_expert_brief(
         "具体每个节点在事件截点前的最新活跃预期与主线，仍需在收到事件后实时查阅对应快层与慢层文件。",
     ]
     for title, rel in _DOC_REL_PATHS:
-        txt = _read_text_safe(gr / rel)
+        txt = _static_doc(gr / rel, cutoff_date)
         if txt:
             parts.append(f"\n---\n### {title}\n{txt}")
 
@@ -215,8 +224,11 @@ def ensure_codex_g3_expert_session(
         return None
 
     gr = Path(graph_root).resolve()
-    fp = primer_fingerprint(cutoff_date=None, graph_root=gr)
-    cache_key = f"{model_name}__{effort}__{fp}"
+    day = min(cutoff_date or today_str, today_str)
+    copies = {rel: _static_doc(gr / rel, day) for _, rel in _DOC_REL_PATHS}
+    copies["00_start/node_directory.md"] = build_compact_node_directory(cutoff_date=day, graph_root=gr)
+    fp = hashlib.sha256(json.dumps(copies, sort_keys=True).encode()).hexdigest()[:16]
+    cache_key = f"static_v2__{model_name}__{effort}__{day}__{fp}"
 
     with _CODEX_WARMUP_LOCK:
         store = _load_session_store(session_store_path)
@@ -224,30 +236,21 @@ def ensure_codex_g3_expert_session(
         if isinstance(entry, dict) and entry.get("session_id"):
             return str(entry["session_id"])
 
-        # 构建仅包含慢层文档 + 目录 + 慢层骨架的干净只读目录用于一次预热
+        # 仅复制方法说明和截点目录，不暴露实时节点。
         warmup_dir = Path(tempfile.mkdtemp(prefix="codex_g3_expert_warmup_"))
         try:
             (warmup_dir / "00_start").mkdir(parents=True, exist_ok=True)
             (warmup_dir / "50_recent").mkdir(parents=True, exist_ok=True)
-            for _, rel in _DOC_REL_PATHS:
-                src = gr / rel
-                if src.is_file():
-                    dst = warmup_dir / rel
-                    dst.parent.mkdir(parents=True, exist_ok=True)
-                    dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
-            dir_text = build_compact_node_directory(cutoff_date=None, graph_root=gr)
-            (warmup_dir / "00_start" / "node_directory.md").write_text(dir_text + "\n", encoding="utf-8")
-            # 只读软链慢层目录供专家熟悉文件组织（不包含 50_recent 实时数据与未来事件）
-            for sub in ("10_concepts", "20_mechanisms"):
-                src_sub = gr / sub
-                if src_sub.is_dir():
-                    os.symlink(src_sub, warmup_dir / sub)
+            for rel, text in copies.items():
+                dst = warmup_dir / rel
+                dst.write_text(text, encoding="utf-8")
+                dst.chmod(0o444)
 
             warmup_prompt = (
                 "你即将担任本双层金融图谱的常驻研究专家。在接收具体突发事件之前，请先熟悉图谱的设计思想和目录结构：\n"
                 "1. 阅读 `00_start/README.md`、`50_recent/README.md`、`50_recent/SCHEMA.md`；\n"
                 "2. 浏览 `00_start/node_directory.md` 了解全图有哪些慢层概念与传导机制；\n"
-                "3. 可按需抽看 1–2 个 `10_concepts/` 和 `20_mechanisms/` 文件以熟悉链接与格式。\n"
+                "3. 仅阅读上述静态文件，节点正文留待具体事件的冻结目录中查阅。\n"
                 "注意：后续每次收到具体事件时，你会被分叉到该事件截点冻结的只读图谱目录中，届时请以当前工作目录内的最新快层视图（`50_recent/views/`）和慢层文件为准进行自主查阅与研判。\n"
                 "现在请完成上述预热阅读，并用 3 句话以内简洁确认你已熟悉图谱结构。"
             )

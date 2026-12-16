@@ -130,6 +130,7 @@ class LiveEvalOrchestrator:
             )
             self.watcher = LiveWatcher(wcfg)
 
+        self._rag_degraded = False
         self._rag_sync_fn = rag_sync_fn or _default_rag_sync
         self._race_fn = race_fn or live_race.run_race
         self._backfill_fn = backfill_fn or quote_tracker.backfill_all_races
@@ -279,6 +280,7 @@ class LiveEvalOrchestrator:
             "races_submitted": submitted,
             "races_finished": finished,
             "in_flight_events": in_flight,
+            "rag_degraded": self._rag_degraded,
             "last_poll_elapsed_sec": round(float(last_report.get("elapsed_sec") or 0.0), 2),
             "last_triggered_count": len(last_report.get("triggered_events") or []),
             "last_corpus_added": int(last_report.get("corpus_records_prepared") or 0),
@@ -304,10 +306,11 @@ class LiveEvalOrchestrator:
         )
 
         rag_res = None
-        if not self.dry_run and corpus_added > 0:
+        if not self.dry_run and (corpus_added > 0 or self._rag_degraded):
             stream_p = self.store_dir / "corpus_stream.jsonl"
             if stream_p.exists():
                 rag_res = self._rag_sync_fn(stream_p, self.logger)
+                self._rag_degraded = bool(rag_res.get("error") or rag_res.get("backend") == "tfidf")
                 self.logger.info("[RAG SYNC] %s", rag_res)
 
         dispatched: List[str] = []

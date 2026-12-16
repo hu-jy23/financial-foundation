@@ -12,7 +12,7 @@ from statistics import fmean
 ROOT = Path(__file__).resolve().parents[1]
 GRAPH = ROOT.parents[1]/'graph'
 DB = ROOT/'rag/index/rag.sqlite'
-WINDOWS = ('30m','1h','2h','4h','6h','12h','1d')
+WINDOWS = ('30m','1h','2h','4h','6h','12h','1d','2d','3d','4d','1w')
 SECRET = re.compile(r'(?i)cookie|authorization|bearer\s|api[_ -]?key|access[_-]?token|sk-[\w-]{12,}|[a-z0-9]{24,}\.[a-z0-9_-]{8,}')
 
 
@@ -87,13 +87,14 @@ def stats(rows,session):
         for key in WINDOWS:
             ws=[(a.get('windows') or {}).get(key) or {} for a in items]
             ws=[w for w in ws if w.get('status')=='filled' and isinstance(w.get('signed_ret'),(float,int))]
-            output[key]=[avg(w['signed_ret'] for w in ws),avg(w.get('hit') for w in ws),len(ws)]
+            output[key]=[avg(w['signed_ret'] for w in ws),avg(w.get('hit') for w in ws if w['signed_ret'] != 0),len(ws)]
         return output
     res={'n':len(rows),'valid':avg(r['valid'] for r in rows),
          'lat':avg(r.get('latency_sec') for r in rows),'tools':avg(r.get('tool_calls') for r in rows),
          'tokens':avg((r.get('prompt_tokens') or 0)+(r.get('completion_tokens') or 0)
                       for r in rows if r.get('prompt_tokens') is not None or r.get('completion_tokens') is not None),
          'fallback':sum(r['fallback'] for r in rows),'perf':performance(assets)}
+    res['has_tier']=any(a.get('tier') for a in assets)
     for tier in ('first_order','second_order'):
         subset=[a for a in assets if a.get('tier')==tier]
         res[tier]=dict(count=len(subset)/len(rows) if rows else None,perf=performance(subset))

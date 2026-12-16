@@ -800,7 +800,9 @@ ALIAS_SPECS: List[Tuple[str, bool, bool, List[str]]] = [
     ("JPY=X", False, False, ["美元兑日元", "USDJPY", "USD/JPY", "JPY=X", "美日", "美日汇率"]),
     ("JPY=X", False, True, ["日元", "JPY", "日元汇率", "日本银行与YCC"]),
     ("EURUSD=X", False, False, ["欧元", "欧元兑美元", "欧元与欧元体系", "EURUSD", "EUR/USD", "EUR", "EURUSD=X", "欧美", "欧元汇率"]),
-    ("CNY=X", False, False, ["美元兑人民币", "美元兑离岸人民币", "USDCNY", "USD/CNY", "USDCNH", "USD/CNH", "CNY=X", "CNH=X"]),
+    ("CAD=X", False, True, ["加元", "加拿大元", "CAD"]),
+    ("CAD=X", False, False, ["美元/加元", "美元兑加元", "USD/CAD", "USDCAD", "CAD=X"]),
+    ("CNY=X", False, False, ["美元/离岸人民币", "美元/人民币", "美元兑人民币", "美元兑离岸人民币", "USDCNY", "USD/CNY", "USDCNH", "USD/CNH", "CNY=X", "CNH=X"]),
     ("CNY=X", False, True, ["人民币", "离岸人民币", "在岸人民币", "人民币与离岸人民币", "CNY", "CNH", "RMB"]),
     ("GBPUSD=X", False, False, ["英镑", "英镑兑美元", "GBPUSD", "GBP/USD", "GBPUSD=X"]),
     ("AUDUSD=X", False, False, ["澳元", "澳元兑美元", "AUDUSD", "AUD/USD", "AUDUSD=X"]),
@@ -817,7 +819,7 @@ ALIAS_SPECS: List[Tuple[str, bool, bool, List[str]]] = [
     ("ZN=F", False, False, ["10Y美债期货", "10年期美债期货", "十年期美债期货", "美债期货", "ZN", "ZN=F"]),
     ("ZT=F", False, False, ["2Y美债", "2年期美债", "两年期美债", "美债2Y", "2Y美债期货", "2年期美债期货", "短端美债", "ZT", "ZT=F", "US2Y"]),
     ("ZT=F", True, False, [
-        "2Y美债收益率", "2年期美债收益率", "两年期美债收益率", "美债2Y收益率",
+        "美债2年期收益率", "2Y美债收益率", "2年期美债收益率", "两年期美债收益率", "美债2Y收益率",
         "美国2年期国债收益率", "DGS2", "短端美债收益率", "货币政策冲击的期限结构传导",
         "政策利率与目标区间", "联邦基金期货",
     ]),
@@ -865,7 +867,7 @@ ALIAS_SPECS: List[Tuple[str, bool, bool, List[str]]] = [
         "原油与Brent／WTI", "原油供给冲击的宏观传导", "国际油价", "油价",
         "OPEC与闲置产能", "战略储备与能源安全", "BZ", "BZ=F",
     ]),
-    ("CL=F", False, False, ["WTI原油", "WTI", "美油", "西德州原油", "WTI期货", "NYMEX原油", "CL", "CL=F"]),
+    ("CL=F", False, False, ["原油（WTI）", "WTI原油", "WTI", "美油", "西德州原油", "WTI期货", "NYMEX原油", "CL", "CL=F"]),
     ("NG=F", False, False, ["天然气", "美国天然气", "天然气与LNG", "LNG", "天然气期货", "Natural Gas", "Henry Hub", "NG", "NG=F"]),
     ("TTF=F", False, False, ["TTF", "TTF天然气", "TTF天然气期货", "欧洲天然气", "TTF=F"]),
     ("URA", False, False, ["铀", "铀矿", "铀矿ETF", "Global X 铀矿 ETF(URA)", "核电", "URA"]),
@@ -989,14 +991,16 @@ def _infer_invert_yield(ticker: str, asset_name: str, default_invert: bool) -> b
 
 def _infer_invert_fx(ticker: str, asset_name: str, default_invert: bool) -> bool:
     """区分 USD/JPY (美元兑日元) 与单体货币 JPY (日元) 的方向语义。"""
-    if ticker not in {"JPY=X", "CNY=X"}:
+    if ticker not in {"JPY=X", "CNY=X", "CAD=X"}:
         return False
     low = _norm(asset_name or "")
     if not low:
         return default_invert
     # 明确写“美元兑…”或 “usd…” 时与 USD/XXX 同向
-    if "美元兑" in low or low.startswith("usd") or "美日" in low or ticker.lower().replace("=x", "=x") == low:
+    if "美元兑" in low or "美元/" in low or low.startswith("usd") or "美日" in low or ticker.lower().replace("=x", "=x") == low:
         return False
+    if ticker == "CAD=X" and ("加元" in low or "加拿大元" in low or low == "cad"):
+        return True
     if ticker == "JPY=X" and ("日元" in low or low == "jpy"):
         return True
     if ticker == "CNY=X" and ("人民币" in low or low in {"cny", "cnh", "rmb"}):
@@ -1092,6 +1096,12 @@ def resolve_ticker(asset_name: str, hint_ticker: str = "") -> Dict[str, Any]:
     default_ifx = False
     matched_by = "unresolved"
 
+    if re.search(r"(?<![A-Z])CL=F(?![A-Z])", name.upper()) or (hint == "CL=F" and "原油" in name):
+        name_hit = ("CL=F", False, False, "exact_alias")
+    if re.search(r"(?<![A-Z])XLE(?![A-Z])", name.upper()) or (
+        hint == "XLE" and (not name_hit or name_hit[3] in {"substring_alias", "paren_alias"})
+    ):
+        name_hit = ("XLE", False, False, "exact_alias")
     if name_hit and hint_hit:
         n_ticker, n_iy, n_ifx, n_src = name_hit
         h_ticker, h_iy, h_ifx, h_src = hint_hit

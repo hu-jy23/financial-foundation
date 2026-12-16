@@ -165,7 +165,7 @@ def fetch_rag_context(
         try:
             raw = _call_with_accepted_kwargs(
                 rag_retriever,
-                query=query,
+                query=query, exclude_source_id=event.get("source_id"),
                 cutoff_ts=cutoff_ts,
                 top_k=top_k,
                 max_chars=max_chars,
@@ -218,7 +218,7 @@ def fetch_rag_context(
         retrieve_fn = getattr(mod, "retrieve")
         raw = _call_with_accepted_kwargs(
             retrieve_fn,
-            query=query,
+            query=query, exclude_source_id=event.get("source_id"),
             cutoff_ts=cutoff_ts,
             top_k=top_k,
             max_chars=max_chars,

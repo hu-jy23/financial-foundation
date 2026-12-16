@@ -32,6 +32,10 @@ for(tab of ['event','market']){
  assert(html.includes('#'+tab+'/'+ov.recent[0].id));
 }
 assert(home().includes('G3'));
+assert.equal(wins.length,11);
+assert(home().includes('+1w'));
+assert(!table([]).includes('一阶'));
+assert(asset({entry_status:'no_intraday_coverage'}).includes('无分钟行情'));
 data=items;assert(feed().includes('<details><summary><small>'));assert(!feed().includes('消息正文'));
 data=opsData;assert(ops().includes('守护进程日志'));
 data=eventData;id=eventData.event.event_id;

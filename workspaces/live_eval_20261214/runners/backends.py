@@ -368,6 +368,7 @@ import sys
 import urllib.request
 
 LOCKED_CUTOFF_TS = {locked_cutoff_literal}
+EXCLUDED_SOURCE_ID = {excluded_literal}
 LIVE_EVAL_ROOT = {live_eval_root_literal}
 SERVER_URL = {server_url_literal}
 PREFERRED_PYTHON = {preferred_python_literal}
@@ -424,7 +425,7 @@ def main(argv: list[str] | None = None) -> int:
         from rag import retriever  # noqa: E402
         res = retriever.retrieve(
             query=query,
-            cutoff_ts=LOCKED_CUTOFF_TS,
+            cutoff_ts=LOCKED_CUTOFF_TS, exclude_source_id=EXCLUDED_SOURCE_ID,
             top_k=top_k,
             max_chars=max_chars,
         )
@@ -458,11 +459,12 @@ def _default_tmp_root(base_dir: Optional[str] = None) -> str:
 class _LocalRagServer:
     """单次 G2 运行专用的本机回环只读检索服务（宿主侧锁死 cutoff_ts，沙盒零依赖纯 stdlib 访问）。"""
 
-    def __init__(self, cutoff_ts: str) -> None:
+    def __init__(self, cutoff_ts: str, exclude_source_id: Optional[str] = None) -> None:
         import http.server
         import threading
 
         self.cutoff_ts = str(cutoff_ts or "").strip() or schemas.now_bjt_iso()
+        self.exclude_source_id = exclude_source_id
         self.call_count = 0
         self.refs: List[str] = []
         self._lock = threading.Lock()
@@ -477,7 +479,7 @@ class _LocalRagServer:
                     tk = max(1, min(12, int(body.get("top_k") or 6)))
                     mc = max(500, min(12000, int(body.get("max_chars") or 8000)))
                     from rag import retriever as _rag_ret
-                    res = _rag_ret.retrieve(query=q, cutoff_ts=parent.cutoff_ts, top_k=tk, max_chars=mc)
+                    res = _rag_ret.retrieve(query=q, cutoff_ts=parent.cutoff_ts, exclude_source_id=parent.exclude_source_id, top_k=tk, max_chars=mc)
                     with parent._lock:
                         parent.call_count += 1
                         for rf in (res.get("refs") or []):
@@ -520,6 +522,7 @@ def build_g2_rag_workspace(
     default_max_chars: int = 8000,
     base_dir: Optional[str] = None,
     server_url: str = "",
+    exclude_source_id: Optional[str] = None,
 ) -> pathlib.Path:
     """创建 G2 独立临时沙盒 `/tmp/live_eval_g2_ws_<id>/`（绝对不含 `graph/`），
     仅写入硬编码 `cutoff_ts` 的只读 CLI 脚本 `rag_query.py`。
@@ -533,6 +536,7 @@ def build_g2_rag_workspace(
         preferred_python_shebang="/usr/bin/env python3" if server_url else sys.executable,
         preferred_python_literal=json.dumps("" if server_url else sys.executable, ensure_ascii=False),
         server_url_literal=json.dumps(str(server_url or ""), ensure_ascii=False),
+        excluded_literal=repr(exclude_source_id),
         locked_cutoff_literal=json.dumps(locked_cutoff, ensure_ascii=False),
         live_eval_root_literal=json.dumps(str(root_path), ensure_ascii=False),
         default_top_k=int(default_top_k),
@@ -986,6 +990,7 @@ def _invoke_rag_retrieve(
     top_k: int = 6,
     max_chars: int = 8000,
     rag_retriever: Optional[Callable[..., Any]] = None,
+    exclude_source_id: Optional[str] = None,
 ) -> Tuple[str, List[str]]:
     """执行一次严格锁定 `cutoff_ts` 的同源 RAG 检索。"""
     fn = rag_retriever
@@ -994,7 +999,7 @@ def _invoke_rag_retrieve(
         fn = getattr(mod, "retrieve")
     raw = _call_with_accepted_kwargs(
         fn,
-        query=query,
+        query=query, exclude_source_id=exclude_source_id,
         cutoff_ts=cutoff_ts,
         top_k=top_k,
         max_chars=max_chars,
@@ -1154,6 +1159,7 @@ def _run_deepseek_route1_fallback(
         if mode == "G2":
             q = _build_rag_query_from_event(ev, original_prompt)
             ctx_text, fb_refs = _invoke_rag_retrieve(
+                exclude_source_id=ev.get("source_id"),
                 query=q,
                 cutoff_ts=cutoff_ts,
                 top_k=8,
@@ -1270,12 +1276,16 @@ def _run_deepseek_agentic_fc(
     collected_refs: List[str] = []
     fc_need_fallback = False
 
-    for _round_idx in range(1, max_rounds + 1):
+    for _round_idx in range(1, max_rounds + 1 + int(deep)):
+        closing = _round_idx > max_rounds
         rem = deadline - time.monotonic()
-        if rem <= 5.0:
+        if rem <= (12.0 if closing else 5.0):
+            err = "FC budget exhausted before final response"
             fc_need_fallback = True
             break
 
+        if closing:
+            messages.append({"role": "user", "content": "工具轮次已用尽，基于已有证据立即按原契约输出最终 JSON，证据不足可不交易。"})
         msg, pt, ct, err = _deepseek_post_chat_raw(
             api_key=api_key,
             model=dcfg["reasoner_model" if deep else "chat_model"],
@@ -1283,8 +1293,8 @@ def _run_deepseek_agentic_fc(
             timeout_sec=min(round_timeout, rem),
             temperature=dcfg.get("temperature", 0.2),
             base_url=dcfg["base_url"],
-            tools=tools,
-            tool_choice="auto",
+            tools=None if closing else tools,
+            tool_choice=None if closing else "auto",
             thinking=dcfg.get("thinking_g4", {"type": "enabled"}) if deep else dcfg.get("thinking_non_g4", {"type": "disabled"}),
         )
         total_pt += pt
@@ -1297,6 +1307,9 @@ def _run_deepseek_agentic_fc(
         tcalls = msg.get("tool_calls") or []
         content = str(msg.get("content") or "")
 
+        if closing and tcalls:
+            err = "G5 final response unexpectedly requested tools"
+            break
         if tcalls and isinstance(tcalls, list):
             messages.append(
                 {
@@ -1336,6 +1349,7 @@ def _run_deepseek_agentic_fc(
                             tk = rag_top_k
                         # 严格硬传 cutoff_ts，忽略模型任何越权时间参数
                         ctx_chunk, refs = _invoke_rag_retrieve(
+                            exclude_source_id=ev.get("source_id"),
                             query=q,
                             cutoff_ts=cutoff_ts,
                             top_k=tk,
@@ -1395,6 +1409,7 @@ def _run_deepseek_agentic_fc(
                 )
 
             if fatal_tool_failure:
+                err = out_str
                 fc_need_fallback = True
                 break
             # 进入下一轮
@@ -1413,6 +1428,9 @@ def _run_deepseek_agentic_fc(
                 context_chars=tool_ctx_chars,
             )
 
+        if deep and _round_idx == max_rounds:
+            continue
+        err = "G5 FC exhausted: invalid final JSON" if closing else "invalid FC prediction"
         # 未产出合法 JSON，触发路线 1 兜底
         fc_need_fallback = True
         break
@@ -1861,7 +1879,7 @@ def _prepare_cli_workspace(
     cutoff_ts = str(ev.get("detected_at") or schemas.now_bjt_iso())
 
     if m == "G2":
-        ws_path = build_g2_rag_workspace(cutoff_ts=cutoff_ts)
+        ws_path = build_g2_rag_workspace(cutoff_ts=cutoff_ts, exclude_source_id=ev.get("source_id"))
         return str(ws_path), True, ""
 
     if m in ("G3", "G5"):
@@ -2282,8 +2300,8 @@ def run_hydrogen(
     rag_srv: Optional[_LocalRagServer] = None
     if m == "G2" and not workspace_dir:
         cutoff_ts = str((event or {}).get("detected_at") or "").strip() or schemas.now_bjt_iso()
-        rag_srv = _LocalRagServer(cutoff_ts)
-        tmp_cwd = str(build_g2_rag_workspace(cutoff_ts, server_url=rag_srv.url))
+        rag_srv = _LocalRagServer(cutoff_ts, (event or {}).get("source_id"))
+        tmp_cwd = str(build_g2_rag_workspace(cutoff_ts, server_url=rag_srv.url, exclude_source_id=rag_srv.exclude_source_id))
         owned_cwd = True
         ws_err = ""
     else:

@@ -62,6 +62,21 @@ def _make_bars(
 
 
 class TestTickerMap(unittest.TestCase):
+    def test_audit_symbols(self):
+        for name, hint, code, inv in [
+            ("加元", "CAD=X", "CAD=X", True), ("美元/加元","","CAD=X",False),
+            ("USD/CAD","","CAD=X",False), ("美元/离岸人民币","USDCNH=X","CNY=X",False),
+            ("美元兑离岸人民币","","CNY=X",False), ("美元兑人民币","","CNY=X",False),
+            ("USD/CNH","","CNY=X",False), ("原油（WTI）","","CL=F",False),
+            ("原油","CL=F","CL=F",False), ("标普能源板块ETF","XLE","XLE",False),
+            ("标普能源ETF（XLE）","","XLE",False)]:
+            row = resolve_ticker(name, hint)
+            self.assertEqual((row["ticker"], row["invert_fx"]), (code,inv), name)
+        for name in ("美债2年期收益率","2Y美债收益率"):
+            row = resolve_ticker(name, "^TNX")
+            self.assertEqual(row["ticker"],"ZT=F")
+            self.assertTrue(row["invert_yield"])
+
     def test_core_ai_tech_mappings(self) -> None:
         cases = [
             ("NVIDIA", "NVDA", "equity", False),
@@ -254,6 +269,35 @@ class TestTickerMap(unittest.TestCase):
 
 
 class TestQuoteTrackerOffline(unittest.TestCase):
+    def test_closed_daily_and_entry_maturity(self):
+        from market.quote_tracker import _resolve_window_exit, _need_daily
+        entry = 1800000000
+        for delta in [86400,172800,259200,345600,604800]:
+            target = entry + delta
+            daily = [dict(ts_utc=target+t,open=10,close=11) for t in (-28800,3600)]
+            for is_24h in (True,False):
+                def exit_at(now):
+                    return _resolve_window_exit("w",delta,entry,[],[],is_24h=is_24h,
+                                                as_of_utc=now,daily_bars=daily)
+                self.assertEqual(exit_at(target+86400)["status"],"pending")
+                self.assertEqual(exit_at(target+90000)["exit_ts_utc"],target+3600)
+        prior = {"entry_ts_utc":entry}
+        self.assertFalse(_need_daily([],entry-7200,entry+86000,prior))
+        self.assertTrue(_need_daily([{"ts_utc":entry+85000}],entry-7200,entry+86400,prior))
+
+    def test_persistent_empty_minutes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            t = "2026-12-14T10:00:00+08:00"
+            run = dict(run_id="x", status="ok", finished_at=t,
+                       prediction=dict(affected_assets=[dict(asset="铁矿石",ticker="TIO=F",direction="bullish")]))
+            (root/"x.json").write_text(json.dumps(dict(runs=[run])))
+            for days,status in [(0,"pending"),(1,"pending"),(3,"no_intraday_coverage")]:
+                result = evaluate_race_quotes("x", races_dir=root, quotes_dir=root/"quotes",
+                    fetcher=lambda *_:[], as_of_utc=parse_iso_to_utc(t)+days*86400)
+                self.assertEqual(result["runs"][0]["assets"][0]["entry_status"],status)
+            self.assertEqual(result["pending_count"],0)
+
     def test_entry_next_minute_open_and_multi_window_returns(self) -> None:
         # 构造从 2026-12-14T22:25:00+08:00 起连续 25 小时（1500 根 1m K 线）
         # bar i: open = 100.0 + 0.1*i, close = open + 0.05
@@ -495,7 +539,7 @@ class TestQuoteTrackerOffline(unittest.TestCase):
                 json.dumps(race_payload, ensure_ascii=False), encoding="utf-8"
             )
 
-            # Stage 1：赛跑结束 10 分钟后评估 → 入场价已锁定，全部 14 个窗口（2标的 × 7窗口）均 pending
+            # Stage 1：赛跑结束 10 分钟后评估 → 入场价已锁定，全部 22 个窗口（2标的 × 11窗口）均 pending
             res1 = evaluate_race_quotes(
                 event_id,
                 races_dir=races_dir,
@@ -543,10 +587,15 @@ class TestQuoteTrackerOffline(unittest.TestCase):
                     out.append({"ts_utc": ts, "open": px, "high": px, "low": px, "close": px, "volume": 1000})
                 return out
 
+            # The first daily bar starting after the 1w target is still incomplete.
+            interim = evaluate_race_quotes(event_id, races_dir=races_dir, quotes_dir=quotes_dir,
+                as_of_utc=parse_iso_to_utc("2026-12-23T01:00:00+08:00"),
+                fetcher=rolled_fetcher, daily_fetcher=fake_daily_fetcher, save=False)
+            self.assertEqual(interim["runs"][0]["assets"][0]["windows"]["1w"]["status"], "pending")
             bf3 = backfill_all_races(
                 races_dir=races_dir,
                 quotes_dir=quotes_dir,
-                as_of_utc=parse_iso_to_utc("2026-12-23T01:00:00+08:00"),
+                as_of_utc=parse_iso_to_utc("2026-12-24T01:00:00+08:00"),
                 fetcher=rolled_fetcher,
                 daily_fetcher=fake_daily_fetcher,
             )
@@ -563,7 +612,7 @@ class TestQuoteTrackerOffline(unittest.TestCase):
             bf4 = backfill_all_races(
                 races_dir=races_dir,
                 quotes_dir=quotes_dir,
-                as_of_utc=parse_iso_to_utc("2026-12-23T02:00:00+08:00"),
+                as_of_utc=parse_iso_to_utc("2026-12-24T02:00:00+08:00"),
                 fetcher=rolled_fetcher,
                 daily_fetcher=fake_daily_fetcher,
             )

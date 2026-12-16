@@ -34,6 +34,8 @@ class _LabelledPath(type(Path())):
         candidates = [token for line in lines
                       if not line.lstrip().startswith('#') and re.search(r'token|api.?key', line, re.I)
                       for token in re.findall(r'[A-Za-z0-9_-]{12,}\.[A-Za-z0-9_-]{6,}', line)]
+        if not candidates:
+            return "\n".join(lines)
         if len(candidates) != 1:
             raise ValueError('missing or ambiguous token')
         return candidates[0]
@@ -53,9 +55,7 @@ class Encoder:
         self.url, self.model, file, env, self.batch = SERVICES[name]
         self.session = requests.Session()
         try:
-            secret = schemas.load_secret(file, env)
-            if name == 'zhipu' and not os.getenv(env, '').strip() and not secret.isascii():
-                secret = schemas.load_secret(_LabelledFilename(file))
+            secret = schemas.load_secret(_LabelledFilename(file) if name == 'zhipu' else file, env)
             if not secret or not secret.isascii() or any(c.isspace() for c in secret):
                 raise ValueError()
             self.session.headers['Authorization'] = 'Bearer ' + secret

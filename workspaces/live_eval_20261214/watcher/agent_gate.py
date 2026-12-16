@@ -42,6 +42,14 @@ GATE_SYSTEM_PROMPT = """你是量化宏观与跨资产事件驱动交易系统�
 {"trigger": true或false, "category": "macro|company_ai|geopolitics|supply|noise", "reason": "不超过25字的一句话判断理由"}"""
 
 
+def _parse_bool(value):
+    if isinstance(value, bool):
+        return value
+    if isinstance(value, str) and value.strip().lower() in ("true", "false"):
+        return value.strip().lower() == "true"
+    raise ValueError("invalid trigger boolean")
+
+
 def judge_flash_with_agent(
     title: str,
     body: str,
@@ -53,7 +61,7 @@ def judge_flash_with_agent(
 ) -> Dict[str, Any]:
     """调用 deepseek-flash（关闭思考模式，~0.9s）对单条候选快讯做二分类把关。
 
-    若 API 不可用或解析失败，返回 {"ok": False, "trigger": None, ...} 供调用方优雅回退到代码规则。
+    若 API 不可用或解析失败，返回 {"ok": False, "trigger": None, ...} 供调用方记录 gate_error 并拒绝触发。
     """
     t0 = time.monotonic()
     try:
@@ -96,7 +104,7 @@ def judge_flash_with_agent(
         raw = str(((data.get("choices") or [{}])[0].get("message") or {}).get("content") or "").strip()
         m = re.search(r"\{.*\}", raw, re.S)
         obj = json.loads(m.group(0) if m else raw)
-        trig = bool(obj.get("trigger"))
+        trig = _parse_bool(obj.get("trigger"))
         return {
             "ok": True,
             "trigger": trig,

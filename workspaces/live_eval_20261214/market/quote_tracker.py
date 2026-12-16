@@ -522,6 +522,8 @@ def _resolve_window_exit(
         return base_pending
 
     idx = bisect.bisect_left(ts_list, target_ts)
+    if idx < len(ts_list) and ts_list[idx] > as_of_utc:
+        return base_pending
 
     if delta_sec < 86400:
         if idx >= len(bars_1m):
@@ -586,23 +588,18 @@ def _resolve_window_exit(
     # 兜底：若 1m 尚未覆盖（如历史事件超过 7 天 Yahoo 1m 过期），尝试用日线次一交易日收盘补齐
     if daily_bars:
         norm_daily = _normalize_bars(daily_bars)
-        entry_date_bjt = datetime.datetime.fromtimestamp(entry_ts_utc, tz=BJT).date()
         for db in norm_daily:
-            db_date_bjt = datetime.datetime.fromtimestamp(db["ts_utc"], tz=BJT).date()
-            # 寻找严格晚于入场日期、且不早于 target_ts - 12h 的已收盘日线（适配 1d/2d/3d/4d/1w）
-            if db["ts_utc"] >= max(entry_ts_utc + 43200, target_ts - 43200) and db_date_bjt > entry_date_bjt:
-                # 确认该日线大概率已收盘（距其开盘时间至少 8 小时或已到次日）
-                if as_of_utc >= db["ts_utc"] + 28800:
-                    return {
-                        "status": "filled",
-                        "target_ts_utc": target_ts,
-                        "target_ts_iso": ts_to_bjt_iso(target_ts),
-                        "exit_price": round(float(db["close"]), 6),
-                        "exit_ts_utc": int(db["ts_utc"]),
-                        "exit_ts_iso": db["iso_bjt"],
-                        "exit_basis": "daily_fallback",
-                    }
-
+            # Daily timestamps are session starts. Allow a full day to settle.
+            if target_ts <= db["ts_utc"] <= as_of_utc - 86400:
+                return {
+                    "status": "filled",
+                    "target_ts_utc": target_ts,
+                    "target_ts_iso": ts_to_bjt_iso(target_ts),
+                    "exit_price": round(float(db["close"]), 6),
+                    "exit_ts_utc": int(db["ts_utc"]),
+                    "exit_ts_iso": db["iso_bjt"],
+                    "exit_basis": "daily_fallback",
+                }
     return base_pending
 
 
@@ -747,6 +744,19 @@ def evaluate_signal_on_bars(
     }
 
 
+def _need_daily(bars, done, now, prior=None):
+    prior = prior or {}
+    entry = prior.get("entry_ts_utc")
+    if entry is None:
+        entry = find_entry_bar(_normalize_bars(bars), done).get("entry_ts_utc")
+    if entry is None:
+        return False
+    last = max((b["ts_utc"] for b in bars if b["ts_utc"] <= now), default=0)
+    return any(delta >= 86400 and last < entry + delta <= now
+               and (prior.get("windows", {}).get(key) or {}).get("status") != "filled"
+               for key, delta in WINDOWS_SEC.items())
+
+
 def evaluate_signal(
     t_done_iso: str,
     asset_name: str,
@@ -793,17 +803,12 @@ def evaluate_signal(
     daily_bars: Optional[List[Dict[str, Any]]] = None
     now_ref = float(as_of_utc) if as_of_utc is not None else now_utc_ts()
     t_done_utc = parse_iso_to_utc(t_done_iso)
-    matured_multi_day = [
-        d for d in WINDOWS_SEC.values() if d >= 86400 and (now_ref - t_done_utc >= d)
-    ]
-    if matured_multi_day:
-        max_matured = max(matured_multi_day)
-        if not bars_1m or bars_1m[-1]["ts_utc"] < t_done_utc + max_matured:
-            try:
-                d_fn = daily_fetcher or (lambda tk: fetch_daily_bars(tk, range_str="1mo", use_cache=use_cache))
-                daily_bars = d_fn(ticker)
-            except Exception:
-                daily_bars = None
+    if _need_daily(bars_1m, t_done_utc, now_ref):
+        try:
+            d_fn = daily_fetcher or (lambda tk: fetch_daily_bars(tk, range_str="1mo", use_cache=use_cache))
+            daily_bars = d_fn(ticker)
+        except Exception:
+            daily_bars = None
 
     out = evaluate_signal_on_bars(
         t_done_iso,
@@ -1068,6 +1073,11 @@ def evaluate_race_quotes(
                 eval_assets.append(item)
                 continue
 
+            if prior_a and prior_a.get("entry_status") == "no_intraday_coverage":
+                eval_assets.append(prior_a)
+                total_windows += len(WINDOWS_SEC)
+                continue
+
             # 检查是否所有窗口都已在 prior_a 中完成（若已完成则无需再请求 Yahoo！）
             all_prior_done = bool(
                 prior_a
@@ -1094,13 +1104,7 @@ def evaluate_race_quotes(
 
                 # 若存在已到期的 >=1d 窗口且 1m 未覆盖，尝试日线兜底
                 t_done_utc = parse_iso_to_utc(t_done_iso)
-                matured_multi_day = [
-                    d for d in WINDOWS_SEC.values() if d >= 86400 and (now_ref - t_done_utc >= d)
-                ]
-                need_daily = bool(
-                    matured_multi_day
-                    and (not bars_1m or bars_1m[-1]["ts_utc"] < t_done_utc + max(matured_multi_day))
-                )
+                need_daily = _need_daily(bars_1m, t_done_utc, now_ref, prior_a)
                 if need_daily:
                     if ticker not in bars_1d_cache:
                         try:
@@ -1132,6 +1136,15 @@ def evaluate_race_quotes(
                 "rationale": rationale,
                 "error": err_msg,
             })
+            # A successful empty feed is distinct from HTTP errors and closed sessions.
+            if not bars_1m and not err_msg and ev["entry_status"] == "pending":
+                since = (prior_a or {}).get("empty_since_utc", now_ref)
+                ev["empty_since_utc"] = since
+                if now_ref - since >= 3 * 86400:
+                    ev["entry_status"] = "no_intraday_coverage"
+                    ev["session_type"] = "no_intraday_coverage"
+                    for w in ev["windows"].values():
+                        w.update(status="unavailable", exit_basis="no_intraday_coverage")
             eval_assets.append(ev)
 
             for wname in WINDOWS_SEC:
@@ -1226,6 +1239,8 @@ def _collect_pending_tickers_for_event(
                     for w in WINDOWS_SEC
                 )
             )
+            if prior_a and prior_a.get("entry_status") == "no_intraday_coverage":
+                continue
             if not all_prior_done and ticker not in seen:
                 seen.add(ticker)
                 tickers.append(ticker)

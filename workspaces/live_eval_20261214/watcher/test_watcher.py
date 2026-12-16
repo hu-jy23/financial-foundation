@@ -390,7 +390,7 @@ class TestLiveWatcherSandbox(unittest.TestCase):
         r1 = w1.poll_once()
 
         self.assertEqual(r1["lives"]["noise_filtered"], 1)
-        self.assertEqual(r1["lives"]["valid_for_corpus"], 3)
+        self.assertEqual(r1["lives"]["valid_for_corpus"], 4)
         self.assertEqual(r1["lives"]["triggered"], 2)
         self.assertEqual(r1["macro"]["pending_empty_actual"], 1)
         self.assertEqual(r1["macro"]["triggered"], 0)
@@ -408,7 +408,7 @@ class TestLiveWatcherSandbox(unittest.TestCase):
         self.assertEqual(len(event_files), 2)
         corpus_lines = (self.store_dir / "corpus_stream.jsonl").read_text(encoding="utf-8").splitlines()
         # 3 条有效快讯 + 1 篇 VIP 研报 = 4 条
-        self.assertEqual(len(corpus_lines), 4)
+        self.assertEqual(len(corpus_lines), 5)
         for ln in corpus_lines:
             rec = json.loads(ln)
             for req_key in ("doc_id", "source_kind", "title", "author", "published_at", "url", "body_text"):
@@ -613,6 +613,47 @@ class TestLiveWatcherSandbox(unittest.TestCase):
         self.assertTrue(real_snap)
         self.assertTrue(pathlib.Path(real_snap).is_dir())
 
+    def test_audit_pairs(self):
+        from watcher.live_watcher import normalized_flash, duplicate_flash
+        from itertools import combinations
+        def dup(a, b):
+            return duplicate_flash(normalized_flash(a), normalized_flash(b))
+        self.assertTrue(dup("12月15日，外交部发言人主持例行记者会", "财联社12月15日电，外交部发言人主持例行记者会"))
+        self.assertTrue(dup("【新版本发布】ＡＩ Flash 950DT", "AI Flash950DT"))
+        root = pathlib.Path(__file__).resolve().parents[1] / "store/events"
+        positive = [(3215419,3215420),(3215576,3215577),(3215147,3215148),(3214927,3214930)]
+        negative = [*combinations(range(3215646,3215650),2),(3214964,3214966),(3214679,3214682)]
+        bodies = {}
+        for a,b in positive + negative:
+            for key in (a,b):
+                path = next(root.glob(f"*-{key}.json"), None)
+                if not path:
+                    self.skipTest("local audit fixtures absent")
+                bodies[key] = json.loads(path.read_text())["body"]
+            self.assertEqual(dup(bodies[a],bodies[b]), (a,b) in positive, (a,b))
+
+    def test_gate_and_trigger_window(self):
+        from unittest.mock import patch
+        from watcher.agent_gate import _parse_bool
+        from watcher.trigger_rules import is_digest_or_preview_flash
+        self.assertFalse(_parse_bool("false"))
+        self.assertTrue(_parse_bool(True))
+        for bad in (None, 1, "yes"):
+            with self.assertRaises(ValueError):
+                _parse_bool(bad)
+        for title in ("周二美股盘前你需要了解的全球要闻","盘前全球要闻","盘前要闻","早盘要闻"):
+            self.assertTrue(is_digest_or_preview_flash(title,""))
+        item = dict(title="甲骨文财报", body="甲骨文宣布上调资本开支指引", score=3)
+        for sid,minutes,ok,expected in [(1,0,False,0),(2,1,True,1),(3,15,True,0),(4,1,True,1)]:
+            self.fixed_now += datetime.timedelta(minutes=minutes)
+            w = self._make_watcher([dict(item,id=str(sid))], [], [])
+            w.config.use_agent_gate = True
+            with patch("watcher.agent_gate.judge_flash_with_agent",return_value={"ok":ok,"trigger":True}):
+                result = w.poll_once()["lives"]
+            self.assertEqual(result["gate_error"], int(not ok))
+            self.assertEqual(result["triggered"], expected)
+        self.assertEqual(len((self.store_dir/"corpus_stream.jsonl").read_text().splitlines()),4)
+
     def test_cross_channel_flash_dedup_handles_bracket_title_and_whitespace_variants(self) -> None:
         # 复现 3214877/3214878（【标题】前缀改写）与 3214927/3214930（英文前后空格增删导致 [:80] 截断错位）
         lives = [
@@ -669,7 +710,8 @@ class TestLiveWatcherSandbox(unittest.TestCase):
         w = self._make_watcher(lives, [], [])
         rep = w.poll_once()
         self.assertEqual(rep["lives"]["new"], 6)
-        self.assertEqual(rep["lives"]["valid_for_corpus"], 3)
+        self.assertEqual(rep["lives"]["valid_for_corpus"], 6)
+        self.assertEqual(len((self.store_dir / "corpus_stream.jsonl").read_text().splitlines()), 6)
         self.assertEqual(rep["lives"]["triggered"], 3)
         self.assertEqual(len(rep["triggered_events"]), 3)
         self.assertEqual([e["source_id"] for e in rep["triggered_events"]], ["8001", "8003", "8005"])

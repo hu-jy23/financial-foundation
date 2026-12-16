@@ -101,6 +101,34 @@ class _FakeHTTPResp:
 
 
 class TestG5(unittest.TestCase):
+    def test_final_round(self):
+        config = dict(backends.BACKEND_CONFIG["deepseek"], max_fc_rounds=1)
+        call = dict(id="web",type="function",function=dict(name="search_web",arguments='{"query":"ORCL"}'))
+        first = ({"tool_calls":[call],"reasoning_content":"carry"}, 2, 1, "")
+        for replies,budget,error in [
+            ([first,({"content":_sample_valid_pred_json()},3,1,"")],60,""),
+            ([({},0,0,"connection reset")],60,"connection reset"),
+            ([first],10,"budget exhausted")]:
+            with mock.patch.object(schemas,"load_secret",return_value=""), mock.patch.object(
+                    backends,"_tavily_search",return_value=({"results":[{"url":"https://example.org"}]},"")), mock.patch.object(
+                    backends,"_deepseek_post_chat_raw",side_effect=replies) as api:
+                result = backends.run_deepseek("question","G5",event=_make_sample_event(),
+                                               timeout_sec=budget,config={"deepseek":config})
+                self.assertEqual(api.call_count,len(replies))
+                if error:
+                    self.assertIn(error,result.error_msg)
+                else:
+                    self.assertIsNone(api.call_args.kwargs["tools"])
+                    self.assertIn("https://example.org",api.call_args.kwargs["messages"][-2]["content"])
+                    self.assertEqual((result.error_msg,result.tool_calls,result.prompt_tokens),("",1,5))
+
+    def test_flat_and_neutral(self):
+        for hz in ("30m","2h","12h","1d","2d","3d"):
+            self.assertIn(hz,dashboard.HORIZONS)
+            for direction,value,hit in [("bullish",0,False),("neutral",0.1,True),("bearish",0.1,None)]:
+                item = {"windows":{hz:dict(signed_ret=value,hit=hit)}}
+                self.assertEqual(dashboard._extract_horizon_metric(item,hz,direction),(value,None))
+
     def test_shared_fork_and_deep_flags(self):
         ev = _make_sample_event()
         with tempfile.TemporaryDirectory() as ws, mock.patch(
@@ -400,7 +428,7 @@ class TestMatrixAndCLIBuilders(unittest.TestCase):
 class TestRoute2Sandboxes(unittest.TestCase):
     def test_g2_sandbox_hardcoded_cutoff_no_graph_and_cli_execution(self) -> None:
         cutoff = "2026-12-14T21:30:00+08:00"
-        ws = backends.build_g2_rag_workspace(cutoff_ts=cutoff)
+        ws = backends.build_g2_rag_workspace(cutoff_ts=cutoff, exclude_source_id="321")
         try:
             self.assertTrue(ws.name.startswith("live_eval_g2_ws_"))
             # 沙盒绝对不含 graph/
@@ -412,6 +440,7 @@ class TestRoute2Sandboxes(unittest.TestCase):
             script = ws / "rag_query.py"
             content = script.read_text(encoding="utf-8")
             self.assertIn(f'LOCKED_CUTOFF_TS = "{cutoff}"', content)
+            self.assertIn("EXCLUDED_SOURCE_ID = '321'", content)
             # 文件设为只读（无写权限）
             mode_bits = script.stat().st_mode
             self.assertEqual(mode_bits & stat.S_IWUSR, 0)
@@ -734,7 +763,8 @@ class TestDeepSeekRoute2FCAndFallback(unittest.TestCase):
 
         rag_calls = []
 
-        def fake_rag(query: str, cutoff_ts: str, top_k: int = 6, max_chars: int = 8000) -> dict:
+        def fake_rag(query: str, cutoff_ts: str, top_k: int = 6, max_chars: int = 8000, exclude_source_id=None) -> dict:
+            self.assertEqual(exclude_source_id, ev["source_id"])
             rag_calls.append((query, cutoff_ts, top_k))
             return {
                 "context_text": f"[RAG命中 query={query} cutoff={cutoff_ts}] 历史研报摘要...",
@@ -925,7 +955,8 @@ class TestDeepSeekRoute2FCAndFallback(unittest.TestCase):
 
         fb_rag_calls = []
 
-        def fake_rag(query: str, cutoff_ts: str, top_k: int = 8, max_chars: int = 10000) -> dict:
+        def fake_rag(query: str, cutoff_ts: str, top_k: int = 8, max_chars: int = 10000, exclude_source_id=None) -> dict:
+            self.assertEqual(exclude_source_id, ev["source_id"])
             fb_rag_calls.append((query, cutoff_ts))
             return {
                 "context_text": f"[R1-FALLBACK-RAG cutoff={cutoff_ts}] 补跑注入语料",
@@ -1441,7 +1472,7 @@ class TestConcurrentRaceRouterAndDashboard(unittest.TestCase):
             self.assertAlmostEqual(g3["avg_returns"]["30m"], 0.02, places=6)
             self.assertAlmostEqual(g3["win_rates"]["30m"], 1.0, places=6)
             self.assertAlmostEqual(g3["avg_returns"]["2h"], 0.0, places=6)
-            self.assertAlmostEqual(g3["win_rates"]["2h"], 0.0, places=6)
+            self.assertIsNone(g3["win_rates"]["2h"])
             self.assertIsNone(g3["avg_returns"]["1d"])
 
 

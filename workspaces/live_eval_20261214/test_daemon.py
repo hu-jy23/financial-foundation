@@ -48,6 +48,25 @@ class _FakeWatcher:
 
 
 class TestLiveDaemonOrchestrator(unittest.TestCase):
+    def test_quiet_retry(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            watcher = _FakeWatcher(root, [], 1)
+            calls = []
+            def sync(*args):
+                calls.append(1)
+                return {"backend": "tfidf" if len(calls)==1 else "zhipu"}
+            orch = live_daemon.LiveEvalOrchestrator(store_dir=root, watcher=watcher, rag_sync_fn=sync)
+            try:
+                orch.seed_baseline()
+                watcher._corpus_added = 0
+                orch.seed_baseline()
+                orch.seed_baseline()
+                self.assertEqual(len(calls),2)
+                self.assertFalse(orch._rag_degraded)
+            finally:
+                orch.shutdown()
+
     def test_seed_baseline_syncs_rag_without_racing(self):
         with tempfile.TemporaryDirectory(prefix="test_daemon_seed_") as td:
             store = pathlib.Path(td)

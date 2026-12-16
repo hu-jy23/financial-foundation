@@ -44,6 +44,17 @@ class Isolated(unittest.TestCase):
         with self.stream.open('ab') as f:
             f.write(json.dumps(data,ensure_ascii=False).encode()+ (b'\n' if newline else b''))
 
+    def test_exclude_source_before_scoring(self):
+        q = "CoreWeave 甲骨文"
+        self.build([doc("old", OLD, q)])
+        before = retriever.retrieve(q, AT)
+        self.append("wscn-live-321", q*100)
+        self.append("wscn-macro-321", q)
+        self.sync()
+        result = retriever.retrieve(q, AT, exclude_source_id="321")
+        self.assertEqual(result["hits"], before["hits"])
+        self.assertIn("wscn-live-321", retriever.retrieve(q, AT)["refs"])
+
     def test_cutoff_ranking_and_context_invariance(self):
         self.build([doc('old',OLD,'CoreWeave 预付款 预付款'),doc('old2',OLD,'CDS 违约')])
         q='CoreWeave 预付款 债务 违约'

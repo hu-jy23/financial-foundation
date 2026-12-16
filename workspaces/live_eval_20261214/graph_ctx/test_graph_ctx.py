@@ -64,6 +64,34 @@ class TestGraphCtxPart2C(unittest.TestCase):
     # ------------------------------------------------------------------
     # 测试 1：防泄漏红线（workspace_builder + tools_api + compiler）
     # ------------------------------------------------------------------
+    def test_static_primer(self):
+        import tempfile
+        from unittest.mock import patch
+        from graph_ctx import expert_primer as ep
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            for _, rel in ep._DOC_REL_PATHS:
+                (root/rel).parent.mkdir(parents=True,exist_ok=True)
+                (root/rel).write_text("allowed\\n2999-01-01 sentinel")
+            for d in ("10_concepts","20_mechanisms"):
+                (root/d).mkdir()
+            seen = []
+            def inspect(*args, **kw):
+                ws = pathlib.Path(kw["cwd"])
+                seen.append([p for p in ws.rglob("*") if p.is_file()])
+                self.assertFalse(any(p.is_symlink() for p in ws.rglob("*")))
+                self.assertEqual(len(seen[0]),4)
+                for path in seen[0]:
+                    self.assertNotIn("sentinel",path.read_text())
+                    self.assertFalse(path.stat().st_mode & 0o222)
+                return ep.subprocess.CompletedProcess([],0,b'{"thread_id":"static"}')
+            with patch.object(ep, "build_compact_node_directory",return_value="allowed") as directory, patch.object(
+                    ep.subprocess, "run", side_effect=inspect):
+                sid = ep.ensure_codex_g3_expert_session(codex_bin="codex",model_name="test",
+                    graph_root=root,session_store_path=root/"sessions.json")
+                self.assertEqual(sid,"static")
+                self.assertTrue(directory.call_args.kwargs["cutoff_date"])
+
     def test_1_anti_leak_redline_dec06_vs_dec12(self) -> None:
         ws_dec06 = build_readonly_graph_workspace(CUTOFF_DEC06)
         ws_dec12 = build_readonly_graph_workspace(CUTOFF_DEC12)

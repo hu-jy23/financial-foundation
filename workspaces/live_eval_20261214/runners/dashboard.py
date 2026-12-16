@@ -36,7 +36,7 @@ import schemas  # noqa: E402
 
 CANONICAL_MODELS: Tuple[str, ...] = ("deepseek", "hydrogen", "codex_6luna", "codex_63astra")
 CANONICAL_MODES: Tuple[str, ...] = ("G1", "G2", "G3", "G4", "G5")
-HORIZONS: Tuple[str, ...] = ("30m", "2h", "1d")
+HORIZONS: Tuple[str, ...] = ("30m", "2h", "12h", "1d", "2d", "3d")
 
 MODEL_LABELS: Dict[str, str] = {
     "deepseek": "DeepSeek",
@@ -107,7 +107,22 @@ def _direction_sign(direction: str) -> int:
     return 0
 
 
-def _extract_horizon_metric(
+def _extract_horizon_metric(item, horizon, direction):
+    value, hit = _read_horizon_metric(item, horizon, direction)
+    if value is None or value == 0 or not _direction_sign(direction):
+        return value, None
+    for key in ("horizons", "returns", "windows"):
+        container = item.get(key) or {}
+        if isinstance(container, dict):
+            row = container.get(horizon, container.get("+" + horizon))
+            if isinstance(row, dict) and "hit" in row and row["hit"] is None:
+                return value, None
+    if item.get("hit_" + horizon, False) is None:
+        return value, None
+    return value, hit
+
+
+def _read_horizon_metric(
     item: Dict[str, Any],
     horizon: str,
     direction: str,
@@ -138,7 +153,7 @@ def _extract_horizon_metric(
     for container_key in ("horizons", "returns", "windows"):
         cont = item.get(container_key)
         if isinstance(cont, dict):
-            sub = cont.get(horizon) or cont.get(f"+{horizon}")
+            sub = cont.get(horizon, cont.get(f"+{horizon}"))
             if isinstance(sub, dict):
                 sv = _first_float(sub, ("strategy_ret", "signed_ret", "strategy_return"))
                 if sv is not None:
@@ -519,7 +534,7 @@ def collect_dashboard_data(
                             s_ret = run_quote["summary"][hz].get("strategy_ret")
                             if s_ret is not None:
                                 run_returns[hz].append(float(s_ret))
-                                run_hits[hz].append(bool(s_ret > 0))
+                                # An aggregate return does not encode individual wins.
 
                 _add_to_bucket(overall, run, run_returns, run_hits)
                 _add_to_bucket(by_mode[md], run, run_returns, run_hits)
@@ -652,7 +667,7 @@ def _render_asset_row(ac: Dict[str, Any]) -> str:
         if m and m.get("strategy_ret") is not None:
             sv = float(m["strategy_ret"])
             cls = _ret_css_class(sv)
-            mark = "✓" if m.get("hit") else "✗"
+            mark = "—" if m.get("hit") is None else ("✓" if m["hit"] else "✗")
             hz_cells.append(f'<td class="num {cls}">{html.escape(_fmt_pct(sv))} {mark}</td>')
         else:
             hz_cells.append('<td class="num muted">—</td>')
@@ -709,7 +724,7 @@ def _render_run_card(run: Dict[str, Any]) -> str:
             '<thead><tr>'
             '<th>标的</th><th>方向</th><th class="num">置信/周期</th>'
             '<th class="num">入场价(t_done+1m)</th>'
-            '<th class="num">+30m</th><th class="num">+2h</th><th class="num">+1d</th>'
+            + "".join(f'<th class="num">+{hz}</th>' for hz in HORIZONS) +
             '<th>传导逻辑</th>'
             '</tr></thead>'
             f'<tbody>{rows_html}</tbody></table></div>'
@@ -1141,7 +1156,7 @@ def render_dashboard_html(data: Dict[str, Any]) -> str:
   <div class="section">
     <div class="section-title">
       <span>Model × Mode 二维对比矩阵</span>
-      <span class="muted small">每格显示：成功数 / 均延迟 · JSON 合规率 / 均工具轮数 / DS 路线1回退 · +30m/+2h/+1d 平均策略收益率（括号内为方向胜率）</span>
+      <span class="muted small">每格显示：成功数 / 均延迟 · JSON 合规率 / 均工具轮数 / DS 路线1回退 · +30m/+2h/+12h/+1d/+2d/+3d 平均策略收益率（括号内为方向胜率）</span>
     </div>
     <div class="table-wrap">
       <table class="matrix">

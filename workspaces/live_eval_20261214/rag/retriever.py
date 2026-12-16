@@ -19,7 +19,7 @@ else:
     import corpus, indexer, vectors
 
 
-def _sparse(db, query, cutoff, limit, rows):
+def _sparse(db, query, cutoff, limit, rows, excluded=""):
     # FTS5's BM25 uses GLOBAL df and average length even with a SQL WHERE.
     # When replaying earlier cutoffs, materialize only eligible rows in RAM.
     terms = list(dict.fromkeys(corpus.terms(query,query=True)))[:128]
@@ -36,13 +36,13 @@ def _sparse(db, query, cutoff, limit, rows):
         con.executemany('INSERT INTO allowed VALUES(?,?,?)', rows)
         return [x[0] for x in con.execute(sql,args)]
 
-    if not db.execute('SELECT 1 FROM chunks WHERE published_at>=? LIMIT 1',(cutoff,)).fetchone():
+    if not excluded and not db.execute('SELECT 1 FROM chunks WHERE published_at>=? LIMIT 1',(cutoff,)).fetchone():
         return rank(db)
     with closing(sqlite3.connect(':memory:')) as mem:
         mem.execute(indexer.FTS)
         mem.executemany('INSERT INTO search(rowid,heading,body) VALUES(?,?,?)',db.execute(
             """SELECT s.rowid,s.heading,s.body FROM chunks c INDEXED BY eligible
-               CROSS JOIN search s ON s.rowid=c.rowid WHERE c.published_at<?""",(cutoff,)))
+               CROSS JOIN search s ON s.rowid=c.rowid WHERE c.published_at<? AND eligible_doc(c.doc_id)""",(cutoff,)))
         return rank(mem)
 
 
@@ -67,7 +67,7 @@ def _offline(db, query, cutoff, ids):
     with _lock:
         if _prefix is None or _prefix[0] != ids:
             counts = _matrix(row[0] for row in db.execute(
-                'SELECT tf FROM chunks WHERE published_at<? ORDER BY rowid',(cutoff,)))
+                'SELECT tf FROM chunks WHERE published_at<? AND eligible_doc(doc_id) ORDER BY rowid',(cutoff,)))
             tfidf = TfidfTransformer(sublinear_tf=True,norm='l2')
             matrix = tfidf.fit_transform(counts)
             _prefix = (ids,tfidf,matrix)
@@ -120,7 +120,7 @@ def _format(db, ranked, scores, cutoff, max_chars, top_k):
 
 
 def retrieve(query: str, cutoff_ts: str, top_k: int = 8, max_chars: int = 10000,
-             recency_weight: float = 0.0, dense_backend: str = 'auto') -> dict:
+             recency_weight: float = 0.0, dense_backend: str = 'auto', exclude_source_id=None) -> dict:
     """Search a stable SQLite snapshot. Tie order is independent of insertion order."""
     start = time.perf_counter()
     cutoff = corpus.instant(cutoff_ts)
@@ -134,17 +134,21 @@ def retrieve(query: str, cutoff_ts: str, top_k: int = 8, max_chars: int = 10000,
         raise FileNotFoundError('run indexer.py build first')
     with closing(sqlite3.connect(path.as_uri()+'?mode=ro',uri=True,timeout=15)) as db:
         db.row_factory = sqlite3.Row
+        # The event carries the upstream id, while archive/stream ids are namespaced.
+        excluded = str(exclude_source_id or "").strip()
+        db.create_function("eligible_doc", 1, lambda doc: not excluded or
+                           (doc != excluded and not doc.endswith("-" + excluded)), deterministic=True)
         db.execute('PRAGMA temp_store=MEMORY')
         db.execute('PRAGMA mmap_size=536870912')
         db.execute('PRAGMA cache_size=-131072')
         db.execute('BEGIN')
         backend = indexer.get_meta(db,'backend','tfidf') if dense_backend=='auto' else dense_backend
         rows = list(db.execute('''SELECT rowid,chunk_id,published_at FROM chunks INDEXED BY eligible
-                                  WHERE published_at<? ORDER BY rowid''',(cutoff,)))
+                                  WHERE published_at<? AND eligible_doc(doc_id) ORDER BY rowid''',(cutoff,)))
         hits,refs,context=[],[],''
         if rows and max_chars:
             depth=max(80,top_k*8)
-            sparse=_sparse(db,query,cutoff,depth,rows)
+            sparse=_sparse(db,query,cutoff,depth,rows,excluded)
             ids=tuple(r[1] for r in rows)
             if backend != 'tfidf':
                 try:

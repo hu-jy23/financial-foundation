@@ -87,6 +87,17 @@ class Monitor(unittest.TestCase):
             self.assertEqual(len(logs),200)
             self.assertNotIn('hidden',logs[-1])
 
+    def test_windows_and_tier(self):
+        from data_loader import WINDOWS, decision
+        self.assertEqual(len(WINDOWS),11)
+        row = dict(valid=True, fallback=False, prediction={"affected_assets":[]}, assets=[
+            dict(direction="bullish", windows={"1w":dict(status="filled",signed_ret=0,hit=False)})])
+        self.assertEqual(decision(row)["perf"]["1w"], [0,1])
+        self.assertFalse(stats([row],None)["has_tier"])
+        self.assertIsNone(stats([row],None)["perf"]["1w"][1])
+        row["assets"][0]["tier"]="first_order"
+        self.assertTrue(stats([row],None)["has_tier"])
+
     def test_stats(self):
         a=dict(session_type='continuous_intraday',tier='first_order',windows={
             '30m':dict(status='filled',signed_ret=-.03,hit=False),'2h':dict(status='pending',signed_ret=1)})

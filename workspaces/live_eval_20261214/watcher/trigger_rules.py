@@ -172,6 +172,8 @@ def is_digest_or_preview_flash(title: str, text: str) -> bool:
     返回 True 时绝不触发 G1–G4 赛跑（但不妨碍作为非水文摘要进入同源语料流）。
     """
     for s in ((title or "").strip(), (text or "").strip()):
+        if re.search(r"^(?:【)?(?:周[一二三四五六日]|星期[一二三四五六日])?(?:美股)?(?:盘前|早盘)(?:你需要了解的)?(?:全球)?要闻", s):
+            return True
         if s and DIGEST_OR_PREVIEW_RE.search(s):
             return True
     return False
