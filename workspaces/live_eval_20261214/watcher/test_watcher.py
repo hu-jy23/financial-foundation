@@ -632,6 +632,32 @@ class TestLiveWatcherSandbox(unittest.TestCase):
                 bodies[key] = json.loads(path.read_text())["body"]
             self.assertEqual(dup(bodies[a],bodies[b]), (a,b) in positive, (a,b))
 
+    def test_same_release_cross_feed(self):
+        from unittest.mock import patch
+        from watcher.trigger_rules import TriggerDecision
+        flash = dict(id="3216867", body="英国央行政策利率 4%，预期 4.25%，前值 4%。", score=3)
+        macro = dict(id="1600107", country="英国", title="央行政策利率", star=4,
+                     actual="4.00", unit="%", forecast="4.25", previous="4")
+        with patch("watcher.live_watcher.evaluate_flash_trigger", return_value=TriggerDecision(True,"flash")):
+            report = self._make_watcher([flash],[macro],[]).poll_once()
+            self.assertEqual(len(report["triggered_events"]), 1)
+            self.assertEqual(report["macro"]["duplicate_skipped"], 1)
+            self.assertEqual(len((self.store_dir/"corpus_stream.jsonl").read_text().splitlines()), 2)
+            self.fixed_now += datetime.timedelta(minutes=16)
+            self.assertEqual(self._make_watcher([], [dict(macro,id="2")], []).poll_once()["macro"]["triggered"], 1)
+            self.fixed_now += datetime.timedelta(minutes=1)
+            report = self._make_watcher([dict(flash,id="3"),
+                dict(flash,id="4",body="英国央行政策利率 4.5%，预期 4.25%，前值 4%。")], [], []).poll_once()
+            self.assertEqual([e["source_id"] for e in report["triggered_events"]], ["4"])
+
+    def test_cpi_components_still_race(self):
+        from unittest.mock import patch
+        from watcher.trigger_rules import TriggerDecision
+        items = [dict(id=str(i), body=f"日本11月CPI{part}同比 2.5%，预期 2.5%，前值 2.3%。")
+                 for i,part in enumerate(("", "(除生鲜食品)", "(除生鲜食品及能源)"),1)]
+        with patch("watcher.live_watcher.evaluate_flash_trigger", return_value=TriggerDecision(True,"flash")):
+            self.assertEqual(self._make_watcher(items,[],[]).poll_once()["lives"]["triggered"],3)
+
     def test_gate_and_trigger_window(self):
         from unittest.mock import patch
         from watcher.agent_gate import _parse_bool

@@ -44,6 +44,24 @@ class Isolated(unittest.TestCase):
         with self.stream.open('ab') as f:
             f.write(json.dumps(data,ensure_ascii=False).encode()+ (b'\n' if newline else b''))
 
+    def test_batch_excluded_before_scoring(self):
+        q = "日本11月CPI同比"
+        self.build([doc("prior", "2026-12-12T20:00:00+08:00", q+" 2.5%，前值 2%。"),
+                    doc("forecast", OLD, q+"预期 2.5%，前值 2.3%。"),
+                    doc("other", OLD, "美国11月CPI同比 2.5%，前值 2%。")])
+        before = retriever.retrieve(q, AT)
+        self.assertEqual(set(before["refs"]), {"prior","forecast","other"})
+        self.append("wscn-live-3217160",q+" 2.5%，预期 2.5%，前值 2.3%。")
+        self.append("wscn-live-3217162","日本11月CPI(除生鲜食品)同比 2.6%，前值 2.2%。")
+        self.append("wscn-macro-1600133",q+"｜今值=2.5%｜市场预期=2.5%")
+        self.sync()
+        for source in ("3217160","3217162","1600133"):
+            self.assertEqual(retriever.retrieve(q, AT, exclude_source_id=source)["hits"],before["hits"])
+        with patch.object(retriever,"_remote",side_effect=lambda backend,query,ids: np.ones(len(ids))) as remote:
+            result = retriever.retrieve(q,AT,dense_backend="zhipu",exclude_source_id="3217160")
+            self.assertEqual(len(remote.call_args.args[2]),3)
+            self.assertEqual(set(result["refs"]),set(before["refs"]))
+
     def test_exclude_source_before_scoring(self):
         q = "CoreWeave 甲骨文"
         self.build([doc("old", OLD, q)])

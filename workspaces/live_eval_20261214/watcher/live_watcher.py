@@ -45,6 +45,7 @@ for _p in (str(_LIVE_EVAL_ROOT), str(_FETCH_WSCN_DIR)):
         sys.path.insert(0, _p)
 
 import schemas  # type: ignore  # noqa: E402
+from rag.releases import release, same_print, WINDOW_SECONDS
 import fetch_wscn  # type: ignore  # noqa: E402
 
 try:
@@ -765,7 +766,7 @@ class LiveWatcher:
         live_noise_count = gate_errors = duplicates = 0
         now_ts = now_dt.timestamp()
         recent = self.state.recent_triggers = [
-            x for x in self.state.recent_triggers if 0 <= now_ts - x["ts"] <= 900
+            x for x in self.state.recent_triggers if 0 <= now_ts - x["ts"] <= WINDOW_SECONDS
         ]
         live_digest_skipped = 0
         live_valid_count = 0
@@ -812,7 +813,13 @@ class LiveWatcher:
             # Code 初筛放行后，若开启 use_agent_gate，由 deepseek-flash (~0.9s) 做最终一手突发把关
             should_trigger = decision.triggered and not decision.is_noise
             normalized = normalized_flash(body_text)
-            if should_trigger and any(duplicate_flash(normalized, x["body"]) for x in recent):
+            key = release(body_text)
+            dt = parse_iso_dt(published_at)
+            published = dt.timestamp() if dt else None
+            if should_trigger and (same_print(key, published, recent) or any(
+                duplicate_flash(normalized, x["body"]) for x in recent
+                if x.get("body") and not (key and x.get("release"))
+            )):
                 duplicates += 1
                 continue
             trigger_reason = decision.trigger_reason
@@ -865,7 +872,7 @@ class LiveWatcher:
                     snapshot_dir=snapshot_dir,
                 )
                 triggered_events.append(ev)
-                recent.append({"ts": now_ts, "body": normalized})
+                recent.append({"ts": now_ts, "body": normalized, "release": key, "published": published})
                 live_triggered_count += 1
 
         # ---- 2. 全球宏观日历（当日 + 次日，捕获 actual 由空变非空落地瞬间） ----
@@ -873,7 +880,7 @@ class LiveWatcher:
         macro_newly_landed_count = 0
         macro_transitioned_count = 0
         macro_stale_skipped = 0
-        macro_triggered_count = 0
+        macro_triggered_count = macro_duplicates = 0
 
         for item in macro_raw:
             mid = str(item["id"])
@@ -923,6 +930,14 @@ class LiveWatcher:
                 if not was_pending and self._is_too_old_for_race(published_at, now_dt):
                     macro_stale_skipped += 1
                     continue
+                key = release(body_text)
+                dt = parse_iso_dt(published_at)
+                published = dt.timestamp() if dt else None
+                if same_print(key, published, recent):
+                    macro_duplicates += 1
+                    continue
+                if key:
+                    recent.append({"ts": now_ts, "release": key, "published": published})
                 ev = schemas.LiveEvent(
                     event_id=self._make_event_id("macro", mid, now_dt),
                     source_kind="macro_calendar",
@@ -1071,6 +1086,7 @@ class LiveWatcher:
                 "newly_landed": macro_newly_landed_count,
                 "transitioned_from_pending": macro_transitioned_count,
                 "stale_skipped": macro_stale_skipped,
+                "duplicate_skipped": macro_duplicates,
                 "triggered": macro_triggered_count,
             },
             "vip": {

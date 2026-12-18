@@ -14,9 +14,9 @@ from scipy.sparse import csr_matrix
 from sklearn.feature_extraction.text import TfidfTransformer
 
 if __package__:
-    from . import corpus, indexer, vectors
+    from . import corpus, indexer, vectors, releases
 else:
-    import corpus, indexer, vectors
+    import corpus, indexer, vectors, releases
 
 
 def _sparse(db, query, cutoff, limit, rows, excluded=""):
@@ -119,6 +119,32 @@ def _format(db, ranked, scores, cutoff, max_chars, top_k):
     return hits,refs,''.join(pieces)
 
 
+def _release_peers(db, source_id, cutoff):
+    """Only use the anchor and neighbours in this read transaction."""
+    if not source_id:
+        return set()
+    docs = (source_id, 'wscn-live-' + source_id, 'wscn-macro-' + source_id)
+    peers = set()
+    for anchor in db.execute("""SELECT published_at_iso,body_text FROM docs
+                               WHERE doc_id IN (?,?,?) AND source_kind IN ('live_flash','macro_calendar')""", docs):
+        ts = corpus.instant(anchor[0])
+        if ts > cutoff:
+            continue
+        key = releases.release(anchor[1])
+        if not key:
+            continue
+        span = releases.WINDOW_SECONDS * 1_000_000
+        for doc, body in db.execute("""
+            SELECT DISTINCT d.doc_id,d.body_text FROM chunks c INDEXED BY eligible
+            JOIN docs d ON d.doc_id=c.doc_id
+            WHERE c.published_at BETWEEN ? AND ? AND c.published_at < ?
+            AND d.source_kind IN ('live_flash','macro_calendar')""", (ts-span, ts+span, cutoff)):
+            other = releases.release(body)
+            if other and other['batch'] == key['batch']:
+                peers.add(doc)
+    return peers
+
+
 def retrieve(query: str, cutoff_ts: str, top_k: int = 8, max_chars: int = 10000,
              recency_weight: float = 0.0, dense_backend: str = 'auto', exclude_source_id=None) -> dict:
     """Search a stable SQLite snapshot. Tie order is independent of insertion order."""
@@ -136,12 +162,14 @@ def retrieve(query: str, cutoff_ts: str, top_k: int = 8, max_chars: int = 10000,
         db.row_factory = sqlite3.Row
         # The event carries the upstream id, while archive/stream ids are namespaced.
         excluded = str(exclude_source_id or "").strip()
-        db.create_function("eligible_doc", 1, lambda doc: not excluded or
-                           (doc != excluded and not doc.endswith("-" + excluded)), deterministic=True)
         db.execute('PRAGMA temp_store=MEMORY')
         db.execute('PRAGMA mmap_size=536870912')
         db.execute('PRAGMA cache_size=-131072')
         db.execute('BEGIN')
+        peers = _release_peers(db, excluded, cutoff)
+        db.create_function("eligible_doc", 1, lambda doc: not excluded or
+                           (doc not in peers and doc != excluded and not doc.endswith("-" + excluded)),
+                           deterministic=True)
         backend = indexer.get_meta(db,'backend','tfidf') if dense_backend=='auto' else dense_backend
         rows = list(db.execute('''SELECT rowid,chunk_id,published_at FROM chunks INDEXED BY eligible
                                   WHERE published_at<? AND eligible_doc(doc_id) ORDER BY rowid''',(cutoff,)))
