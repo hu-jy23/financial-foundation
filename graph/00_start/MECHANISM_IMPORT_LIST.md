@@ -1,33 +1,35 @@
 # 金融机制正式目录
 
-共81个机制，16个主题组；正文已全部完成。对象与机制共275节点。
+共92个机制，16个主题组。对象与机制共308节点。
 
 子项在类型列显示父项；普通关联和知识依赖不计为继承。[制作标准](AUTHORING_STANDARD.md) · [机器索引](catalog_index.json) · [正文术语](CONCEPT_CONTEXT_TERMS.md)
 
 | 主题组 | 条目 | P0 |
 |---|---:|---:|
-| 测量、恒等式与预期 | 1 | 1 |
+| 测量、恒等式与预期 | 3 | 1 |
 | 货币政策与利率传导 | 9 | 5 |
-| 增长、就业与通胀机制 | 3 | 0 |
+| 增长、就业与通胀机制 | 5 | 0 |
 | 财政与债务机制 | 6 | 2 |
 | 信用与金融稳定机制 | 12 | 3 |
-| 跨境、美元与汇率机制 | 11 | 3 |
+| 跨境、美元与汇率机制 | 12 | 3 |
 | 股票与公司定价机制 | 2 | 1 |
-| 资金流与市场微观结构 | 9 | 0 |
+| 资金流与市场微观结构 | 10 | 0 |
 | 衍生品与波动机制 | 7 | 1 |
 | 黄金与跨资产机制 | 3 | 2 |
-| 能源与商品机制 | 4 | 1 |
+| 能源与商品机制 | 5 | 1 |
 | 中国信用、地产与财政传导 | 7 | 2 |
 | 中国资产与政策机制 | 1 | 0 |
-| 科技与AI产业机制 | 2 | 0 |
+| 科技与AI产业机制 | 5 | 0 |
 | 政治、制度与长期变化 | 2 | 0 |
-| 数字资产传导 | 2 | 0 |
+| 数字资产传导 | 3 | 0 |
 
 ## 测量、恒等式与预期
 
 | ID | 关系名称 | 关联对象 | 正文术语与相关关系 | 范围 | 优先级 | 正文状态 |
 |---|---|---|---|---|---|---|
 | <a id="R-MEAS-BEI"></a>R-MEAS-BEI | 通胀补偿的定价分解 | [美国通胀保值国债TIPS C-IR-TIPS](<../10_concepts/美国通胀保值国债TIPS.md>)；[市场流动性 C-LIQ-MARKET](<../10_concepts/市场流动性.md>) | [名义利率（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-IR-NOMINAL)；[盈亏平衡通胀率BEI（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-IR-BEI)；[通胀风险溢价（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-INFLATION-09) | 溢价和流动性成分 | P0 | complete／[正文](<../20_mechanisms/通胀补偿的定价分解.md>) |
+| <a id="R-EVOL-MECH-HW-CONTROL"></a>R-EVOL-MECH-HW-CONTROL | 算力硬件交付与所有权约束 | GPU与AI加速器、云服务与超大规模云厂商、数据中心 | 供应商融资的信用风险传递 | 详见正文 | P1 | complete／[正文](<../20_mechanisms/算力硬件交付与所有权约束.md>) |
+| <a id="R-S3-FED-RMP-DUAL"></a>R-S3-FED-RMP-DUAL | 紧缩周期中的准备金管理购债与二元流动性 | 美联储与FOMC、银行准备金、央行资产负债表、SOFR与担保融资基准、常备工具与最后贷款人、政策利率与目标区间、融资流动性 | 利率走廊、TGA收支对准备金的影响、最后贷款人的危机干预 | 加息与短债RMP扩表并存的二元流动性结构 | P1 | active／[正文](<../20_mechanisms/紧缩周期中的准备金管理购债与二元流动性.md>) |
 
 ## 货币政策与利率传导
 
@@ -50,6 +52,8 @@
 | <a id="R-GROWTH-04"></a>R-GROWTH-04 | 工资—价格反馈 | [通货膨胀 C-INF-INFLATION](<../10_concepts/通货膨胀.md>)；[央行可信度 C-POL-CREDIBILITY](<../10_concepts/央行可信度.md>) | [工资增长（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-INFLATION-10)；[单位劳动成本（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-INFLATION-13)；[服务、商品与住房通胀（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-INFLATION-07)；[通胀预期（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-INF-EXPECT)；[预期锚定（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-EXPECT-11) | 议价制度与预期锚定 | P1 | complete／[正文](<../20_mechanisms/工资—价格反馈.md>) |
 | <a id="R-GROWTH-HYSTERESIS"></a>R-GROWTH-HYSTERESIS | 衰退后的就业疤痕 | [政策利率与目标区间 C-IR-POLICY](<../10_concepts/政策利率与目标区间.md>) | [工资—价格反馈 R-GROWTH-04](<../20_mechanisms/工资—价格反馈.md>) | 长期失业、技能与劳动参与的持续损伤 | P1 | complete／[正文](<../20_mechanisms/衰退后的就业疤痕.md>) |
 | <a id="R-WS-3784433-CROWDOUT"></a>R-WS-3784433-CROWDOUT | 投资扩张的资源挤出与政策约束 | [云服务与超大规模云厂商 C-TECH-03](<../10_concepts/云服务与超大规模云厂商.md>)；[数据中心 C-TECH-04](<../10_concepts/数据中心.md>)；[电力、电网与发电容量 C-TECH-05](<../10_concepts/电力、电网与发电容量.md>)；[通货膨胀 C-INF-INFLATION](<../10_concepts/通货膨胀.md>)；[信用利差 C-CREDIT-SPREAD](<../10_concepts/信用利差.md>)；[银行资本与杠杆率 C-CREDIT-02](<../10_concepts/银行资本与杠杆率.md>)；[美国国债 C-ASSET-UST](<../10_concepts/美国国债.md>)；[政策利率与目标区间 C-IR-POLICY](<../10_concepts/政策利率与目标区间.md>)；[财政部与地方财政 C-CHINA-02](<../10_concepts/财政部与地方财政.md>) | [银行信贷的资本约束 R-BANKING-01](<../20_mechanisms/银行信贷的资本约束.md>)；[国债供给的定价机制 R-FISCAL-LONGYIELD](<../20_mechanisms/国债供给的定价机制.md>) | 投资竞争实物、融资资源及政策取舍 | P1 | complete／[正文](<../20_mechanisms/投资扩张的资源挤出与政策约束.md>) |
+| <a id="R-S3-AI-PROFIT-INFLATION"></a>R-S3-AI-PROFIT-INFLATION | AI资本开支与企业利润驱动的利率迟钝通胀 | 通货膨胀、人工智能算力、云服务与超大规模云厂商、政策利率与目标区间、美联储与FOMC、央行可信度、标普500与等权指数 | 央行公告的政策效应与信息效应、工资—价格反馈、股债相关性与通胀/增长主导状态 | 企业利润与AI CapEx拉动通胀、对加息迟钝迫使联储不设顶 | P1 | active／[正文](<../20_mechanisms/AI资本开支与企业利润驱动的利率迟钝通胀.md>) |
+| <a id="R-S3-AI-JOBLESS-GROWTH"></a>R-S3-AI-JOBLESS-GROWTH | AI生产率替代与人口收缩下的无就业增长 | 美国劳动力市场与非农就业、雇主工资制定权、通货膨胀、PMI与景气调查、人工智能算力、美联储与FOMC | 衰退后的就业疤痕、投资扩张的资源挤出与政策约束、养老金资产配置的人口结构约束 | 生产率跃升与非农转负并存，切断产出扩张向工资传导 | P1 | active／[正文](<../20_mechanisms/AI生产率替代与人口收缩下的无就业增长.md>) |
 
 ## 财政与债务机制
 
@@ -94,6 +98,7 @@
 | <a id="R-INTERNATIONAL-14"></a>R-INTERNATIONAL-14 | 港元联系汇率与HIBOR传导 | [港元联系汇率 C-FX-05](<../10_concepts/港元联系汇率.md>)；[资本流动与资本管制 C-FX-13](<../10_concepts/资本流动与资本管制.md>)；[银行准备金 C-MONEY-RESERVES](<../10_concepts/银行准备金.md>)；[政策利率与目标区间 C-IR-POLICY](<../10_concepts/政策利率与目标区间.md>)；[融资流动性 C-LIQ-FUND](<../10_concepts/融资流动性.md>) | — | 资金流和货币发行局 | P1 | complete／[正文](<../20_mechanisms/港元联系汇率与HIBOR传导.md>) |
 | <a id="R-RMB-INTERNATIONALIZATION"></a>R-RMB-INTERNATIONALIZATION | 人民币国际化 | [人民币与离岸人民币 C-FX-02](<../10_concepts/人民币与离岸人民币.md>)；[资本流动与资本管制 C-FX-13](<../10_concepts/资本流动与资本管制.md>)；[外汇储备 C-FX-14](<../10_concepts/外汇储备.md>)；[国际支付与清算体系 C-GLOBAL-13](<../10_concepts/国际支付与清算体系.md>)；[中国国债与政策性金融债 C-BOND-03](<../10_concepts/中国国债与政策性金融债.md>) | — | 人民币跨境结算、融资和储备使用的联系，以及支付渠道、资本流动制度与资产供给约束。 | P1 | complete／[正文](<../20_mechanisms/人民币国际化.md>) |
 | <a id="R-FX-TRADE-ADJUSTMENT"></a>R-FX-TRADE-ADJUSTMENT | 汇率贬值后的贸易收支调整 | [美元 C-FX-USD](<../10_concepts/美元.md>) | [美元主导地位的形成与维持 R-INTERNATIONAL-12](<../20_mechanisms/美元主导地位的形成与维持.md>) | 合同计价、价格传递与贸易数量调整时序 | P1 | complete／[正文](<../20_mechanisms/汇率贬值后的贸易收支调整.md>) |
+| <a id="R-S3-CHIP-DOLLAR-FX"></a>R-S3-CHIP-DOLLAR-FX | 芯片美元的权益资金流汇率传导 | 美元、美元指数DXY与广义美元指数、资本流动与资本管制、纳斯达克100指数、费城半导体指数SOX、美国国债、人工智能算力 | 美元融资依赖的传导机制、汇率对冲成本对跨境债券配置的影响、美元信用与储备多元化 | AI权益资金流替代石油固收循环成为美元支撑与脆弱点 | P1 | active／[正文](<../20_mechanisms/芯片美元的权益资金流汇率传导.md>) |
 
 ## 股票与公司定价机制
 
@@ -115,6 +120,7 @@
 | <a id="R-MARKET-13"></a>R-MARKET-13 | 涨跌停制度下的跨日价格发现 | [涨跌停、T+1与停复牌 C-ASIA-08](<../10_concepts/涨跌停、T+1与停复牌.md>) | [订单流失衡（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-FLOW-02)；[买卖价差与订单簿深度（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-FLOW-01)；[价格冲击与市场容量（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-FLOW-03)；[预期差与意外成分（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-EXPECT-SURPRISE) | 约束、排队和不可成交样本 | P1 | complete／[正文](<../20_mechanisms/涨跌停制度下的跨日价格发现.md>) |
 | <a id="R-S2-LETF-REBALANCE"></a>R-S2-LETF-REBALANCE | 杠杆ETF再平衡的价格反馈 | [杠杆ETF C-S2-LEVERAGED-ETF](<../10_concepts/杠杆ETF.md>)；[ETF申赎与二级市场交易 C-FLOW-05](<../10_concepts/ETF申赎与二级市场交易.md>)；[市场流动性 C-LIQ-MARKET](<../10_concepts/市场流动性.md>) | [ETF申赎套利 R-MARKET-04](<../20_mechanisms/ETF申赎套利.md>)；[CTA趋势跟随的价格反馈 R-MARKET-09](<../20_mechanisms/CTA趋势跟随的价格反馈.md>) | 每日目标恢复、实际订单与边际承接 | P1 | complete／[正文](<../20_mechanisms/杠杆ETF再平衡的价格反馈.md>) |
 | <a id="R-S2-KOSPI-BUYERS"></a>R-S2-KOSPI-BUYERS | KOSPI三大买盘与边际承接 | [韩国综合股价指数KOSPI C-S2-KOSPI](<../10_concepts/韩国综合股价指数KOSPI.md>)；[市场流动性 C-LIQ-MARKET](<../10_concepts/市场流动性.md>) | [杠杆ETF再平衡的价格反馈 R-S2-LETF-REBALANCE](<../20_mechanisms/杠杆ETF再平衡的价格反馈.md>)；[CTA趋势跟随的价格反馈 R-MARKET-09](<../20_mechanisms/CTA趋势跟随的价格反馈.md>) | 企业、外资和境内机构的购买执行条件 | P1 | complete／[正文](<../20_mechanisms/KOSPI三大买盘与边际承接.md>) |
+| <a id="R-S3-DAT-FLYWHEEL-REVERSAL"></a>R-S3-DAT-FLYWHEEL-REVERSAL | 企业持币飞轮逆转与指数剔除抛压 | 比特币、现货加密ETF、ETF申赎与二级市场交易、市场流动性、可转债 | 保证金驱动的流动性螺旋、永续合约的强平瀑布、比特币密码安全与升级重定价 | DAT溢价归零叠加指数剔除引发被动抛售负反馈 | P1 | active／[正文](<../20_mechanisms/企业持币飞轮逆转与指数剔除抛压.md>) |
 
 ## 衍生品与波动机制
 
@@ -144,6 +150,7 @@
 | <a id="R-COMMODITY-03"></a>R-COMMODITY-03 | 库存与便利收益、期货曲线 | [原油与Brent/WTI C-COMMOD-03](<../10_concepts/原油与Brent／WTI.md>)；[天然气与LNG C-COMMOD-04](<../10_concepts/天然气与LNG.md>)；[铜与工业金属 C-COMMOD-06](<../10_concepts/铜与工业金属.md>)；[农产品 C-COMMOD-09](<../10_concepts/农产品.md>) | [商品库存与库存消费比（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-COMMOD-10)；[便利收益与储存成本（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-COMMOD-11)；[升水、贴水与期货曲线（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-COMMOD-12)；[期货与远期（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-DERIV-01) | 交割地和可用库存 | P1 | complete／[正文](<../20_mechanisms/库存与便利收益、期货曲线.md>) |
 | <a id="R-COMMODITY-08"></a>R-COMMODITY-08 | 矿业投资与供给的周期反馈 | [铜与工业金属 C-COMMOD-06](<../10_concepts/铜与工业金属.md>) | [矿业资本开支与供给弹性（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-COMMOD-15)；[企业投资与资本开支（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-MACRO-08)；[商品库存与库存消费比（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-COMMOD-10)；[盈利、收入与利润率（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-EQ-EARNINGS)；[库存与便利收益、期货曲线 R-COMMODITY-03](<../20_mechanisms/库存与便利收益、期货曲线.md>) | 建设时滞、品位和需求 | P1 | complete／[正文](<../20_mechanisms/矿业投资与供给的周期反馈.md>) |
 | <a id="R-RESOURCE-FX-COMPETITION"></a>R-RESOURCE-FX-COMPETITION | 资源繁荣与非资源出口竞争力 | [原油与Brent/WTI C-COMMOD-03](<../10_concepts/原油与Brent／WTI.md>)；[美元 C-FX-USD](<../10_concepts/美元.md>) | [原油供给冲击的宏观传导 R-OIL-SHOCK](<../20_mechanisms/原油供给冲击的宏观传导.md>) | 资源收入预期经汇率影响非资源出口竞争力 | P1 | complete／[正文](<../20_mechanisms/资源繁荣与非资源出口竞争力.md>) |
+| <a id="R-S3-COPPER-GEO-SQUEEZE"></a>R-S3-COPPER-GEO-SQUEEZE | 关税套利下的跨洋库存错配与区域挤仓回流 | 铜与工业金属、基差、实际利率、中国物价与外贸基本面、美国国会与行政部门 | 现货期货持有成本定价、关税的跨境成本分担、矿业投资与供给的周期反馈 | 美铜滞留引发沪铜挤仓与高利率滞后回流撕裂LME | P1 | active／[正文](<../20_mechanisms/关税套利下的跨洋库存错配与区域挤仓回流.md>) |
 
 ## 中国信用、地产与财政传导
 
@@ -169,6 +176,9 @@
 |---|---|---|---|---|---|---|
 | <a id="R-TECH-03"></a>R-TECH-03 | 模型效率、推理成本与总算力需求 | [人工智能算力 C-TECH-01](<../10_concepts/人工智能算力.md>)；[云服务与超大规模云厂商 C-TECH-03](<../10_concepts/云服务与超大规模云厂商.md>)；[GPU与AI加速器 C-TECH-02](<../10_concepts/GPU与AI加速器.md>)；[智谱 C-WS-3785125-ZHIPU](<../10_concepts/智谱.md>)；[MiniMax C-WS-3785125-MINIMAX](<../10_concepts/MiniMax.md>) | [AI模型能力与推理成本（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-TECH-12)；[AI应用收入与商业化（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-TECH-13) | 单位成本下降和需求弹性 | P1 | complete／[正文](<../20_mechanisms/模型效率、推理成本与总算力需求.md>) |
 | <a id="R-TECH-12"></a>R-TECH-12 | 平台网络效应 | [云服务与超大规模云厂商 C-TECH-03](<../10_concepts/云服务与超大规模云厂商.md>)；[Meta C-TECH-22](<../10_concepts/Meta.md>)；[Muse C-WS-3783420-MUSE](<../10_concepts/Muse.md>)；[Amazon C-TECH-20](<../10_concepts/Amazon.md>)；[腾讯 C-TECH-30](<../10_concepts/腾讯.md>) | [平台竞争与网络效应（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-TECH-16)；[AI应用收入与商业化（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-TECH-13)；[盈利、收入与利润率（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-EQ-EARNINGS)；[估值倍数PE/PB/EV-EBITDA（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-EQUITY-06) | 切换成本、开放生态与监管 | P1 | complete／[正文](<../20_mechanisms/平台网络效应.md>) |
+| <a id="R-S3-AI-CIRCULAR-REVERSAL"></a>R-S3-AI-CIRCULAR-REVERSAL | AI循环融资反向运转与新兴云信用分化 | 云服务与超大规模云厂商、CoreWeave、GPU与AI加速器、数据中心、信用利差、AI相关企业CDS、博通 | 数据中心项目融资的租户信用传递、算力硬件交付与所有权约束、金融加速器 | 高利率下循环融资逆转与超大规模云/新云信用分化 | P1 | active／[正文](<../20_mechanisms/AI循环融资反向运转与新兴云信用分化.md>) |
+| <a id="R-S3-AI-DURATION-ROTATION"></a>R-S3-AI-DURATION-ROTATION | 利率上行与推理通缩驱动AI软硬久期换轨 | 实际利率、政策利率与目标区间、人工智能算力、GPU与AI加速器、云服务与超大规模云厂商、股权风险溢价ERP、纳斯达克100指数 | 货币政策冲击的期限结构传导、平台网络效应、供应商融资的信用风险传递 | 高贴现率压制硬件长久期、推理降价84%推升软件毛利 | P1 | active／[正文](<../20_mechanisms/利率上行与推理通缩驱动AI软硬久期换轨.md>) |
+| <a id="R-S3-AI-REG-BACKLASH"></a>R-S3-AI-REG-BACKLASH | AI能力跃迁引发的制度反向约束 | 人工智能算力、数据中心、电力、电网与发电容量、美国国会与行政部门、出口管制与技术限制 | 算力硬件交付与所有权约束、比特币密码安全与升级重定价、供应商融资的信用风险传递 | 密码安全红线与地方水电成本触发内生监管收紧 | P1 | active／[正文](<../20_mechanisms/AI能力跃迁引发的制度反向约束.md>) |
 
 ## 政治、制度与长期变化
 
@@ -183,3 +193,4 @@
 |---|---|---|---|---|---|---|
 | <a id="R-CRYPTO-02"></a>R-CRYPTO-02 | 稳定币发行赎回对短券需求的影响 | [稳定币 C-CRYPTO-03](<../10_concepts/稳定币.md>)；[美国国债 C-ASSET-UST](<../10_concepts/美国国债.md>)；[货币市场基金 C-MONEY-19](<../10_concepts/货币市场基金.md>) | [广义货币与存款（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-MONEY-03)；[国债总发行与净发行（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-FISCAL-07) | 储备结构和资金来源 | P1 | complete／[正文](<../20_mechanisms/稳定币发行赎回对短券需求的影响.md>) |
 | <a id="R-CRYPTO-04"></a>R-CRYPTO-04 | 永续合约的强平瀑布 | [加密资产杠杆与永续合约 C-CRYPTO-05](<../10_concepts/加密资产杠杆与永续合约.md>)；[保证金与追加保证金 C-DERIV-14](<../10_concepts/保证金与追加保证金.md>)；[市场流动性 C-LIQ-MARKET](<../10_concepts/市场流动性.md>)；[比特币 C-CRYPTO-01](<../10_concepts/比特币.md>) | [杠杆与去杠杆（正文术语）](CONCEPT_CONTEXT_TERMS.md#C-CREDIT-LEVERAGE) | 资金费率、保证金和深度 | P1 | complete／[正文](<../20_mechanisms/永续合约的强平瀑布.md>) |
+| <a id="R-EVOL-MECH-BTC-SECURITY"></a>R-EVOL-MECH-BTC-SECURITY | 比特币密码安全与升级重定价 | 比特币 | 永续合约的强平瀑布 | 详见正文 | P1 | complete／[正文](<../20_mechanisms/比特币密码安全与升级重定价.md>) |
