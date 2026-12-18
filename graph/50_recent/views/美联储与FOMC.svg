@@ -1,24 +1,24 @@
 <svg class="rx" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="美联储与FOMC：锚定指标与事件">
 <style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;--l0:#2a6fdb;--l1:#c4631a;--win:#f3efe4;--hi:#c0392b;--mid:#d98a1c;--lo:#8a8f98;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a;--l0:#6ea8ff;--l1:#ffb066;--win:#202127;--hi:#ff8a80;--mid:#ffc766;--lo:#9aa0aa}}</style>
 <rect width="960" height="340" fill="var(--bg)"/>
-<rect x="441.8" y="22" width="500.2" height="284" fill="var(--win)"/>
+<rect x="432.0" y="22" width="510.0" height="284" fill="var(--win)"/>
 <line x1="58" x2="942" y1="306.0" y2="306.0" stroke="var(--grid)"/><text x="52" y="310.0" text-anchor="end" fill="var(--mut)">4.0</text>
 <line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">4.0</text>
 <line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">4.1</text>
 <line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">4.2</text>
 <line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">4.3</text>
 <text x="58.0" y="328" text-anchor="middle" fill="var(--mut)">10-01</text>
-<text x="139.4" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
-<text x="220.8" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
-<text x="302.3" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
-<text x="383.7" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
-<text x="418.6" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
-<text x="500.0" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
-<text x="581.4" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
-<text x="662.8" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
-<text x="744.3" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
-<text x="848.9" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
-<text x="930.4" y="328" text-anchor="middle" fill="var(--mut)">12-15</text>
-<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,280.0 69.6,280.0 81.3,280.0 92.9,280.0 104.5,280.0 116.2,280.0 127.8,280.0 139.4,280.0 151.1,280.0 162.7,280.0 174.3,280.0 185.9,280.0 197.6,280.0 209.2,280.0 220.8,280.0 232.5,280.0 244.1,280.0 255.7,280.0 267.4,280.0 279.0,280.0 290.6,280.0 302.3,280.0 313.9,280.0 325.5,280.0 337.2,280.0 348.8,280.0 360.4,280.0 372.1,280.0 383.7,280.0 395.3,280.0 406.9,280.0 418.6,280.0 430.2,280.0 441.8,280.0 453.5,280.0 465.1,280.0 476.7,280.0 488.4,280.0 500.0,280.0 511.6,280.0 523.3,280.0 534.9,280.0 546.5,280.0 558.2,280.0 569.8,280.0 581.4,280.0 593.1,280.0 604.7,280.0 616.3,280.0 627.9,280.0 639.6,280.0 651.2,280.0 662.8,280.0 674.5,280.0 686.1,280.0 697.7,280.0 709.4,280.0 721.0,280.0 732.6,280.0 744.3,280.0 755.9,280.0 767.5,280.0 779.2,280.0 790.8,280.0 802.4,280.0 814.1,280.0 825.7,280.0 837.3,280.0 848.9,280.0 860.6,280.0 872.2,63.6 883.8,63.6"/>
-<text x="879.8" y="55.6" text-anchor="end" fill="var(--l0)" font-weight="600">联邦基金目标上限</text>
-<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-16，浅色底为近一月）。图上不标事件。</text></svg>
+<text x="137.3" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
+<text x="216.7" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
+<text x="296.0" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
+<text x="375.3" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
+<text x="409.3" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
+<text x="488.7" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
+<text x="568.0" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
+<text x="647.3" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
+<text x="726.7" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
+<text x="828.7" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
+<text x="908.0" y="328" text-anchor="middle" fill="var(--mut)">12-15</text>
+<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,280.0 69.3,280.0 80.7,280.0 92.0,280.0 103.3,280.0 114.7,280.0 126.0,280.0 137.3,280.0 148.7,280.0 160.0,280.0 171.3,280.0 182.7,280.0 194.0,280.0 205.3,280.0 216.7,280.0 228.0,280.0 239.3,280.0 250.7,280.0 262.0,280.0 273.3,280.0 284.7,280.0 296.0,280.0 307.3,280.0 318.7,280.0 330.0,280.0 341.3,280.0 352.7,280.0 364.0,280.0 375.3,280.0 386.7,280.0 398.0,280.0 409.3,280.0 420.7,280.0 432.0,280.0 443.3,280.0 454.7,280.0 466.0,280.0 477.3,280.0 488.7,280.0 500.0,280.0 511.3,280.0 522.7,280.0 534.0,280.0 545.3,280.0 556.7,280.0 568.0,280.0 579.3,280.0 590.7,280.0 602.0,280.0 613.3,280.0 624.7,280.0 636.0,280.0 647.3,280.0 658.7,280.0 670.0,280.0 681.3,280.0 692.7,280.0 704.0,280.0 715.3,280.0 726.7,280.0 738.0,280.0 749.3,280.0 760.7,280.0 772.0,280.0 783.3,280.0 794.7,280.0 806.0,280.0 817.3,280.0 828.7,280.0 840.0,280.0 851.3,63.6 862.7,63.6"/>
+<text x="858.7" y="55.6" text-anchor="end" fill="var(--l0)" font-weight="600">联邦基金目标上限</text>
+<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-18，浅色底为近一月）。图上不标事件。</text></svg>

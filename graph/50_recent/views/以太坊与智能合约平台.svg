@@ -1,24 +1,24 @@
 <svg class="rx" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="以太坊与智能合约平台：锚定指标与事件">
 <style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;--l0:#2a6fdb;--l1:#c4631a;--win:#f3efe4;--hi:#c0392b;--mid:#d98a1c;--lo:#8a8f98;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a;--l0:#6ea8ff;--l1:#ffb066;--win:#202127;--hi:#ff8a80;--mid:#ffc766;--lo:#9aa0aa}}</style>
 <rect width="960" height="340" fill="var(--bg)"/>
-<rect x="441.8" y="22" width="500.2" height="284" fill="var(--win)"/>
+<rect x="432.0" y="22" width="510.0" height="284" fill="var(--win)"/>
 <line x1="58" x2="942" y1="306.0" y2="306.0" stroke="var(--grid)"/><text x="52" y="310.0" text-anchor="end" fill="var(--mut)">1160.1</text>
 <line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">1572.9</text>
 <line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">1985.8</text>
 <line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">2398.7</text>
 <line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">2811.5</text>
 <text x="58.0" y="328" text-anchor="middle" fill="var(--mut)">10-01</text>
-<text x="139.4" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
-<text x="220.8" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
-<text x="302.3" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
-<text x="383.7" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
-<text x="418.6" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
-<text x="500.0" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
-<text x="581.4" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
-<text x="662.8" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
-<text x="744.3" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
-<text x="848.9" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
-<text x="930.4" y="328" text-anchor="middle" fill="var(--mut)">12-15</text>
-<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,66.8 69.6,72.6 81.3,69.6 92.9,63.6 104.5,66.0 116.2,68.0 127.8,87.2 139.4,103.0 151.1,100.9 162.7,98.0 174.3,93.2 185.9,107.2 197.6,99.1 209.2,111.3 220.8,107.8 232.5,111.0 244.1,114.1 255.7,112.7 267.4,113.3 279.0,106.9 290.6,103.1 302.3,116.2 313.9,116.6 325.5,120.9 337.2,125.4 348.8,126.4 360.4,122.2 372.1,120.7 383.7,137.4 395.3,138.7 406.9,136.9 418.6,133.7 430.2,137.5 441.8,133.8 453.5,110.6 465.1,139.7 476.7,139.6 488.4,139.4 500.0,157.3 511.6,155.7 523.3,168.2 534.9,167.4 546.5,173.4 558.2,187.2 569.8,211.7 581.4,201.5 593.1,204.0 604.7,203.4 616.3,210.9 627.9,213.9 639.6,234.9 651.2,225.2 662.8,219.2 674.5,221.1 686.1,225.9 697.7,223.9 709.4,224.3 721.0,228.5 732.6,230.8 744.3,229.5 755.9,228.1 767.5,228.4 779.2,230.9 790.8,236.2 802.4,267.0 814.1,280.0 825.7,264.0 837.3,262.3 848.9,264.4 860.6,251.9 872.2,261.4 883.8,261.3 895.5,259.5"/>
-<text x="891.5" y="251.5" text-anchor="end" fill="var(--l0)" font-weight="600">以太坊</text>
-<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-16，浅色底为近一月）。图上不标事件。</text></svg>
+<text x="137.3" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
+<text x="216.7" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
+<text x="296.0" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
+<text x="375.3" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
+<text x="409.3" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
+<text x="488.7" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
+<text x="568.0" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
+<text x="647.3" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
+<text x="726.7" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
+<text x="828.7" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
+<text x="908.0" y="328" text-anchor="middle" fill="var(--mut)">12-15</text>
+<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,66.8 69.3,72.6 80.7,69.6 92.0,63.6 103.3,66.0 114.7,68.0 126.0,87.2 137.3,103.0 148.7,100.9 160.0,98.0 171.3,93.2 182.7,107.2 194.0,99.1 205.3,111.3 216.7,107.8 228.0,111.0 239.3,114.1 250.7,112.7 262.0,113.3 273.3,106.9 284.7,103.1 296.0,116.2 307.3,116.6 318.7,120.9 330.0,125.4 341.3,126.4 352.7,122.2 364.0,120.7 375.3,137.4 386.7,138.7 398.0,136.9 409.3,133.7 420.7,137.5 432.0,133.8 443.3,110.6 454.7,139.7 466.0,139.6 477.3,139.4 488.7,157.3 500.0,155.7 511.3,168.2 522.7,167.4 534.0,173.4 545.3,187.2 556.7,211.7 568.0,201.5 579.3,204.0 590.7,203.4 602.0,210.9 613.3,213.9 624.7,234.9 636.0,225.2 647.3,219.2 658.7,221.1 670.0,225.9 681.3,223.9 692.7,224.3 704.0,228.5 715.3,230.8 726.7,229.5 738.0,228.1 749.3,228.4 760.7,230.9 772.0,236.2 783.3,267.0 794.7,280.0 806.0,264.0 817.3,262.3 828.7,264.4 840.0,251.9 851.3,261.4 862.7,261.3 874.0,259.5"/>
+<text x="870.0" y="251.5" text-anchor="end" fill="var(--l0)" font-weight="600">以太坊</text>
+<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-18，浅色底为近一月）。图上不标事件。</text></svg>

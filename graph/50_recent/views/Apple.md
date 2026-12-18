@@ -3,14 +3,14 @@ id: RXV-Apple
 type: recent_expectations_view
 node: Apple
 node_type: 对象
-as_of: 2026-12-16
+as_of: 2026-12-18
 generated: true
 schema: v3
 ---
 
 # Apple（对象节点）：近期预期
 
-生成文件（截点 2026-12-16），不要手改。底层数据来自单源 `shocks.jsonl` + 节点同构记录 + 活跃主线。
+生成文件（截点 2026-12-18），不要手改。底层数据来自单源 `shocks.jsonl` + 节点同构记录 + 活跃主线。
 
 ## 当前活跃预期主线
 
@@ -28,7 +28,8 @@ schema: v3
 
 没有日频价格锚点。
 
-## 预期变化与保持时间线（最新在前，共偏离 1 / 保持 0；详情见 [Apple.full.md](Apple.full.md)）
+## 预期变化与保持时间线（最新在前，共偏离 1 / 保持 1；详情见 [Apple.full.md](Apple.full.md)）
 
+- 12-16 22:21 BJT｜保持◆｜公司业绩或指引｜**苹果与美光扩大美国内存合作**：苹果长期采购承诺支持美光在美国扩产。｜之后：调制解调器配套内存 85亿美元 `[shock:2026-12-16-wscn-3216301]`
 - 12-15 21:45 BJT｜偏离◆方向性偏离｜公司业绩或指引｜**Apple智能中国上线并部分接入千问**：Apple智能首批功能正式落地中国市场，部分体验接入阿里千问大模型。 `[shock:2026-12-15-apple-intelligence-cn-qwen]`
 

@@ -3,14 +3,14 @@ id: RXV-Anthropic
 type: recent_expectations_view
 node: Anthropic
 node_type: 对象
-as_of: 2026-12-16
+as_of: 2026-12-18
 generated: true
 schema: v3
 ---
 
 # Anthropic（对象节点）：近期预期
 
-生成文件（截点 2026-12-16），不要手改。底层数据来自单源 `shocks.jsonl` + 节点同构记录 + 活跃主线。
+生成文件（截点 2026-12-18），不要手改。底层数据来自单源 `shocks.jsonl` + 节点同构记录 + 活跃主线。
 
 ## 当前活跃预期主线
 
@@ -33,8 +33,9 @@ schema: v3
 
 没有日频价格锚点。
 
-## 预期变化与保持时间线（最新在前，共偏离 2 / 保持 0；详情见 [Anthropic.full.md](Anthropic.full.md)）
+## 预期变化与保持时间线（最新在前，共偏离 2 / 保持 1；详情见 [Anthropic.full.md](Anthropic.full.md)）
 
+- 12-18 06:15 BJT｜保持◆｜市场事件｜**Mercor确认遭遇网络攻击**：Mercor称部分项目暂停接受安全审查，预计多数最快本周恢复。 `[shock:2026-12-18-wscn-3217138]`
 - 12-15 05:33 BJT｜偏离◆方向性偏离｜市场事件｜**Anthropic替出租方分担债息**：Anthropic为TeraWulf发债兜底超8.6%利息，成租户贴息首例。｜之后：兜底租方超8.6%利息 52.5亿美元 `[shock:2026-12-15-anthropic-terawulf-interest-subsidy]`
 - 12-14 14:55 BJT｜偏离◆方向性偏离｜市场事件｜**Anthropic获九家大行首予买入评级**：Anthropic静默期结束获至少九家大行首予买入，目标价148至175美元且无卖出评级。｜之后：九大行首予买入看涨18% 18% `[shock:2026-12-14-anthropic-ipo-coverage]`
 
@@ -58,3 +59,12 @@ TeraWulf为建设租予Anthropic的数据中心发行52.5亿美元垃圾债，An
 - 实际：TeraWulf债券承担收益率上限（超额由Anthropic负担）：8.6 %
 - 偏离：方向性偏离。Anthropic替TeraWulf兜底超额债息，将出租方高利率成本显性化为自身负担。（定性，无法按数值核对）
 - 之后预期（2026-12-15）：Anthropic为52.5亿美元租赁数据中心融资分担超8.6%收益率利息：52.5 亿美元｜[华尔街见闻](https://wallstreetcn.com/livenews/3215156)（转述）
+
+### 12-18｜保持·｜市场事件
+
+Mercor确认11月底遭遇网络攻击并暂停部分项目，据福布斯报道，Anthropic和谷歌均已暂停合作。（福布斯）
+
+- 事前预期（，）：：未取得｜来源未取得
+- 实际：Mercor确认11月底遭遇网络攻击并暂停部分项目，据福布斯报道，Anthropic和谷歌均已暂停合作。：未取得
+- 偏离：。福布斯称Anthropic暂停与数据供应商Mercor合作。（定性，无法按数值核对）
+- 之后预期（2026-12-18）：据福布斯报道，Anthropic已暂停与Mercor的合作。：未取得｜[华尔街见闻](https://wallstreetcn.com/livenews/3216575)（转述）

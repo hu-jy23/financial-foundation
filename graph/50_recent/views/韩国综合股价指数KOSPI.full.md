@@ -3,14 +3,14 @@ id: RXV-韩国综合股价指数KOSPI
 type: recent_expectations_view
 node: 韩国综合股价指数KOSPI
 node_type: 对象
-as_of: 2026-12-16
+as_of: 2026-12-18
 generated: true
 schema: v3
 ---
 
 # 韩国综合股价指数KOSPI（对象节点）：近期预期
 
-生成文件（截点 2026-12-16），不要手改。底层数据来自单源 `shocks.jsonl` + 节点同构记录 + 活跃主线。
+生成文件（截点 2026-12-18），不要手改。底层数据来自单源 `shocks.jsonl` + 节点同构记录 + 活跃主线。
 
 ## 当前活跃预期主线
 
