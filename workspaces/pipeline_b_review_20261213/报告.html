@@ -1,0 +1,314 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>管线 B · 预期审查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#1e3436;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif;overflow-wrap:anywhere}main{margin:auto;width:min(1040px,92%);padding-bottom:8vh}header{background:#113638;color:#fff;padding:38px max(4%,(100% - 1040px)/2)}h1,h2,h3,p{margin:.4em 0}h1{font:700 clamp(26px,4vw,42px)/1.3 serif}header p{color:#daefea;max-width:850px}small,footer,.meta{font-size:13px;color:#556969}header small{color:#a5dfca;letter-spacing:2px}a{color:#15695c;text-underline-offset:4px}nav,footer,.filters{display:flex;gap:8px 18px;flex-wrap:wrap}nav{padding-bottom:18px}nav a{font-weight:600}h2{margin-top:38px;line-height:1.4}h3{font-size:18px}article,section{background:white;border:1px solid #dbe2dc;border-radius:12px;margin:13px 0;padding:20px}article{border-left:4px solid #7caba2}article[data-a="纠错"]{border-left-color:#bb564b}article[data-a="待核"]{border-left-color:#cb9239}.badge,button{display:inline-block;font-size:14px;border:1px solid #cad9d4;border-radius:20px;padding:5px 14px;background:#fff;color:#205d5b}button{cursor:pointer}button.active{background:#15554f;color:white}.filters{gap:7px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grid>div{padding:14px;border-radius:7px}summary{cursor:pointer;font-weight:600}details{margin-top:10px}pre{white-space:pre-wrap;word-break:break-word;font:13px/1.55 monospace}.old{background:#fff0ee;color:#873833}.new{background:#e6f6ef;color:#135b48}.why{background:#fff3dd;color:#774810;padding:10px 14px;border-radius:7px}footer{margin-top:12px}.note{background:#e7eeec;padding:14px;border-radius:7px}.top{position:fixed;right:12px;bottom:14px;background:#113638;color:white;border-radius:40px;padding:5px 12px;text-decoration:none}li{margin:7px 0}code{font-size:14px}hr{border:0;border-top:1px solid #dde5e2;margin:14px 0}#filters{position:sticky;top:0;z-index:1;background:#f5f5ef;padding:1px 0;border-bottom:1px solid #cad9d4}article{scroll-margin-top:140px}@media(max-width:680px){.grid{grid-template-columns:1fr}article,section{padding:14px}button{font-size:13px;padding:4px 10px}body{font-size:15px}#filters{position:static}}@media print{button,.top,nav{display:none}article{break-inside:avoid}#filters{position:static}}
+</style><header id="top"><small>FINANCIAL FOUNDATION　 /　 2026.12.13</small><h1>研报里的预期，经得起下一条新闻吗？</h1><p>管线 B 审查　·　CoreWeave 10 条　 /　GPU 与 AI 加速器 11 条</p></header><main>
+<h2>先解决旧预期回流和同日覆盖，再扩量</h2>
+<nav><a href="#list">逐条审阅 ↓</a><a href="#reverse">原文反查 ↓</a><a href="#tools">管线实测 ↓</a><a href="#scope">核查范围 ↓</a></nav>
+<div class="grid"><div class="old"><b>12 月 12 日 · 活跃预期</b><p>CoreWeave 预计未来三个月收约 90 亿美元预付款及保证金。另一条卡又把这笔钱放到明年一季度。</p></div><div class="new"><b>12 月 7 日 · 同一节点已有的修订</b><p>管理层将三季度业绩会后三个月的预期上调至超过 105 亿美元。实际到账仍需跟踪。<a href="#C02">查看 C02</a></p></div></div>
+<section><b>一个能检验快图的问题</b><p>假设同口径最终到账 100 亿美元，消息相对预期如何？只读活跃卡会答“超过预期”，沿时间线读则是“低于最新预期”。这个数字仅用于演示，库中没有据此确认到账。</p>
+<p>21 条均标 12 月 12 日，均缺独立的 <code>source</code> 字段。11 条在提出方文字中夹带文章编号，另外 10 条连编号也没有。统一截止日可以保留。每条还需记录原判断何时公开、对应哪段期间、何时入库，以及后来由哪条记录修订。</p></section>
+<h2 id="list">逐条审阅</h2>
+<p>每条按首要处理方式计一次。红色摘录原卡，橙色解释判断，绿色给出建议稿。原始字段可展开查看。文末链接指向本地原文，L 为行号。</p>
+<div id="filters"><div class="filters"><button data-n="" class="active">两个节点</button><button data-n="C" class="">CoreWeave</button><button data-n="G" class="">GPU与AI加速器</button></div><div class="filters"><button data-a="" class="active">全部 21</button><button data-a="纠错" class="">纠错 9</button><button data-a="拆分" class="">拆分 6</button><button data-a="移位" class="">移位 4</button><button data-a="待核" class="">待核 1</button><button data-a="保留" class="">保留 1</button></div><small id="hits">显示 21 条</small></div><article id="C01" data-a="拆分" data-n="C"><span class="badge">拆分</span>　<small>C01　CoreWeave　/　共识与目标</small>
+<h3>利息占比是谁算的</h3><div class="grid"><div class="old"><b>原卡</b><p>2026全年营收与CapEx指引 · 营收指引130亿–133亿美元；CapEx指引370亿–390亿美元（近营收上限3倍）；Q4净利息指引10.5亿–11.5亿美元（占营收升至30.6%）</p></div><div class="new"><b>建议</b><p>公司重申 2026 年营收 130–133 亿美元、资本开支 370–390 亿。另列四季度利息费用 10.5–11.5 亿。30.6% 仅作 12 月 3 日文章估算。</p></div></div>
+<p class="why">收入、资本开支和四季度利息区间可定位。30.6% 出自另一篇分析，当前写法把它也归给公司。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-fy26-rev-capex-guidance&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;共识与目标&quot;,
+  &quot;scope&quot;: &quot;CoreWeave 2026全年营收与资本开支&quot;,
+  &quot;metric&quot;: &quot;2026全年营收与CapEx指引&quot;,
+  &quot;horizon&quot;: &quot;2026全年&quot;,
+  &quot;expected&quot;: &quot;营收指引130亿–133亿美元；CapEx指引370亿–390亿美元（近营收上限3倍）；Q4净利息指引10.5亿–11.5亿美元（占营收升至30.6%）&quot;,
+  &quot;holder_type&quot;: &quot;公司目标&quot;,
+  &quot;holder&quot;: &quot;CoreWeave Q3财报指引（见闻VIP 3786114/3786006）&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E5%86%8510%E6%9C%88%E7%BB%8F%E6%B5%8E%E8%BE%B9%E9%99%85%E6%94%BE%E7%BC%93%EF%BC%8C%E7%BE%8EAI%E8%9E%8D%E8%B5%84%E4%B8%8E%E5%9B%9E%E6%8A%A5%E5%8C%B9%E9%85%8D%E6%88%90%E7%84%A6%E7%82%B9%EF%BC%8C%E5%8E%9F%E6%B2%B9%E5%86%B2%E5%87%BB%E4%BB%A4%E5%9B%BD%E5%86%85%E7%87%83%E6%B2%B9%E8%BD%A6%E5%A2%9E%E9%95%BF%E6%89%BF%E5%8E%8B---1117%E5%AE%8F%E8%A7%82%E8%84%B1%E6%B0%B4/article.md" title="国内10月经济边际放缓，美AI融资与回报匹配成焦点，原油冲击令国内燃油车增长承压---1117宏观脱水">11-17 · 苏健城 · 3786114 L40 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗">11-20 · 安海 · 3786006 L45 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？">12-03 · 安海 · 3786967 L115 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/CoreWeave.full.md" title="CoreWeave 时间线">图内 L133–138 ↗</a></footer></article><article id="C02" data-a="纠错" data-n="C"><span class="badge">纠错</span>　<small>C02　CoreWeave　/　共识与目标</small>
+<h3>旧预付款预测仍在活跃栏</h3><div class="grid"><div class="old"><b>原卡</b><p>未来3个月客户预付款及2027–2028旧卡续约潜力 · 未来3个月预计收约90亿美元预付款与保证金（超30亿来自无债存量集群续签）；2027–2028到期设备按现价对应近100亿美元增量年化收入 · D.A. Davidson认为数据中心收益难覆盖累积债务成本；空方质疑GPU 6年折旧过长</p></div><div class="new"><b>建议</b><p>12 月 7 日，管理层将三季度业绩会后三个月的预付款及押金预期从约 90 亿美元上调至超过 105 亿美元。后续看实际到账。</p>约 90 亿保留在旧版本。把 2027–28 年到期设备按现价续租的潜在收入另记为条件估算。</div></div>
+<p class="why">12 月 7 日时间线已上修同一窗口的预测。旧卡续租的潜在年收入按现价测算，和三个月内的现金流分属不同期间。分析师担忧偿债成本，也没有直接否定这笔回款。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-prepayments-and-renewal&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;共识与目标&quot;,
+  &quot;scope&quot;: &quot;CoreWeave 客户预付款与旧卡续约收入&quot;,
+  &quot;metric&quot;: &quot;未来3个月客户预付款及2027–2028旧卡续约潜力&quot;,
+  &quot;horizon&quot;: &quot;2026.11–2028&quot;,
+  &quot;expected&quot;: &quot;未来3个月预计收约90亿美元预付款与保证金（超30亿来自无债存量集群续签）；2027–2028到期设备按现价对应近100亿美元增量年化收入&quot;,
+  &quot;holder_type&quot;: &quot;公司目标&quot;,
+  &quot;holder&quot;: &quot;CoreWeave 管理层（见闻VIP 3786006）&quot;,
+  &quot;divergence&quot;: &quot;D.A. Davidson认为数据中心收益难覆盖累积债务成本；空方质疑GPU 6年折旧过长&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗">11-20 · 安海 · 3786006 L35,43,59 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/CoreWeave.full.md" title="CoreWeave 时间线">图内 L142–147 ↗</a></footer></article><article id="C03" data-a="拆分" data-n="C"><span class="badge">拆分</span>　<small>C03　CoreWeave　/　共识与目标</small>
+<h3>公司缺口与全行业发行量</h3><div class="grid"><div class="old"><b>原卡</b><p>独立卖方测算融资缺口 · 伯恩斯坦与汇丰独立测算融资缺口约330亿美元；同期美银预计2027全行业AI信贷发行6850亿美元</p></div><div class="new"><b>建议</b><p>12 月 3 日文章转述伯恩斯坦及汇丰对 CoreWeave 融资缺口约 330 亿美元的估算。保留口径待核标记，不填推测年份。</p>行业发行量移到 AI 融资相关节点。比较公司最新说法前，先核对纳入项目和融资主体。</div></div>
+<p class="why">330 亿对应公司融资缺口，所引段落未列明确期间。6,850 亿是美银对 2027 年全行业发行量的预测。公司 12 月 7 日的说法又限定了母公司与既有订单。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-funding-gap-street&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;共识与目标&quot;,
+  &quot;scope&quot;: &quot;CoreWeave 外部资金缺口&quot;,
+  &quot;metric&quot;: &quot;独立卖方测算融资缺口&quot;,
+  &quot;horizon&quot;: &quot;2026–2027&quot;,
+  &quot;expected&quot;: &quot;伯恩斯坦与汇丰独立测算融资缺口约330亿美元；同期美银预计2027全行业AI信贷发行6850亿美元&quot;,
+  &quot;holder_type&quot;: &quot;卖方共识&quot;,
+  &quot;holder&quot;: &quot;伯恩斯坦、汇丰、美银（见闻VIP 3786967/3785844）&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？">12-03 · 安海 · 3786967 L115 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E9%BB%84%E4%BB%81%E5%8B%8B%E8%B5%B0%E4%BA%86%20%E4%BC%9A%E4%B8%8D%E4%BC%9A%E5%B8%A6%E5%B4%A9%E7%BE%8E%E8%82%A1%EF%BC%9F/article.md" title="黄仁勋走了 会不会带崩美股？">11-16 · 乐鸣 · 3785844 L95 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/CoreWeave.full.md" title="CoreWeave 时间线">图内 L147 ↗</a></footer></article><article id="C04" data-a="拆分" data-n="C"><span class="badge">拆分</span>　<small>C04　CoreWeave　/　市场隐含</small>
+<h3>报价、模型换算与作者判断</h3><div class="grid"><div class="old"><b>原卡</b><p>5年期CDS与无担保债隐含违约率 · 2032债收益率16.9%、2031债触及18%、5Y CDS飙至1534bp，隐含未来5年累计违约率超70%，按困境债与英伟达不再兜底定价 · 较11月6日16%收益率隐含&gt;60%违约率进一步恶化</p></div><div class="new"><b>建议</b><p>12 月 2 日文章列出五年 CDS 1,534bp，并据此估计五年累计违约概率逾 70%。未披露的回收率等假设保留为空。</p>债券收益率按到期年分别标日期。撤下 60% 到 70% 的同口径修订推断，担保预期转入有署名的主线。</div></div>
+<p class="why">11 月文章从债券收益率谈违约风险，12 月文章从 CDS 报价给出估计。两次换算假设未对齐。“英伟达不再兜底”是作者对债价的解释。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-cds-default-implied&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;市场隐含&quot;,
+  &quot;metric&quot;: &quot;5年期CDS与无担保债隐含违约率&quot;,
+  &quot;priced_in&quot;: &quot;2032债收益率16.9%、2031债触及18%、5Y CDS飙至1534bp，隐含未来5年累计违约率超70%，按困境债与英伟达不再兜底定价&quot;,
+  &quot;market_venue&quot;: &quot;债市/CDS&quot;,
+  &quot;revision_note&quot;: &quot;较11月6日16%收益率隐含&gt;60%违约率进一步恶化&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E9%BB%84%E4%BB%81%E5%8B%8B%E8%B5%B0%E4%BA%86%20%E4%BC%9A%E4%B8%8D%E4%BC%9A%E5%B8%A6%E5%B4%A9%E7%BE%8E%E8%82%A1%EF%BC%9F/article.md" title="黄仁勋走了 会不会带崩美股？">11-16 · 乐鸣 · 3785844 L93 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗">11-20 · 安海 · 3786006 L55 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/16.9%25%EF%BC%81%E7%AE%97%E5%8A%9B%E4%BF%A1%E7%94%A8%E6%AC%A1%E8%B4%B7%E6%97%B6%E5%88%BB%EF%BC%9AAI%E5%B7%A8%E5%A4%B4%E8%83%BD%E5%90%A6%E6%92%91%E5%88%B0%E7%8E%B0%E9%87%91%E6%B5%81%E5%85%91%E7%8E%B0%EF%BC%9F/article.md" title="16.9%！算力信用次贷时刻：AI巨头能否撑到现金流兑现？">12-02 · 弋文涛 · 3786796 L9 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/CoreWeave.full.md" title="CoreWeave 时间线">图内 L19–21 ↗</a></footer></article><article id="C05" data-a="移位" data-n="C"><span class="badge">移位</span>　<small>C05　CoreWeave　/　市场隐含</small>
+<h3>园区股权折损属于重估情景</h3><div class="grid"><div class="old"><b>原卡</b><p>CDS隐含利差下的园区股权折损 · 按CDS隐含利差重估25个典型AI园区，抵押品缩水16%–24%、业主股权平均抹去40%，其中CoreWeave园区股权折损高达91%</p></div><div class="new"><b>建议</b><p>在数据中心融资机制下保留案例。按文中利差重估，园区抵押品缩水会放大业主股权损失。</p>参数可追溯后再作量化情景。当前从市场隐含栏撤出。</div></div>
+<p class="why">文章以 CDS 利差重估 25 个园区。91% 指其中 CoreWeave 园区股权的估算折损，样本均值为 40%。它无法直接充当上市公司股价或园区成交记录。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-collateral-equity-haircut&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;市场隐含&quot;,
+  &quot;metric&quot;: &quot;CDS隐含利差下的园区股权折损&quot;,
+  &quot;priced_in&quot;: &quot;按CDS隐含利差重估25个典型AI园区，抵押品缩水16%–24%、业主股权平均抹去40%，其中CoreWeave园区股权折损高达91%&quot;,
+  &quot;market_venue&quot;: &quot;CDS/信用重估&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/16.9%25%EF%BC%81%E7%AE%97%E5%8A%9B%E4%BF%A1%E7%94%A8%E6%AC%A1%E8%B4%B7%E6%97%B6%E5%88%BB%EF%BC%9AAI%E5%B7%A8%E5%A4%B4%E8%83%BD%E5%90%A6%E6%92%91%E5%88%B0%E7%8E%B0%E9%87%91%E6%B5%81%E5%85%91%E7%8E%B0%EF%BC%9F/article.md" title="16.9%！算力信用次贷时刻：AI巨头能否撑到现金流兑现？">12-02 · 弋文涛 · 3786796 L33,39 ↗</a></footer></article><article id="C06" data-a="拆分" data-n="C"><span class="badge">拆分</span>　<small>C06　CoreWeave　/　情景阈值</small>
+<h3>利率三档分别影响谁</h3><div class="grid"><div class="old"><b>原卡</b><p>10年期美债收益率三档融资闸门 · 10Y美债在&gt;5%停留超1季度 / 回落至&lt;4.5% / 站上5.5% · &gt;5%超一季则无担保债窗口实质关闭；&lt;4.5%则二线新云再融资缓解且估值弹性最大；站上5.5%则一线新云含CoreWeave亦被迫卖资产</p></div><div class="new"><b>建议</b><p>11 月 20 日作者判断，若十年期美债收益率升至 5.5%，一线新云也可能出售资产。</p>行业另记高于 5% 超过一个季度的压力与低于 4.5% 的缓解。不要延长至整个 2027 年上半年或倒推条件已经满足。</div></div>
+<p class="why">11 月 20 日原文以未来三个月为讨论期。低于 4.5% 的修复判断指二线新云，5.5% 才明确涉及一线。12 月 11 日另文已讨论无担保市场收缩。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-ust10y-funding-gate&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;情景阈值&quot;,
+  &quot;metric&quot;: &quot;10年期美债收益率三档融资闸门&quot;,
+  &quot;horizon&quot;: &quot;2027Q1–2027H1&quot;,
+  &quot;condition&quot;: &quot;10Y美债在&gt;5%停留超1季度 / 回落至&lt;4.5% / 站上5.5%&quot;,
+  &quot;expected_impact&quot;: &quot;&gt;5%超一季则无担保债窗口实质关闭；&lt;4.5%则二线新云再融资缓解且估值弹性最大；站上5.5%则一线新云含CoreWeave亦被迫卖资产&quot;,
+  &quot;holder&quot;: &quot;见闻VIP（3786006）&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗">11-20 · 安海 · 3786006 L65 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BE%AA%E7%8E%AF%E8%9E%8D%E8%B5%84%E9%81%AD%E9%81%87%E7%B4%A7%E7%BC%A9%E5%91%A8%E6%9C%9F%EF%BC%9AAI%E5%9F%BA%E5%BB%BA%E7%9A%84%E9%9B%B7%E6%9B%BC%E6%97%B6%E5%88%BB%E4%BC%9A%E5%90%A6%E5%88%B0%E6%9D%A5%EF%BC%9F/article.md" title="循环融资遭遇紧缩周期：AI基建的雷曼时刻会否到来？">12-11 · 弋文涛 · 3787892 L11 ↗</a></footer></article><article id="C07" data-a="纠错" data-n="C"><span class="badge">纠错</span>　<small>C07　CoreWeave　/　情景阈值</small>
+<h3>四个冲击没有同一个后果</h3><div class="grid"><div class="old"><b>原卡</b><p>项目IRR跌破WACC四道敏感性阈值 · 现货算力价跌&gt;15%（散单）或&gt;40%（整体）、SOFR上行+200bp、或建设延期&gt;1季度 · 分别击穿散单IRR、公司整体IRR或令长单与整体项目IRR同时低于WACC，迫使放缓扩张</p></div><div class="new"><b>建议</b><p>在该模型中，现货价跌逾 15% 使散单项目 IRR 低于 WACC，跌逾 40% 则使整体 IRR 低于 WACC。延期超过一季影响长单和整体项目。</p>SOFR 上升 200bp 单列，按原文记 WACC 上升 0.5%、平均 ROIC 下降 0.15%。删除无出处的“2027 全年”及必然放缓扩张结论。</div></div>
+<p class="why">国信模型假设五年折旧、八成长单、约半数债务与 SOFR 挂钩。SOFR 上升一项只报告资本成本与资本回报的变动，原卡标题却把四项都写成 IRR 跌破 WACC。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-project-irr-four-gates&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;情景阈值&quot;,
+  &quot;metric&quot;: &quot;项目IRR跌破WACC四道敏感性阈值&quot;,
+  &quot;horizon&quot;: &quot;2027全年&quot;,
+  &quot;condition&quot;: &quot;现货算力价跌&gt;15%（散单）或&gt;40%（整体）、SOFR上行+200bp、或建设延期&gt;1季度&quot;,
+  &quot;expected_impact&quot;: &quot;分别击穿散单IRR、公司整体IRR或令长单与整体项目IRR同时低于WACC，迫使放缓扩张&quot;,
+  &quot;holder&quot;: &quot;国信证券模型（见闻VIP 3786006）&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗">11-20 · 安海 · 3786006 L71 ↗</a></footer></article><article id="C08" data-a="待核" data-n="C"><span class="badge">待核</span>　<small>C08　CoreWeave　/　催化窗口</small>
+<h3>Meta 担保贷款是否已完成定价</h3><div class="grid"><div class="old"><b>原卡</b><p>2026-12（近期） · CoreWeave 45亿美元Meta担保贷款出售定价与认购 · 检验具备投资级租户背书的资产抵押融资渠道是否依然畅通</p></div><div class="new"><b>建议</b><p>待核贷款主体、担保方、金额与批次。若为同笔，定价转入已发生记录，只跟踪尚待披露的认购或交割。</p>核清前退出活跃日历。不能把“下一步跟踪”改成锁定的 12 月事件。</div></div>
+<p class="why">12 月 2 日文章点名 45 亿美元贷款，但没有确定交割日。时间线另载 DDTL 4.5 最终定价。仅凭 4.5 这个编号无法确认是同一笔。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-meta-guaranteed-loan-sale&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;催化窗口&quot;,
+  &quot;window_date&quot;: &quot;2026-12（近期）&quot;,
+  &quot;event_desc&quot;: &quot;CoreWeave 45亿美元Meta担保贷款出售定价与认购&quot;,
+  &quot;key_focus&quot;: &quot;检验具备投资级租户背书的资产抵押融资渠道是否依然畅通&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/16.9%25%EF%BC%81%E7%AE%97%E5%8A%9B%E4%BF%A1%E7%94%A8%E6%AC%A1%E8%B4%B7%E6%97%B6%E5%88%BB%EF%BC%9AAI%E5%B7%A8%E5%A4%B4%E8%83%BD%E5%90%A6%E6%92%91%E5%88%B0%E7%8E%B0%E9%87%91%E6%B5%81%E5%85%91%E7%8E%B0%EF%BC%9F/article.md" title="16.9%！算力信用次贷时刻：AI巨头能否撑到现金流兑现？">12-02 · 弋文涛 · 3786796 L61 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/CoreWeave.full.md" title="CoreWeave 时间线">图内 L122–129 ↗</a></footer></article><article id="C09" data-a="纠错" data-n="C"><span class="badge">纠错</span>　<small>C09　CoreWeave　/　催化窗口</small>
+<h3>一季度压力测试混入已失效的基准</h3><div class="grid"><div class="old"><b>原卡</b><p>2027Q1 · 新云再融资与IPO大考叠加联储1/3月加息、美债务上限及90亿预付款到账兑现 · 流动性收紧下是否出现首单新云违约，以及CoreWeave预付款能否如期替代无担保发债</p></div><div class="new"><b>建议</b><p>若 2027 年一季度融资条件继续收紧，观察依赖再融资或 IPO 的新云能否续接资金。该判断归 12 月 11 日作者。</p>移到行业情景。CoreWeave 只保留 C02 的最新回款观察，会议日程单列。</div></div>
+<p class="why">原文把加息路径、债务上限压力与新云融资叠加为风险推演。卡片把政策结果写进日程，又将旧预付款预测写成应到账数。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-2027q1-stress-window&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;催化窗口&quot;,
+  &quot;window_date&quot;: &quot;2027Q1&quot;,
+  &quot;event_desc&quot;: &quot;新云再融资与IPO大考叠加联储1/3月加息、美债务上限及90亿预付款到账兑现&quot;,
+  &quot;key_focus&quot;: &quot;流动性收紧下是否出现首单新云违约，以及CoreWeave预付款能否如期替代无担保发债&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BE%AA%E7%8E%AF%E8%9E%8D%E8%B5%84%E9%81%AD%E9%81%87%E7%B4%A7%E7%BC%A9%E5%91%A8%E6%9C%9F%EF%BC%9AAI%E5%9F%BA%E5%BB%BA%E7%9A%84%E9%9B%B7%E6%9B%BC%E6%97%B6%E5%88%BB%E4%BC%9A%E5%90%A6%E5%88%B0%E6%9D%A5%EF%BC%9F/article.md" title="循环融资遭遇紧缩周期：AI基建的雷曼时刻会否到来？">12-11 · 弋文涛 · 3787892 L51–61 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/CoreWeave.full.md" title="CoreWeave 时间线">图内 L142–147 ↗</a></footer></article><article id="C10" data-a="拆分" data-n="C"><span class="badge">拆分</span>　<small>C10　CoreWeave　/　催化窗口</small>
+<h3>州级审批与旧卡供给</h3><div class="grid"><div class="old"><b>原卡</b><p>2027-01 · 得州议会复会审议数据中心立法、新当选民主党州长履职及SpaceX 5万块H200折价交付 · 州级限建/电网成本分摊政策落地节奏及折价H200交付对现货租金二次冲击</p></div><div class="new"><b>建议</b><p>州级审批进展挂到数据中心。SpaceX 将约 5 万块 H200 对应算力重新挂牌，拟于 2027 年初交付，转到 GPU 租赁供给。</p>CoreWeave 只接收相关机制的投影，后续盯同行报价对其续约的影响。</div></div>
+<p class="why">得州议会复会、州长履职、二手算力回流由不同主体推动。原文只说 2027 年初交付，挂牌也不能证明已出租。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;CoreWeave-2027-01-state-permits&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;CoreWeave&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;催化窗口&quot;,
+  &quot;window_date&quot;: &quot;2027-01&quot;,
+  &quot;event_desc&quot;: &quot;得州议会复会审议数据中心立法、新当选民主党州长履职及SpaceX 5万块H200折价交付&quot;,
+  &quot;key_focus&quot;: &quot;州级限建/电网成本分摊政策落地节奏及折价H200交付对现货租金二次冲击&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗">11-20 · 安海 · 3786006 L67 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BE%AA%E7%8E%AF%E8%9E%8D%E8%B5%84%E9%81%AD%E9%81%87%E7%B4%A7%E7%BC%A9%E5%91%A8%E6%9C%9F%EF%BC%9AAI%E5%9F%BA%E5%BB%BA%E7%9A%84%E9%9B%B7%E6%9B%BC%E6%97%B6%E5%88%BB%E4%BC%9A%E5%90%A6%E5%88%B0%E6%9D%A5%EF%BC%9F/article.md" title="循环融资遭遇紧缩周期：AI基建的雷曼时刻会否到来？">12-11 · 弋文涛 · 3787892 L61 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？">12-03 · 安海 · 3786967 L31,47 ↗</a></footer></article><article id="G01" data-a="拆分" data-n="G"><span class="badge">拆分</span>　<small>G01　GPU与AI加速器　/　共识与目标</small>
+<h3>加速器支出与云厂总预算</h3><div class="grid"><div class="old"><b>原卡</b><p>2026–2030全球AI算力资本开支路径 · SemiAnalysis预测全球加速器CapEx为3920/6270/7580/7960/9230亿美元（2030下修39.7%中价格贡献62%） · 大摩维持2027/2028超大规模云总CapEx 1.6万亿/1.8万亿美元不变（含土建电力，方向与SA砍2028加速器28%相反）</p></div><div class="new"><b>建议</b><p>11 月 19 日文章转述 SemiAnalysis 将 2028 年全球加速器支出从 1.054 万亿美元下调至 7,580 亿美元，降幅 28.1%。</p>云厂总资本开支另存，同期并列时标清包含土建和电力。价格贡献 62% 仅对应 2030 年下修的分解。</div></div>
+<p class="why">五年序列和价格贡献可以定位。单家研究团队的预测被标成卖方共识，大摩维持云厂总开支预测不变，却被写成与芯片支出下修方向相反。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-global-capex-divergence&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;共识与目标&quot;,
+  &quot;scope&quot;: &quot;全球AI加速器CapEx（芯片口径）vs 超大规模云总CapEx&quot;,
+  &quot;metric&quot;: &quot;2026–2030全球AI算力资本开支路径&quot;,
+  &quot;horizon&quot;: &quot;2026–2030&quot;,
+  &quot;expected&quot;: &quot;SemiAnalysis预测全球加速器CapEx为3920/6270/7580/7960/9230亿美元（2030下修39.7%中价格贡献62%）&quot;,
+  &quot;holder_type&quot;: &quot;卖方共识&quot;,
+  &quot;holder&quot;: &quot;SemiAnalysis（见闻VIP 3786079）&quot;,
+  &quot;divergence&quot;: &quot;大摩维持2027/2028超大规模云总CapEx 1.6万亿/1.8万亿美元不变（含土建电力，方向与SA砍2028加速器28%相反）&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%98%AF%E6%82%B2%E8%A7%82%E7%9A%84%E5%BC%80%E5%A7%8B%E8%BF%98%E6%98%AF%E7%BB%93%E6%9D%9F%EF%BC%9FSemiAnalysis%E5%A4%A7%E5%B9%85%E5%BA%A6%E4%B8%8B%E4%BF%AEAI%20%E7%AE%97%E5%8A%9B%E9%A2%84%E6%B5%8B%EF%BC%8C%E4%BA%A7%E4%B8%9A%E9%87%8D%E8%B9%88%E8%A6%86%E8%BE%99%EF%BC%9F/article.md" title="是悲观的开始还是结束？SemiAnalysis大幅度下修AI 算力预测，产业重蹈覆辙？">11-19 · 安海 · 3786079 L23,37,83 ↗</a></footer></article><article id="G02" data-a="纠错" data-n="G"><span class="badge">纠错</span>　<small>G02　GPU与AI加速器　/　共识与目标</small>
+<h3>两组 TPU 预测被拼成一个区间</h3><div class="grid"><div class="old"><b>原卡</b><p>2026–2029 TPU总出货与供应链份额 · 郭明錤/产业调研预计TPU出货400万/800–900万/1400–2000万/1600–1800万颗，联发科份额升至55%–60% · SemiAnalysis对联发科TPU大幅砍单，结论与郭明錤完全相反</p></div><div class="new"><b>建议</b><p>2028 年谷歌 TPU 出货，郭明錤预计 1,400–1,500 万颗，12 月 3 日文章所引产业调研预计 1,500–2,000 万颗。</p>联发科份额单列，分别保留各自年份和来源。总出货、供应份额、单一供应商订单可独立变化。</div></div>
+<p class="why">2028 年 1,400–2,000 万颗拼接了两组区间的端点，读者会误以为同一预测者给出了这么宽的区间。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-google-tpu-mtk-divergence&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;共识与目标&quot;,
+  &quot;scope&quot;: &quot;谷歌TPU出货量与联发科份额&quot;,
+  &quot;metric&quot;: &quot;2026–2029 TPU总出货与供应链份额&quot;,
+  &quot;horizon&quot;: &quot;2026–2029&quot;,
+  &quot;expected&quot;: &quot;郭明錤/产业调研预计TPU出货400万/800–900万/1400–2000万/1600–1800万颗，联发科份额升至55%–60%&quot;,
+  &quot;holder_type&quot;: &quot;卖方共识&quot;,
+  &quot;holder&quot;: &quot;郭明錤与产业调研（见闻VIP 3786079）&quot;,
+  &quot;divergence&quot;: &quot;SemiAnalysis对联发科TPU大幅砍单，结论与郭明錤完全相反&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%98%AF%E6%82%B2%E8%A7%82%E7%9A%84%E5%BC%80%E5%A7%8B%E8%BF%98%E6%98%AF%E7%BB%93%E6%9D%9F%EF%BC%9FSemiAnalysis%E5%A4%A7%E5%B9%85%E5%BA%A6%E4%B8%8B%E4%BF%AEAI%20%E7%AE%97%E5%8A%9B%E9%A2%84%E6%B5%8B%EF%BC%8C%E4%BA%A7%E4%B8%9A%E9%87%8D%E8%B9%88%E8%A6%86%E8%BE%99%EF%BC%9F/article.md" title="是悲观的开始还是结束？SemiAnalysis大幅度下修AI 算力预测，产业重蹈覆辙？">11-19 · 安海 · 3786079 L85 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？">12-03 · 安海 · 3786967 L95 ↗</a></footer></article><article id="G03" data-a="纠错" data-n="G"><span class="badge">纠错</span>　<small>G03　GPU与AI加速器　/　共识与目标</small>
+<h3>跨年份的渗透率无法直接相减</h3><div class="grid"><div class="old"><b>原卡</b><p>国产算力替代与超节点放量节奏 · 大摩看中国AI芯片自给率由2025年35%升至2027年68%、2030年95%；2027H1推理国产化超70%，2027Q1因压货消化与产品空窗为未来三年同比最差季度 · 2028国产超节点渗透率国海看55% vs 中金2027看25%，远期分歧达20pct</p></div><div class="new"><b>建议</b><p>2026 年超节点渗透率，国海约 15%，中金约 12%，相差 3 个百分点。远期各列原年份。</p>再把芯片自给率、推理国产化率及一季度出货节奏分别归给对应机构或作者。</div></div>
+<p class="why">原卡漏列 3786958。该文也写了远期相差 20 个百分点，但列出的 55% 对应 2028 年、25% 对应 2027 年。文内数据不足以复算同年差值。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-cn-self-sufficiency-ramp&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;共识与目标&quot;,
+  &quot;scope&quot;: &quot;中国AI芯片自给率与国产超节点渗透率&quot;,
+  &quot;metric&quot;: &quot;国产算力替代与超节点放量节奏&quot;,
+  &quot;horizon&quot;: &quot;2026–2030&quot;,
+  &quot;expected&quot;: &quot;大摩看中国AI芯片自给率由2025年35%升至2027年68%、2030年95%；2027H1推理国产化超70%，2027Q1因压货消化与产品空窗为未来三年同比最差季度&quot;,
+  &quot;holder_type&quot;: &quot;卖方共识&quot;,
+  &quot;holder&quot;: &quot;大摩、国海、中金（见闻VIP 3786156/3787158/3786255）&quot;,
+  &quot;divergence&quot;: &quot;2028国产超节点渗透率国海看55% vs 中金2027看25%，远期分歧达20pct&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/BIS%E6%96%B0%E8%A7%84%EF%BC%9A%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E6%A0%BC%E5%B1%80%EF%BC%9F/article.md" title="BIS新规：如何影响全球算力格局？">11-19 · 安海 · 3786156 L87 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BD%93%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E5%BC%80%E5%A7%8B%E7%94%A8ROI%E8%AF%B4%E8%AF%9D%EF%BC%9ADeepseek%E5%92%8C%E6%98%87%E8%85%BE%E5%9C%A8%E7%94%A8%E6%95%B0%E5%AD%97%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E4%BB%80%E4%B9%88%EF%BC%9F/article.md" title="当国产算力开始用ROI说话：Deepseek和昇腾在用数字告诉我们什么？">12-08 · 安海 · 3787158 L103 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E8%B6%85%E8%8A%82%E7%82%B9%EF%BC%9ABIS%E6%96%B0%E8%A7%84%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E4%BA%A7%E4%B8%9A%E6%A0%BC%E5%B1%80%E6%9C%89%E4%BD%95%E5%BD%B1%E5%93%8D%EF%BC%9F/article.md" title="国产超节点：BIS新规之后，算力产业格局有何影响？">11-27 · 安海 · 3786255 L81 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E7%A0%B4%E5%B1%80%EF%BC%9A%E5%9B%BD%E4%BA%A7%E5%AD%98%E7%AE%97%E6%8C%81%E7%BB%AD%E8%BF%AD%E4%BB%A3%EF%BC%9F%20%E7%AE%97%E5%8A%9B%E5%A6%82%E4%BD%95%E8%BF%8E%E6%9D%A5%E7%AA%81%E7%A0%B4%EF%BC%9F/article.md" title="国产算力破局：国产存算持续迭代？ 算力如何迎来突破？">12-02 · 安海 · 3786958 L99 ↗</a></footer></article><article id="G04" data-a="移位" data-n="G"><span class="badge">移位</span>　<small>G04　GPU与AI加速器　/　共识与目标</small>
+<h3>测试设备销售与光引擎出货</h3><div class="grid"><div class="old"><b>原卡</b><p>测试设备市场规模与CPO光引擎出货 · SEMI看全球测试设备2026年增31%至153亿美元、2028年208亿美元；Bernstein看CPO光引擎2027年1000万增至2030年6600万颗</p></div><div class="new"><b>建议</b><p>测试设备销售额归半导体设备与材料，光引擎出货跟踪互联需求。GPU 节点留下连接两者的机制。</p>多裸片封装提高失效代价，厂商因而愿意在封装前投入更多测试。观察测试时长和覆盖率。</div></div>
+<p class="why">数字各有出处，但指标分别以美元和颗数计。原卡还列了未对应这两个数字的机构，标题提到中国却只有全球预测。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-test-equip-cpo-growth&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;共识与目标&quot;,
+  &quot;scope&quot;: &quot;全球及中国半导体测试设备与CPO光引擎&quot;,
+  &quot;metric&quot;: &quot;测试设备市场规模与CPO光引擎出货&quot;,
+  &quot;horizon&quot;: &quot;2026–2030&quot;,
+  &quot;expected&quot;: &quot;SEMI看全球测试设备2026年增31%至153亿美元、2028年208亿美元；Bernstein看CPO光引擎2027年1000万增至2030年6600万颗&quot;,
+  &quot;holder_type&quot;: &quot;卖方共识&quot;,
+  &quot;holder&quot;: &quot;SEMI、中信建投、Bernstein（见闻VIP 3787071）&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/AI%E8%8A%AF%E7%89%87%E8%B6%8A%E5%BC%BA%EF%BC%8C%E6%B5%8B%E8%AF%95%E8%B6%8A%E8%B4%B5%EF%BC%9F%E4%B8%80%E4%B8%AA%E8%A2%AB%E4%BD%8E%E4%BC%B0%E7%9A%84%E5%8D%8A%E5%AF%BC%E4%BD%93%E5%B8%82%E5%9C%BA%E6%AD%A3%E5%9C%A8%E5%B4%9B%E8%B5%B7/article.md" title="AI芯片越强，测试越贵？一个被低估的半导体市场正在崛起">12-04 · 高猷嘉 · 3787071 L17,55–61,71 ↗</a></footer></article><article id="G05" data-a="移位" data-n="G"><span class="badge">移位</span>　<small>G05　GPU与AI加速器　/　市场隐含</small>
+<h3>股价反应能支持多强的结论</h3><div class="grid"><div class="old"><b>原卡</b><p>海外AI硬件情绪与盈利定价错位 · 英伟达在SA下修报告前已跌34.7%、发布后仅跌6.1%，说明无限支票簿情绪已近出清，但卖方盈利预测尚未计入ASP下修29%–44%带来的2027–2028毛利率压缩</p></div><div class="new"><b>建议</b><p>11 月 19 日作者认为，市场对融资风险的反应已减弱，芯片降价对未来毛利率的影响仍可能推动盈利预测下调。</p>移入 NVIDIA 相关主线并保留提出时间。后续比较同一财年的盈利预测修订。</div></div>
+<p class="why">作者用报告前后跌幅讨论情绪释放，又对盈利预测调整作出判断。两段股价表现无法单独量出利空被计入的比例。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-overseas-priced-in-gap&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;市场隐含&quot;,
+  &quot;metric&quot;: &quot;海外AI硬件情绪与盈利定价错位&quot;,
+  &quot;priced_in&quot;: &quot;英伟达在SA下修报告前已跌34.7%、发布后仅跌6.1%，说明无限支票簿情绪已近出清，但卖方盈利预测尚未计入ASP下修29%–44%带来的2027–2028毛利率压缩&quot;,
+  &quot;market_venue&quot;: &quot;美股&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%98%AF%E6%82%B2%E8%A7%82%E7%9A%84%E5%BC%80%E5%A7%8B%E8%BF%98%E6%98%AF%E7%BB%93%E6%9D%9F%EF%BC%9FSemiAnalysis%E5%A4%A7%E5%B9%85%E5%BA%A6%E4%B8%8B%E4%BF%AEAI%20%E7%AE%97%E5%8A%9B%E9%A2%84%E6%B5%8B%EF%BC%8C%E4%BA%A7%E4%B8%9A%E9%87%8D%E8%B9%88%E8%A6%86%E8%BE%99%EF%BC%9F/article.md" title="是悲观的开始还是结束？SemiAnalysis大幅度下修AI 算力预测，产业重蹈覆辙？">11-19 · 安海 · 3786079 L107,109 ↗</a></footer></article><article id="G06" data-a="纠错" data-n="G"><span class="badge">纠错</span>　<small>G06　GPU与AI加速器　/　市场隐含</small>
+<h3>模型假设被写成成本线</h3><div class="grid"><div class="old"><b>原卡</b><p>GPU现货租金隐含稀缺溢价与估值锚 · B300现货跌24%至10.87美元/时、SpaceX小集群降至10–12美元/时，零售稀缺溢价归零并逼近GB300 12美元成本线，算力链估值锚已从订单转向信用利差</p></div><div class="new"><b>建议</b><p>12 月 3 日文章记录 B300 每小时 10.87 美元，较 10 月中旬高点下跌 24%。SpaceX 小客户报价接近大客户。</p>按卡型和租期进入观测指标。删去“逼近成本线”，信用利差主导估值的观点另附作者及论据。</div></div>
+<p class="why">10.87 美元对应 B300 成交指数，12 美元是 GB300 模型的租金假设。价差消失限于 SpaceX 不同客户规模的报价。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-spot-rental-zero-premium&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;市场隐含&quot;,
+  &quot;metric&quot;: &quot;GPU现货租金隐含稀缺溢价与估值锚&quot;,
+  &quot;priced_in&quot;: &quot;B300现货跌24%至10.87美元/时、SpaceX小集群降至10–12美元/时，零售稀缺溢价归零并逼近GB300 12美元成本线，算力链估值锚已从订单转向信用利差&quot;,
+  &quot;market_venue&quot;: &quot;现货算力市场&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？">12-03 · 安海 · 3786967 L7,27,63,73 ↗</a></footer></article><article id="G07" data-a="移位" data-n="G"><span class="badge">移位</span>　<small>G07　GPU与AI加速器　/　市场隐含</small>
+<h3>同一作者的三篇解读被合并为市场定价</h3><div class="grid"><div class="old"><b>原卡</b><p>国产算力板块轮动与期权定价 · 国产超节点股价按2028增速坍塌定价且仅计入推理第一阶段，尚未给系统工程溢价与训练国产化第二阶段定价；同时全链隐含BIS管制永久趋紧假设</p></div><div class="new"><b>建议</b><p>12 月 8 日文章判断，市场更关注推理替代，对训练侧规模验证的价值估计偏低。</p>保留为作者主线。监管放松转情景，去掉“全链”和期权市场的表述。</div></div>
+<p class="why">超节点增速、训练替代和监管持续性分见安海的三篇文章，属于同一作者的连续判断，没有可直接反推这些判断的统一价格或期权合约。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-cn-compute-pricing-mismatch&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;市场隐含&quot;,
+  &quot;metric&quot;: &quot;国产算力板块轮动与期权定价&quot;,
+  &quot;priced_in&quot;: &quot;国产超节点股价按2028增速坍塌定价且仅计入推理第一阶段，尚未给系统工程溢价与训练国产化第二阶段定价；同时全链隐含BIS管制永久趋紧假设&quot;,
+  &quot;market_venue&quot;: &quot;A股&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E8%B6%85%E8%8A%82%E7%82%B9%EF%BC%9ABIS%E6%96%B0%E8%A7%84%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E4%BA%A7%E4%B8%9A%E6%A0%BC%E5%B1%80%E6%9C%89%E4%BD%95%E5%BD%B1%E5%93%8D%EF%BC%9F/article.md" title="国产超节点：BIS新规之后，算力产业格局有何影响？">11-27 · 安海 · 3786255 L87 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BD%93%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E5%BC%80%E5%A7%8B%E7%94%A8ROI%E8%AF%B4%E8%AF%9D%EF%BC%9ADeepseek%E5%92%8C%E6%98%87%E8%85%BE%E5%9C%A8%E7%94%A8%E6%95%B0%E5%AD%97%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E4%BB%80%E4%B9%88%EF%BC%9F/article.md" title="当国产算力开始用ROI说话：Deepseek和昇腾在用数字告诉我们什么？">12-08 · 安海 · 3787158 L103,107 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/BIS%E6%96%B0%E8%A7%84%EF%BC%9A%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E6%A0%BC%E5%B1%80%EF%BC%9F/article.md" title="BIS新规：如何影响全球算力格局？">11-19 · 安海 · 3786156 L115 ↗</a></footer></article><article id="G08" data-a="纠错" data-n="G"><span class="badge">纠错</span>　<small>G08　GPU与AI加速器　/　情景阈值</small>
+<h3>独立风险路径被改成同时触发</h3><div class="grid"><div class="old"><b>原卡</b><p>算力下修叙事证伪与二次下修阈值 · 2027Q1云巨头CapEx与大模型Q4净新增ARR重返加速（证伪）；或2027H1出现首单新云实质违约与HBM进一步宽松（确认） · 证伪则2028年28%下修将回补；确认则博通担保变坏账、英伟达1645亿承诺变存货并触发ASP二次下修</p></div><div class="new"><b>建议</b><p>若新云出现实质违约，检查担保损失风险。若 HBM 供给进一步宽松，另看芯片价格及名义支出能否再下修。</p>资本开支和新增 ARR 恢复加速只削弱悲观依据。移除确定的回补幅度和自动确认损失。</div></div>
+<p class="why">原文分别推演新云违约和 HBM 宽松。现卡要求二者同时发生，又把削弱下修依据直接写成回补 28%。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-bear-falsifier-and-confirm&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;情景阈值&quot;,
+  &quot;metric&quot;: &quot;算力下修叙事证伪与二次下修阈值&quot;,
+  &quot;horizon&quot;: &quot;2027Q1–2027H1&quot;,
+  &quot;condition&quot;: &quot;2027Q1云巨头CapEx与大模型Q4净新增ARR重返加速（证伪）；或2027H1出现首单新云实质违约与HBM进一步宽松（确认）&quot;,
+  &quot;expected_impact&quot;: &quot;证伪则2028年28%下修将回补；确认则博通担保变坏账、英伟达1645亿承诺变存货并触发ASP二次下修&quot;,
+  &quot;holder&quot;: &quot;见闻VIP（3786079）&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%98%AF%E6%82%B2%E8%A7%82%E7%9A%84%E5%BC%80%E5%A7%8B%E8%BF%98%E6%98%AF%E7%BB%93%E6%9D%9F%EF%BC%9FSemiAnalysis%E5%A4%A7%E5%B9%85%E5%BA%A6%E4%B8%8B%E4%BF%AEAI%20%E7%AE%97%E5%8A%9B%E9%A2%84%E6%B5%8B%EF%BC%8C%E4%BA%A7%E4%B8%9A%E9%87%8D%E8%B9%88%E8%A6%86%E8%BE%99%EF%BC%9F/article.md" title="是悲观的开始还是结束？SemiAnalysis大幅度下修AI 算力预测，产业重蹈覆辙？">11-19 · 安海 · 3786079 L97,99 ↗</a></footer></article><article id="G09" data-a="纠错" data-n="G"><span class="badge">纠错</span>　<small>G09　GPU与AI加速器　/　情景阈值</small>
+<h3>有效算力、良率与监管条件被捆绑</h3><div class="grid"><div class="old"><b>原卡</b><p>国产算力性价比拐点与BIS放松尾部风险 · 2027国产万卡有效算力转化率由0.55升至0.70且国产HBM良率由25%升至45%；反向若BIS规则软化或司法搁置 · 达标则国产算力性价比拐点确立、68%自给率落地；反向若BIS放松则国产链面临海外回流与自身过剩双杀</p></div><div class="new"><b>建议</b><p>若有效算力转化率仍在 0.5 附近，即使自给率达 68%，可交付的有效算力仍可能受限。</p>良率另作观测项。监管软化对应独立的海外供给回流情景。</div></div>
+<p class="why">0.55 至 0.70 来自集群效率情景。25% 至 45% 是另一篇文章提议跟踪的良率区间。68% 自给率是大摩预测，原文没有给出两条件推出该结果的规则。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-cn-roi-inflection-and-bis-risk&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;情景阈值&quot;,
+  &quot;metric&quot;: &quot;国产算力性价比拐点与BIS放松尾部风险&quot;,
+  &quot;horizon&quot;: &quot;2027全年&quot;,
+  &quot;condition&quot;: &quot;2027国产万卡有效算力转化率由0.55升至0.70且国产HBM良率由25%升至45%；反向若BIS规则软化或司法搁置&quot;,
+  &quot;expected_impact&quot;: &quot;达标则国产算力性价比拐点确立、68%自给率落地；反向若BIS放松则国产链面临海外回流与自身过剩双杀&quot;,
+  &quot;holder&quot;: &quot;见闻VIP（3786156/3786958）&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/BIS%E6%96%B0%E8%A7%84%EF%BC%9A%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E6%A0%BC%E5%B1%80%EF%BC%9F/article.md" title="BIS新规：如何影响全球算力格局？">11-19 · 安海 · 3786156 L87,91,113,115 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E7%A0%B4%E5%B1%80%EF%BC%9A%E5%9B%BD%E4%BA%A7%E5%AD%98%E7%AE%97%E6%8C%81%E7%BB%AD%E8%BF%AD%E4%BB%A3%EF%BC%9F%20%E7%AE%97%E5%8A%9B%E5%A6%82%E4%BD%95%E8%BF%8E%E6%9D%A5%E7%AA%81%E7%A0%B4%EF%BC%9F/article.md" title="国产算力破局：国产存算持续迭代？ 算力如何迎来突破？">12-02 · 安海 · 3786958 L63 ↗</a></footer></article><article id="G10" data-a="纠错" data-n="G"><span class="badge">纠错</span>　<small>G10　GPU与AI加速器　/　催化窗口</small>
+<h3>监管窗口与会议合并，论文范围扩大</h3><div class="grid"><div class="old"><b>原卡</b><p>2027-02（中旬） · BIS远程访问新规90天过渡期截止 &amp; 旧金山ISSCC 2027会议 · 检验东南亚首个穿透式执法/个案豁免边界，及华为4篇混合键合定制HBM实测论文发表</p></div><div class="new"><b>建议</b><p>ISSCC 议程草案列出 2027 年 2 月 14–18 日会议，跟踪其中一篇华为定制 HBM 论文的实测结果。</p>监管过渡期另挂出口管制节点，关注许可及豁免。正式截止日待核规则原文。</div></div>
+<p class="why">按材料，华为有四篇论文进入议程，其中一篇涉及特定定制 HBM。四篇都写成同一方向会夸大证据。两个事件恰好时间相近。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-bis-90d-and-isscc&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;催化窗口&quot;,
+  &quot;window_date&quot;: &quot;2027-02（中旬）&quot;,
+  &quot;event_desc&quot;: &quot;BIS远程访问新规90天过渡期截止 &amp; 旧金山ISSCC 2027会议&quot;,
+  &quot;key_focus&quot;: &quot;检验东南亚首个穿透式执法/个案豁免边界，及华为4篇混合键合定制HBM实测论文发表&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/BIS%E6%96%B0%E8%A7%84%EF%BC%9A%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E6%A0%BC%E5%B1%80%EF%BC%9F/article.md" title="BIS新规：如何影响全球算力格局？">11-19 · 安海 · 3786156 L99 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BE%AA%E7%8E%AF%E8%9E%8D%E8%B5%84%E9%81%AD%E9%81%87%E7%B4%A7%E7%BC%A9%E5%91%A8%E6%9C%9F%EF%BC%9AAI%E5%9F%BA%E5%BB%BA%E7%9A%84%E9%9B%B7%E6%9B%BC%E6%97%B6%E5%88%BB%E4%BC%9A%E5%90%A6%E5%88%B0%E6%9D%A5%EF%BC%9F/article.md" title="循环融资遭遇紧缩周期：AI基建的雷曼时刻会否到来？">12-11 · 弋文涛 · 3787892 L61 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E7%A0%B4%E5%B1%80%EF%BC%9A%E5%9B%BD%E4%BA%A7%E5%AD%98%E7%AE%97%E6%8C%81%E7%BB%AD%E8%BF%AD%E4%BB%A3%EF%BC%9F%20%E7%AE%97%E5%8A%9B%E5%A6%82%E4%BD%95%E8%BF%8E%E6%9D%A5%E7%AA%81%E7%A0%B4%EF%BC%9F/article.md" title="国产算力破局：国产存算持续迭代？ 算力如何迎来突破？">12-02 · 安海 · 3786958 L7,13 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BD%93%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E5%BC%80%E5%A7%8B%E7%94%A8ROI%E8%AF%B4%E8%AF%9D%EF%BC%9ADeepseek%E5%92%8C%E6%98%87%E8%85%BE%E5%9C%A8%E7%94%A8%E6%95%B0%E5%AD%97%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E4%BB%80%E4%B9%88%EF%BC%9F/article.md" title="当国产算力开始用ROI说话：Deepseek和昇腾在用数字告诉我们什么？">12-08 · 安海 · 3787158 L91 ↗</a></footer></article><article id="G11" data-a="保留" data-n="G"><span class="badge">保留</span>　<small>G11　GPU与AI加速器　/　催化窗口</small>
+<h3>同一产品三个交付里程碑</h3><div class="grid"><div class="old"><b>原卡</b><p>2027-01 / 05–06 / 09–10 · 昇腾960DT 1月发布、5–6月批量供货、9–10月大批量放量 · 验证国产超节点与国产HBM能否在2027H2跨越良率瓶颈实现规模交付</p></div><div class="new"><b>建议</b><p>按 11 月 27 日文章预计，昇腾 960DT 于 2027 年 1 月发布，5–6 月批量供货，9–10 月大批量供货。</p>保留同一卡片，分别记录发布与出货是否兑现。若只允许确定日程，暂放预测栏。</div></div>
+<p class="why">11 月 27 日文章明确列出三个阶段。合并阅读有价值，风险在于把文章预计的节奏当成公司已锁定的承诺。</p><details><summary>原始字段</summary><pre>{
+  &quot;exp_id&quot;: &quot;GPU与AI加速器-ascend-960dt-ramp&quot;,
+  &quot;as_of&quot;: &quot;2026-12-12&quot;,
+  &quot;node&quot;: &quot;GPU与AI加速器&quot;,
+  &quot;node_type&quot;: &quot;对象&quot;,
+  &quot;type&quot;: &quot;催化窗口&quot;,
+  &quot;window_date&quot;: &quot;2027-01 / 05–06 / 09–10&quot;,
+  &quot;event_desc&quot;: &quot;昇腾960DT 1月发布、5–6月批量供货、9–10月大批量放量&quot;,
+  &quot;key_focus&quot;: &quot;验证国产超节点与国产HBM能否在2027H2跨越良率瓶颈实现规模交付&quot;,
+  &quot;status&quot;: &quot;活跃&quot;
+}</pre></details><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E8%B6%85%E8%8A%82%E7%82%B9%EF%BC%9ABIS%E6%96%B0%E8%A7%84%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E4%BA%A7%E4%B8%9A%E6%A0%BC%E5%B1%80%E6%9C%89%E4%BD%95%E5%BD%B1%E5%93%8D%EF%BC%9F/article.md" title="国产超节点：BIS新规之后，算力产业格局有何影响？">11-27 · 安海 · 3786255 L81 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E7%A0%B4%E5%B1%80%EF%BC%9A%E5%9B%BD%E4%BA%A7%E5%AD%98%E7%AE%97%E6%8C%81%E7%BB%AD%E8%BF%AD%E4%BB%A3%EF%BC%9F%20%E7%AE%97%E5%8A%9B%E5%A6%82%E4%BD%95%E8%BF%8E%E6%9D%A5%E7%AA%81%E7%A0%B4%EF%BC%9F/article.md" title="国产算力破局：国产存算持续迭代？ 算力如何迎来突破？">12-02 · 安海 · 3786958 L79 ↗</a></footer></article><h2 id="reverse">从原文反查，哪些增量值得补？</h2><p>对照两张节点卡和相应慢图正文。这里列出能改变后续判断的候选，未做全库缺失断言。</p><section><b>CoreWeave · 同一家公司，融资条件可以分化</b><p>原文提到管理层在当时收益率下不愿再发无担保债。图内另有项目贷款定价较推介收窄 25bp 的记录。把两项接起来，读者就能追问：融资改善发生在有合约支撑的项目，还是已经扩展到母公司信用？建议将它作为融资主线的一句判断，链接已有贷款事件。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗">11-20 · 安海 · 3786006 L49 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BE%AA%E7%8E%AF%E8%9E%8D%E8%B5%84%E9%81%AD%E9%81%87%E7%B4%A7%E7%BC%A9%E5%91%A8%E6%9C%9F%EF%BC%9AAI%E5%9F%BA%E5%BB%BA%E7%9A%84%E9%9B%B7%E6%9B%BC%E6%97%B6%E5%88%BB%E4%BC%9A%E5%90%A6%E5%88%B0%E6%9D%A5%EF%BC%9F/article.md" title="循环融资遭遇紧缩周期：AI基建的雷曼时刻会否到来？">12-11 · 弋文涛 · 3787892 L11 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/CoreWeave.full.md" title="CoreWeave 时间线">图内 L122–129 ↗</a></footer></section><section><b>CoreWeave · 抵押品先贬值，债务还没还完</b><p>慢图已讲建设到收款的资金缺口。还可补另一段时间差：设备租金与残值下降时，未偿本金可能仍高，下一次可借额度因而缩小。续租价格、贷款摊还速度与合同保障决定压力。文中设备寿命及债期只作样例参数。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？">12-03 · 安海 · 3786967 L75,115 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/16.9%25%EF%BC%81%E7%AE%97%E5%8A%9B%E4%BF%A1%E7%94%A8%E6%AC%A1%E8%B4%B7%E6%97%B6%E5%88%BB%EF%BC%9AAI%E5%B7%A8%E5%A4%B4%E8%83%BD%E5%90%A6%E6%92%91%E5%88%B0%E7%8E%B0%E9%87%91%E6%B5%81%E5%85%91%E7%8E%B0%EF%BC%9F/article.md" title="16.9%！算力信用次贷时刻：AI巨头能否撑到现金流兑现？">12-02 · 弋文涛 · 3786796 L39 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗">11-20 · 安海 · 3786006 L35,59 ↗</a></footer></section><section><b>GPU 与 AI 加速器 · 先看订单为何能恢复</b><p>联发科出货分歧缺少可跟踪的原因。11 月 19 日作者提出，封装良率爬坡或客户融资得到支持，都可能改变砍单幅度。将这两条分别接到供应与融资，后续看到一条新消息就能定位它影响哪项判断。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%98%AF%E6%82%B2%E8%A7%82%E7%9A%84%E5%BC%80%E5%A7%8B%E8%BF%98%E6%98%AF%E7%BB%93%E6%9D%9F%EF%BC%9FSemiAnalysis%E5%A4%A7%E5%B9%85%E5%BA%A6%E4%B8%8B%E4%BF%AEAI%20%E7%AE%97%E5%8A%9B%E9%A2%84%E6%B5%8B%EF%BC%8C%E4%BA%A7%E4%B8%9A%E9%87%8D%E8%B9%88%E8%A6%86%E8%BE%99%EF%BC%9F/article.md" title="是悲观的开始还是结束？SemiAnalysis大幅度下修AI 算力预测，产业重蹈覆辙？">11-19 · 安海 · 3786079 L85,97 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？">12-03 · 安海 · 3786967 L95,101 ↗</a></footer></section><section><b>GPU 与 AI 加速器 · 租金如何传到应用利润</b><p>慢图已有每小时成本与利用率。研报提供了另一个问题：若模型服务降价快于租赁成本下降，谁先承压？在合同期内租金相对固定、单位产出效率未同步改善时，应用端毛利先收缩。应同时看每单位服务收入、每卡有效产出和续租日。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？">12-03 · 安海 · 3786967 L83,85 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BD%93%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E5%BC%80%E5%A7%8B%E7%94%A8ROI%E8%AF%B4%E8%AF%9D%EF%BC%9ADeepseek%E5%92%8C%E6%98%87%E8%85%BE%E5%9C%A8%E7%94%A8%E6%95%B0%E5%AD%97%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E4%BB%80%E4%B9%88%EF%BC%9F/article.md" title="当国产算力开始用ROI说话：Deepseek和昇腾在用数字告诉我们什么？">12-08 · 安海 · 3787158 L53 ↗</a></footer></section><section><b>出口管制 · 把意见征集和执法分开</b><p>原文分别讨论意见征集与过渡期。前者要看哪些企业要求扩大豁免，后者看实际许可。两者能修正不同判断。先核公告日期与适用范围，再决定是否保留为未来窗口。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/BIS%E6%96%B0%E8%A7%84%EF%BC%9A%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E6%A0%BC%E5%B1%80%EF%BC%9F/article.md" title="BIS新规：如何影响全球算力格局？">11-19 · 安海 · 3786156 L97,99 ↗</a></footer></section><h2 id="tools">管线 B 到底完成了哪些部分？</h2><p>现有工具能支持人工组织的单次研读。多批运行前，先解决写入冲突与修订追踪。</p><section><span class="badge">规则写入提示词</span><h3>备料与研读</h3><p>已能按文章 ID 去重、筛选、整理正文和清单。要求读分析师记忆，并写明四类预期、主线、慢图补丁及结构提案。实际按日期生成一份提示词和清单，未自动切成每批 3–5 篇。公开资讯和已购 VIP 归档的选篇范围需分清。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/workspaces/recent_expectations_20261202/tools/deep_read_prepare.py" title="">deep_read_prepare.py L31–70、112–178 ↗</a></footer></section><section><span class="badge">先修</span><h3>同日分批提交</h3><p>隔离实验建立 6 篇清单，先提交 A 再提交 B。A 结束时 6 篇全标为已读。第二次提交后，提案和补丁文件只剩 B。同一预期 ID 与日期的不同版本却只留了 A。若把同名代码块直接拼起来，解析器还会只保留最后一块。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/workspaces/recent_expectations_20261202/tools/commit_deep_read.py" title="">commit_deep_read.py L18–26、41–126 ↗</a></footer></section><section><span class="badge">两条写入路径</span><h3>快图与事件</h3><p>通用导入器支持冲击、节点、主线和预期。与深读提交器不同，同日同 ID 后写覆盖前写。深读提示词没有独立事件输出；研报独有的已发生消息需要交给事件流程，比对已有冲击后再写。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/workspaces/recent_expectations_20261202/tools/ingest_batch_v3.py" title="">ingest_batch_v3.py L93–100、150–198 ↗</a></footer></section><section><span class="badge">先修</span><h3>可追溯性与校验</h3><p>现库以 12 月 12 日为截点通过校验。隔离实验中，一条没有来源、提出者、口径、期限和预测值的“共识与目标”也通过。把日期改到 12 月 14 日则被拦截。现有检查能发现越界日期，无法发现 C02 这类冲突。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/workspaces/recent_expectations_20261202/tools/validate_fast_graph.py" title="">validate_fast_graph.py L146–177 ↗</a></footer></section><section><span class="badge">已有待审入口</span><h3>慢图审阅</h3><p>结构提案强制待人审，正文增量按日期写入 JSON，模板只要求一句摘要和拟放位置。正文对照、逐条批准、落入原段及保留来源，仍需单独处理。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/workspaces/recent_expectations_20261202/tools/commit_deep_read.py" title="">commit_deep_read.py L83–109 ↗</a></footer></section><section><span class="badge">可读，需精简</span><h3>Agent 读取</h3><p>按 ID 取截止日内最新版本。当前两张精简卡分别为 10,301 和 10,089 字节，均展示全部预期。Markdown 情景行不显示提出方。建议短卡先给当前争议、最近一次修订及下一验证条件，展开再看全量。旧判断在历史中保留。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/workspaces/recent_expectations_20261202/tools/render_v3.py" title="">render_v3.py L106–117、214–254 ↗</a></footer></section><section><span class="badge">需单独核对</span><h3>截点快照</h3><p>日更脚本有校验、渲染、快照步骤。深读提交脚本本身未调用这些步骤。两个节点的当前视图含预期区，同为 12 月 12 日的旧快照均缺此区。保留旧版，评测另存带生成时间和输入版本的快照，避免后补材料改写历史。</p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/workspaces/recent_expectations_20261202/tools/daily_update.py" title="">daily_update.py L207–228 ↗</a></footer></section><section><h3>我建议先验收的三个动作</h3><ol>
+<li>同日交两批，分别登记真正读完的文章。合并后两批补丁与提案都在，重跑同一批不重复写。</li>
+<li>拿到一篇旧研报，先按主体、指标、口径和目标期查现有时间线。把旧值补进历史，最新值继续展示。不同提出者可以并存，同日修订保留时刻。</li>
+<li>让 Agent 只读短卡，回答预付款假设题和 TPU 区间题。它应能说出最新基准、各方观点和来源，再按需展开原文。</li></ol>
+<p class="note">临时方案：人工按 3–5 篇分读，逐批审核。核清当日清单内所有文章后，将每类记录合并成一个代码块、检查同日冲突，再一次提交。已有同日成果必须并入，避免覆盖。</p><footer><a target="_blank" rel="noopener" href="probe.py" title="">隔离复现实验 ↗</a><a target="_blank" rel="noopener" href="probe.txt" title="">实测记录 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/workspaces/recent_expectations_20261202/jobs/deep_read/analyst_memory.md" title="">研读记忆 ↗</a></footer></section><h2 id="scope">核查范围</h2><section>比对 wt-recent 中 12 月 12 日的两份预期数据、节点卡、快照、慢图正文和下列本地 VIP 文章相关段落。缺编号的条目按文字和数字反查，链接为本次找到的依据。逐项判断针对材料转述与图内一致性，未独立核实底层市场数据、机构模型、监管文件或全文插图。原始图谱与快照均未修改。<hr><p class="meta">2026-11-16　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E9%BB%84%E4%BB%81%E5%8B%8B%E8%B5%B0%E4%BA%86%20%E4%BC%9A%E4%B8%8D%E4%BC%9A%E5%B8%A6%E5%B4%A9%E7%BE%8E%E8%82%A1%EF%BC%9F/article.md" title="">3785844 · 黄仁勋走了 会不会带崩美股？ ↗</a></p><p class="meta">2026-11-17　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E5%86%8510%E6%9C%88%E7%BB%8F%E6%B5%8E%E8%BE%B9%E9%99%85%E6%94%BE%E7%BC%93%EF%BC%8C%E7%BE%8EAI%E8%9E%8D%E8%B5%84%E4%B8%8E%E5%9B%9E%E6%8A%A5%E5%8C%B9%E9%85%8D%E6%88%90%E7%84%A6%E7%82%B9%EF%BC%8C%E5%8E%9F%E6%B2%B9%E5%86%B2%E5%87%BB%E4%BB%A4%E5%9B%BD%E5%86%85%E7%87%83%E6%B2%B9%E8%BD%A6%E5%A2%9E%E9%95%BF%E6%89%BF%E5%8E%8B---1117%E5%AE%8F%E8%A7%82%E8%84%B1%E6%B0%B4/article.md" title="">3786114 · 国内10月经济边际放缓，美AI融资与回报匹配成焦点，原油冲击令国内燃油车增长承压---1117宏观脱水 ↗</a></p><p class="meta">2026-11-19　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/BIS%E6%96%B0%E8%A7%84%EF%BC%9A%E5%A6%82%E4%BD%95%E5%BD%B1%E5%93%8D%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E6%A0%BC%E5%B1%80%EF%BC%9F/article.md" title="">3786156 · BIS新规：如何影响全球算力格局？ ↗</a></p><p class="meta">2026-11-19　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%98%AF%E6%82%B2%E8%A7%82%E7%9A%84%E5%BC%80%E5%A7%8B%E8%BF%98%E6%98%AF%E7%BB%93%E6%9D%9F%EF%BC%9FSemiAnalysis%E5%A4%A7%E5%B9%85%E5%BA%A6%E4%B8%8B%E4%BF%AEAI%20%E7%AE%97%E5%8A%9B%E9%A2%84%E6%B5%8B%EF%BC%8C%E4%BA%A7%E4%B8%9A%E9%87%8D%E8%B9%88%E8%A6%86%E8%BE%99%EF%BC%9F/article.md" title="">3786079 · 是悲观的开始还是结束？SemiAnalysis大幅度下修AI 算力预测，产业重蹈覆辙？ ↗</a></p><p class="meta">2026-11-20　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E6%96%B0%E4%BA%91%E7%9A%84%E6%9C%AB%E6%97%A5%EF%BC%9F%20%E9%BB%84%E4%BB%81%E5%8B%8B%E7%A6%BB%E5%BC%80%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E5%9C%B0%E4%B8%BB%E4%BB%AC%E4%BC%9A%E5%B4%A9%E5%A1%8C%E5%90%97/article.md" title="">3786006 · 新云的末日？ 黄仁勋离开之后，算力地主们会崩塌吗 ↗</a></p><p class="meta">2026-11-27　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E8%B6%85%E8%8A%82%E7%82%B9%EF%BC%9ABIS%E6%96%B0%E8%A7%84%E4%B9%8B%E5%90%8E%EF%BC%8C%E7%AE%97%E5%8A%9B%E4%BA%A7%E4%B8%9A%E6%A0%BC%E5%B1%80%E6%9C%89%E4%BD%95%E5%BD%B1%E5%93%8D%EF%BC%9F/article.md" title="">3786255 · 国产超节点：BIS新规之后，算力产业格局有何影响？ ↗</a></p><p class="meta">2026-12-02　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/16.9%25%EF%BC%81%E7%AE%97%E5%8A%9B%E4%BF%A1%E7%94%A8%E6%AC%A1%E8%B4%B7%E6%97%B6%E5%88%BB%EF%BC%9AAI%E5%B7%A8%E5%A4%B4%E8%83%BD%E5%90%A6%E6%92%91%E5%88%B0%E7%8E%B0%E9%87%91%E6%B5%81%E5%85%91%E7%8E%B0%EF%BC%9F/article.md" title="">3786796 · 16.9%！算力信用次贷时刻：AI巨头能否撑到现金流兑现？ ↗</a></p><p class="meta">2026-12-02　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E7%A0%B4%E5%B1%80%EF%BC%9A%E5%9B%BD%E4%BA%A7%E5%AD%98%E7%AE%97%E6%8C%81%E7%BB%AD%E8%BF%AD%E4%BB%A3%EF%BC%9F%20%E7%AE%97%E5%8A%9B%E5%A6%82%E4%BD%95%E8%BF%8E%E6%9D%A5%E7%AA%81%E7%A0%B4%EF%BC%9F/article.md" title="">3786958 · 国产算力破局：国产存算持续迭代？ 算力如何迎来突破？ ↗</a></p><p class="meta">2026-12-03　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E7%AE%97%E5%8A%9B%E8%BF%87%E5%89%A9%EF%BC%9F%EF%BC%81%E4%B8%9C%E5%8D%97%E4%BA%9AAI%E5%81%9C%E8%B4%A7%E9%A3%8E%E6%9A%B4%E5%90%8E%EF%BC%8C%E5%85%A8%E7%90%83%E7%AE%97%E5%8A%9B%E4%BB%B7%E6%A0%BC%E4%B8%BA%E4%BD%95%E5%89%A7%E7%83%88%E5%8F%98%E5%8C%96%EF%BC%9F/article.md" title="">3786967 · 算力过剩？！东南亚AI停货风暴后，全球算力价格为何剧烈变化？ ↗</a></p><p class="meta">2026-12-04　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/AI%E8%8A%AF%E7%89%87%E8%B6%8A%E5%BC%BA%EF%BC%8C%E6%B5%8B%E8%AF%95%E8%B6%8A%E8%B4%B5%EF%BC%9F%E4%B8%80%E4%B8%AA%E8%A2%AB%E4%BD%8E%E4%BC%B0%E7%9A%84%E5%8D%8A%E5%AF%BC%E4%BD%93%E5%B8%82%E5%9C%BA%E6%AD%A3%E5%9C%A8%E5%B4%9B%E8%B5%B7/article.md" title="">3787071 · AI芯片越强，测试越贵？一个被低估的半导体市场正在崛起 ↗</a></p><p class="meta">2026-12-08　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BD%93%E5%9B%BD%E4%BA%A7%E7%AE%97%E5%8A%9B%E5%BC%80%E5%A7%8B%E7%94%A8ROI%E8%AF%B4%E8%AF%9D%EF%BC%9ADeepseek%E5%92%8C%E6%98%87%E8%85%BE%E5%9C%A8%E7%94%A8%E6%95%B0%E5%AD%97%E5%91%8A%E8%AF%89%E6%88%91%E4%BB%AC%E4%BB%80%E4%B9%88%EF%BC%9F/article.md" title="">3787158 · 当国产算力开始用ROI说话：Deepseek和昇腾在用数字告诉我们什么？ ↗</a></p><p class="meta">2026-12-11　<a target="_blank" rel="noopener" href="../../../wt-recent/materials/wallstreetcn_vip/SourcePost/%E5%BE%AA%E7%8E%AF%E8%9E%8D%E8%B5%84%E9%81%AD%E9%81%87%E7%B4%A7%E7%BC%A9%E5%91%A8%E6%9C%9F%EF%BC%9AAI%E5%9F%BA%E5%BB%BA%E7%9A%84%E9%9B%B7%E6%9B%BC%E6%97%B6%E5%88%BB%E4%BC%9A%E5%90%A6%E5%88%B0%E6%9D%A5%EF%BC%9F/article.md" title="">3787892 · 循环融资遭遇紧缩周期：AI基建的雷曼时刻会否到来？ ↗</a></p><footer><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/expectations/CoreWeave.jsonl" title="">CoreWeave 原卡 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/CoreWeave.full.md" title="">完整视图 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/snapshots/2026-12-12/CoreWeave.md" title="">快照 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/10_concepts/CoreWeave.md" title="">慢图正文 ↗</a></footer><footer><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/expectations/GPU%E4%B8%8EAI%E5%8A%A0%E9%80%9F%E5%99%A8.jsonl" title="">GPU与AI加速器 原卡 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/views/GPU%E4%B8%8EAI%E5%8A%A0%E9%80%9F%E5%99%A8.full.md" title="">完整视图 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/50_recent/snapshots/2026-12-12/GPU%E4%B8%8EAI%E5%8A%A0%E9%80%9F%E5%99%A8.md" title="">快照 ↗</a><a target="_blank" rel="noopener" href="../../../wt-recent/graph/10_concepts/GPU%E4%B8%8EAI%E5%8A%A0%E9%80%9F%E5%99%A8.md" title="">慢图正文 ↗</a></footer></section><a href="#top" class="top">↑</a></main>
+<script>
+const state={a:'',n:''};
+function draw(){
+let count=0;
+document.querySelectorAll('article').forEach(el=>{el.hidden=Object.keys(state).some(k=>state[k]&&el.dataset[k]!==state[k]);if(!el.hidden)count++});
+document.querySelectorAll('button').forEach(b=>{let k=Object.keys(b.dataset)[0];b.classList.toggle('active',b.dataset[k]===state[k]);b.setAttribute('aria-pressed',b.classList.contains('active'))});
+document.querySelector('#hits').textContent=count?'显示 '+count+' 条':'该组合没有记录';
+}
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{Object.assign(state,b.dataset);draw();document.querySelector('#list').scrollIntoView()});
+function jump(){if(/^#[CG][0-9]{2}$/.test(location.hash)){state.a=state.n='';draw();document.querySelector(location.hash)?.scrollIntoView()}}
+window.addEventListener('hashchange',jump);draw();jump();
+</script></html>

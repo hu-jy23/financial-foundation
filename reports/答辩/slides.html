@@ -1,0 +1,119 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>投资智能体的事件理解研究 · Jiayi Hu</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#131b19;display:grid;place-items:center;height:100dvh;overflow:hidden}#stage{width:min(100vw,177.7778dvh);aspect-ratio:16/9;position:relative;container-type:size;overflow:hidden;--ink:#192f2a;--paper:#f8f5eb;--accent:#b74421;--line:#817d6850;--muted:#67695e;--serif:Georgia,'Songti SC','Noto Serif CJK SC',SimSun,serif;background:var(--paper);color:var(--ink);font:1.52cqw/1.58 'Segoe UI','Microsoft Yahei',sans-serif;font-variant-numeric:tabular-nums}
+#stage.dark{--paper:#102e29;--ink:#fff9e8;--accent:#ffc182;--muted:#bacfc3;--line:#bcd6c04a}
+header,footer{position:absolute;left:5%;right:5%;display:flex;align-items:center;gap:1.35cqw;font:1cqw/1.5 Consolas,monospace;letter-spacing:.095em;z-index:3}
+header{top:4%;border-bottom:1px solid var(--line);padding-bottom:1cqw}footer{bottom:3.3%}header b{font:italic bold 1.55cqw Georgia}header span,footer span{margin-right:auto;color:var(--muted)}header i{width:.8cqw;height:.8cqw;background:var(--accent);transform:rotate(45deg)}#progress{position:absolute;bottom:0;height:.25cqw;background:var(--accent);transition:width .35s}
+main{position:absolute;inset:12% 5% 11%;display:flex;flex-direction:column;justify-content:center;animation:enter .45s both}main>*{position:relative}#sky{position:absolute;inset:0;width:100%;height:100%}
+h1,h2,h3,p,figure{margin:0}h1,h2,h3,.serif{font-family:var(--serif);line-height:1.23}h1{font-size:5.45cqw;letter-spacing:-.04em}h2{font-size:3.8cqw;letter-spacing:-.04em;margin:.65cqw 0 2.25cqw}h3{font-size:2.05cqw}p{margin-top:1.25cqw;color:var(--muted);line-height:1.65}em,.accent{font-style:normal;color:var(--accent)}.eyebrow,small{font:1.1cqw/1.5 Consolas,monospace;color:var(--muted)}.eyebrow{letter-spacing:.14em;color:var(--accent);font-weight:bold;text-transform:uppercase}.big{font:6cqw/1.08 Georgia;letter-spacing:-.045em}.split{display:grid;grid-template-columns:1fr 1fr;gap:4cqw;align-items:center}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}.cols>div,.rule{padding-top:1.5cqw;border-top:1px solid var(--line)}.cols b{display:block;font:2.3cqw var(--serif);margin:1cqw 0}.panel{padding:2.4cqw;background:#ede9db;color:#1a302a;border-radius:.4cqw}.panel p{color:#59665e}.center{text-align:center}.lead{font-size:2cqw}.gap{height:2.5cqw}.stack{display:grid;gap:1.35cqw}.row{display:flex;gap:2cqw;align-items:center}.row>*{flex:1}.row .key{flex:0 0 13cqw}.row .key2{flex:0 0 21cqw}.num{font:3cqw Georgia}.thin{height:1px;background:var(--line);margin:1.2cqw 0}.pill,button,select{cursor:pointer;color:inherit;font:inherit;background:none;border:1px solid var(--line);border-radius:3em;padding:.4em 1em}button:hover,button.active{color:var(--paper);background:var(--ink)}footer button{padding:.28em .9em;border:none;font-size:1.07cqw}button.cta{background:var(--accent);color:var(--paper);margin-top:1.6cqw}button.cta:hover{filter:brightness(1.12)}.tabs{display:flex;gap:.5cqw;font-size:1.15cqw;margin-bottom:1.1cqw}svg{display:block;overflow:visible;width:100%}svg text{font:20px 'Microsoft Yahei',sans-serif;fill:currentColor}.track{height:1.25cqw;background:var(--line);position:relative}.track i{display:block;background:#64867f;height:100%;animation:grow .7s both;transform-origin:left}.highlight .track i{background:var(--accent)}.highlight{color:var(--accent)}.barrow{display:grid;grid-template-columns:18% 1fr 15%;gap:2cqw;align-items:center;padding:1.35cqw 0}.barrow strong{text-align:right;font:2.55cqw Georgia}.note{font-size:1.25cqw;color:var(--muted);margin-top:1.7cqw}table{width:100%;border-collapse:collapse;text-align:right;font-size:1.6cqw}td,th{padding:1.05cqw;border-bottom:1px solid var(--line)}#perf td,#perf th{padding:.55cqw}#perf p{font-size:1.2cqw;margin-top:.8cqw}th{font-size:1.25cqw;color:var(--muted);font-weight:400}td:first-child,th:first-child{text-align:left}tr.mark{background:#718e7119;color:var(--accent);font-weight:bold}#overlay{position:absolute;inset:0;z-index:10;background:var(--paper);padding:5cqw;overflow:auto}#overlay[hidden]{display:none}#overlay iframe{border:0;width:100%;height:100%}#overlay.demo{padding:4.4cqw 0 0;overflow:hidden}#close{position:absolute;top:1cqw;right:3cqw;font-size:1.12cqw}#menu{display:grid;grid-template-columns:1fr 1fr;gap:.7cqw}#menu button{text-align:left;border-radius:0;border-width:0 0 1px;padding:.6cqw;font-size:1.26cqw}#map button{font-size:1.1cqw;margin:.25cqw}#map select{max-width:100%;border-radius:.3em;color:#183830;background:#fffbf0}.mapbox{background:#102e29f2;width:41%;padding:1.45cqw;max-height:42cqw;overflow:auto;border:1px solid var(--line);border-radius:.5cqw}.mapbox p{font-size:1.24cqw;margin:.6cqw 0}.mapbox h3{margin:.8cqw 0}.mapbox small{font-size:1cqw}.reveal{animation:enter .5s both}
+@keyframes enter{from{opacity:0;transform:translateY(.7cqw)}}@keyframes grow{from{transform:scaleX(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<div id=stage><canvas id=sky></canvas><header><i></i><b>Financial Foundation</b><span id=chapter></span>TSINGHUA　/　IIIS</header><main></main><footer><span id=source></span><button onclick="menu()">目录</button><button onclick="full()">全屏</button><button onclick="go(-1)" aria-label="上一页">←</button><strong id=no></strong><button onclick="go(1)" aria-label="下一页">→</button></footer><div id=progress></div><div id=overlay hidden></div></div>
+<script>
+const D=/*PAYLOAD*/{}, $=id=>document.getElementById(id),stage=$('stage'),overlay=$('overlay'),canvas=$('sky'),ctx=canvas.getContext('2d'),esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;'),fmt=x=>x==null?'—':(x>0?'+':'')+x.toFixed(3)+'%',pad=x=>String(x).padStart(2,'0')
+let idx=0,hold='1d',focus=12,frame,spots=[],rot=0
+const pages=[],add=(title,body,src='',dark=false)=>pages.push({title,body,src,dark}),label=t=>'<div class=eyebrow>'+t+'</div>',head=(a,b)=>label(a)+'<h2>'+b+'</h2>',cols=a=>'<div class=cols>'+a.map(([k,t,p])=>'<div>'+label(k)+'<b>'+t+'</b><p>'+p+'</p></div>').join('')+'</div>',gap='<div class=gap></div>',rows=a=>a.map(([k,b,c])=>'<div class="row rule"><strong class=key>'+k+'</strong><div>'+b+'</div><div class=key2>'+c+'</div></div>').join(''),evalsrc='Market Eval　/　2026.12.14 – 12.17　·　实时新闻快照',core='CoreWeave　/　华尔街见闻 3786006 · 图谱 12 月 7 日修订记录　/　到账金额为假设'
+add('投资智能体的事件理解研究',label('Undergraduate Thesis　 ·　 2026')+gap+'<h1>投资智能体的<br>事件理解研究</h1><p class=lead>面向金融新闻的知识图谱与离线编译</p>'+gap+'<div>Jiayi Hu　<small>清华大学交叉信息研究院</small></div><small>指导教师　Jian Li 教授</small>','← → 翻页　·　F 全屏　·　M 目录',true)
+add('100 亿美元，算好消息吗？','<div class=center>'+label('情景推演　 /　 模拟快讯')+'<h3 style="margin:2cqw">算力租赁商 CoreWeave 在三个月内收到</h3><div class="big accent" style="font-size:12cqw">100 <span style="font-size:5cqw">亿美元</span></div><h3>客户预付款及保证金</h3>'+gap+'<div class="lead rule">这算好消息吗？</div></div>','教学情景　·　不代表公司实际披露')
+function surprise(newer){
+return head('CoreWeave　 /　 同一个数字',newer?'管理层上调预期后，<em>结果反而低于预期。</em>':'按 11 月的预期，<em>多收了约 10 亿美元。</em>')+
+'<div class=split><div><small>管理层预计三个月可收取的金额</small><div class="big accent">'+(newer?'&gt;105':'≈90')+' <span style="font-size:2cqw">亿美元</span></div><p>'+(newer?'12 月 7 日，管理层把预计金额上调了逾 15 亿美元。':'11 月 20 日的报道记载了当时的管理层预期。')+'</p></div><div class=panel><small>预付款及保证金　/　亿美元</small>'+[['11.20',90],...(newer?[['12.07',105]]:[]),['假设到账',100]].map(([k,v])=>'<div class=barrow style="grid-template-columns:22% 1fr 18%;gap:1cqw"><span>'+k+'</span><div class=track><i style="width:'+v/1.2+'%;background:'+(v===100?'#bb4b27':'#517769')+'"></i></div><b>'+(v===105?'&gt;':'')+v+'</b></div>').join('')+'</div></div>'
+}
+add('第一次判断',surprise(false),core)
+add('预期改变了',surprise(true),core)
+add('谁还会受到影响？',head('Beyond the headline','如果客户付款放缓，谁会先感到压力？')+'<svg viewBox="0 0 1060 295"><path d="M180 147H365 M575 147 C700 147 670 65 810 65 M575 147 C700 147 670 230 810 230" fill="none" stroke="#d39157" stroke-width="2.5" stroke-dasharray="7 5"/>'+[[90,147,'客户','付款放缓'],[470,147,'CoreWeave','可用现金减少'],[915,65,'设备供应商','回款是否推迟？'],[915,230,'债权人','偿债风险是否上升？']].map(([x,y,t,l])=>'<g transform="translate('+x+' '+y+')"><rect x="-108" y="-53" width="216" height="106" rx="8" fill="#21493f"/><text text-anchor="middle" y="-5" style="font-size:24px">'+t+'</text><text text-anchor="middle" y="28" style="fill:#d5c6ab;font-size:18px">'+l+'</text></g>').join('')+'</svg><p>沿着合同和资金往来，新闻里没有出现的公司也进入了分析范围。</p>','传导情景　/　实际影响取决于合同条款和备用融资',true)
+add('新闻到了，研究才开始？',head('The research problem','快讯只有几行，背景却散在几十篇研报里。')+gap+cols([['01　/　Prior','直接提问','模型知道预付款怎样影响现金流，却可能没读过最新公告。'],['02　/　Retrieval','检索原文','新旧研报都写到了预付款。哪一个数字在消息发布前仍然有效？'],['03　/　Research','联网研究','逐篇查证有助于还原背景。等到分析完成，市场可能已有反应。']]),'研究问题　/　信息时效、影响范围与响应速度')
+add('Offline Compilation','<div>'+label('The idea')+gap+'<div class=big style="font-size:7.9cqw">What if we could<br>compile research<br><i class=accent>offline?</i></div><p class=lead>如果把一部分研究提前做完呢？</p></div>','OFFLINE COMPILATION　/　离线编译',true)
+add('把工作移到新闻之前',head('Offline compilation','新闻到来之前，我们已经知道什么？')+'<div class=split><div class=panel>'+label('Offline　 /　 每日更新')+'<h3>通读材料，留下可复用的判断依据</h3><p>研报与新闻　→　提取主体、日期、指标</p><p>交易与合同　→　整理资金和风险的传递路径</p></div><div>'+label('Online　 /　 收到快讯')+'<h3>调用已有研究，解读这次变化</h3><p>查找最近的有效预期，判断偏离程度。</p><p>沿着图谱寻找受影响的资产，决定是否交易。</p></div></div>'+gap+'<div class=rule>离线编译把部分阅读和核对工作移到事前，代价是持续更新图谱。</div>')
+add('双层金融知识图谱',head('Architecture','两类知识，两种更新节奏。')+'<div class=split><div class="stack panel"><small>慢层　 /　 关系相对稳定</small><h3>客户付款如何影响融资需求？</h3><p>回款减少 → 现金缺口扩大 → 可能需要外部融资</p><div class=thin></div><b>213 个概念　·　92 个机制</b></div><div class="stack panel"><small>快层　 /　 随消息修订</small><h3>这家公司预计能收到多少钱？</h3><p>CoreWeave 三个月预付款及保证金<br>约 90 亿美元 → 逾 105 亿美元</p><div class=thin></div><b>185 条预期　·　覆盖 65 个节点</b></div></div><p>两层通过同一个主体相连。读到新消息时，模型可以同时查到机制和最新数字。</p>','Graph　/　2026.12.17 展示快照')
+add('慢层如何组织关系',head('Slow layer　 /　 供应商融资','一家公司的融资难题，怎样传到另一家？')+gap+cols([['01　/　交易安排','延长付款期限','客户先拿到设备，晚些时候再付钱。短期内，客户需要筹集的现金减少。'],['02　/　风险转移','谁在垫资？','供应商要多等一段时间才能收回货款，也承担了客户延迟还款的风险。'],['03　/　适用条件','谁承担损失？','如果应收账款已经转让，就要继续查合同，确认买方能否向供应商追索。']]),'图谱机制　/　供应商融资的信用风险传递')
+add('快层如何记录修订',head('Fast layer　 /　 预期时间线','让每个数字都有出处，也有生效时间。')+'<div class=stack>'+rows([['11 月 20 日','管理层预计，未来三个月可收到约 90 亿美元。','<em>当时有效</em>'],['12 月 7 日','管理层把同一指标上调至逾 105 亿美元。','<em>取代旧预期</em>'],['回看 11 月','如果当时收到快讯，模型只能使用当时已知的数字。','<b>约 90 亿美元</b>']])+'</div>'+gap+'<p>保留修订前的记录，让我们可以回到消息发生的那一刻。</p>','CoreWeave　/　同一主体 · 同一指标 · 同一预测期限')
+add('知识如何更新',head('Daily digest','每天读到的材料，怎样进入图谱？')+'<div class=stack>'+rows([['基础研究','教材与专题研报','补充概念，修订机制'],['突发新闻','快讯、公告和数据发布','记录实际发生的变化'],['深度分析','研报中的预测和分歧','保留机构、日期和预测值'],['每日整理','核对已有条目和消息来源','合并重复报道，更新预期']])+'</div><p>同一次预测被多篇报道引用，仍只算一次修订。</p>','资料来源　/　教材、华尔街见闻公开文章及会员研报')
+add('Graph Demo','<div id=map class=mapbox></div>','GRAPH EXPLORER　/　点击节点切换中心 · 拖动旋转 · 滚动阅读',true)
+add('如何评测',head('Evaluation','让不同方法读到同一条新闻。')+'<div class=split><div><div class="big accent">87</div><h3>条实时新闻记录</h3><p>四种基座模型，共 1,003 次作答尝试。部分方法和模型在评测中途加入。</p></div><div class=stack>'+['记录新闻抵达时间，划定可用信息范围','各组给出预期差、受影响资产和方向','允许空仓，保留每次判断的依据','按作答后的可用行情模拟入场'].map((x,i)=>'<div class=rule><em>0'+(i+1)+'</em>　'+x+'</div>').join('')+'</div></div>',evalsrc)
+add('五组对照',head('Experiment design','同一条新闻，五种研究方法。')+'<table>'+[['G1','基础模型','仅凭模型已有知识和当前新闻'],['G2','Hybrid RAG','从同源材料中检索相关原文'],['G3','双层知识图谱','查找预期记录，追踪风险传递路径'],['G4','Deep Research','收到新闻后再联网研究'],['G5','图谱＋联网','在已有图谱的基础上补充检索']].map(([n,t,x])=>'<tr class="'+(n==='G3'?'mark':'')+'"><td>'+n+'</td><td style="text-align:left">'+t+'</td><td>'+x+'</td></tr>').join('')+'</table><p class=note>重点比较 G2、G3、G4。只配对同一事件、同一基座模型下三组都成功完成的作答。</p>',evalsrc)
+const names=['G2　混合检索','G3　双层图谱','G4　联网深研']
+add('响应时间',head('Results　 /　 01','图谱组平均用时 <em>'+D.speed[1]+' 秒</em>。')+'<small>从收到新闻到给出判断　/　均值</small>'+D.speed.map((x,i)=>'<div class="barrow '+(i===1?'highlight':'')+'"><strong style="font:inherit;text-align:left">'+names[i]+'</strong><div class=track><i style="width:'+x/Math.max(...D.speed)*100+'%"></i></div><strong>'+x+' s</strong></div>').join('')+'<p>相比联网深研，图谱组的在线用时减少了约 '+Math.round(100*(1-D.speed[1]/D.speed[2]))+'%。这里尚未计入事前整理材料的成本。</p>',D.n+' 组配对　/　同一事件 × 同一模型')
+add('模拟交易收益',head('Results　 /　 02','更快给出判断，收益也更高吗？')+'<div id=perf></div>','预测等权　/　模拟收益，未扣交易费用　·　可切换持有期')
+add('案例回放',head('Case study　 /　 12.16　23:09','OpenAI 寻求扩大授信，部分银行犹豫了。')+'<div class=split><div><small>华尔街见闻快讯　/　摘要</small><p class=lead>在计划上市前，OpenAI 接洽多家银行，希望扩大循环信贷额度。部分银行担忧其盈利前景。</p><p>图谱组沿着融资关系，进一步关注了投资方软银。</p></div><div class=panel><small>DeepSeek　/　模型列出的交易标的</small>'+D.case.runs.filter(r=>r.m==='deepseek'&&['G2','G3','G4'].includes(r.g)).map(r=>'<div class=thin></div><b>'+r.g+'　'+r.t.toFixed(1)+' 秒</b><div>'+esc(r.signals.join('、')).replace('软银','<em>软银</em>')+'</div>').join('')+'</div></div><p class=note>多找到一家相关公司，是否有交易价值，还要看市场此前已经消化了多少信息。</p>',esc(D.case.id)+'　/　模型输出节选')
+add('Eval Demo','<div class=split><div>'+label('Live demo　 /　 02')+'<h1>回到每一次<br><em>判断现场。</em></h1><p>切换基座模型，比较各组收益，再查阅模型当时的判断和模拟成交价格。</p><button class=cta onclick="openEval()">打开 Market Eval　↗</button></div><div class=stack>'+D.case.runs.filter(r=>r.g==='G3').map(r=>'<div class=rule><small>G3　/　'+esc(r.m)+'</small><h3>'+esc(r.signals.join('、')||'空仓')+'</h3></div>').join('')+'<small>同一条 OpenAI 快讯，三个模型给出了不同选择。</small></div></div>',evalsrc,true)
+add('局限与下一步',head('Limitations','哪些结论还需要更多证据？')+cols([['01　/　样本','交易次数少','大多数时候模型选择空仓。少数交易足以改变短期排名，需要更长的观察期。'],['02　/　行情','模拟成交有偏差','跨市场交易时间不同，代理标的也可能失真。下一步要逐笔校验标的和成交时间。'],['03　/　贡献','两层各有多大作用？','分别移除关系图谱和近期预期，观察影响范围和预期差判断如何变化。']])+'<p class=rule>中期两轮探索实验未观察到得分增益。当前实验采用了新的任务和指标，结果不能直接横比。</p>','研究中期报告　/　2026.11.13　·　Market Eval 评测快照')
+add('Research before the news','<div class=big style="font-size:7.6cqw">Research<br><i class=accent>before</i> the news.</div>'+gap+'<h3>把研究做在新闻之前。</h3><p>本轮评测中，提前整理知识缩短了在线分析时间。<br>能否持续改善交易表现，仍需更长时间的验证。</p>'+gap+label('Jiayi Hu　 /　 Q & A'),'清华大学交叉信息研究院　·　感谢聆听',true)
+function strip(){
+let ws=Object.keys(D.stats)
+return '<div style="display:grid;grid-template-columns:1.35fr repeat(5,1fr);gap:.4cqw;align-items:center;text-align:center;font-size:1.22cqw"><small>含空仓均值</small>'+ws.map(w=>'<button style="padding:.1em" class="'+(w===hold?'active':'')+'" onclick="hold=this.textContent;performancePage()">'+w+'</button>').join('')+names.map((n,i)=>'<b>'+n+'</b>'+ws.map(w=>{let x=D.stats[w][1][i][0];return '<span style="padding:.3cqw;background:rgba('+(x<0?'181,65,28':'18,114,94')+','+(.05+Math.abs(x)*3)+')">'+fmt(x)+'</span>'}).join('')).join('')+'</div>'}
+function performancePage(){
+let [n,a]=D.stats[hold]
+$('perf').innerHTML=strip()+'<div style="margin-top:1.2cqw"><small>'+hold+'　/　点击上方持有期查看明细</small></div><table><tr><th>方法</th><th>有效配对</th><th>出手次数</th><th>交易平均收益</th><th>含空仓平均收益</th></tr>'+a.map(([total,k,x],i)=>'<tr class="'+(i===1?'mark':'')+'"><td>'+names[i]+'</td><td>'+n+'</td><td>'+k+'</td><td>'+fmt(x)+'</td><td>'+fmt(total)+'</td></tr>').join('')+'</table><p>同一次预测内各标的等权。含空仓均值把空仓记作零。</p><p class=note>各窗口入样不同，出手次数有限。缺价、超时等情况整组剔除，详见 Eval Demo。</p>'
+}
+const adj=D.graph.map(()=>new Set())
+D.edges.forEach(([a,b])=>{adj[a].add(b);adj[b].add(a)})
+function selectNode(i){
+focus=i;rot=0;let n=D.graph[i]
+$('map').innerHTML=label('Graph Demo　/　305 个节点')+'<select aria-label="查找节点" onchange="selectNode(+this.value)">'+D.graph.map((v,j)=>'<option value="'+j+'" '+(i===j?'selected':'')+'>'+esc(v.name)+'</option>').join('')+'</select><h3>'+esc(n.name)+'</h3><p>'+esc(n.excerpt)+'</p><small>直接关联　'+adj[i].size+'　·　预期记录　'+n.exps.length+'</small><div>'+[12,28,107,190].map(k=>'<button onclick="selectNode('+k+')">'+esc(D.graph[k].name)+'</button>').join('')+'</div>'+n.exps.slice().sort((a,b)=>Number(!a.exp_id.includes('prepay'))-Number(!b.exp_id.includes('prepay'))).map(e=>'<div class=thin></div><small>'+esc(e.date)+'　'+esc(e.status)+'</small><p>'+esc(e.body)+'</p>').join('')+'<div class=thin></div>'+[...adj[i]].map(k=>'<button onclick="selectNode('+k+')">'+esc(D.graph[k].name)+'</button>').join('')
+}
+let drag=null,moved=false
+canvas.onpointerdown=e=>{drag=e.clientX;moved=false;canvas.setPointerCapture(e.pointerId)}
+canvas.onpointermove=e=>{if(drag!==null){let dx=e.clientX-drag;rot+=dx*.006;drag=e.clientX;if(Math.abs(dx)>1)moved=true}}
+canvas.onpointerup=e=>{drag=null;if(moved||!$('map'))return
+let box=canvas.getBoundingClientRect(),x=(e.clientX-box.x)*1600/box.width,y=(e.clientY-box.y)*900/box.height
+let hit=spots.find(p=>Math.abs(p.x-x)<p.w&&Math.abs(p.y-y)<24);if(hit)selectNode(hit.i)}
+canvas.onpointercancel=()=>drag=null
+function draw(t){
+let demo=!!$('map'),cx=demo?1110:1260,cy=450
+ctx.clearRect(0,0,1600,900)
+let light=ctx.createRadialGradient(cx,cy,5,cx,cy,550)
+light.addColorStop(0,'#3a796552');light.addColorStop(1,'#16382c00');ctx.fillStyle=light;ctx.fillRect(0,0,1600,900)
+spots=[]
+let r=demo?330:490,angle=rot+(matchMedia('(prefers-reduced-motion:reduce)').matches?0:t/24000)
+let pts=D.graph.map((n,i)=>{
+let z=1-2*(i+.5)/D.graph.length,u=Math.sqrt(1-z*z),a=i*2.39996+angle,d=u*Math.sin(a)
+return [cx+r*u*Math.cos(a),cy+r*z*.79,d]})
+for(let [a,b] of D.edges){let [x,y,d]=pts[a],[X,Y,f]=pts[b];ctx.strokeStyle='rgba(149,202,174,'+((demo?.022:.065)*(1.25+(d+f)/2))+')';ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(X,Y);ctx.stroke()}
+pts.forEach(([x,y,d],i)=>{ctx.fillStyle=D.graph[i].kind==='concept'?'#96d9bd':'#eeb782';ctx.globalAlpha=(.55+d*.36)*(demo?.35:1);ctx.beginPath();ctx.arc(x,y,1.8+d+Math.min(5,adj[i].size*.17),0,7);ctx.fill()})
+ctx.globalAlpha=1
+if(demo){
+let ids=[...adj[focus]].slice(0,14)
+function node(i,x,y,center){
+let text=D.graph[i].name
+ctx.font=(center?'bold 25':'19')+'px Segoe UI,Microsoft Yahei,sans-serif'
+if(text.length>11)text=text.slice(0,10)+'…'
+let w=ctx.measureText(text).width/2+14
+ctx.fillStyle=center?'#ffc182':'#164037';ctx.strokeStyle=center?'#ffc182':'#86c7aa'
+ctx.beginPath();ctx.roundRect(x-w,y-22,2*w,44,20);ctx.fill();ctx.stroke()
+ctx.fillStyle=center?'#102e29':'#fffbea';ctx.textAlign='center';ctx.fillText(text,x,y+7);spots.push({i,x,y,w})}
+let positions=ids.map((i,j)=>{let a=j*2*Math.PI/ids.length+rot;return [i,cx+295*Math.cos(a),cy+288*Math.sin(a)]})
+positions.forEach(([i,x,y])=>{ctx.strokeStyle='#98cbad99';ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(x,y);ctx.stroke()})
+positions.forEach(p=>node(...p,false));node(focus,cx,cy,true)}
+frame=requestAnimationFrame(draw)}
+function render(){
+cancelAnimationFrame(frame);closeOverlay()
+const p=pages[idx]
+stage.classList.toggle('dark',p.dark);$('chapter').textContent=' / '+(idx===0?'THESIS':idx<6?'MOTIVATION':idx<12?'OFFLINE COMPILATION':idx<18?'EVALUATION':'DISCUSSION')
+let main=document.createElement('main');main.innerHTML=p.body;document.querySelector('main').replaceWith(main)
+$('source').textContent=p.src;$('no').textContent=pad(idx+1)+' / '+pages.length;$('progress').style.width=(idx+1)/pages.length*100+'%'
+if($('perf'))performancePage()
+if($('map')){selectNode(12);main.style.pointerEvents='none';$('map').style.pointerEvents='auto';canvas.style.cursor='grab'}else canvas.style.cursor=''
+canvas.width=1600;canvas.height=900
+if(idx===0||$('map')||idx===pages.length-1)frame=requestAnimationFrame(draw)
+}
+function jump(n){idx=Math.min(pages.length-1,Math.max(0,n));history.replaceState(null,'','#'+(idx+1));render()}
+function go(d){jump(idx+d)}
+function closeOverlay(){overlay.hidden=true;overlay.className='';overlay.innerHTML=''}
+function popup(body,cls=''){overlay.className=cls;overlay.innerHTML='<button id=close onclick="closeOverlay()">返回答辩　×</button>'+body;overlay.hidden=false}
+function menu(){popup('<div id=menu>'+pages.map((p,i)=>'<button onclick="jump('+i+')">'+pad(i+1)+'　'+p.title+'</button>').join('')+'</div>')}
+function openEval(){popup('<iframe title="Market Eval" sandbox="allow-scripts"></iframe>','demo');overlay.querySelector('iframe').srcdoc=D.ev}
+function full(){if(document.fullscreenElement)document.exitFullscreen();else stage.requestFullscreen?.()}
+document.addEventListener('keydown',e=>{
+if(!overlay.hidden){if(e.key==='Escape'||e.key==='m')closeOverlay();return}
+if(e.target.matches('select,input')||e.altKey||e.ctrlKey||e.metaKey)return
+if(e.key===' '&&e.target.matches('button'))return
+if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}
+if(['ArrowLeft','PageUp'].includes(e.key))go(-1)
+if(e.key==='Home')jump(0);if(e.key==='End')jump(pages.length-1)
+if(e.key.toLowerCase()==='f')full();if(e.key.toLowerCase()==='m')menu()})
+let start
+stage.ontouchstart=e=>{start=e.touches[0].clientX}
+stage.ontouchend=e=>{let dx=e.changedTouches[0].clientX-start;if(overlay.hidden&&!$('map')&&Math.abs(dx)>80)go(dx<0?1:-1)}
+idx=Math.max(0,Math.min(pages.length-1,(parseInt(location.hash.slice(1))||1)-1));render()
+</script></html>

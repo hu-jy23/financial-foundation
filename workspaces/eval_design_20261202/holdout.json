@@ -1,0 +1,7 @@
+{
+  "note": "留出事件：不得写入graph。2026-12-02用户确认方案A（11-05之后全留，加分层随机9条，种子20261202）。来源：materials/news_sets/20261117，分支 research/recent-expectations-20261130。",
+  "frozen_on_planned": "2026-12-08",
+  "late_all": ["MA13", "MA14", "MA15", "AI14", "AI15", "AC13", "AC14"],
+  "older_random": ["AC01", "MA02", "AI02", "MA03", "AC03", "AI05", "AI08", "MA06", "AC11"],
+  "already_in_graph_listed_separately": ["AI06", "AC08", "MA08", "AI11", "MA09", "AC10", "AI13"]
+}

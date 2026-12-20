@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>Antigravity · 离线会话库</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f4;color:#183238;font:15px/1.7 system-ui,sans-serif}header{background:#12383b;color:white;padding:24px 5%}header small{letter-spacing:2px;color:#8ce1c1}h1{font-size:24px;margin:6px 0;overflow-wrap:anywhere}main{width:min(1050px,92%);margin:auto;padding-bottom:10vh}nav,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav{position:sticky;top:0;padding:14px 0;background:#f5f6f4}input,select,button{border:1px solid #cbd7d3;background:white;color:inherit;border-radius:7px;font:inherit;padding:7px 11px;max-width:100%}input{flex:1;min-width:175px}article,details{padding:14px 20px;border:1px solid #dee5e3;border-radius:9px;background:white;margin-bottom:10px;overflow-wrap:anywhere}article.user{border-left:4px solid #0c9074}a{color:#006e65;text-decoration:none;font-weight:600}button,summary{cursor:pointer}a:hover{text-decoration:underline}pre{white-space:pre-wrap;word-break:break-word;font:inherit;max-height:65vh;overflow:auto}small,footer{font-size:13px;color:#587170}footer{padding:10px 0}b{font-size:17px}.row{margin:12px 0}header a{color:white}
+</style>
+<header><small>ANTIGRAVITY　 /　 LOCAL ARCHIVE</small><h1 id="title"></h1><div id="info"></div></header>
+<main><div class="row" id="links"></div><nav><input type="search" placeholder="搜索标题、项目、对话或会话 ID" id="q"><select id="kind"></select><select id="project"></select><span id="count"></span></nav><div id="content"></div><button id="more">加载更多</button><footer>本地离线副本 · 已尝试隐藏敏感行，分享前请人工检查。附件为未经脱敏的原件。</footer></main>
+<script>
+const d=__DATA__, el=id=>document.getElementById(id), lib=!!d.listing, all=d.listing||d.rows;
+function node(parent,tag,text){let child=document.createElement(tag);child.textContent=text||'';parent.append(child);return child}
+function link(p,s,u){let a=node(p,'a',s);a.href=u;return a}
+const links=el('links'), ids=new Set(lib?all.map(x=>x.id):[]);
+el('title').textContent=lib?'会话管理与迁移':d.title;
+el('info').textContent=lib?all.length+' 个会话 · '+all.filter(x=>!ids.has(x.parent)).length+' 个主会话 · 按最近活动排序':d.project+'　'+d.id;
+if(!lib){
+ document.title=d.title;
+ link(links,'← 会话库','../index.html');
+ for(let [s,u] of [['对话 Markdown','dialogue.md'],['工具与对话 JSON','messages.json'],['Codex 交接','handoff.md']])link(links,s,u).download=u;
+ if(d.files.length){let f=node(links,'details');node(f,'summary','附件与产物 '+d.files.length);for(let x of d.files)link(node(f,'div'),x,'../../raw/brain/'+d.id+'/'+x.split('/').map(encodeURIComponent).join('/'))}
+}
+for(let k of lib?['主会话','全部会话','子会话']:['对话','全部记录','用户','Gemini','工具','结果','系统','未解析'])node(el('kind'),'option',k);
+if(lib){node(el('project'),'option','全部项目').value='';for(let p of new Set(all.map(x=>x.project).filter(Boolean)))node(el('project'),'option',p.split('/').pop()||p).value=p}
+else el('project').hidden=true;
+let limit=45;
+function draw(){
+ let q=el('q').value.toLowerCase(),k=el('kind').value,p=el('project').value;
+ let matches=all.filter(x=>{
+ if(lib){if(p&&x.project!==p)return false;if(k==='主会话'&&ids.has(x.parent)||k==='子会话'&&!ids.has(x.parent))return false}
+ else if(k==='对话'?!['用户','Gemini'].includes(x.role):k!=='全部记录'&&k!==x.role)return false;
+ return !q||(lib?[x.title,x.project,x.id,x.text].join(' '):x.body).toLowerCase().includes(q)
+ });
+ el('count').textContent=matches.length+' 条';el('more').hidden=matches.length<=limit;
+ let root=el('content');root.replaceChildren();
+ for(let x of matches.slice(0,limit)){
+ let a=node(root,'article');
+ if(lib){
+ link(node(a,'b'),x.title,x.id+'/index.html');
+ node(a,'div',x.project);node(a,'small',x.date+'　·　'+x.turns+' 条对话消息　·　'+x.id);
+ let children=all.filter(y=>y.parent===x.id);
+ if(children.length){let f=node(a,'details');node(f,'summary',children.length+' 个子会话');for(let c of children)link(node(f,'div'),c.title,c.id+'/index.html')}
+ }else{
+ if(x.role==='用户')a.className='user';
+ node(a,'small',x.role+'　'+x.time+'　#'+x.step);
+ node(a,'pre',x.body)
+ }
+ }
+}
+for(let id of ['q','kind','project'])el(id).oninput=()=>{limit=45;draw()};
+el('more').onclick=()=>{limit+=45;draw()};draw();
+</script></html>

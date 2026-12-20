@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>离线知识编译 · 答辩 · Jiayi Hu</title>
+<style>
+:root{
+  --paper:#f7f4ec; --card:#fffdf8; --ink:#1b2530; --muted:#5d6670; --faint:#8a9097; --line:#d9d3c4;
+  --graph:#c2410c; --rag:#1f6fb2; --dr:#1f8a66; --bare:#8b8f94; --both:#7a5ab5;
+  --serif:"Noto Serif SC","Songti SC","Source Han Serif SC",SimSun,Georgia,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Segoe UI",sans-serif;
+  --mono:Consolas,"SF Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#12171c}
+body{display:grid;place-items:center;overflow:hidden;font-family:var(--sans);color:var(--ink)}
+#stage{width:min(100vw,177.7778vh);aspect-ratio:16/9;position:relative;container-type:size;background:var(--paper);overflow:hidden;font-size:1.5cqw;line-height:1.6;font-variant-numeric:tabular-nums}
+.slide{position:absolute;inset:0;padding:6.4cqw 6cqw 4.6cqw;display:none;flex-direction:column}
+.slide.on{display:flex}
+.tag{position:absolute;top:2.6cqw;left:6cqw;font:600 .95cqw/1 var(--mono);letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.tag b{color:var(--graph);font-weight:600}
+.pg{position:absolute;bottom:2.2cqw;right:6cqw;font:.95cqw/1 var(--mono);color:var(--faint)}
+h1{font:700 4.6cqw/1.2 var(--serif);margin:0;letter-spacing:.01em}
+h2{font:700 2.75cqw/1.3 var(--serif);margin:0 0 1.6cqw}
+h3{font:700 1.5cqw/1.4 var(--sans);margin:0 0 .5cqw}
+p{margin:0 0 .9cqw}
+.lead{font-size:1.75cqw;color:var(--muted);max-width:60cqw}
+.muted{color:var(--muted)} .small{font-size:1.15cqw;color:var(--muted);line-height:1.55}
+.num{font-family:var(--mono)}
+em{font-style:normal;color:var(--graph);font-weight:600}
+.row{display:flex;gap:2.4cqw;flex:1;min-height:0}
+.col{flex:1;min-width:0;display:flex;flex-direction:column}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.7cqw;padding:1.4cqw 1.6cqw}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.3cqw}
+.big{font:700 3.2cqw/1.1 var(--serif)}
+.unit{font-size:1.2cqw;color:var(--muted);margin-left:.3cqw;font-family:var(--sans);font-weight:400}
+.flash{border-left:.45cqw solid var(--graph);background:var(--card);padding:1.5cqw 2cqw;border-radius:0 .7cqw .7cqw 0}
+.flash .t{font:1.05cqw/1 var(--mono);color:var(--faint);margin-bottom:.8cqw}
+.flash .h{font:700 2.3cqw/1.4 var(--serif)}
+ul{margin:0;padding-left:1.3em} li{margin-bottom:.55cqw}
+table{border-collapse:collapse;width:100%;font-size:1.25cqw}
+th,td{padding:.55cqw .8cqw;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);font-size:1.08cqw}
+.dot{display:inline-block;width:.85cqw;height:.85cqw;border-radius:50%;margin-right:.55cqw;vertical-align:middle}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}
+.steps .card{position:relative}
+.steps .n{font:700 1.1cqw/1 var(--mono);color:var(--graph);margin-bottom:.6cqw}
+.arrowrow{display:flex;align-items:stretch;gap:.8cqw}
+.arrowrow .card{flex:1}
+.arrowrow .ar{align-self:center;color:var(--faint);font-size:1.6cqw}
+.foot{margin-top:auto;padding-top:1cqw;font-size:1.1cqw;color:var(--faint);line-height:1.5}
+svg{width:100%;height:100%;display:block;font-family:var(--sans)}
+.cover{justify-content:center}
+.cover .k{font:600 1.1cqw/1 var(--mono);letter-spacing:.2em;color:var(--graph);margin-bottom:2cqw}
+.cover .sub{font:400 2cqw/1.5 var(--serif);color:var(--muted);margin-top:1.6cqw;max-width:62cqw}
+.cover .who{margin-top:5cqw;font-size:1.25cqw;color:var(--muted)}
+.q{font:700 2.1cqw/1.45 var(--serif);border-top:2px solid var(--ink);padding-top:1.2cqw;margin-top:auto}
+#hint{position:fixed;bottom:8px;left:12px;font:12px var(--mono);color:#6b7480}
+@media print{html,body{height:auto;background:#fff;overflow:visible;display:block}#stage{width:100vw}#hint{display:none}
+  .slide{display:flex;position:relative;height:56.25vw;page-break-after:always}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide cover">
+  <div class="k">OFFLINE KNOWLEDGE COMPILATION</div>
+  <h1>把研究做在新闻之前</h1>
+  <div class="sub">为投资 Agent 离线编译一张带预期的宏观知识图，让它在快讯到达的几十秒内判断偏差、找到交易标的。</div>
+  <div class="who">Jiayi Hu　·　小毕设答辩　·　2026 年 12 月</div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="tag"><b>01</b>　出发点</div>
+  <h2>一条快讯到了，Agent 需要回答三件事</h2>
+  <div class="flash">
+    <div class="t">2026-12-15　05:05　华尔街见闻快讯</div>
+    <div class="h">甲骨文第二财季云基建营收 100.4 亿美元，分析师预期 90.6 亿美元。</div>
+  </div>
+  <div class="grid3" style="margin-top:2cqw">
+    <div class="card"><h3>它偏离了什么预期？</h3><p class="small">共识 90.6 亿写在快讯里。但市场当时真正担心的是回款和融资：甲骨文 5 年期 CDS 已到 399.7bp，隐含评级跌入垃圾级。这条背景，快讯一个字没提。</p></div>
+    <div class="card"><h3>除了甲骨文，还该看谁？</h3><p class="small">CoreWeave、英伟达、博通都和这笔收入有关，快讯里一家都没出现。靠字面相似去检索，找不到它们。</p></div>
+    <div class="card"><h3>多快能答出来？</h3><p class="small">事件驱动的价格反应从快讯出现的那一分钟开始。研究做得再好，晚五分钟，入场价已经变了。</p></div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="tag"><b>01</b>　出发点</div>
+  <h2>现有的三条路线，各缺一块</h2>
+  <div class="grid3">
+    <div class="card"><h3><span class="dot" style="background:var(--bare)"></span>直接问模型</h3>
+      <p class="small">只有训练时学到的知识，不知道上周的预期被改成了多少。</p>
+      <p class="big num">80<span class="unit">%　的回答是“信息不足”</span></p>
+      <p class="small">中位用时 17 秒</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--rag)"></span>RAG</h3>
+      <p class="small">按相似度取段落。旧预期和新预期会一起被取回，模型要自己分辨哪条还有效；字面不重叠的关联公司取不到。</p>
+      <p class="big num">45<span class="unit">秒　中位用时</span></p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--dr)"></span>Deep Research</h3>
+      <p class="small">拆问题、搜索、阅读、再追查。研究质量高，但每条新闻都从零开始，明天遇到同一家公司还要重做一遍。</p>
+      <p class="big num">126<span class="unit">秒　中位用时</span></p>
+      <p class="small">最慢的一成超过 296 秒</p></div>
+  </div>
+  <div class="q">这些研究里，有多少可以今天做一次，明天接着用？</div>
+  <div class="foot">用时与“信息不足”占比来自本项目 12-14 至 12-19 的实时评测，见第三部分。</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="tag"><b>01</b>　出发点</div>
+  <h2>离线编译：把能提前做的研究，挪到新闻到达之前</h2>
+  <div style="flex:1;min-height:0">
+  <svg viewBox="0 0 1000 400" role="img" aria-label="Deep Research 的全部工作在新闻到达之后；离线编译把读材料、理关系、记预期放到新闻到达之前">
+    <line x1="520" y1="20" x2="520" y2="360" stroke="#1b2530" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <text x="520" y="385" text-anchor="middle" font-size="15" font-weight="700" fill="#1b2530">新闻到达</text>
+    <text x="20" y="48" font-size="15" font-weight="700" fill="#1f8a66">Deep Research</text>
+    <g font-size="14" fill="#1b2530" text-anchor="middle">
+      <g fill="#e6f1ec" stroke="#1f8a66"><rect x="536" y="64" width="84" height="46" rx="6"/><rect x="626" y="64" width="84" height="46" rx="6"/><rect x="716" y="64" width="84" height="46" rx="6"/><rect x="806" y="64" width="94" height="46" rx="6"/><rect x="906" y="64" width="74" height="46" rx="6"/></g>
+      <text x="578" y="92">搜索</text><text x="668" y="92">阅读</text><text x="758" y="92">理清关系</text><text x="853" y="92">找事前预期</text><text x="943" y="92">判断</text>
+    </g>
+    <text x="536" y="134" font-size="13" fill="#5d6670">每条新闻都从这里重新开始</text>
+    <line x1="20" y1="176" x2="980" y2="176" stroke="#d9d3c4"/>
+    <text x="20" y="212" font-size="15" font-weight="700" fill="#c2410c">离线编译</text>
+    <g font-size="14" fill="#1b2530" text-anchor="middle">
+      <g fill="#fbe9df" stroke="#c2410c"><rect x="60" y="228" width="140" height="46" rx="6"/><rect x="208" y="228" width="150" height="46" rx="6"/><rect x="366" y="228" width="140" height="46" rx="6"/></g>
+      <text x="130" y="256">读研报和快讯</text><text x="283" y="256">整理对象与关系</text><text x="436" y="256">记录各方预期</text>
+      <g fill="#fffdf8" stroke="#c2410c" stroke-width="2"><rect x="536" y="228" width="74" height="46" rx="6"/><rect x="616" y="228" width="74" height="46" rx="6"/><rect x="696" y="228" width="88" height="46" rx="6"/><rect x="790" y="228" width="64" height="46" rx="6"/></g>
+      <text x="573" y="256">查节点</text><text x="653" y="256">比预期</text><text x="740" y="256">沿关系找</text><text x="822" y="256">判断</text>
+    </g>
+    <text x="60" y="298" font-size="13" fill="#5d6670">每天做一次，结果存成 Agent 能查的图。新闻越多，分摊下来越便宜。</text>
+    <text x="536" y="298" font-size="13" fill="#5d6670">在线只剩查询和判断</text>
+    <text x="60" y="340" font-size="13" fill="#5d6670">类比编译器：与输入无关的计算提前算好，运行时只处理输入本身。</text>
+  </svg>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="tag"><b>02</b>　我们做了什么</div>
+  <h2>Macro Knowledge Graph：对象是节点，关系是超边</h2>
+  <div class="row">
+    <div class="col" style="flex:.8">
+      <div class="card" style="margin-bottom:1.2cqw"><h3>节点 = 对象</h3>
+        <p class="small">宏观的，如实际利率、信用利差、黄金；微观的，如甲骨文、CoreWeave、博通。具体公司挂在它所属的一般对象之下。</p>
+        <p class="big num">216</p></div>
+      <div class="card"><h3>超边 = 关系</h3>
+        <p class="small">一条关系同时连接多个对象，平均 3 个，最多 11 个。它自己是一篇可以打开的条目，写明传导链条，以及在什么条件下加强、钝化或逆转。</p>
+        <p class="big num">92</p></div>
+    </div>
+    <div class="col" style="flex:1.25">
+      <svg viewBox="0 0 640 430" role="img" aria-label="一条超边连接七个对象的示意">
+        <g stroke="#c2410c" stroke-width="1.5" fill="none" opacity=".75">
+          <line x1="320" y1="215" x2="140" y2="70"/><line x1="320" y1="215" x2="500" y2="70"/>
+          <line x1="320" y1="215" x2="560" y2="215"/><line x1="320" y1="215" x2="500" y2="360"/>
+          <line x1="320" y1="215" x2="320" y2="375"/><line x1="320" y1="215" x2="140" y2="360"/>
+          <line x1="320" y1="215" x2="85" y2="215"/>
+        </g>
+        <line x1="140" y1="70" x2="140" y2="20" stroke="#8a9097" stroke-dasharray="4 4"/>
+        <g font-size="13" text-anchor="middle">
+          <g fill="#fffdf8" stroke="#1b2530" stroke-width="1.2">
+            <rect x="50" y="52" width="180" height="36" rx="18"/><rect x="440" y="52" width="120" height="36" rx="18"/>
+            <rect x="500" y="197" width="120" height="36" rx="18"/><rect x="430" y="342" width="140" height="36" rx="18"/>
+            <rect x="265" y="375" width="110" height="36" rx="18"/><rect x="85" y="342" width="110" height="36" rx="18"/>
+            <rect x="20" y="197" width="130" height="36" rx="18"/>
+          </g>
+          <rect x="95" y="2" width="90" height="28" rx="14" fill="#fbe9df" stroke="#c2410c"/>
+          <text x="140" y="21" fill="#1b2530">甲骨文</text>
+          <text x="140" y="75">云服务与超大规模云厂商</text><text x="500" y="75">CoreWeave</text>
+          <text x="560" y="220">GPU 与 AI 加速器</text><text x="500" y="365">AI 相关企业 CDS</text>
+          <text x="320" y="398">信用利差</text><text x="140" y="365">数据中心</text><text x="85" y="220">博通</text>
+          <rect x="200" y="180" width="240" height="70" rx="8" fill="#c2410c"/>
+          <text x="320" y="210" fill="#fff" font-weight="700" font-size="14">AI 循环融资反向运转</text>
+          <text x="320" y="232" fill="#fff" font-weight="700" font-size="14">与新兴云信用分化</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+  <div class="foot">图中是库里的一条真实超边及其连接的 7 个对象。甲骨文作为具体主体，挂在“云服务与超大规模云厂商”之下。</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="tag"><b>02</b>　我们做了什么</div>
+  <h2>一条超边里写了什么</h2>
+  <p class="lead" style="margin-bottom:1.6cqw">《AI 循环融资反向运转与新兴云信用分化》，由 8 篇深度文章编译而成。</p>
+  <div class="arrowrow">
+    <div class="card"><div class="small num" style="color:var(--graph)">链条 1</div><h3>错配积累</h3><p class="small">新兴云用 GPU 和长期租约抵押借高息债。GPU 约用四年，债务五到六年。</p></div>
+    <div class="ar">→</div>
+    <div class="card"><div class="small num" style="color:var(--graph)">链条 2</div><h3>循环逆转</h3><p class="small">上游芯片商收紧供货门槛，一个项目融资受阻，订单沿服务器、芯片供应链反向收缩。</p></div>
+    <div class="ar">→</div>
+    <div class="card"><div class="small num" style="color:var(--graph)">链条 3</div><h3>信用分化</h3><p class="small">资金撤出高杠杆新兴云，回到现金流充裕的超大规模云厂商。</p></div>
+  </div>
+  <div class="row" style="margin-top:1.6cqw;flex:none">
+    <div class="card col"><h3>什么时候加强</h3><p class="small">政策利率维持高位；私募信贷收紧 GPU 抵押率；模型公司的收入兑现持续低于算力合约。</p></div>
+    <div class="card col"><h3>什么时候钝化或逆转</h3><p class="small">无风险利率明显下行；模型商业化提速，算力租金回报盖过资金成本；大型云厂商或主权资本为新兴云的租约兜底。</p></div>
+  </div>
+  <div class="q" style="font-size:1.7cqw">条件写在边上。下次读到“某云厂商收入超预期”，Agent 知道它触动的是哪一条逆转条件，会传到谁。</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="tag"><b>02</b>　我们做了什么</div>
+  <h2>图是怎么建起来的</h2>
+  <div class="arrowrow" style="margin-top:.6cqw">
+    <div class="card"><div class="small num" style="color:var(--graph)">STEP 0</div><h3>模型先验起草目录</h3><p class="small">先列出该有哪些对象和关系，得到骨架。</p><p class="big num">234<span class="unit">节点</span></p></div>
+    <div class="ar">→</div>
+    <div class="card"><div class="small num" style="color:var(--graph)">STEP 1</div><h3>两本教材校正骨架</h3><p class="small">Carlin &amp; Soskice《Macroeconomics》；Cecchetti &amp; Schoenholtz《Money, Banking and Financial Markets》。</p><p class="big num">240<span class="unit">节点</span></p></div>
+    <div class="ar">→</div>
+    <div class="card"><div class="small num" style="color:var(--graph)">STEP 2</div><h3>华尔街见闻深度文章填内容</h3><p class="small">381 篇付费文章，其中研报 326 篇。逐篇读，接入已有节点，必要时提出新节点。</p><p class="big num">308<span class="unit">节点</span></p></div>
+  </div>
+  <div class="grid3" style="margin-top:1.8cqw">
+    <div class="card"><h3>制作和审阅分开</h3><p class="small">一个 Agent 写，另一个独立审，返修后才接入。</p></div>
+    <div class="card"><h3>结构修改由人确认</h3><p class="small">新增、拆分、改名由 Agent 提案，人批准后才进目录。</p></div>
+    <div class="card"><h3>每句话能回到原文</h3><p class="small">节点正文链接到来源记录，标明证据截止日期。</p></div>
+  </div>
+  <div class="foot">节点数：Step 0 为 163 对象 + 71 关系；Step 1 后 165 + 75；截至 12-18 为 216 + 92。</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="tag"><b>02</b>　我们做了什么</div>
+  <h2>预期层：谁，对什么，到何时，认为是多少</h2>
+  <div class="grid4">
+    <div class="card"><h3>共识与目标</h3><p class="big num">98</p><p class="small">Alphabet 管理层把 2026 年资本开支指引维持在 1,950–2,050 亿美元。</p></div>
+    <div class="card"><h3>情景阈值</h3><p class="big num">59</p><p class="small">10 年期美债在 5% 以上停留超过一个季度，新兴云的无担保债窗口实质关闭。</p></div>
+    <div class="card"><h3>市场隐含</h3><p class="big num">49</p><p class="small">甲骨文 5 年期 CDS 399.7bp，账面仍是投资级，市场隐含评级已是垃圾级。</p></div>
+    <div class="card"><h3>催化窗口</h3><p class="big num">36</p><p class="small">12 月国会谈判，决定 MATCH 法案是否写进国防授权法案，关系到 ASML 的出口与维保。</p></div>
+  </div>
+  <div class="row" style="margin-top:1.6cqw;flex:none">
+    <div class="card col" style="flex:1.2"><h3>挂在节点上</h3><p class="small">共 242 条，分布在 81 个节点。221 条挂在对象上，21 条挂在关系上。每条带预测者、指标、期限、数值、来源和记录日期，过期或被修订的标记为失效。</p></div>
+    <div class="card col"><h3>什么算“预期变化”</h3><p class="small">非农前值 10 万，共识 12 万，实际 14 万。10→12 早已计入价格；14 高于 12 才是偏离。时间线只记偏离事前基准的事件，查不到基准的不记。</p></div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="tag"><b>02</b>　我们做了什么</div>
+  <h2>每个节点有一条预期时间线：以甲骨文为例</h2>
+  <div style="flex:1;min-height:0">
+  <svg viewBox="0 0 1000 380" role="img" aria-label="甲骨文节点 12 月 4 日至 16 日的预期时间线">
+    <line x1="40" y1="150" x2="960" y2="150" stroke="#1b2530" stroke-width="2"/>
+    <g font-size="14" fill="#1b2530">
+      <g><circle cx="120" cy="150" r="7" fill="#fffdf8" stroke="#1b2530" stroke-width="2"/>
+        <text x="120" y="122" text-anchor="middle" font-weight="700" font-family="Consolas,monospace">12-04</text>
+        <text x="40" y="186">5 年期 CDS 384.87bp</text><text x="40" y="207" fill="#5d6670" font-size="13">单日走阔 21.27bp</text>
+        <text x="40" y="238" font-size="13" fill="#c2410c" font-weight="700">开立主线：融资与回款压力</text></g>
+      <g><circle cx="380" cy="150" r="7" fill="#fffdf8" stroke="#1b2530" stroke-width="2"/>
+        <text x="380" y="122" text-anchor="middle" font-weight="700" font-family="Consolas,monospace">12-12</text>
+        <text x="290" y="186">CDS 399.7bp，隐含评级垃圾级</text><text x="290" y="207" fill="#5d6670" font-size="13">资本开支是经营现金流的 1.6 倍</text>
+        <text x="290" y="238" font-size="13" fill="#c2410c" font-weight="700">主线强化</text></g>
+      <g><circle cx="650" cy="150" r="10" fill="#c2410c"/>
+        <text x="650" y="118" text-anchor="middle" font-weight="700" font-family="Consolas,monospace">12-15</text>
+        <text x="570" y="186" font-weight="700">云基建营收 100.4 亿美元</text><text x="570" y="207" fill="#5d6670" font-size="13">共识 90.6 亿，高出 10.8%</text>
+        <text x="570" y="238" font-size="13" fill="#c2410c" font-weight="700">偏离：高于预期</text></g>
+      <g><circle cx="880" cy="150" r="7" fill="#fffdf8" stroke="#1b2530" stroke-width="2"/>
+        <text x="880" y="122" text-anchor="middle" font-weight="700" font-family="Consolas,monospace">12-16</text>
+        <text x="810" y="186">盘后一度涨超 7%</text><text x="810" y="207" fill="#5d6670" font-size="13">仍低于伯恩斯坦测算的</text><text x="810" y="225" fill="#5d6670" font-size="13">133 美元“AI 归零线”</text></g>
+    </g>
+    <rect x="290" y="270" width="420" height="78" rx="8" fill="#fffdf8" stroke="#d9d3c4"/>
+    <text x="308" y="298" font-size="13" font-weight="700" fill="#1b2530">主线自带证伪条件（12-04 写入）</text>
+    <text x="308" y="322" font-size="13" fill="#5d6670">财报显示经营现金流和订单回款明显改善，融资安排落实，</text>
+    <text x="308" y="340" font-size="13" fill="#5d6670">并伴随 CDS 持续收窄。</text>
+    <path d="M650 262 L650 240" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+  </svg>
+  </div>
+  <div class="foot">快层现有 99 个节点的偏离记录 313 条（11-03 至 12-18），177 条主线。供 Agent 读的节点视图只有几 KB。</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 10 -->
+<section class="slide">
+  <div class="tag"><b>02</b>　我们做了什么</div>
+  <h2>它每天在跑：监听、作答、再把新闻编译回图里</h2>
+  <div class="arrowrow" style="margin-top:.4cqw">
+    <div class="card"><div class="small num" style="color:var(--graph)">1　监听</div><h3>24 小时轮询快讯</h3><p class="small">每 60 秒取一次华尔街见闻快讯和宏观日历，去重，过滤掉没有信息量的条目，只放行高冲击事件。</p></div>
+    <div class="ar">→</div>
+    <div class="card"><div class="small num" style="color:var(--graph)">2　作答</div><h3>各路线同时起跑</h3><p class="small">Agent 读到的图冻结在新闻到达之前。每位选手答完即记用时，按下一分钟开盘价入场。</p></div>
+    <div class="ar">→</div>
+    <div class="card"><div class="small num" style="color:var(--graph)">3　编译</div><h3>赛后更新图谱</h3><p class="small">快讯更新预期时间线；深度文章提取新预期，并对关系层提出修改，人确认后接入。</p></div>
+    <div class="ar">→</div>
+    <div class="card"><div class="small num" style="color:var(--graph)">4　快照</div><h3>按日冻结</h3><p class="small">每天存一份不可变快照。评测只读事件之前的那一份，避免看到未来。</p></div>
+  </div>
+  <div class="grid3" style="margin-top:1.8cqw">
+    <div class="card"><p class="big num">5<span class="unit">天连续运行</span></p><p class="small">12-14 至 12-19，覆盖甲骨文和美光财报、日本央行加息、美国 PPI 与零售。</p></div>
+    <div class="card"><p class="big num">135<span class="unit">条快讯触发作答</span></p><p class="small">合并重发和同一发布的拆条后，是 113 个独立事件。</p></div>
+    <div class="card"><p class="big num">+3<span class="unit">对象，23 处节点更新</span></p><p class="small">12-18 当天经人确认后接入，图从 305 个节点长到 308 个。</p></div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 11 -->
+<section class="slide">
+  <div class="tag"><b>03</b>　怎么用，效果如何</div>
+  <h2>Agent 怎么用这张图：回到甲骨文那条快讯</h2>
+  <div class="steps">
+    <div class="card"><div class="n">① 定位节点</div><h3>甲骨文</h3><p class="small">快讯主体直接对应一个对象节点。</p></div>
+    <div class="card"><div class="n">② 读预期</div><h3>共识 90.6 亿</h3><p class="small">主线是“融资与回款压力”，CDS 399.7bp，资本开支是经营现金流的 1.6 倍。</p></div>
+    <div class="card"><div class="n">③ 判偏差</div><h3>高于预期</h3><p class="small">100.4 亿高出共识 10.8%，正好命中主线的证伪条件：云基建回款提速。</p></div>
+    <div class="card"><div class="n">④ 沿超边找标的</div><h3>CoreWeave、英伟达</h3><p class="small">经“AI 循环融资”那条超边，下游需求得到验证，受融资压制的新兴云和上游硬件有修复空间。</p></div>
+  </div>
+  <div class="row" style="margin-top:1.6cqw;flex:none">
+    <div class="card col" style="flex:1.3"><h3>图谱组的真实输出，用时 29 秒</h3>
+      <table><tr><th>标的</th><th>方向</th><th>30 分钟</th><th>1 天</th></tr>
+      <tr><td>甲骨文</td><td>做多</td><td class="num">+0.01%</td><td class="num">+5.44%</td></tr>
+      <tr><td>CoreWeave</td><td>做多</td><td class="num">−0.41%</td><td class="num">+2.67%</td></tr>
+      <tr><td>英伟达</td><td>做多</td><td class="num">+0.46%</td><td class="num">−3.78%</td></tr></table></div>
+    <div class="card col"><h3>同一个模型，另外两条路线</h3>
+      <p class="small"><span class="dot" style="background:var(--rag)"></span>RAG，35 秒：做多甲骨文，做空 CoreWeave。依据是检索到的 12-12 野村研报：做多大型云、做空新兴云。</p>
+      <p class="small"><span class="dot" style="background:var(--dr)"></span>Deep Research，296 秒：做多英伟达、博通、维谛、戴尔，没有交易甲骨文本身。</p></div>
+  </div>
+  <div class="foot">三条路线用的是同一个模型（Hydrogen）。英伟达那一笔是亏的，照实列出。</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 12 -->
+<section class="slide">
+  <div class="tag"><b>03</b>　怎么用，效果如何</div>
+  <h2>评测：真实新闻，同一起跑线，用之后的行情打分</h2>
+  <div class="row">
+    <div class="col">
+      <table>
+        <tr><th>组别</th><th style="text-align:left">新闻之外能看到什么</th></tr>
+        <tr><td><span class="dot" style="background:var(--bare)"></span>G1 裸模型</td><td style="text-align:left">什么都没有</td></tr>
+        <tr><td><span class="dot" style="background:var(--rag)"></span>G2 同源 RAG</td><td style="text-align:left">建图用的同一批文章和快讯，向量加关键词检索</td></tr>
+        <tr><td><span class="dot" style="background:var(--graph)"></span>G3 图谱</td><td style="text-align:left">冻结的图谱：对象、超边、预期时间线</td></tr>
+        <tr><td><span class="dot" style="background:var(--dr)"></span>G4 Deep Research</td><td style="text-align:left">实时联网搜索</td></tr>
+        <tr><td><span class="dot" style="background:var(--both)"></span>G5 图谱 + 联网</td><td style="text-align:left">两者都给</td></tr>
+      </table>
+      <p class="small" style="margin-top:1.2cqw">RAG 和图谱用同一批原始材料。两组的差别只在材料怎么组织。</p>
+    </div>
+    <div class="col">
+      <div class="card" style="margin-bottom:1.1cqw"><h3>题目</h3><p class="small">12-14 至 12-19 实时触发的 135 条快讯，归并为 113 个独立事件。题目在新闻发生时才出现，模型训练时不可能见过。</p></div>
+      <div class="card" style="margin-bottom:1.1cqw"><h3>选手</h3><p class="small">DeepSeek、Codex 6-Luna、Codex 6.3-Astra、Hydrogen，每个模型分别跑各组。</p></div>
+      <div class="card"><h3>打分</h3><p class="small">答完后下一分钟的开盘价入场，看 30 分钟、1 小时、2 小时、4 小时、1 天的方向收益。允许空仓。</p></div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 13 -->
+<section class="slide">
+  <div class="tag"><b>03</b>　怎么用，效果如何</div>
+  <h2>结果一：图谱的用时是 Deep Research 的四分之一，也比 RAG 快</h2>
+  <div class="row">
+    <div class="col" style="flex:1.5"><div id="lat" style="flex:1;min-height:0"></div></div>
+    <div class="col" style="flex:.8;justify-content:center">
+      <p class="big num" style="color:var(--graph)">33<span class="unit">秒</span></p>
+      <p class="small">图谱组中位用时。Deep Research 是 126 秒，RAG 是 45 秒。</p>
+      <p class="small" style="margin-top:1cqw">我们的解释：节点视图只有几 KB，Agent 翻两三页就够；RAG 要多轮检索，再从长段落里挑。</p>
+      <p class="small" style="margin-top:1cqw">最慢的一成：图谱 53 秒，Deep Research 296 秒。</p>
+    </div>
+  </div>
+  <div class="foot">成功作答的次数：G1 375，G2 375，G3 372，G4 302，G5 174。条形为中位数，细线延伸到 90 分位。</div>
+  <div class="pg"></div>
+</section>
+
+<!-- 14 -->
+<section class="slide">
+  <div class="tag"><b>03</b>　怎么用，效果如何</div>
+  <h2>结果二：短窗口图谱领先，持有到 1 天则落后</h2>
+  <div class="row">
+    <div class="col" style="flex:.82"><div id="ret" style="flex:1;min-height:0"></div></div>
+    <div class="col" style="flex:1.2">
+      <table id="rett" style="font-size:1.1cqw"></table>
+      <p class="small" style="margin-top:.8cqw;font-size:1.02cqw">平均方向收益，括号内是有有效成交的事件数。每个事件等权，事件内先平均标的，再平均模型。</p>
+      <div class="card" style="margin-top:.4cqw;border-color:var(--ink);padding:1cqw 1.3cqw"><p class="small" style="margin:0;color:var(--ink)"><b>这是方向，还不是结论。</b>每组约 30 个事件，短窗口三组的 90% 区间都跨过零。1 天窗口不到 20 个事件，均值被两三个涨跌 8% 的事件左右。五天的数据只够说：图谱在短窗口没有输，用时少得多。</p></div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 15 -->
+<section class="slide">
+  <div class="tag"><b>03</b>　怎么用，效果如何</div>
+  <h2>边界和下一步</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card" style="margin-bottom:1.1cqw"><h3>排序随统计口径变</h3><p class="small">各组独立取样时，30 分钟是图谱 &gt; RAG &gt; Deep Research。只取三组都成功作答的配对样本、按发布事件等权时，RAG 略高于图谱（−0.085% 对 −0.100%），Deep Research 仍垫底（−0.325%）。</p></div>
+      <div class="card" style="margin-bottom:1.1cqw"><h3>图谱组更保守</h3><p class="small">113 个事件里，图谱组出手 35 个，RAG 43 个，Deep Research 47 个。图里查不到事前基准时，它倾向于回答“信息不足”。</p></div>
+      <div class="card"><h3>评测系统自身的问题</h3><p class="small">12-16 的审计查出重复触发、标的映射错误、预热会话可能越过冻结边界。本页统计已合并重发，并剔除已知错配的报价。</p></div>
+    </div>
+    <div class="col">
+      <div class="card" style="margin-bottom:1.1cqw"><h3>图谱 + 联网的点估计最高</h3><p class="small">G5 在 30 分钟为 +0.165%，1 小时 +0.438%。只有 16 个事件、两个模型，先记下，不作结论。</p></div>
+      <div class="card" style="margin-bottom:1.1cqw"><h3>覆盖面决定上限</h3><p class="small">308 个节点偏重 AI 产业链、利率和信用。快讯主体不在图里时，Agent 只能退回模型先验。</p></div>
+      <div class="card" style="border-color:var(--graph)"><h3>下一步</h3><p class="small">让系统继续跑，把事件数攒到几百个；按“主体在图内 / 不在图内”分层看收益；单独统计新闻没提到的二阶标的。</p></div>
+    </div>
+  </div>
+  <div class="pg"></div>
+</section>
+
+<!-- 16 -->
+<section class="slide">
+  <div class="tag">总结</div>
+  <h2>三句话</h2>
+  <div class="grid3" style="margin-top:1cqw">
+    <div class="card"><div class="small num" style="color:var(--graph)">想法</div><h3 style="font-size:1.8cqw">把研究做在新闻之前</h3><p class="small">对象、关系、各方预期，都与下一条新闻是什么无关，可以提前整理好，反复使用。</p></div>
+    <div class="card"><div class="small num" style="color:var(--graph)">系统</div><h3 style="font-size:1.8cqw">一张带预期的宏观知识图</h3><p class="small">216 个对象，92 条带条件的超边，242 条预期，挂在节点上按日更新；一套 24 小时运行的监听、作答、编译流程。</p></div>
+    <div class="card"><div class="small num" style="color:var(--graph)">证据</div><h3 style="font-size:1.8cqw">更快，短窗口不输</h3><p class="small">113 个真实事件上，图谱中位用时 33 秒，Deep Research 126 秒；30 分钟和 1 小时的平均收益，图谱排在 RAG 和 Deep Research 之前，差距尚在噪声之内。</p></div>
+  </div>
+  <div class="q">谢谢。欢迎提问。</div>
+  <div class="pg"></div>
+</section>
+
+</div>
+<div id="hint">← → 翻页　·　F 全屏</div>
+
+<script>
+// ---- data: recomputed by eval_stats.py from workspaces/eval_demo/index.html ----
+const G = {
+  G1:{name:'裸模型',color:'#8b8f94',lat:16.6,p90:27.6,ret:[-0.122,-0.230,-0.297,0.023,0.751],n:[19,19,19,14,14]},
+  G2:{name:'同源 RAG',color:'#1f6fb2',lat:45.0,p90:79.2,ret:[0.030,0.194,0.276,0.558,0.485],n:[33,32,29,26,17]},
+  G3:{name:'图谱',color:'#c2410c',lat:33.0,p90:53.0,ret:[0.049,0.271,0.205,0.486,-0.329],n:[30,29,28,24,19]},
+  G4:{name:'Deep Research',color:'#1f8a66',lat:126.3,p90:296.1,ret:[-0.054,0.063,-0.047,0.334,0.809],n:[34,33,32,25,21]},
+  G5:{name:'图谱 + 联网',color:'#7a5ab5',lat:176.8,p90:317.4,ret:[0.165,0.438,0.354,0.386,0.991],n:[16,16,15,12,10]},
+};
+const WS=['30 分钟','1 小时','2 小时','4 小时','1 天'];
+const fmt=v=>(v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(3)+'%';
+
+// latency: horizontal bars, median with a thin line out to p90
+(function(){
+  const order=['G1','G3','G2','G4','G5'],W=640,H=330,x0=150,xmax=340,sx=v=>x0+v/xmax*(W-x0-70);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="各组中位用时">`;
+  [0,60,120,180,240,300].forEach(t=>{s+=`<line x1="${sx(t)}" y1="14" x2="${sx(t)}" y2="${H-34}" stroke="#d9d3c4" stroke-width="1"/><text x="${sx(t)}" y="${H-14}" font-size="12" fill="#8a9097" text-anchor="middle">${t} 秒</text>`});
+  order.forEach((k,i)=>{const g=G[k],y=30+i*54;
+    s+=`<text x="${x0-12}" y="${y+17}" font-size="14" text-anchor="end" fill="#1b2530">${g.name}</text>`;
+    s+=`<line x1="${sx(g.lat)}" y1="${y+12}" x2="${sx(g.p90)}" y2="${y+12}" stroke="${g.color}" stroke-width="2" opacity=".55"/><line x1="${sx(g.p90)}" y1="${y+5}" x2="${sx(g.p90)}" y2="${y+19}" stroke="${g.color}" stroke-width="2" opacity=".55"/>`;
+    s+=`<path d="M${x0} ${y} H${sx(g.lat)-4} a4 4 0 0 1 4 4 V${y+20} a4 4 0 0 1 -4 4 H${x0} Z" fill="${g.color}"><title>${g.name}：中位 ${g.lat} 秒，90 分位 ${g.p90} 秒</title></path>`;
+    s+=`<text x="${sx(g.p90)+8}" y="${y+17}" font-size="13" fill="#1b2530" font-family="Consolas,monospace">${Math.round(g.lat)} 秒</text>`;});
+  s+=`<line x1="${x0}" y1="14" x2="${x0}" y2="${H-34}" stroke="#1b2530" stroke-width="1.2"/></svg>`;
+  document.getElementById('lat').innerHTML=s;
+})();
+
+// returns: three lines over the five horizons (ordinal axis), direct labels at the ends
+(function(){
+  const keys=['G2','G3','G4'],W=560,H=360,l=58,r=118,t=20,b=44,ymin=-0.5,ymax=1.0;
+  const sx=i=>l+i*(W-l-r)/4, sy=v=>t+(ymax-v)/(ymax-ymin)*(H-t-b);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="三组在五个窗口的平均方向收益">`;
+  [-0.5,0,0.5,1.0].forEach(v=>{s+=`<line x1="${l}" y1="${sy(v)}" x2="${W-r}" y2="${sy(v)}" stroke="${v===0?'#1b2530':'#d9d3c4'}" stroke-width="${v===0?1.3:1}"/><text x="${l-8}" y="${sy(v)+4}" font-size="12" fill="#8a9097" text-anchor="end">${v>0?'+':''}${v.toFixed(1)}%</text>`});
+  WS.forEach((w,i)=>{s+=`<text x="${sx(i)}" y="${H-18}" font-size="12" fill="#8a9097" text-anchor="middle">${w}</text>`});
+  keys.forEach(k=>{const g=G[k];
+    s+=`<polyline fill="none" stroke="${g.color}" stroke-width="2" points="${g.ret.map((v,i)=>sx(i)+','+sy(v)).join(' ')}"/>`;
+    g.ret.forEach((v,i)=>{s+=`<circle cx="${sx(i)}" cy="${sy(v)}" r="4.5" fill="${g.color}" stroke="#f7f4ec" stroke-width="2"><title>${g.name} ${WS[i]}：${fmt(v)}，${g.n[i]} 个事件</title></circle>`});
+    s+=`<text x="${sx(4)+12}" y="${sy(g.ret[4])+5}" font-size="13" fill="#1b2530">${g.name}</text>`;});
+  s+=`</svg>`;
+  document.getElementById('ret').innerHTML=s;
+  let h='<tr><th>组别</th>'+[0,1,3,4].map(i=>`<th>${WS[i]}</th>`).join('')+'</tr>';
+  ['G3','G2','G4','G1','G5'].forEach(k=>{const g=G[k];
+    h+=`<tr><td style="white-space:nowrap"><span class="dot" style="background:${g.color}"></span>${g.name}</td>`+[0,1,3,4].map(i=>`<td class="num" style="white-space:nowrap">${fmt(g.ret[i])} <span style="color:#8a9097">(${g.n[i]})</span></td>`).join('')+'</tr>';});
+  document.getElementById('rett').innerHTML=h;
+})();
+
+// ---- navigation ----
+const slides=[...document.querySelectorAll('.slide')];
+let cur=Math.min(slides.length-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1));
+function show(i){cur=Math.min(slides.length-1,Math.max(0,i));slides.forEach((s,j)=>s.classList.toggle('on',j===cur));history.replaceState(null,'','#'+(cur+1));}
+slides.forEach((s,i)=>{const p=s.querySelector('.pg');if(p)p.textContent=String(i+1).padStart(2,'0')+' / '+slides.length});
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();show(cur+1)}
+  else if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(cur-1)}
+  else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+document.getElementById('stage').addEventListener('click',e=>{const r=e.currentTarget.getBoundingClientRect();show(cur+((e.clientX-r.left)<r.width*.25?-1:1))});
+show(cur);
+</script>
+</body>
+</html>

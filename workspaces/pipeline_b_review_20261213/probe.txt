@@ -1,0 +1,13 @@
+A 管线 B 提交完成（2026-12-12）：新增非日历预期 1 条（跳过重复 0 条），新增深度主线 0 条（跳过重复 0 条），存量慢层补丁 1 条，待审慢图提案 1 条 -> <临时目录>/recent/proposals/2026-12-12_deep_read.json，已记入 seen_articles 6 篇（累计 6 篇）
+seen ['1', '2', '3', '4', '5', '6']
+B 管线 B 提交完成（2026-12-12）：新增非日历预期 0 条（跳过重复 1 条），新增深度主线 0 条（跳过重复 0 条），存量慢层补丁 1 条，待审慢图提案 1 条 -> <临时目录>/recent/proposals/2026-12-12_deep_read.json，已记入 seen_articles 0 篇（累计 6 篇）
+seen ['1', '2', '3', '4', '5', '6']
+remaining expectation {'exp_id': 'test', 'node': 'CoreWeave', 'node_type': '对象', 'type': '共识与目标', 'as_of': '2026-12-12', 'metric': 'A'}
+remaining patches {'as_of': '2026-12-12', 'count': 1, 'updates': [{'update_id': 'B'}]}
+remaining proposals {'as_of': '2026-12-12', 'source': 'pipeline_b_deep_read', 'proposals': [{'proposal_id': 'B', 'target_name': 'test', 'gate': 'human_approve', 'status': 'pending_review'}]}
+incomplete forecast 校验汇总：shocks=0，nodes=0（条目 0），claims=0，expectations=1
+校验通过：0 错误。
+future date control 校验汇总：shocks=0，nodes=0（条目 0），claims=0，expectations=1
+错误 1 条：
+  [ERR] expectations/CoreWeave.jsonl:1 超过 as_of(2026-12-12): 2026-12-14
+1
