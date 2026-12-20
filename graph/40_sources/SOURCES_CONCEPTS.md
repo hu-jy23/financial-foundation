@@ -3,14 +3,14 @@ id: SOURCES-CONCEPTS-V2
 type: source_register
 title: 两份概念样例的来源登记
 status: reviewed_seed
-updated: 2026-10-21
+updated: 2026-12-03
 ---
 
 # 两份概念样例的来源登记
 
 本目录自包含地支持[实际利率](../10_concepts/实际利率.md)、[期限溢价](../10_concepts/期限溢价.md)及 `30_events/concepts/` 下的对应历史记录。以下 URL 均于 **2026-10-21** 实际打开，并读取所列相关位置；没有完整复现论文或下载模型全历史数据。网页动态显示的最新行情没有写入样例。
 
-对象历史的材料覆盖分别截至 2024-12-18、2025-05-28。方法和制度入口的核实日期不构成新的市场状态记录。下列“材料日期”是材料公开或修订日期；若精确时刻未核实，保持缺项。通用写作规范见[批量制作标准](../00_start/AUTHORING_STANDARD.md)。
+对象历史的材料覆盖分别截至 2024-12-18、2025-05-28。下列“材料日期”是材料公开或修订日期；若精确时刻未核实，保持缺项。通用写作规范见[批量制作标准](../00_start/AUTHORING_STANDARD.md)。
 
 ## 实际利率：制度、测量与历史
 
@@ -28,7 +28,7 @@ updated: 2026-10-21
 - **来源**：[Tips from TIPS: Update and Discussions](https://www.federalreserve.gov/econres/notes/feds-notes/tips-from-tips-update-and-discussions-20190521.html)，Don Kim、Cait Walsh、Min Wei，FEDS Notes。
 - **材料日期**：2019-05-21；日内公开时刻未取得。
 - **已读位置／支持范围**：§1–2，公式 (1)–(4)；实际短率预期、实际期限溢价、通胀风险补偿及 TIPS 流动性成分的区分。
-- **边界／使用位置**：模型及作者解释，不是每个成分可直接观测的恒等测量；用于两份概念的名义／实际／流动性边界。
+- **边界／使用位置**：模型及作者解释；用于两份概念的名义／实际／流动性边界。
 
 <a id="S-CV2-03"></a>
 ### S-CV2-03 · DFII10 数据口径
@@ -52,7 +52,7 @@ updated: 2026-10-21
 - **来源**：[Measuring the Natural Rate of Interest](https://www.newyorkfed.org/research/policy/rstar)，纽约联储。
 - **材料日期**：持续维护的方法／数据页；读取日 2026-10-21。
 - **已读位置／支持范围**：r-star 定义、LW/HLW 方法简介、real-time/current estimates 区分。
-- **边界／使用位置**：只用于概念与版本边界，没有读取或采用最新估计；LW/HLW 输出不等于 FOMC 官方预测。
+- **边界／使用位置**：只用于概念与版本边界，没有读取或采用最新估计。
 
 <a id="S-CV2-06"></a>
 ### S-CV2-06 · 2020-03-15 FOMC 声明
@@ -60,7 +60,7 @@ updated: 2026-10-21
 - **来源**：[Federal Reserve issues FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm)，FOMC。
 - **材料日期**：2020-03-15 17:00 EDT。
 - **已读位置／支持范围**：政策区间、条件性维持指引，以及市场通胀补偿与调查长期预期的分歧。
-- **边界／使用位置**：政策制定者指引，不是市场逐期限预测；用于 [E-C-20200315-FOMC](../30_events/concepts/E-C-20200315-FOMC.md)。
+- **边界／使用位置**：政策制定者指引；用于 [E-C-20200315-FOMC](../30_events/concepts/E-C-20200315-FOMC.md)。
 
 
 已整理内容：[2020年3月15日紧急降息与通胀预期观察](../30_events/concepts/E-C-20200315-FOMC.md)。
@@ -93,7 +93,7 @@ updated: 2026-10-21
 - **来源**：[Transcript of Chair Powell’s Press Conference](https://www.federalreserve.gov/mediacenter/files/fomcpresconf20240918.pdf)，Jerome Powell／美联储。
 - **材料日期**：发布会发生于 2024-09-18；最终文字稿标注同日，首次上线精确时刻未取得。
 - **已读位置／支持范围**：正文第 3–4 页的政策调整与预测条件，第 12 页关于政策仍具限制性的回答。
-- **边界／使用位置**：主席对政策与经济的说明；未提供单个实际利率数值。用于 2024-09-18 记录，不用于高频盘中判断。
+- **边界／使用位置**：主席对政策与经济的说明；未提供单个实际利率数值。用于 2024-09-18 记录。
 
 
 已整理内容：[2024年9月降息、官员预测及年底对照](../30_events/concepts/O-C-20240918-REAL-INPUTS.md)。
@@ -104,7 +104,7 @@ updated: 2026-10-21
 - **来源**：[Federal Reserve issues FOMC statement](https://www.federalreserve.gov/newsevents/pressreleases/monetary20241218a.htm)，FOMC。
 - **材料日期**：2024-12-18 14:00 EST。
 - **已读位置／支持范围**：目标区间下调至 4.25–4.50%。
-- **边界／使用位置**：只用于 9 月记录的后来政策端点对照；没有把 12 月信息回填到 9 月，也不证明实际利率预测实现。
+- **边界／使用位置**：只用于 9 月记录的后来政策端点对照。
 
 ## 期限溢价：方法与历史
 
@@ -117,7 +117,7 @@ updated: 2026-10-21
 - **来源**：[Treasury Term Premia: 1961–Present](https://libertystreeteconomics.newyorkfed.org/2014/05/treasury-term-premia-1961-present/)，Tobias Adrian、Richard Crump、Benjamin Mills、Emanuel Moench，纽约联储 Liberty Street Economics。
 - **材料日期**：2014-05-12。
 - **已读位置／支持范围**：五因子模型说明、与调查/KW 比较、历史负溢价、1–10 年日频数据介绍。
-- **边界／使用位置**：文章反映当时的方法和发布安排，不能保证当前发布日程；用于期限溢价定义和观测入口。
+- **边界／使用位置**：文章反映当时的方法和发布安排；用于期限溢价定义和观测入口。
 
 <a id="S-CV2-12"></a>
 ### S-CV2-12 · ACM 原论文
@@ -133,7 +133,7 @@ updated: 2026-10-21
 - **来源**：[Three-Factor Nominal Term Structure Model](https://www.federalreserve.gov/data/three-factor-nominal-term-structure-model.htm)，美联储。
 - **材料日期**：持续维护的说明页；本次以 2026-10-21 读取版本记录，未采用最新模型数值。
 - **已读位置／支持范围**：模型简介及 Q&A 1–7；凸性、调查信息、参数重新估计、日频估计与通常周更、研究产品属性。
-- **边界／使用位置**：模型输出不是直接观测或正式统计发布；数值可被修订。用于期限溢价定义、凸性和观测版本边界。
+- **边界／使用位置**：数值可被修订。用于期限溢价定义、凸性和观测版本边界。
 
 <a id="S-CV2-14"></a>
 ### S-CV2-14 · 模型估计稳健性
@@ -141,7 +141,7 @@ updated: 2026-10-21
 - **来源**：[Robustness of long-maturity term premium estimates](https://www.federalreserve.gov/econres/notes/feds-notes/robustness-of-long-maturity-term-premium-estimates-20170403.html)，Canlin Li、Andrew Meldrum、Marius Rodriguez，FEDS Notes。
 - **材料日期**：2017-04-03。
 - **已读位置／支持范围**：引言、调查约束和样本选择讨论；调查可提高识别精度，也可能引入偏差；水平、符号和波动的模型依赖。
-- **边界／使用位置**：该文讨论的模型与样本有限，不构成对所有 TP 模型的统一排名；用于期限溢价估计方法。
+- **边界／使用位置**：该文讨论的模型与样本有限；用于期限溢价估计方法。
 
 <a id="S-CV2-15"></a>
 ### S-CV2-15 · Stein 回顾 2013 年债市
@@ -160,7 +160,7 @@ updated: 2026-10-21
 - **来源**：[The Treasury Tantrum of 2023](https://www.federalreserve.gov/econres/notes/feds-notes/the-treasury-tantrum-of-2023-20240903.html)，Anthony M. Diercks、Dev Asnani，FEDS Notes。
 - **材料日期**：2024-09-03；日内公开时刻未取得。
 - **已读位置／支持范围**：引言、模型与调查比较、表 1–2；同一 2023 年窗口的 ACM/KW 分解差异；文中回顾后续回落。
-- **边界／使用位置**：作者的事后研究分解，未取得原调查实时版本；本概念仅采用测量比较，不把其归因升级为确定因果。用于 [O-C-20240903-2023TERM](../30_events/concepts/TERM_PREMIUM_HISTORY.md#O-C-20240903-2023TERM)。
+- **边界／使用位置**：作者的事后研究分解，未取得原调查实时版本；本概念仅采用测量比较。用于 [O-C-20240903-2023TERM](../30_events/concepts/TERM_PREMIUM_HISTORY.md#O-C-20240903-2023TERM)。
 
 
 已整理内容：[期限溢价：历史观察与模型解读](../30_events/concepts/TERM_PREMIUM_HISTORY.md)。
