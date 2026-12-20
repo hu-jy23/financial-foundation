@@ -443,6 +443,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--poll-interval", type=int, default=60, help="daemon 轮询间隔秒数（默认 60）")
     ap.add_argument("--backfill-interval", type=int, default=300, help="行情收益回填间隔秒数（默认 300）")
     ap.add_argument("--max-age-minutes", type=int, default=30, help="只赛跑最近 N 分钟内发布的一手事件（--once 默认可设为 0）")
+    ap.add_argument("--max-concurrent-races", type=int, default=1,
+                    help="同时运行的事件数（默认 1，限制多场 Codex 并发内存峰值，场内选手仍并行）")
     ap.add_argument("--models", default="", help="筛选参赛模型，如 deepseek,hydrogen,codex_6luna,codex_63astra（空表示全 18 选手）")
     ap.add_argument("--modes", default="", help="筛选参赛模式，如 G1,G2,G3,G4,G5（空表示全 5 模式）")
     ap.add_argument("--ds-fallback-route1", action="store_true", help="仅对 DeepSeek 强制启用路线 1 注入兜底")
@@ -461,6 +463,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
     orch = LiveEvalOrchestrator(
         store_dir=store_dir,
+        max_concurrent_races=a.max_concurrent_races,
         models=a.models or None,
         modes=a.modes or None,
         ds_fallback_route1=a.ds_fallback_route1,

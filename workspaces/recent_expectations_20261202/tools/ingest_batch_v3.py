@@ -1,5 +1,5 @@
-"""将 Codex 正向调研产出（含 jsonl:SHOCKS / jsonl:NODE_ENTRIES / jsonl:CLAIMS 块）
-按检索台账核验来源级别并去重合并进快图 v3（shocks.jsonl + nodes/*.jsonl + claims/*.jsonl）。
+"""将 Hydrogen / Codex 调研产出（含 jsonl:SHOCKS / jsonl:NODE_ENTRIES / jsonl:CLAIMS / jsonl:EXPECTATIONS 块）
+按检索台账核验来源级别并去重合并进快图 v3（shocks.jsonl + nodes/*.jsonl + claims/*.jsonl + expectations/*.jsonl）。
 
 用法（在 wt-recent 根目录）：
   python3 workspaces/recent_expectations_20261202/tools/ingest_batch_v3.py <codex输出.md> [--dry-run]
@@ -95,8 +95,9 @@ def main():
     new_shocks = parse_block(text, "SHOCKS")
     new_entries = parse_block(text, "NODE_ENTRIES")
     new_claims = parse_block(text, "CLAIMS")
+    new_exps = parse_block(text, "EXPECTATIONS")
 
-    print(f"解析完成：SHOCKS={len(new_shocks)}，NODE_ENTRIES={len(new_entries)}，CLAIMS={len(new_claims)}")
+    print(f"解析完成：SHOCKS={len(new_shocks)}，NODE_ENTRIES={len(new_entries)}，CLAIMS={len(new_claims)}，EXPECTATIONS={len(new_exps)}")
 
     # 1. 合并 shocks.jsonl（按 shock_id 去重，更新或新增）
     shock_path = RECENT / "shocks.jsonl"
@@ -146,10 +147,20 @@ def main():
         c["node_type"] = cat_types[node]
         claims_by_node.setdefault(node, []).append(c)
 
+    # 4. 合并 expectations/<节点>.jsonl（按 (exp_id, as_of) 去重）
+    exps_by_node = {}
+    for ex in new_exps:
+        node = ex.get("node")
+        if node not in cat_types:
+            skipped_nodes.append(node)
+            continue
+        ex["node_type"] = cat_types[node]
+        exps_by_node.setdefault(node, []).append(ex)
+
     if skipped_nodes:
         print(f"[WARN] 以下节点名不在慢层 catalog_index.json 中，已跳过: {sorted(set(skipped_nodes))}", file=sys.stderr)
 
-    print(f"计划写入：shocks 新增 {added_s} / 覆盖 {updated_s}；涉及节点 {len(by_node)} 个；claims 涉及节点 {len(claims_by_node)} 个")
+    print(f"计划写入：shocks 新增 {added_s} / 覆盖 {updated_s}；涉及节点 {len(by_node)} 个；claims 涉及节点 {len(claims_by_node)} 个；expectations 涉及节点 {len(exps_by_node)} 个")
     if a.dry_run:
         return
 
@@ -174,6 +185,16 @@ def main():
         for it in items:
             cmap[(it.get("claim_id"), it.get("as_of"))] = it
         merged = sorted(cmap.values(), key=lambda x: (x.get("as_of") or "", x.get("claim_id") or ""))
+        write_jsonl(p, merged)
+
+    for node, items in sorted(exps_by_node.items()):
+        safe = node.replace("/", "／")
+        p = RECENT / "expectations" / f"{safe}.jsonl"
+        existing = read_jsonl(p)
+        emap = {(r.get("exp_id"), r.get("as_of")): r for r in existing}
+        for it in items:
+            emap[(it.get("exp_id"), it.get("as_of"))] = it
+        merged = sorted(emap.values(), key=lambda x: (x.get("as_of") or "", x.get("exp_id") or ""))
         write_jsonl(p, merged)
 
     print("合并写入完成。")

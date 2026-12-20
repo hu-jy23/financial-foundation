@@ -48,6 +48,15 @@ class _FakeWatcher:
 
 
 class TestLiveDaemonOrchestrator(unittest.TestCase):
+    def test_daemon_serializes_events_by_default(self):
+        from unittest.mock import patch
+        for extra, limit in [([], 1), (["--max-concurrent-races", "2"], 2)]:
+            with self.subTest(limit=limit), patch.object(live_daemon, "LiveEvalOrchestrator") as factory:
+                live_daemon.main(["--daemon", "--models", "deepseek,codex_6luna,codex_63astra", *extra])
+                self.assertEqual(factory.call_args.kwargs["max_concurrent_races"], limit)
+                self.assertEqual(factory.call_args.kwargs["models"], "deepseek,codex_6luna,codex_63astra")
+                factory.return_value.run_forever.assert_called_once()
+
     def test_quiet_retry(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = pathlib.Path(tmp)

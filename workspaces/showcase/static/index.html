@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>状态化双层金融世界模型 · Tsinghua IIIS Thesis Showcase</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ==================== STICKY EDITORIAL NAV ==================== -->
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand-lockup" href="#act0">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="6" r="3"></circle>
+          <circle cx="18" cy="18" r="3"></circle>
+          <path d="M8.7 10.7L15.3 7.3M8.7 13.3L15.3 16.7"></path>
+        </svg>
+      </span>
+      <span class="brand-text">状态化双层金融世界模型</span>
+    </a>
+
+    <nav class="nav-links" aria-label="四幕叙事导航">
+      <a class="nav-link active" href="#act0"><span class="nav-num">00</span> 叙事总览</a>
+      <a class="nav-link" href="#act1"><span class="nav-num">01</span> 3D 世界模型</a>
+      <a class="nav-link" href="#act2"><span class="nav-num">02</span> 动态预期与编译</a>
+      <a class="nav-link" href="#act3"><span class="nav-num">03</span> 实时竞技场</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="cmd-pill" id="openCmdBtn" title="搜索 305 节点 / 实盘事件 / DESIGN.md 规范 (Ctrl+K)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>速查</span>
+        <kbd style="opacity:0.7;">Ctrl K</kbd>
+      </button>
+
+      <button class="live-pill" id="openOpsBtn" title="查看 WSL 后台 24/7 运行与 Codex 巡检状态">
+        <span class="pulse-dot" id="liveDot"></span>
+        <span id="livePillText">LIVE · 加载中</span>
+      </button>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开导航">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== ACT 00 · HERO (爆点 1) ==================== -->
+<section class="hero-section" id="act0">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" id="scrambleEyebrow" data-final="TSINGHUA IIIS · STATEFUL DUAL-LAYER MEMORY">TSINGHUA IIIS · STATEFUL DUAL-LAYER MEMORY</div>
+        <h1 class="hero-h1">
+          <span class="split-line"><span>把昂贵的深度研究</span></span>
+          <span class="split-line"><span>
+            <span class="term-highlight" tabindex="0">「离线编译」
+              <span class="term-tooltip"><strong>Offline Compilation：</strong>管线 B 将 381 篇深度研报离线编译为慢层因果拓扑与带生命周期（活跃 / 已上修）的非日历预期，使突发事件到达时 Agent 可在秒级完成结构传导推理。</span>
+            </span>为状态化
+          </span></span>
+          <span class="split-line"><span>双层金融记忆。</span></span>
+        </h1>
+        <p class="hero-deck">
+          金融市场定价的是 <strong>现实落地 − 事前最新预期</strong>。无状态 RAG 会被过时高相关研报带偏且盲于二阶传导；在线 Deep Research 耗费数分钟搜网才交卷，错失事件驱动黄金窗口。我们构建慢层因果拓扑与快层动态预期双底座，并在 24/7 实盘流中正面验证。
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary magnetic" href="#act1">
+            <span>进入 3D 双层世界模型</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="btn btn-secondary magnetic" href="#act3">
+            <span>检视实时评测竞技场</span>
+          </a>
+        </div>
+        <div class="hero-footnotes" id="heroFootnotes">
+          <span>慢层底座 <strong id="fnNodes">305</strong> 节点</span>
+          <span>真实因果边 <strong id="fnEdges">1,032</strong> 条</span>
+          <span>非日历预期 <strong id="fnExps">185</strong> 条</span>
+          <span>实盘赛跑 <strong id="fnRaces">--</strong> 场</span>
+        </div>
+      </div>
+
+      <!-- 3D 交互卡片堆叠 CardSwap -->
+      <div class="card-swap-stage" id="cardSwapStage" aria-label="核心命题三联卡片栈">
+        <article class="swap-card" data-idx="0" data-pos="0" onclick="cycleSwap()">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag tag-accent">01 · 离线编译与防回流</span>
+              <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">CoreWeave · 12-07</span>
+            </div>
+            <h3 class="swap-title">从 90 亿到 &gt;105 亿：显式淘汰过时预期</h3>
+            <p class="swap-body">
+              当实收预付款落到 100 亿美元时，同源 RAG 因召回 11-20 的 90 亿旧研报反向做多；双层图谱将旧锚标为 <code>已上修</code> 退居历史，精准识别「低于最新预期」。
+            </p>
+          </div>
+          <div class="swap-foot">
+            <span>ACTIVE / SUPERSEDED LIFECYCLE</span>
+            <span>点击切下一张 →</span>
+          </div>
+        </article>
+
+        <article class="swap-card" data-idx="1" data-pos="1" onclick="cycleSwap()">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag tag-g3">02 · 慢层二阶传导召回</span>
+              <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">实盘 · 12-16 23:08</span>
+            </div>
+            <h3 class="swap-title">OpenAI 信贷受阻：20.4 秒顺图抓出「软银」</h3>
+            <p class="swap-body">
+              突发快讯全文未提软银。同源 RAG 耗时 42.5 秒仍漏掉核心资本方；G3 沿慢层边自主翻图 10 次，秒级锁定 5Y CDS 585bp 的软银与甲骨文。
+            </p>
+          </div>
+          <div class="swap-foot">
+            <span>2-HOP CAUSAL PROJECTION</span>
+            <span>点击切下一张 →</span>
+          </div>
+        </article>
+
+        <article class="swap-card" data-idx="2" data-pos="2" onclick="cycleSwap()">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag tag-g4">03 · 延迟折算为真实收益差</span>
+              <span class="mono-num" id="swapLiveTag" style="font-size:0.76rem; color:var(--text-tertiary);">实时实盘汇总</span>
+            </div>
+            <h3 class="swap-title" id="swapSpeedTitle">秒级响应 vs 分钟级检索：速度红利实盘验证</h3>
+            <p class="swap-body" id="swapSpeedBody">
+              所有选手同秒起跑并按交卷后下一分钟 <code>1m Open</code> 锁价，正在同步最新实盘延迟与 30 分钟收益率对比…
+            </p>
+          </div>
+          <div class="swap-foot">
+            <span>T_DONE + 1M OPEN ENTRY</span>
+            <span>点击切下一张 →</span>
+          </div>
+        </article>
+
+        <div class="swap-controls">
+          <div class="swap-dots">
+            <button class="swap-dot active" onclick="setSwap(0)" aria-label="卡片 1"></button>
+            <button class="swap-dot" onclick="setSwap(1)" aria-label="卡片 2"></button>
+            <button class="swap-dot" onclick="setSwap(2)" aria-label="卡片 3"></button>
+          </div>
+          <span class="mono-num" style="font-size:0.75rem; color:var(--text-tertiary);">3D CARD SWAP · 点击轮换</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 爆点 2 · 宣言横滚带 + 暖黑反差章回 ==================== -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">
+      <span>OFFLINE COMPILATION</span><span class="marquee-sep">/</span>
+      <span>381 VIP RESEARCH REPORTS</span><span class="marquee-sep">/</span>
+      <span>305 SLOW WORLD NODES</span><span class="marquee-sep">/</span>
+      <span>185 NON-CALENDAR EXPECTATIONS</span><span class="marquee-sep">/</span>
+      <span>STATEFUL DUAL-LAYER MEMORY</span><span class="marquee-sep">/</span>
+      <span>PROSPECTIVE 24/7 LIVE RACE</span><span class="marquee-sep">/</span>
+    </div>
+    <div class="marquee-item">
+      <span>OFFLINE COMPILATION</span><span class="marquee-sep">/</span>
+      <span>381 VIP RESEARCH REPORTS</span><span class="marquee-sep">/</span>
+      <span>305 SLOW WORLD NODES</span><span class="marquee-sep">/</span>
+      <span>185 NON-CALENDAR EXPECTATIONS</span><span class="marquee-sep">/</span>
+      <span>STATEFUL DUAL-LAYER MEMORY</span><span class="marquee-sep">/</span>
+      <span>PROSPECTIVE 24/7 LIVE RACE</span><span class="marquee-sep">/</span>
+    </div>
+  </div>
+</div>
+
+<section class="dark-chapter">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Empirical Proposition · 为什么同源 RAG 会输、Deep Research 太慢？</div>
+      <h2 class="section-h2" style="color:var(--dark-text);">同源语料、同底层模型下的结构性代差</h2>
+      <p class="section-lead">
+        所有路线共享 100% 同源的华尔街见闻语料库与严格一致的基座模型。胜负关键在于是否显式维护<strong>「结构因果拓扑 × 带生命周期的预期状态」</strong>。
+      </p>
+    </div>
+
+    <div class="count-strip reveal" id="countStrip">
+      <div class="count-cell">
+        <span class="count-num" id="cntNodes">305</span>
+        <span class="count-label" id="cntNodesSub">慢层世界模型节点（213 概念 + 92 机制）</span>
+      </div>
+      <div class="count-cell">
+        <span class="count-num" id="cntExps">185</span>
+        <span class="count-label" id="cntExpsSub">离线编译非日历预期（覆盖 65 节点）</span>
+      </div>
+      <div class="count-cell">
+        <span class="count-num accent" id="cntSpeed">--</span>
+        <span class="count-label" id="cntSpeedSub">G3 双层图谱相对 Deep Research 平均提速</span>
+      </div>
+      <div class="count-cell">
+        <span class="count-num" id="cntRaces">--</span>
+        <span class="count-label" id="cntRacesSub">12-14 至今洁净实盘前瞻赛跑</span>
+      </div>
+    </div>
+
+    <div class="split-case reveal">
+      <div class="dark-panel">
+        <div class="eyebrow" style="margin-bottom:10px;">Controlled Stress Test</div>
+        <h3 style="font-family:var(--font-serif); font-weight:500; font-size:1.35rem; margin:0 0 10px; color:var(--dark-text);">
+          标杆压测：CoreWeave「100 亿预付款」三路线实弹对决
+        </h3>
+        <p style="font-size:0.89rem; color:var(--dark-text-secondary); margin:0;">
+          <strong>事前修订：</strong>11-20 旧研报写 90 亿 → <strong>12-07 上修至 &gt;105 亿美元</strong>。<br/>
+          <strong>测试事件：</strong>「CoreWeave 披露三个月客户预付款实际到账 100 亿美元，部分海外合作方施工延期。」
+        </p>
+        <div class="case-tabs">
+          <button class="case-tab active" onclick="pickCase('g3', this)">
+            <span><strong style="color:var(--dark-text);">G3 · 状态化双层图谱</strong> <span style="font-size:0.78rem;">(10.7s – 34.3s)</span></span>
+            <span class="tag tag-success">精准做空</span>
+          </button>
+          <button class="case-tab" onclick="pickCase('g2', this)">
+            <span><strong style="color:var(--dark-text);">G2 · 同源 Hybrid RAG</strong> <span style="font-size:0.78rem;">(32.6s – 42.4s)</span></span>
+            <span class="tag tag-g2">踩旧坑做多</span>
+          </button>
+          <button class="case-tab" onclick="pickCase('g4', this)">
+            <span><strong style="color:var(--dark-text);">G4 · Deep Research</strong> <span style="font-size:0.78rem;">(187.4s – 250.4s)</span></span>
+            <span class="tag tag-g4">慢 5.5–6.0×</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dark-panel" id="caseDetailPanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACT 01 · 3D 精雕双层世界模型 ==================== -->
+<section class="light-section" id="act1">
+  <div class="container">
+    <div class="section-header-row reveal">
+      <div>
+        <div class="eyebrow">Act 01 · 3D Sculpted Dual-Layer World Model</div>
+        <h2 class="section-h2">305 真实节点 3D 因果星系与双层记忆分层</h2>
+        <p class="section-lead">
+          点击任意节点自动触发<strong>动态清场展开</strong>（推远无关背景、弧线流光高亮 1–2 跳传导），按住节点可在 3D 空间弹性拉扯，悬停邻接节点或查看右侧档案纸可直读<strong>每条连线的原文因果依据</strong>。
+        </p>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input class="input-field" id="worldSearchInput" type="text" placeholder="定位 305 个真实节点（如 软银 / 黄金）…" style="min-width:240px;" />
+        <button class="btn btn-secondary" id="btnW3dFullscreen" style="min-height:40px; padding:6px 14px; font-size:0.85rem;">全屏沉浸演示</button>
+      </div>
+    </div>
+
+    <div class="w3d-shell reveal" id="w3dShell" data-w3d-skin="parchment">
+      <div class="w3d-stage-card">
+        <div class="w3d-toolbar">
+          <div class="w3d-pill-bar">
+            <button class="w3d-btn active" data-wmode="constellation" onclick="setW3dMode('constellation', this)">3D 因果星系</button>
+            <button class="w3d-btn" data-wmode="duallayer" onclick="setW3dMode('duallayer', this)">双层记忆分层</button>
+          </div>
+          <div class="w3d-pill-bar">
+            <button class="w3d-btn active" data-wskin="parchment" onclick="setW3dSkin('parchment', this)">羊皮纸</button>
+            <button class="w3d-btn" data-wskin="charcoal" onclick="setW3dSkin('charcoal', this)">暖近黑</button>
+            <button class="w3d-btn" data-wskin="swiss" onclick="setW3dSkin('swiss', this)">瑞士白</button>
+          </div>
+          <div class="w3d-pill-bar">
+            <button class="w3d-btn" id="w3dAutoBtn" onclick="toggleW3dAuto()">微旋: 开</button>
+            <button class="w3d-btn" onclick="resetW3d()">全景复位</button>
+            <button class="w3d-btn" id="w3dExitFsBtn" style="display:none; background:var(--accent); color:var(--text-on-accent);" onclick="toggleW3dFullscreen(false)">退出全屏</button>
+          </div>
+        </div>
+
+        <div class="w3d-canvas-wrap" id="world3dMount"></div>
+        <div class="w3d-label-layer" id="world3dLabels"></div>
+        <div class="w3d-hover-tip" id="world3dHoverTip"></div>
+
+        <div class="w3d-footer-bar">
+          <div style="display:flex; flex-wrap:wrap; gap:5px;">
+            <button class="w3d-bm" onclick="focusNode3D('OpenAI')">OpenAI</button>
+            <button class="w3d-bm" onclick="focusNode3D('CoreWeave')">CoreWeave</button>
+            <button class="w3d-bm" onclick="focusNode3D('软银')">软银</button>
+            <button class="w3d-bm" onclick="focusNode3D('美国国债')">美国国债</button>
+            <button class="w3d-bm" onclick="focusNode3D('铜冶炼加工费')">铜冶炼加工费</button>
+            <button class="w3d-bm" onclick="focusNode3D('黄金')">黄金</button>
+          </div>
+          <div class="w3d-pill-bar" style="padding:4px 10px; font-family:var(--font-mono); font-size:10.5px; color:var(--text-tertiary);">
+            琉璃珠=概念(213) · 天文仪=机制(92) · 卫星=预期(65) · 点空白还原
+          </div>
+        </div>
+      </div>
+
+      <aside class="w3d-dossier" id="w3dDossier">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <div id="w3dDossierTags"><span class="tag tag-g3">3D 双层联动档案</span></div>
+          <button class="prov-toggle" id="w3dClearBtn" style="display:none;" onclick="clearW3dSelection()">返回全景</button>
+        </div>
+        <h3 id="w3dDossierTitle" style="font-family:var(--font-serif); font-size:1.38rem; font-weight:500; margin:10px 0 2px;">点击左侧任意 3D 节点开始探索</h3>
+        <div id="w3dDossierSub" class="mono-num" style="font-size:0.75rem; color:var(--text-tertiary);">支持直接拖拽节点、360° 轨道旋转与双层记忆分层</div>
+
+        <div class="subtabs" id="w3dSubtabs" style="display:none;">
+          <button class="subtab active" data-dtab="overview" onclick="setDossierTab('overview', this)">慢层与预期</button>
+          <button class="subtab" data-dtab="why" onclick="setDossierTab('why', this)">因果连线依据</button>
+          <button class="subtab" data-dtab="claims" onclick="setDossierTab('claims', this)">主线与实盘</button>
+        </div>
+
+        <div class="w3d-dossier-scroll" id="w3dDossierBody">
+          <p style="font-size:0.9rem; color:var(--text-secondary); margin-top:12px;">
+            本图谱直接实时读取 <code>graph/10_concepts/</code>、<code>20_mechanisms/</code> 与 <code>50_recent/</code> 的全量真实文件。推荐先点击左下角 <strong>CoreWeave</strong>、<strong>OpenAI</strong> 或 <strong>黄金</strong>，观察 3D 动态清场展开，再点顶部 <strong>双层记忆分层</strong> 从侧面俯瞰慢层与快层的同构投影。
+          </p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACT 02 · 动态预期与离线编译雷达 ==================== -->
+<section class="light-section" id="act2" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-header-row reveal">
+      <div>
+        <div class="eyebrow">Act 02 · Belief State &amp; Offline Compilation</div>
+        <h2 class="section-h2">全量非日历预期雷达与状态演化追踪</h2>
+        <p class="section-lead">
+          完整接入 <code>graph/50_recent/expectations/</code> 真实数据。按四类正交预期或节点名实时筛选，一键穿透查看 VIP 研报出处，或点击节点直飞 Act 01 的 3D 图谱聚焦。
+        </p>
+      </div>
+      <div id="expTypeSummary" style="display:flex; flex-wrap:wrap; gap:6px;"></div>
+    </div>
+
+    <div class="filter-toolbar reveal">
+      <div class="seg-group" id="expTypeFilters">
+        <button class="seg-btn active" data-etype="ALL" onclick="setExpType('ALL', this)">全部预期</button>
+        <button class="seg-btn" data-etype="共识与目标" onclick="setExpType('共识与目标', this)">共识与目标</button>
+        <button class="seg-btn" data-etype="情景阈值" onclick="setExpType('情景阈值', this)">情景阈值</button>
+        <button class="seg-btn" data-etype="市场隐含" onclick="setExpType('市场隐含', this)">市场隐含</button>
+        <button class="seg-btn" data-etype="催化窗口" onclick="setExpType('催化窗口', this)">催化窗口</button>
+      </div>
+      <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+        <input class="input-field" id="expSearchInput" type="text" placeholder="按节点、指标或机构关键词筛选…" />
+        <span class="mono-num" id="expMatchCount" style="font-size:0.78rem; color:var(--text-tertiary);"></span>
+      </div>
+    </div>
+
+    <div class="exp-radar-grid reveal" id="expRadarGrid"></div>
+    <div style="text-align:center; margin-top:20px;">
+      <button class="btn btn-secondary" id="expLoadMoreBtn" style="display:none;" onclick="loadMoreExps()">展开更多预期卡</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACT 03 · 实时评测竞技场 ==================== -->
+<section class="light-section" id="act3" style="border-bottom:none;">
+  <div class="container">
+    <div class="section-header-row reveal">
+      <div>
+        <div class="eyebrow">Act 03 · Prospective Live Validation Arena</div>
+        <h2 class="section-h2">实时评测竞技场：同起跑线实盘对决与过程透视</h2>
+        <p class="section-lead">
+          所有路线在事件捕获时刻 <code>t₀</code> 同秒起跑，以交卷后下一分钟 <code>1m Open</code> 锁定真实入场价。点开任意选手可实时反查 <code>rag.sqlite</code> 召回文章发布日，点击 G3 节点直飞 3D 世界模型。
+        </p>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <div class="seg-group" aria-label="切换评测数据集">
+          <button class="seg-btn active" data-ds="live" onclick="switchArenaDs('live', this)">实盘 v2</button>
+          <button class="seg-btn" data-ds="clean" onclick="switchArenaDs('clean', this)">洁净合并</button>
+          <button class="seg-btn" data-ds="replay" onclick="switchArenaDs('replay', this)">零泄漏重放</button>
+        </div>
+        <select class="input-field" id="windowSelect" style="min-width:128px; min-height:40px;" onchange="renderArenaSummary()" aria-label="切换主展示收益窗口">
+          <option value="30m" selected>焦点窗口：+30m</option>
+          <option value="1h">焦点窗口：+1h</option>
+          <option value="2h">焦点窗口：+2h</option>
+          <option value="4h">焦点窗口：+4h</option>
+          <option value="6h">焦点窗口：+6h</option>
+          <option value="12h">焦点窗口：+12h</option>
+          <option value="1d">焦点窗口：+1d</option>
+          <option value="2d">焦点窗口：+2d</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 5 路线实盘成绩总表 -->
+    <div class="card spotlight-card reveal" style="margin-bottom:20px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h3 style="font-family:var(--font-serif); font-size:1.22rem; font-weight:500; margin:0;">跨路线汇总矩阵（G1–G5）</h3>
+        <span class="mono-num" id="arenaSummaryCaption" style="font-size:0.78rem; color:var(--text-tertiary);"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="eval-table" id="arenaSummaryTable"></table>
+      </div>
+    </div>
+
+    <!-- 主从实盘事件深度剖析 -->
+    <div class="bento-grid reveal">
+      <div class="span-4">
+        <div style="margin-bottom:10px;">
+          <input class="input-field" id="eventSearchInput" type="text" placeholder="搜索实盘事件标题（如 OpenAI / 鲍曼 / 铜）…" style="width:100%; min-width:0;" />
+        </div>
+        <div class="event-scroll" id="arenaEventList"></div>
+      </div>
+
+      <div class="card spotlight-card span-8" id="arenaEventDetail">
+        <div style="color:var(--text-tertiary); padding:24px 0;">正在加载最新实盘事件详情…</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner" style="border-top:1px solid var(--border); padding-top:26px;">
+      <div>
+        <div style="font-family:var(--font-serif); font-size:1.05rem; color:var(--text); margin-bottom:4px;">
+          状态化双层金融世界模型 · 清华大学交叉信息研究院本科毕业设计统一展厅
+        </div>
+        <div>
+          严格只读直连 <code>wt-recent/graph/</code> 与 <code>live_eval_20261214/store/</code> · Built following <code>DESIGN.md</code> (L2) ·
+          Motion inspired by <a href="https://github.com/DavidHDev/vue-bits" target="_blank" rel="noopener" style="color:var(--g3);">vue-bits</a> (MIT).
+        </div>
+      </div>
+      <div class="mono-num" style="font-size:0.76rem;">
+        按 <kbd style="padding:2px 5px; border:1px solid var(--border); border-radius:4px;">Ctrl+K</kbd> 跨全库 305 节点与实盘事件瞬时速查
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== LIVE OPS DRAWER (后台运维折叠于绿点) ==================== -->
+<div class="backdrop" id="backdrop"></div>
+<aside class="ops-drawer" id="opsDrawer" aria-label="24/7 后台运维状态">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:16px;">
+    <div>
+      <div class="eyebrow" style="margin-bottom:4px;">WSL Runtime Monitor</div>
+      <h3 style="font-family:var(--font-serif); font-size:1.35rem; font-weight:500; margin:0;">24/7 活体系统状态</h3>
+    </div>
+    <button class="prov-toggle" onclick="closeAllOverlays()">关闭</button>
+  </div>
+  <div id="opsDrawerContent">正在读取实时心跳…</div>
+</aside>
+
+<!-- ==================== 巧思：Ctrl+K 全局速查 + DESIGN.md 彩蛋 ==================== -->
+<div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="全库速查">
+  <div class="cmd-input-wrap">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--text-tertiary);">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+    </svg>
+    <input class="cmd-input" id="cmdInput" type="text" placeholder="搜索任意 305 节点、实盘事件，或输入 design 查看本页视觉规范…" />
+    <span class="mono-num" style="font-size:0.72rem; color:var(--text-tertiary);">ESC</span>
+  </div>
+  <div class="cmd-results" id="cmdResults"></div>
+  <div class="meta-swatch-grid" id="metaSwatchGrid">
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--bg);"></span>--bg Parchment</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--dark-bg);"></span>--dark-bg Charcoal</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--accent);"></span>--accent Terracotta</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--g3);"></span>--g3 Dual-Layer</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--g2);"></span>--g2 Hybrid RAG</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--g4);"></span>--g4 Deep Research</div>
+  </div>
+</div>
+
+<!-- 移动端导航抽屉 -->
+<aside class="ops-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+    <span style="font-family:var(--font-serif); font-size:1.15rem;">四幕叙事导航</span>
+    <button class="prov-toggle" onclick="closeAllOverlays()">关闭</button>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:8px;">
+    <a class="btn btn-secondary" href="#act0" onclick="closeAllOverlays()">00 叙事总览</a>
+    <a class="btn btn-secondary" href="#act1" onclick="closeAllOverlays()">01 3D 世界模型</a>
+    <a class="btn btn-secondary" href="#act2" onclick="closeAllOverlays()">02 动态预期与编译</a>
+    <a class="btn btn-secondary" href="#act3" onclick="closeAllOverlays()">03 实时竞技场</a>
+  </div>
+</aside>
+
+<!-- Optional inline static snapshot injected by export_static.py -->
+<!-- __STATIC_DATA_SLOT__ -->
+<script src="/vendor/three.min.js" onerror="this.onerror=null;this.src='vendor/three.min.js'"></script>
+<script src="world3d.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>样例 A · 学术期刊专刊风 — 状态化双层金融世界模型</title>
+<style>
+  :root {
+    --paper: #FBF7F0;
+    --paper-deep: #F3ECE0;
+    --card: #FFFDF9;
+    --ink: #1C1917;
+    --ink-soft: #4A453F;
+    --ink-muted: #78716A;
+    --rule: #E3DACB;
+    --rule-strong: #C9BFA9;
+    --accent-g3: #145369;       /* 牛津深海青：双层图谱 G3 主力色 */
+    --accent-g3-bg: #EBF3F5;
+    --accent-g2: #9C5B16;       /* 焦糖琥珀：同源 RAG G2 */
+    --accent-g2-bg: #FBF1E4;
+    --accent-g4: #8E2435;       /* FT 勃艮第酒红：Deep Research / 风险警示 */
+    --accent-g4-bg: #F9EBEE;
+    --accent-g5: #2C467A;       /* 普鲁士蓝：G5 图谱+深度联网 */
+    --accent-g5-bg: #ECF0F8;
+    --live-green: #1E7A4C;
+    --serif: Georgia, "Iowan Old Style", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "SimSun", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif;
+    --mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* 期刊式双线顶部报头 */
+  .masthead {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: rgba(251, 247, 240, 0.94);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .masthead::after {
+    content: "";
+    display: block;
+    height: 2px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .masthead-inner {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 0 28px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 210px;
+  }
+  .brand-kicker {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-g4);
+  }
+  .brand-title {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+
+  /* 四幕导航 */
+  .act-nav {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .act-btn {
+    appearance: none;
+    border: none;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    padding: 8px 14px;
+    cursor: pointer;
+    position: relative;
+    border-radius: 3px;
+    transition: color 0.18s, background 0.18s;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .act-btn .act-num {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-muted);
+  }
+  .act-btn:hover { color: var(--ink); background: var(--paper-deep); }
+  .act-btn.active {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .act-btn.active::after {
+    content: "";
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: -14px;
+    height: 2.5px;
+    background: var(--accent-g4);
+  }
+
+  /* 极简 Live 绿点运维入口 */
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 999px;
+    background: var(--card);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+  .live-pill:hover {
+    border-color: var(--live-green);
+    box-shadow: 0 2px 10px rgba(28, 25, 23, 0.06);
+  }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live-green);
+    box-shadow: 0 0 0 0 rgba(30, 122, 76, 0.55);
+    animation: pulse 2.2s infinite;
+  }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(30, 122, 76, 0.5); }
+    70% { box-shadow: 0 0 0 7px rgba(30, 122, 76, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(30, 122, 76, 0); }
+  }
+
+  /* 主内容容器 */
+  .container {
+    max-width: 1260px;
+    margin: 0 auto;
+    padding: 36px 28px 80px;
+  }
+  .act-panel { display: none; animation: fadeIn 0.25s ease; }
+  .act-panel.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  /* 刊首导语 */
+  .section-lead {
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 24px;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 36px;
+    align-items: end;
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-g4);
+    margin-bottom: 8px;
+  }
+  .headline {
+    font-family: var(--serif);
+    font-size: 32px;
+    line-height: 1.24;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .deck {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin: 0;
+    max-width: 680px;
+  }
+  .kpi-ribbon {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    border-left: 1px solid var(--rule);
+    padding-left: 24px;
+  }
+  .kpi-item { display: flex; flex-direction: column; gap: 2px; }
+  .kpi-val {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .kpi-val.g3 { color: var(--accent-g3); }
+  .kpi-val.g4 { color: var(--accent-g4); }
+  .kpi-lbl {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  /* 第 0 幕：三段式交互叙事架构图 */
+  .arch-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 26px 28px;
+    margin-bottom: 30px;
+  }
+  .arch-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+  }
+  .arch-header h2 {
+    font-family: var(--serif);
+    font-size: 19px;
+    margin: 0;
+  }
+  .arch-hint {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+  .pipeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 28px 1.25fr 28px 1.15fr;
+    align-items: stretch;
+    gap: 0;
+  }
+  .stage-box {
+    border: 1px solid var(--rule);
+    background: var(--paper);
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .stage-box:hover {
+    border-color: var(--accent-g3);
+    background: var(--card);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(28, 25, 23, 0.05);
+  }
+  .stage-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-g3);
+    margin-bottom: 6px;
+  }
+  .stage-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    margin: 0 0 8px;
+  }
+  .stage-desc {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin: 0 0 14px;
+  }
+  .stage-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--rule-strong);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink);
+  }
+  .stage-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--rule-strong);
+    font-size: 18px;
+    font-family: var(--mono);
+  }
+  .stage-link {
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--accent-g3);
+  }
+
+  /* 标杆案例：报纸专题栏风格 */
+  .case-study {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--ink);
+    padding: 26px 28px;
+  }
+  .case-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .case-title {
+    font-family: var(--serif);
+    font-size: 21px;
+    margin: 4px 0 6px;
+  }
+  .case-quote {
+    background: var(--paper);
+    border-left: 3px solid var(--accent-g4);
+    padding: 10px 16px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    margin-bottom: 20px;
+  }
+  .compare-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+  .compare-card {
+    border: 1px solid var(--rule);
+    padding: 16px 18px;
+    background: var(--paper);
+  }
+  .compare-card.winner {
+    background: var(--accent-g3-bg);
+    border-color: var(--accent-g3);
+  }
+  .cc-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(28, 25, 23, 0.1);
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 2px;
+    font-weight: 600;
+  }
+  .badge.g3 { background: var(--accent-g3); color: #fff; }
+  .badge.g2 { background: var(--accent-g2-bg); color: var(--accent-g2); border: 1px solid #DFC29B; }
+  .badge.g4 { background: var(--accent-g4-bg); color: var(--accent-g4); border: 1px solid #E1B7BF; }
+  .badge.g5 { background: var(--accent-g5-bg); color: var(--accent-g5); border: 1px solid #BCC9E3; }
+  .badge.g1 { background: #ECE9E2; color: var(--ink-soft); }
+  .mono-num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .verdict-bad { color: var(--accent-g4); font-weight: 600; }
+  .verdict-good { color: var(--accent-g3); font-weight: 600; }
+
+  /* 第 1 幕：双层联动世界模型 */
+  .wm-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .canvas-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 18px 20px;
+  }
+  .filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .chip-group { display: flex; gap: 6px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--rule-strong);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: 2px;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+  .graph-svg {
+    width: 100%;
+    height: 450px;
+    display: block;
+    background: radial-gradient(circle at 50% 45%, #FFFDF9 0%, #F7F1E5 100%);
+    border: 1px solid var(--rule);
+  }
+  .g-node { cursor: pointer; transition: opacity 0.2s; }
+  .g-node circle { transition: r 0.18s, stroke-width 0.18s; }
+  .g-node:hover circle { stroke-width: 3px; }
+  .g-node.selected circle { stroke: var(--accent-g4); stroke-width: 3.5px; }
+
+  /* 右侧双层联动档案纸 */
+  .dossier-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    border-top: 3px solid var(--accent-g3);
+    padding: 22px 24px;
+    min-height: 515px;
+  }
+  .dossier-section {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+  }
+  .dossier-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .mini-exp {
+    background: var(--paper);
+    border-left: 2.5px solid var(--accent-g3);
+    padding: 9px 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .mini-exp.superseded {
+    border-left-color: var(--rule-strong);
+    color: var(--ink-muted);
+    text-decoration: line-through;
+    opacity: 0.78;
+  }
+
+  /* 第 2 幕：非日历预期与离线编译 */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--rule);
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  .exp-type {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 2px;
+    background: var(--paper-deep);
+    color: var(--ink);
+  }
+  .exp-node-tag {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--accent-g3);
+  }
+  .exp-main {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+  .revision-trail {
+    background: #F6F1E7;
+    border: 1px dashed var(--rule-strong);
+    padding: 8px 12px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+  }
+  .revision-trail s { color: var(--accent-g4); }
+  .prov-btn {
+    align-self: flex-start;
+    background: transparent;
+    border: 1px solid var(--rule-strong);
+    color: var(--ink-soft);
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 4px 10px;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+  .prov-btn:hover { border-color: var(--accent-g3); color: var(--accent-g3); }
+  .prov-drawer {
+    display: none;
+    background: var(--paper);
+    border-left: 3px solid var(--accent-g2);
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .prov-drawer.open { display: block; }
+
+  /* 第 3 幕：实时评测竞技场 */
+  .arena-top-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 22px;
+    margin-bottom: 26px;
+  }
+  .metric-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .metric-table th {
+    text-align: left;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding: 9px 10px;
+    border-bottom: 1.5px solid var(--ink);
+  }
+  .metric-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--rule);
+    font-variant-numeric: tabular-nums;
+  }
+  .metric-table tr.highlight-row {
+    background: var(--accent-g3-bg);
+    font-weight: 600;
+  }
+  .pos { color: var(--live-green); font-weight: 600; }
+  .neg { color: var(--accent-g4); font-weight: 600; }
+
+  /* 赛跑 Gantt 时间轴 */
+  .gantt-row {
+    display: grid;
+    grid-template-columns: 165px 1fr 68px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 9px;
+    font-size: 12.5px;
+  }
+  .gantt-track {
+    height: 18px;
+    background: var(--paper-deep);
+    position: relative;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .gantt-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.35s ease;
+  }
+  .node-jump {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    padding: 2px 7px;
+    margin: 2px 4px 2px 0;
+    background: var(--accent-g3-bg);
+    color: var(--accent-g3);
+    border: 1px solid #B7D3DC;
+    border-radius: 2px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .node-jump:hover { background: var(--accent-g3); color: #fff; }
+
+  /* 侧滑 Live 运维抽屉 */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(28, 25, 23, 0.25);
+    z-index: 60;
+    display: none;
+  }
+  .drawer-backdrop.open { display: block; }
+  .ops-drawer {
+    position: fixed;
+    top: 0;
+    right: -420px;
+    width: 400px;
+    max-width: 92vw;
+    height: 100vh;
+    background: var(--card);
+    border-left: 1px solid var(--rule-strong);
+    z-index: 70;
+    padding: 24px;
+    overflow-y: auto;
+    transition: right 0.24s ease;
+    box-shadow: -8px 0 30px rgba(28, 25, 23, 0.12);
+  }
+  .ops-drawer.open { right: 0; }
+  .ops-kv {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    font-size: 13px;
+  }
+  .ops-log {
+    margin-top: 14px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    padding: 12px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  .prototype-stamp {
+    position: fixed;
+    bottom: 14px;
+    right: 18px;
+    background: rgba(28, 25, 23, 0.86);
+    color: #FBF7F0;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    z-index: 30;
+  }
+
+  @media (max-width: 980px) {
+    .section-lead, .wm-layout, .arena-top-grid, .compare-3col, .exp-grid { grid-template-columns: 1fr; }
+    .kpi-ribbon { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 16px; }
+    .pipeline-grid { grid-template-columns: 1fr; gap: 10px; }
+    .stage-arrow { transform: rotate(90deg); }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="brand">
+      <span class="brand-kicker">Tsinghua IIIS · Undergraduate Thesis</span>
+      <span class="brand-title">状态化双层金融世界模型</span>
+    </div>
+
+    <nav class="act-nav" aria-label="四幕叙事导航">
+      <button class="act-btn active" data-act="act0"><span class="act-num">00</span> 故事总览</button>
+      <button class="act-btn" data-act="act1"><span class="act-num">01</span> 世界模型</button>
+      <button class="act-btn" data-act="act2"><span class="act-num">02</span> 动态预期与编译</button>
+      <button class="act-btn" data-act="act3"><span class="act-num">03</span> 实时竞技场</button>
+    </nav>
+
+    <button class="live-pill" id="openOpsBtn" title="查看后台 24/7 运行与巡检状态">
+      <span class="pulse-dot"></span>
+      <span>LIVE · 91 场</span>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- ==================== ACT 0：故事总览 ==================== -->
+  <section class="act-panel active" id="act0">
+    <div class="section-lead">
+      <div>
+        <div class="eyebrow">Act 00 · Thesis Proposition</div>
+        <h1 class="headline">把昂贵的深度研究「离线编译」为状态化双层记忆</h1>
+        <p class="deck">
+          金融市场定价的是 <strong>现实落地 − 事前最新预期</strong>。无状态 RAG 会被过时高相关研报带偏且盲于二阶传导；在线 Deep Research 往往在数分钟检索结束后才交卷，错失事件驱动黄金窗口。本系统构建慢层因果拓扑与快层状态化预期双底座，使 Agent 以秒级延迟完成结构化传导推理。
+        </p>
+      </div>
+      <div class="kpi-ribbon">
+        <div class="kpi-item">
+          <span class="kpi-val">305</span>
+          <span class="kpi-lbl">慢层节点 (213 概念 + 92 机制)</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-val g3">185</span>
+          <span class="kpi-lbl">活跃非日历预期 (65 节点)</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-val g4">5.1×</span>
+          <span class="kpi-lbl">G3 较 Deep Research 提速</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 三段式交互叙事架构图 -->
+    <div class="arch-card">
+      <div class="arch-header">
+        <h2>全链路方法论架构 · 点击任意模块直达实景展区</h2>
+        <span class="arch-hint">Offline Compilation → Stateful Dual-Layer Memory → Prospective Live Race</span>
+      </div>
+      <div class="pipeline-grid">
+        <div class="stage-box" onclick="switchAct('act2')">
+          <div>
+            <div class="stage-tag">Stage I · 离线编译（Pipeline B）</div>
+            <h3 class="stage-title">深度研报结构化编译</h3>
+            <p class="stage-desc">
+              将非日历深度研报拆为 3–5 篇小批次，由具备防回流记忆的分析 Agent 提取四类正交预期卡，并探测慢层结构缺口（Agent 提案 + 人工拍板）。
+            </p>
+          </div>
+          <div>
+            <div class="stage-metrics">
+              <span>381 篇 VIP 语料</span>
+              <span>·</span>
+              <span>185 条预期卡</span>
+              <span>·</span>
+              <span>214 条冲击</span>
+            </div>
+            <div class="stage-link">进入 02 动态预期与编译 →</div>
+          </div>
+        </div>
+
+        <div class="stage-arrow">→</div>
+
+        <div class="stage-box" onclick="switchAct('act1')">
+          <div>
+            <div class="stage-tag">Stage II · 双层同构记忆体</div>
+            <h3 class="stage-title">慢层稳定因果 × 快层信念状态</h3>
+            <p class="stage-desc">
+              慢层沉淀跨周期传导机理；快层只维护一阶归属与预期生命周期（<code>活跃 / 已上修 superseded</code>），跨节点二阶影响沿慢图边自动投影，彻底根治状态漂移。
+            </p>
+          </div>
+          <div>
+            <div class="stage-metrics">
+              <span>213 概念</span>
+              <span>·</span>
+              <span>92 机制</span>
+              <span>·</span>
+              <span>223 叙事主线</span>
+            </div>
+            <div class="stage-link">进入 01 双层世界模型 →</div>
+          </div>
+        </div>
+
+        <div class="stage-arrow">→</div>
+
+        <div class="stage-box" onclick="switchAct('act3')">
+          <div>
+            <div class="stage-tag">Stage III · 24/7 同起跑线实证</div>
+            <h3 class="stage-title">实时突发事件 5 路线并发赛跑</h3>
+            <p class="stage-desc">
+              一手快讯落地瞬间 <code>t₀</code> 截断信息边界，同秒并发跑 G1 裸模 / G2 同源 RAG / G3 双层图谱 / G4 Deep Research / G5，并以 <code>t_done + 1m Open</code> 实盘计价。
+            </p>
+          </div>
+          <div>
+            <div class="stage-metrics">
+              <span>91 场真实赛跑</span>
+              <span>·</span>
+              <span>G3 32.6s</span>
+              <span>·</span>
+              <span>30m +0.095%</span>
+            </div>
+            <div class="stage-link">进入 03 实时竞技场 →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 30 秒看懂核心标杆战例 -->
+    <div class="case-study">
+      <div class="case-top">
+        <div>
+          <div class="eyebrow">Signature Evidence · 为什么同源高质量 RAG 也会输？</div>
+          <h2 class="case-title">标杆战例：CoreWeave 三个月预付款 90 亿 → &gt;105 亿修订后的「100 亿实收」压力测试</h2>
+        </div>
+        <span class="mono-num" style="font-size:12px; color:var(--ink-muted);">截点 2026-12-12 · 同模型受控对比</span>
+      </div>
+      <div class="case-quote">
+        <strong>测试事件：</strong>「CoreWeave 披露三个月客户预付款实际到账 100 亿美元，部分海外数据中心合作方传出施工延期。」<br/>
+        <strong>真实事前锚：</strong>11 月 20 日旧研报写 90 亿，但 <strong>12 月 7 日已上修至 &gt;105 亿美元</strong> → 实收 100 亿实为<strong>低于最新预期（利空）</strong>，二阶传导看空 <code>戴尔 / 甲骨文</code>。
+      </div>
+      <div class="compare-3col">
+        <div class="compare-card">
+          <div class="cc-head">
+            <span class="badge g2">G2 · 同源 Hybrid RAG</span>
+            <span class="mono-num">32.6s – 42.4s</span>
+          </div>
+          <p style="margin:0 0 8px;"><strong>误判结果：</strong><span class="verdict-bad">高于预期 · 反向做多 CoreWeave</span></p>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-soft);">
+            虽然语料 100% 同源，但 11-20 长篇研报语义相似度极高，RAG 无法识别「90 亿」已被 12-07 覆盖，导致 Codex 与 Hydrogen 集体踩入旧预期陷阱。
+          </p>
+        </div>
+
+        <div class="compare-card winner">
+          <div class="cc-head">
+            <span class="badge g3">G3 · 状态化双层图谱</span>
+            <span class="mono-num" style="font-weight:700; color:var(--accent-g3);">10.7s – 34.3s</span>
+          </div>
+          <p style="margin:0 0 8px;"><strong>精准命中：</strong><span class="verdict-good">低于最新预期 · 看空 CoreWeave + 二阶戴尔/甲骨文</span></p>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-soft);">
+            旧 90 亿卡片显式标为 <code>已上修</code> 退居历史，活跃层只保留 12-07 <code>&gt;105 亿</code> 锚点；同时顺慢图边 1 跳召回新闻未提及的 <code>戴尔 / 甲骨文</code>。
+          </p>
+        </div>
+
+        <div class="compare-card">
+          <div class="cc-head">
+            <span class="badge g4">G4 · Deep Research</span>
+            <span class="mono-num" style="color:var(--accent-g4);">187.4s – 250.4s</span>
+          </div>
+          <p style="margin:0 0 8px;"><strong>延迟代价：</strong><span class="verdict-bad">慢 5.5× – 6.0×，且噪声干扰</span></p>
+          <p style="margin:0; font-size:12.5px; color:var(--ink-soft);">
+            Hydrogen 耗时 4 分 10 秒才得出同方向结论；在真实事件盘口中，入场成本价被迫锁定在 <code>t_done + 1m Open</code>，首波 30 分钟超额收益已流失。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 1：世界模型 ==================== -->
+  <section class="act-panel" id="act1">
+    <div class="section-lead">
+      <div>
+        <div class="eyebrow">Act 01 · Structural World Model</div>
+        <h1 class="headline">慢层因果拓扑与快层实时状态的同构联动</h1>
+        <p class="deck">
+          剔除一切施工期工程监控视图。点击下方因果网络中的任意节点，右侧「双层档案纸」立即同时展开其<strong>慢层跨周期传导机制</strong>与<strong>快层截至最新的非日历预期</strong>。
+        </p>
+      </div>
+      <div class="kpi-ribbon">
+        <div class="kpi-item"><span class="kpi-val">213</span><span class="kpi-lbl">慢层金融概念</span></div>
+        <div class="kpi-item"><span class="kpi-val">92</span><span class="kpi-lbl">跨节点传导机制</span></div>
+        <div class="kpi-item"><span class="kpi-val g3">65</span><span class="kpi-lbl">已挂载快层预期</span></div>
+      </div>
+    </div>
+
+    <div class="wm-layout">
+      <div class="canvas-card">
+        <div class="filter-bar">
+          <div class="chip-group">
+            <button class="chip active" onclick="filterTheme('ai', this)">AI 算力与循环信用链</button>
+            <button class="chip" onclick="filterTheme('macro', this)">美联储与二元流动性</button>
+            <button class="chip" onclick="filterTheme('cmd', this)">大宗与地缘供给</button>
+          </div>
+          <span class="mono-num" style="font-size:11.5px; color:var(--ink-muted);">● 实心=概念 · ◇ 菱形=传导机制</span>
+        </div>
+
+        <svg class="graph-svg" id="worldGraph" viewBox="0 0 720 450" aria-label="双层因果图谱样例">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="26" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#A69B89" />
+            </marker>
+          </defs>
+          <g id="graphEdges"></g>
+          <g id="graphNodes"></g>
+        </svg>
+      </div>
+
+      <aside class="dossier-card" id="nodeDossier">
+        <!-- JS 动态渲染 -->
+      </aside>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 2：动态预期与离线编译 ==================== -->
+  <section class="act-panel" id="act2">
+    <div class="section-lead">
+      <div>
+        <div class="eyebrow">Act 02 · Belief State &amp; Offline Compilation</div>
+        <h1 class="headline">非日历预期雷达：让「状态演化」与「编译溯源」肉眼可见</h1>
+        <p class="deck">
+          市场真正定价的 2026–2027 关键锚点（表外融资、预付款上修、利率三档闸门、芯片出货口径）几乎从不出现在宏观日历上。这里展示管线 B 从 VIP 深度研报离线编译出的四类正交预期卡。
+        </p>
+      </div>
+      <div class="kpi-ribbon">
+        <div class="kpi-item"><span class="kpi-val">68</span><span class="kpi-lbl">共识与目标</span></div>
+        <div class="kpi-item"><span class="kpi-val">47</span><span class="kpi-lbl">情景阈值</span></div>
+        <div class="kpi-item"><span class="kpi-val g3">40 / 30</span><span class="kpi-lbl">市场隐含 / 催化窗口</span></div>
+      </div>
+    </div>
+
+    <div class="exp-grid">
+      <article class="exp-card">
+        <div class="exp-card-top">
+          <span class="exp-node-tag">CoreWeave</span>
+          <span class="exp-type">共识与目标 · 活跃</span>
+        </div>
+        <p class="exp-main">三个月预期客户预付款及押金上调逾 15 亿美元至「超过 105 亿美元」，称足以覆盖至 2027 年现金需求。</p>
+        <div class="revision-trail">
+          <strong>状态演化防回流：</strong><s>[11-20 已上修] 原预计三个月收约 90 亿美元预付款与保证金</s> → <strong>[12-07 现行锚] &gt;105 亿美元</strong>
+        </div>
+        <button class="prov-btn" onclick="toggleProv('prov1')">查看离线编译溯源 [原判 12-07]</button>
+        <div class="prov-drawer" id="prov1">
+          <strong>编译来源：</strong>VIP 深度研报《新云债市重估与表外融资压力测试》（发布日 2026-12-07）<br/>
+          <strong>归属主体：</strong>公司管理层指引修订 · <strong>编译规则：</strong>入库前检索历史 <code>expectations/CoreWeave.jsonl</code>，自动将 11-20 的 90 亿标为 <code>已上修</code>，阻断旧预期回流。
+        </div>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-card-top">
+          <span class="exp-node-tag">CoreWeave</span>
+          <span class="exp-type">情景阈值 · 活跃</span>
+        </div>
+        <p class="exp-main">10Y 美债利率三档融资闸门：&lt;4.5% 再融资顺畅；&gt;5.0% 权益估值与新云发债承压；&gt;5.5% 触发边际 AI 园区融资停滞。</p>
+        <div class="revision-trail">
+          <strong>设计原则：</strong>强关联利率阶梯保留整卡同屏对比，避免碎片化拆卡割裂 Agent 判断逻辑。
+        </div>
+        <button class="prov-btn" onclick="toggleProv('prov2')">查看离线编译溯源 [原判 12-03]</button>
+        <div class="prov-drawer" id="prov2">
+          <strong>编译来源：</strong>VIP 研报《高利率环境下的 AI 资本开支与信用分层》（2026-12-03）<br/>
+          <strong>联动慢层机制：</strong><code>AI循环融资反向运转与新兴云信用分化</code>（挂接戴尔 / 甲骨文 / 软银二阶投影）。
+        </div>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-card-top">
+          <span class="exp-node-tag">GPU与AI加速器</span>
+          <span class="exp-type">共识与目标 · 活跃</span>
+        </div>
+        <p class="exp-main">2028 年谷歌 TPU 出货量分口径锚：郭明錤预测 1,400–1,500 万颗；产业供应链调研口径 1,500–2,000 万颗（严禁跨源拼接区间）。</p>
+        <div class="revision-trail">
+          <strong>保真度护栏：</strong>单条保留来源署名与口径差异，禁止压缩成虚假的「1,400–2,000 万」混合区间。
+        </div>
+        <button class="prov-btn" onclick="toggleProv('prov3')">查看离线编译溯源 [原判 12-09]</button>
+        <div class="prov-drawer" id="prov3">
+          <strong>编译来源：</strong>VIP 深度研报《ASIC 放量节奏与 TPU/GPU 算力份额再测算》（2026-12-09）<br/>
+          <strong>归属主体：</strong>机构/研究观点（郭明錤 vs 产业链调研双口径对照）。
+        </div>
+      </article>
+
+      <article class="exp-card">
+        <div class="exp-card-top">
+          <span class="exp-node-tag">铜冶炼加工费</span>
+          <span class="exp-type">催化窗口 · 12-14 已命中实盘</span>
+        </div>
+        <p class="exp-main">铜精矿长协粗炼费跌至 0、现货深陷负值，倒逼中国主流冶炼厂在 2026 年底前后酝酿联合减产，放大国内现货挤仓风险。</p>
+        <div class="revision-trail">
+          <strong>自演化闭环验证：</strong>12-13 经人类审批新立慢层节点 → 12-14 <code>11:02</code> 真实突发「中国主流铜冶炼企业倡议联合减产 10% 以上」精准命中。
+        </div>
+        <button class="prov-btn" onclick="toggleProv('prov4')">查看离线编译溯源 [原判 12-10]</button>
+        <div class="prov-drawer" id="prov4">
+          <strong>编译来源：</strong>12 月 VIP 大宗商品深度追踪 + 慢层自演化提案 #7（<code>铜冶炼加工费</code> 挂接 <code>铜与工业金属</code>）。
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ==================== ACT 3：实时竞技场 ==================== -->
+  <section class="act-panel" id="act3">
+    <div class="section-lead">
+      <div>
+        <div class="eyebrow">Act 03 · Prospective Live Validation (2026-12-14 → 12-16)</div>
+        <h1 class="headline">实盘竞技场：延迟代价如何转化为真实收益率差</h1>
+        <p class="deck">
+          所有选手在事件捕获瞬间 <code>t₀</code> 并发起跑，并以各自交卷后下一分钟 <code>1m Open</code> 锁定真实入场成本价。点击 G3 翻阅的节点徽章，可直接跳转检视其对应的图谱记忆。
+        </p>
+      </div>
+      <div class="kpi-ribbon">
+        <div class="kpi-item"><span class="kpi-val">91</span><span class="kpi-lbl">已完结实盘赛跑</span></div>
+        <div class="kpi-item"><span class="kpi-val g3">+0.095%</span><span class="kpi-lbl">G3 30m 均值收益 (胜 G2/G4)</span></div>
+        <div class="kpi-item"><span class="kpi-val g4">167.0s</span><span class="kpi-lbl">G4 均值耗时 (30m -0.071%)</span></div>
+      </div>
+    </div>
+
+    <div class="arena-top-grid">
+      <div class="arch-card" style="margin-bottom:0;">
+        <div class="arch-header">
+          <h2>5 路线实盘汇总战绩（91 场 · 截至 12-16 23:30）</h2>
+          <span class="arch-hint">按 t_done + 1m Open 入场计价</span>
+        </div>
+        <table class="metric-table">
+          <thead>
+            <tr>
+              <th>模式</th>
+              <th>均值耗时</th>
+              <th>+30m 收益 (胜率)</th>
+              <th>+1h 收益</th>
+              <th>+1d 收益 (n)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge g1">G1 裸 LLM</span></td>
+              <td class="mono-num">16.2s</td>
+              <td class="mono-num pos">+0.039% (58.4%)</td>
+              <td class="mono-num neg">-0.039%</td>
+              <td class="mono-num pos">+0.646% (129)</td>
+            </tr>
+            <tr>
+              <td><span class="badge g2">G2 同源 RAG</span></td>
+              <td class="mono-num">39.3s</td>
+              <td class="mono-num neg">-0.030% (47.5%)</td>
+              <td class="mono-num">+0.003%</td>
+              <td class="mono-num pos">+0.552% (162)</td>
+            </tr>
+            <tr class="highlight-row">
+              <td><span class="badge g3">G3 双层图谱</span></td>
+              <td class="mono-num" style="color:var(--accent-g3);">32.6s ⚡</td>
+              <td class="mono-num pos">+0.095% (54.0%)</td>
+              <td class="mono-num pos">+0.027%</td>
+              <td class="mono-num pos">+0.066% (136)</td>
+            </tr>
+            <tr>
+              <td><span class="badge g4">G4 Deep Research</span></td>
+              <td class="mono-num neg">167.0s</td>
+              <td class="mono-num neg">-0.071% (51.7%)</td>
+              <td class="mono-num neg">-0.040%</td>
+              <td class="mono-num pos">+0.877% (217)</td>
+            </tr>
+            <tr>
+              <td><span class="badge g5">G5 图谱+深联</span></td>
+              <td class="mono-num">182.4s</td>
+              <td class="mono-num pos">+0.272% (62.5%)</td>
+              <td class="mono-num pos">+0.223%</td>
+              <td class="mono-num neg">-0.425% (9)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="arch-card" style="margin-bottom:0;">
+        <div class="arch-header">
+          <h2>最新实盘剖析 · 赛跑时间轴 (Gantt)</h2>
+          <span class="arch-hint">12-16 23:08 BJT</span>
+        </div>
+        <p style="margin:0 0 14px; font-size:13.5px;">
+          <strong>事件：</strong>「报道：OpenAI 寻求额外信贷遭遇银行阻力」（13/13 全绿完赛）
+        </p>
+        <div class="gantt-row">
+          <span>DeepSeek · G1</span>
+          <div class="gantt-track"><div class="gantt-bar" style="width:3%; background:#A9A296;"></div></div>
+          <span class="mono-num">4.3s</span>
+        </div>
+        <div class="gantt-row">
+          <span style="font-weight:700; color:var(--accent-g3);">DeepSeek · G3 图谱</span>
+          <div class="gantt-track"><div class="gantt-bar" style="width:14%; background:var(--accent-g3);"></div></div>
+          <span class="mono-num" style="font-weight:700; color:var(--accent-g3);">20.4s</span>
+        </div>
+        <div class="gantt-row">
+          <span>DeepSeek · G2 RAG</span>
+          <div class="gantt-track"><div class="gantt-bar" style="width:29%; background:var(--accent-g2);"></div></div>
+          <span class="mono-num">42.5s</span>
+        </div>
+        <div class="gantt-row">
+          <span style="font-weight:700; color:var(--accent-g3);">6.3-Astra · G3 图谱</span>
+          <div class="gantt-track"><div class="gantt-bar" style="width:33%; background:var(--accent-g3);"></div></div>
+          <span class="mono-num">48.8s</span>
+        </div>
+        <div class="gantt-row">
+          <span>DeepSeek · G4 DR</span>
+          <div class="gantt-track"><div class="gantt-bar" style="width:65%; background:var(--accent-g4);"></div></div>
+          <span class="mono-num">93.8s</span>
+        </div>
+        <div class="gantt-row">
+          <span>DeepSeek · G5 融合</span>
+          <div class="gantt-track"><div class="gantt-bar" style="width:86%; background:var(--accent-g5);"></div></div>
+          <span class="mono-num">124.4s</span>
+        </div>
+
+        <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--rule); font-size:12.5px;">
+          <strong>图谱双向联动：</strong>G3 在 <code>20.4s</code> 内完成 10 次自主翻图，命中新闻未提及的二阶信用传导标的（点击直达世界模型）：<br/>
+          <div style="margin-top:6px;">
+            <a class="node-jump" onclick="jumpToNode('OpenAI')">↗ OpenAI</a>
+            <a class="node-jump" onclick="jumpToNode('软银')">↗ 软银 (5Y CDS 585bp)</a>
+            <a class="node-jump" onclick="jumpToNode('甲骨文')">↗ 甲骨文</a>
+            <a class="node-jump" onclick="jumpToNode('CoreWeave')">↗ CoreWeave</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 极简 Live 运维抽屉（把后台监控收敛于此，不破坏主展厅格调） -->
+<div class="drawer-backdrop" id="opsBackdrop"></div>
+<aside class="ops-drawer" id="opsDrawer">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+    <div>
+      <div class="eyebrow" style="margin-bottom:2px;">Background Runtime</div>
+      <h3 style="font-family:var(--serif); margin:0; font-size:18px;">24/7 活体系统状态</h3>
+    </div>
+    <button class="prov-btn" id="closeOpsBtn">关闭</button>
+  </div>
+  <div class="ops-kv"><span>守护进程状态</span><span style="color:var(--live-green); font-weight:700;">● RUNNING (PID 70112)</span></div>
+  <div class="ops-kv"><span>最新心跳</span><span class="mono-num">2026-12-16 22:23:05 BJT</span></div>
+  <div class="ops-kv"><span>累计语料流</span><span class="mono-num">2,010 条 (增量入 RAG)</span></div>
+  <div class="ops-kv"><span>活跃模型矩阵</span><span class="mono-num">DS / 6-Luna / 6.3-Astra</span></div>
+  <div class="ops-kv"><span>赛跑模式</span><span class="mono-num">G1, G2, G3, G4, G5</span></div>
+  <div class="ops-kv"><span>3h 健康巡检</span><span class="mono-num">WSL · Codex 自动守望</span></div>
+  <div class="ops-log">
+    [22:22:08] TRIGGER live-20261216-222208 美光与苹果5G内存合作<br/>
+    [22:35:05] TRIGGER live-20261216-223505 鲍曼:不反对弃用点阵图<br/>
+    [22:56:09] TRIGGER live-20261216-225609 鲍曼:AI债务数据盲区<br/>
+    [23:09:14] RACE OK 13/13 OpenAI寻求额外信贷遭遇银行阻力
+  </div>
+</aside>
+
+<div class="prototype-stamp">样例 A · FT 学术专刊风（粗糙样例）</div>
+
+<script>
+const GRAPH_DATA = {
+  ai: {
+    nodes: [
+      { id: 'OpenAI', x: 145, y: 125, r: 22, kind: 'concept', slow: '前沿大模型核心需求源头，绑定巨额表外算力承诺，其商业化与融资节奏直接定价全球 AI 资本开支预期。', claims: '主导：模型口碑修复但消费硬件推迟至 2027Q2；博弈中：IPO 前额外信贷与银行承销阻力。', exps: [
+        { s: 'active', t: '[催化窗口 · 12-12] 计划 2027H1 IPO，近期融资估值锚与现金消耗率构成信用市场核心检验点。' },
+        { s: 'active', t: '[情景阈值 · 12-16] 银行对循环信贷扩容趋严 → 压力直接沿算力账单外溢至软银、甲骨文与新云。' }
+      ]},
+      { id: 'AI循环融资机制', x: 355, y: 135, r: 19, kind: 'mech', slow: '子机制《AI循环融资反向运转与新兴云信用分化》：高利率叠加模型亏损令循环融资逆转，表外承诺达 4.89 万亿美元，超大规模云与新云信用利差极端分化。', claims: '机制状态：高度活跃（12-13 审批新立，12-16 鲍曼谈 AI 债务盲区与 OpenAI 信贷阻力双重印证）。', exps: [
+        { s: 'active', t: '[市场隐含] 母公司无担保债（~18%）与大客户合约支撑项目贷（DDTL）出现显著信用分层。' }
+      ]},
+      { id: 'CoreWeave', x: 570, y: 95, r: 23, kind: 'concept', slow: '新兴 AI 专有云（Neocloud）龙头，高杠杆撬动 GPU 集群，同时暴露于母公司债务利率、长约预付款与 GPU 残值贬值错配。', claims: '主导：现金流与融资缺口博弈；监控哨兵：客户预付款实收金额、10Y 美债 5.0%/5.5% 闸门。', exps: [
+        { s: 'active', t: '[共识与目标 · 12-07 活跃] 管理层上调三个月预付款预期至「超过 105 亿美元」，称覆盖至 2027 年。' },
+        { s: 'superseded', t: '[共识与目标 · 11-20 已上修] 原预计三个月收约 90 亿美元预付款与保证金。' },
+        { s: 'active', t: '[共识与目标 · 12-03] 伯恩斯坦与汇丰测算宽口径融资缺口约 330 亿美元。' }
+      ]},
+      { id: '甲骨文', x: 560, y: 245, r: 20, kind: 'concept', slow: '云基建扩张激进的老牌巨头，深度绑定前沿大模型长约订单，5Y CDS 成为衡量 AI 资本开支信用风险的风向标。', claims: '博弈中：大额 RPO 订单兑现 vs 自由现金流转负与 CDS 走阔。', exps: [
+        { s: 'active', t: '[市场隐含 · 12-11] 5Y CDS 利差显著走阔，信用市场对 AI 资本开支举债节奏保持高度警惕。' }
+      ]},
+      { id: '软银', x: 375, y: 315, r: 20, kind: 'concept', slow: '12-13 自演化新增核心节点：Stargate 与 OpenAI 核心资本方，5Y CDS 飙至 585bp，是 AI 信用风险向亚洲债市传导的枢纽。', claims: '主导：AI 权益敞口与信用利差双高敏感（12-16 OpenAI 信贷事件被 G3 独家秒级二阶召回）。', exps: [
+        { s: 'active', t: '[市场隐含 · 12-11] 5Y CDS 处于 585bp 高位，对 OpenAI 融资进展呈高度非线性敏感。' }
+      ]},
+      { id: '戴尔', x: 155, y: 310, r: 19, kind: 'concept', slow: '12-13 自演化新增节点：AI 服务器核心 OEM，是循环融资逆转与新云资本开支砍单最直接的上市权益传导口。', claims: '博弈中：AI 服务器出货高增长 vs 新云客户信用与延期风险。', exps: [
+        { s: 'active', t: '[情景阈值] 若新云集群延期或融资受阻，服务器交付确认与毛利率预期首当其冲承压。' }
+      ]}
+    ],
+    edges: [
+      ['OpenAI', 'AI循环融资机制'],
+      ['AI循环融资机制', 'CoreWeave'],
+      ['AI循环融资机制', '甲骨文'],
+      ['AI循环融资机制', '软银'],
+      ['OpenAI', '软银'],
+      ['CoreWeave', '戴尔'],
+      ['AI循环融资机制', '戴尔']
+    ]
+  },
+  macro: {
+    nodes: [
+      { id: '美联储与FOMC', x: 170, y: 180, r: 24, kind: 'concept', slow: '全球无风险利率与流动性总闸门，当前焦点在于加息路径与前瞻指引范式重构。', claims: '主导：紧缩周期中的二元流动性与点阵图弱化（12-16 鲍曼表态不反对弃用点阵图）。', exps: [
+        { s: 'active', t: '[情景阈值 · 12-12] 经济过热与 AI CapEx 导致通胀对利率迟钝，迫使联储维持高利率不设顶。' }
+      ]},
+      { id: '准备金管理RMP', x: 390, y: 120, r: 19, kind: 'mech', slow: '子机制《紧缩周期中的准备金管理购债与二元流动性》：加息后迅速重启短债 RMP，形成“价紧量托”的二元流动性格局。', claims: '高度活跃：SOFR 跳升触发技术性流动性呵护。', exps: [
+        { s: 'active', t: '[催化窗口] 盯紧季度缴税日与国债拍卖窗口下的 SOFR 利差。' }
+      ]},
+      { id: '美元', x: 575, y: 235, r: 22, kind: 'concept', slow: '支撑逻辑由石油固收切换为「芯片美元」AI 权益资金流，科技股回调易放大汇率反向波动。', claims: '博弈中：高利差支撑 vs 科技权益回撤与亚洲结汇对冲。', exps: [
+        { s: 'active', t: '[市场隐含] AI 科技股超额收益收窄时，美元传统避险弹性显著钝化。' }
+      ]}
+    ],
+    edges: [
+      ['美联储与FOMC', '准备金管理RMP'],
+      ['准备金管理RMP', '美元'],
+      ['美联储与FOMC', '美元']
+    ]
+  },
+  cmd: {
+    nodes: [
+      { id: '铜与工业金属', x: 180, y: 185, r: 23, kind: 'concept', slow: 'AI 算力配网需求与关税套利跨洋库存错配交织，现货定价权高度敏感于冶炼端收缩。', claims: '主导：跨洋错配与冶炼端联合减产共振。', exps: [
+        { s: 'active', t: '[市场隐含] 100–200 万吨滞留美国推高沪铜挤仓溢价。' }
+      ]},
+      { id: '铜冶炼加工费', x: 430, y: 140, r: 21, kind: 'concept', slow: '12-13 自演化新立节点：铜精矿长协粗炼费跌至 0、现货转负，成为倒逼中国冶炼厂联合减产的直接扳机。', claims: '12-14 实盘催化落地：主流铜冶炼企业倡议联合减产 10% 以上。', exps: [
+        { s: 'active', t: '[催化窗口 · 已兑现] 关注减产执行力度与沪伦比价修复节奏。' }
+      ]},
+      { id: '原油与地缘供给', x: 430, y: 310, r: 21, kind: 'concept', slow: '美 SPR 跌破 1982 年低点（2.671 亿桶），放油缓冲枯竭反而放大霍尔木兹海峡等航运突发事件向通胀/加息的短链传导。', claims: '12-14 实盘验证：霍尔木兹海峡油轮遭袭事件被智能闸门精准捕获。', exps: [
+        { s: 'active', t: '[情景阈值] SPR 低位下，油价脉冲更易迅速传导至核心通胀预期。' }
+      ]}
+    ],
+    edges: [
+      ['铜冶炼加工费', '铜与工业金属'],
+      ['原油与地缘供给', '铜与工业金属']
+    ]
+  }
+};
+
+let currentTheme = 'ai';
+let selectedNodeId = 'CoreWeave';
+
+function switchAct(actId) {
+  document.querySelectorAll('.act-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.act-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(actId).classList.add('active');
+  document.querySelector(`.act-btn[data-act="${actId}"]`).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+document.querySelectorAll('.act-btn').forEach(btn => {
+  btn.addEventListener('click', () => switchAct(btn.dataset.act));
+});
+
+function renderGraph() {
+  const data = GRAPH_DATA[currentTheme];
+  const edgesEl = document.getElementById('graphEdges');
+  const nodesEl = document.getElementById('graphNodes');
+  const map = Object.fromEntries(data.nodes.map(n => [n.id, n]));
+
+  edgesEl.innerHTML = data.edges.map(([a, b]) => {
+    const na = map[a], nb = map[b];
+    if (!na || !nb) return '';
+    const isRel = a === selectedNodeId || b === selectedNodeId;
+    return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}"
+      stroke="${isRel ? '#145369' : '#C9BFA9'}" stroke-width="${isRel ? 2.4 : 1.4}"
+      stroke-dasharray="${isRel ? '' : '4 3'}" marker-end="url(#arrow)" />`;
+  }).join('');
+
+  nodesEl.innerHTML = data.nodes.map(n => {
+    const isSel = n.id === selectedNodeId;
+    const fill = n.kind === 'mech' ? '#FFFDF9' : (isSel ? '#145369' : '#EBF3F5');
+    const stroke = n.kind === 'mech' ? '#9C5B16' : '#145369';
+    const textColor = isSel && n.kind !== 'mech' ? '#145369' : '#1C1917';
+    const shape = n.kind === 'mech'
+      ? `<rect x="${n.x - 16}" y="${n.y - 16}" width="32" height="32" transform="rotate(45 ${n.x} ${n.y})" fill="${fill}" stroke="${isSel ? '#8E2435' : stroke}" stroke-width="${isSel ? 3 : 1.8}" />`
+      : `<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="${fill}" stroke="${isSel ? '#8E2435' : stroke}" stroke-width="${isSel ? 3.2 : 1.8}" />`;
+    return `<g class="g-node ${isSel ? 'selected' : ''}" onclick="selectNode('${n.id}')">
+      ${shape}
+      <text x="${n.x}" y="${n.y + n.r + 18}" text-anchor="middle" font-size="13" font-weight="${isSel ? '700' : '600'}" fill="${textColor}">${n.id}</text>
+    </g>`;
+  }).join('');
+
+  renderDossier(map[selectedNodeId] || data.nodes[0]);
+}
+
+function renderDossier(node) {
+  const el = document.getElementById('nodeDossier');
+  el.innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <span class="badge ${node.kind === 'mech' ? 'g2' : 'g3'}">${node.kind === 'mech' ? '慢层传导机制' : '双层同构节点'}</span>
+      <span class="mono-num" style="font-size:11.5px; color:var(--ink-muted);">截点 2026-12-16</span>
+    </div>
+    <h2 style="font-family:var(--serif); font-size:24px; margin:10px 0 6px;">${node.id}</h2>
+
+    <div class="dossier-section">
+      <div class="dossier-label"><span>慢层 · 跨周期结构机制 (Slow Layer)</span><span>稳定底座</span></div>
+      <p style="margin:0; font-size:13.5px; color:var(--ink-soft);">${node.slow}</p>
+    </div>
+
+    <div class="dossier-section">
+      <div class="dossier-label"><span>快层 · 活跃叙事主线 (Claims)</span><span>实时演化</span></div>
+      <p style="margin:0; font-size:13px; color:var(--ink);">${node.claims}</p>
+    </div>
+
+    <div class="dossier-section">
+      <div class="dossier-label"><span>快层 · 非日历预期锚 (Expectations)</span><span>${node.exps.length} 条</span></div>
+      ${node.exps.map(e => `<div class="mini-exp ${e.s === 'superseded' ? 'superseded' : ''}">${e.t}</div>`).join('')}
+    </div>
+  `;
+}
+
+function selectNode(id) {
+  selectedNodeId = id;
+  renderGraph();
+}
+
+function filterTheme(theme, btn) {
+  currentTheme = theme;
+  selectedNodeId = GRAPH_DATA[theme].nodes[0].id;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderGraph();
+}
+
+function jumpToNode(id) {
+  currentTheme = 'ai';
+  selectedNodeId = id;
+  document.querySelectorAll('.chip').forEach((c, idx) => c.classList.toggle('active', idx === 0));
+  switchAct('act1');
+  renderGraph();
+}
+
+function toggleProv(id) {
+  document.getElementById(id).classList.toggle('open');
+}
+
+// Live 运维抽屉
+const opsDrawer = document.getElementById('opsDrawer');
+const opsBackdrop = document.getElementById('opsBackdrop');
+function setOps(open) {
+  opsDrawer.classList.toggle('open', open);
+  opsBackdrop.classList.toggle('open', open);
+}
+document.getElementById('openOpsBtn').addEventListener('click', () => setOps(true));
+document.getElementById('closeOpsBtn').addEventListener('click', () => setOps(false));
+opsBackdrop.addEventListener('click', () => setOps(false));
+
+renderGraph();
+</script>
+</body>
+</html>
