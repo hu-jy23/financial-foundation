@@ -1,30 +1,30 @@
 # 金融概念／对象正式目录
 
-共194个对象，19个主题组；正文已全部完成。对象与机制共275节点。
+共216个对象，19个主题组。对象与机制共308节点。
 
 子项在类型列显示父项；普通关联和知识依赖不计为继承。[制作标准](AUTHORING_STANDARD.md) · [机器索引](catalog_index.json) · [正文术语](CONCEPT_CONTEXT_TERMS.md)
 
 | 主题组 | 条目 | P0 |
 |---|---:|---:|
-| 预期、信息与认知 | 3 | 1 |
-| 宏观经济与景气 | 1 | 0 |
+| 预期、信息与认知 | 7 | 1 |
+| 宏观经济与景气 | 2 | 0 |
 | 物价、工资与就业 | 2 | 1 |
 | 利率与收益率曲线 | 8 | 4 |
 | 货币、央行与流动性 | 13 | 6 |
-| 财政、政府债务与主权信用 | 4 | 1 |
-| 银行、信用与金融稳定 | 10 | 1 |
+| 财政、政府债务与主权信用 | 5 | 1 |
+| 银行、信用与金融稳定 | 11 | 1 |
 | 外汇与国际金融 | 11 | 1 |
 | 债券与固定收益工具 | 12 | 2 |
 | 股票、估值与公司财务 | 5 | 1 |
 | 衍生品、波动与对冲 | 10 | 1 |
 | 交易结构、资金与行为 | 8 | 0 |
-| 黄金、能源与大宗商品 | 15 | 1 |
+| 黄金、能源与大宗商品 | 16 | 1 |
 | 中国宏观制度与政策工具 | 17 | 1 |
 | A股、港股与区域市场制度 | 17 | 0 |
-| 国际制度、政治与地缘 | 8 | 0 |
-| AI、科技与产业链 | 35 | 0 |
-| 行业与经营暴露 | 7 | 0 |
-| 数字资产与新型金融 | 8 | 0 |
+| 国际制度、政治与地缘 | 9 | 0 |
+| AI、科技与产业链 | 46 | 0 |
+| 行业与经营暴露 | 8 | 0 |
+| 数字资产与新型金融 | 9 | 0 |
 
 ## 预期、信息与认知
 
@@ -33,12 +33,17 @@
 | <a id="C-EXPECT-05"></a>C-EXPECT-05 | 主观概率与风险中性概率 | 概念 | 不同测度与使用范围 | P1 | complete／[正文](<../10_concepts/主观概率与风险中性概率.md>) |
 | <a id="C-POL-CREDIBILITY"></a>C-POL-CREDIBILITY | 央行可信度 | 概念 | 承诺、行动与市场相信程度 | P0 | complete／[正文](<../10_concepts/央行可信度.md>) |
 | <a id="C-EXPECT-15"></a>C-EXPECT-15 | 投资者注意力 | 概念 | 关注稀缺与信息覆盖 | P1 | complete／[正文](<../10_concepts/投资者注意力.md>) |
+| <a id="C-EVOL-SUB-CN-MACRO"></a>C-EVOL-SUB-CN-MACRO | 中国物价与外贸基本面 | 子概念／通货膨胀 | 详见正文 | P1 | complete／[正文](<../10_concepts/中国物价与外贸基本面.md>) |
+| <a id="C-EVOL-SUB-US-LABOR"></a>C-EVOL-SUB-US-LABOR | 美国劳动力市场与非农就业 | 子概念／雇主工资制定权 | 详见正文 | P1 | complete／[正文](<../10_concepts/美国劳动力市场与非农就业.md>) |
+| <a id="C-EVOL-SUB-ASIC"></a>C-EVOL-SUB-ASIC | 定制AI芯片与ASIC | 子概念／GPU与AI加速器 | 详见正文 | P1 | complete／[正文](<../10_concepts/定制AI芯片与ASIC.md>) |
+| <a id="C-EVOL-SUB-BROADCOM"></a>C-EVOL-SUB-BROADCOM | 博通 | 子概念／定制AI芯片与ASIC | 详见正文 | P1 | complete／[正文](<../10_concepts/博通.md>) |
 
 ## 宏观经济与景气
 
 | ID | 名称 | 类型与父项 | 对象边界 | 优先级 | 正文状态 |
 |---|---|---|---|---|---|
 | <a id="C-MACRO-11"></a>C-MACRO-11 | PMI与景气调查 | 概念 | 景气调查的覆盖、扩散、合成与比较 | P1 | complete／[正文](<../10_concepts/PMI与景气调查.md>) |
+| <a id="C-EVOL-SUB-EU-MACRO"></a>C-EVOL-SUB-EU-MACRO | 欧元区通胀与工业景气 | 子概念／PMI与景气调查 | 详见正文 | P1 | complete／[正文](<../10_concepts/欧元区通胀与工业景气.md>) |
 
 ## 物价、工资与就业
 
@@ -86,6 +91,7 @@
 | <a id="C-FISCAL-13"></a>C-FISCAL-13 | 财政主导 | 概念 | 财政约束对货币政策的影响 | P1 | complete／[正文](<../10_concepts/财政主导.md>) |
 | <a id="C-FISCAL-14"></a>C-FISCAL-14 | 主权信用风险与CDS | 概念 | 违约、回收和交易定价 | P1 | complete／[正文](<../10_concepts/主权信用风险与CDS.md>) |
 | <a id="C-FISCAL-15"></a>C-FISCAL-15 | 债务上限与政府停摆 | 概念 | 美国两类不同制度事件 | P1 | complete／[正文](<../10_concepts/债务上限与政府停摆.md>) |
+| <a id="C-S3-FRANCE-SOV"></a>C-S3-FRANCE-SOV | 法国主权债 | 子概念／主权信用风险与CDS | 欧元区核心国r-g逆转、法德利差与2027预算/大选尾部风险 | P1 | active／[正文](<../10_concepts/法国主权债.md>) |
 
 ## 银行、信用与金融稳定
 
@@ -101,6 +107,7 @@
 | <a id="C-CREDIT-13"></a>C-CREDIT-13 | 证券化与资产支持证券 | 概念 | 现金流分层与风险转移 | P1 | complete／[正文](<../10_concepts/证券化与资产支持证券.md>) |
 | <a id="C-CREDIT-15"></a>C-CREDIT-15 | 挤兑与存款迁移 | 概念 | 信心、保险与数字化速度 | P1 | complete／[正文](<../10_concepts/挤兑与存款迁移.md>) |
 | <a id="C-CREDIT-16"></a>C-CREDIT-16 | 金融周期 | 概念 | 金融运行状态、周期阶段和历史；信用、杠杆和资产价格反馈及系统性风险另见机制。 | P1 | complete／[正文](<../10_concepts/金融周期.md>) |
+| <a id="C-S3-SOFTBANK"></a>C-S3-SOFTBANK | 软银 | 子概念／AI相关企业CDS | Stargate资本方与亚洲AI信用债/CDS传导枢纽 | P1 | active／[正文](<../10_concepts/软银.md>) |
 
 ## 外汇与国际金融
 
@@ -192,6 +199,7 @@
 | <a id="C-WS-3764710-GLD"></a>C-WS-3764710-GLD | SPDR黄金信托GLD | 子概念：[ETF申赎与二级市场交易 C-FLOW-05](<../10_concepts/ETF申赎与二级市场交易.md>) | 实物支持的黄金信托、份额、申赎与费用 | P1 | complete／[正文](<../10_concepts/SPDR黄金信托GLD.md>) |
 | <a id="C-WS-3783904-DIESEL"></a>C-WS-3783904-DIESEL | 柴油 | 概念 | 燃料规格、炼化、贸易与批零报价 | P1 | complete／[正文](<../10_concepts/柴油.md>) |
 | <a id="C-WS-3763441-URANIUM"></a>C-WS-3763441-URANIUM | 铀 | 概念 | 核燃料原料、工序、采购与可交付供给 | P1 | complete／[正文](<../10_concepts/铀.md>) |
+| <a id="C-S3-COPPER-TCRC"></a>C-S3-COPPER-TCRC | 铜冶炼加工费 | 子概念／铜与工业金属 | 铜精矿TC/RC跌至零/负值对冶炼减产与挤仓的传导 | P1 | active／[正文](<../10_concepts/铜冶炼加工费.md>) |
 
 ## 中国宏观制度与政策工具
 
@@ -249,6 +257,7 @@
 | <a id="C-GLOBAL-07"></a>C-GLOBAL-07 | IMF、世界银行与BIS | 概念 | 职能与数据来源 | P1 | complete／[正文](<../10_concepts/IMF、世界银行与BIS.md>) |
 | <a id="C-GLOBAL-09"></a>C-GLOBAL-09 | 出口管制与技术限制 | 概念 | 产品、地区和合规版本 | P1 | complete／[正文](<../10_concepts/出口管制与技术限制.md>) |
 | <a id="C-GLOBAL-13"></a>C-GLOBAL-13 | 国际支付与清算体系 | 概念 | 网络、币种与流动性 | P1 | complete／[正文](<../10_concepts/国际支付与清算体系.md>) |
+| <a id="C-S3-EU-ECON-SEC"></a>C-S3-EU-ECON-SEC | 欧洲经济安全 | 子概念／出口管制与技术限制 | 欧盟单源依赖红线与供应链去风险制度框架 | P1 | active／[正文](<../10_concepts/欧洲经济安全.md>) |
 
 ## AI、科技与产业链
 
@@ -289,6 +298,17 @@
 | <a id="C-WS-3785125-MINIMAX"></a>C-WS-3785125-MINIMAX | MiniMax | 子概念：[云服务与超大规模云厂商 C-TECH-03](<../10_concepts/云服务与超大规模云厂商.md>) | 模型API经营、收入与融资观察 | P1 | complete／[正文](<../10_concepts/MiniMax.md>) |
 | <a id="C-WS-3785125-ZHIPU"></a>C-WS-3785125-ZHIPU | 智谱 | 子概念：[云服务与超大规模云厂商 C-TECH-03](<../10_concepts/云服务与超大规模云厂商.md>) | 模型API经营、收入与融资观察 | P1 | complete／[正文](<../10_concepts/智谱.md>) |
 | <a id="C-WS-3783754-ORACLE"></a>C-WS-3783754-ORACLE | 甲骨文 | 子概念：[云服务与超大规模云厂商 C-TECH-03](<../10_concepts/云服务与超大规模云厂商.md>) | 软件与云集团信用及数据中心租户责任 | P1 | complete／[正文](<../10_concepts/甲骨文.md>) |
+| <a id="C-S3-FRONTIER-LLM"></a>C-S3-FRONTIER-LLM | 前沿大模型 | 子概念／人工智能算力 | 大模型能力跃迁、Token定价与算力需求源头 | P1 | active／[正文](<../10_concepts/前沿大模型.md>) |
+| <a id="C-S3-OPENAI"></a>C-S3-OPENAI | OpenAI | 子概念／前沿大模型 | 前沿大模型微观主体、表外算力承诺与商业化锚 | P1 | active／[正文](<../10_concepts/OpenAI.md>) |
+| <a id="C-S3-ANTHROPIC"></a>C-S3-ANTHROPIC | Anthropic | 子概念／前沿大模型 | 纳指100前沿模型主体、算力账单与安全合规锚 | P1 | active／[正文](<../10_concepts/Anthropic.md>) |
+| <a id="C-S3-DELL"></a>C-S3-DELL | 戴尔 | 子概念／GPU与AI加速器 | AI服务器OEM与循环融资订单传导口 | P1 | active／[正文](<../10_concepts/戴尔.md>) |
+| <a id="C-S3-PQC"></a>C-S3-PQC | 后量子加密 | 子概念／人工智能算力 | 公钥密码迁移、密码敏捷性与联邦替换周期 | P1 | active／[正文](<../10_concepts/后量子加密.md>) |
+| <a id="C-S3-CN-COMPUTE"></a>C-S3-CN-COMPUTE | 国产算力 | 子概念／GPU与AI加速器 | 华为昇腾生态、国产存算突破与智算公用事业化 | P1 | active／[正文](<../10_concepts/国产算力.md>) |
+| <a id="C-S3-CYBERSECURITY"></a>C-S3-CYBERSECURITY | 网络安全 | 子概念／人工智能算力 | AI自主攻击防御刚性支出与“网络税”预算重构 | P1 | active／[正文](<../10_concepts/网络安全.md>) |
+| <a id="C-S3-CHIP-TESTING"></a>C-S3-CHIP-TESTING | 芯片测试 | 子概念／半导体设备与材料 | AI芯片测试时长扩张、HBM与CPO光电融合测试瓶颈 | P1 | active／[正文](<../10_concepts/芯片测试.md>) |
+| <a id="C-S3-SMART-GRID"></a>C-S3-SMART-GRID | 智能配电网 | 子概念／电力、电网与发电容量 | 中国配网投资占比突破与分布式新能源/算力负荷调节 | P1 | active／[正文](<../10_concepts/智能配电网.md>) |
+| <a id="C-S3-SERVER-POWER"></a>C-S3-SERVER-POWER | 服务器供电 | 子概念／数据中心 | 机柜配电、板级稳压与单位功率器件需求 | P1 | complete／[正文](<../10_concepts/服务器供电.md>) |
+| <a id="C-S3-EXPERT-DATA"></a>C-S3-EXPERT-DATA | 高阶数据 | 子概念／前沿大模型 | 专家示范、可验证任务、评测环境与授权收入 | P1 | complete／[正文](<../10_concepts/高阶数据.md>) |
 
 ## 行业与经营暴露
 
@@ -301,6 +321,7 @@
 | <a id="C-SECTOR-06"></a>C-SECTOR-06 | 房地产开发与物业 | 概念 | 销售、融资、交付与现金流 | P1 | complete／[正文](<../10_concepts/房地产开发与物业.md>) |
 | <a id="C-SECTOR-12"></a>C-SECTOR-12 | REITs与基础设施资产 | 概念 | 运营现金流、利率与制度 | P1 | complete／[正文](<../10_concepts/REITs与基础设施资产.md>) |
 | <a id="C-SECTOR-13"></a>C-SECTOR-13 | 养老金与退休负债 | 概念 | 缴费、待遇支付、资金积累和负债久期；区分现收现付与积累制 | P1 | complete／[正文](<../10_concepts/养老金与退休负债.md>) |
+| <a id="C-SECTOR-LUXURY"></a>C-SECTOR-LUXURY | 奢侈品 | 概念 | 高端消费客群、品牌定价权、渠道与转售价格 | P1 | complete／[正文](<../10_concepts/奢侈品.md>) |
 
 ## 数字资产与新型金融
 
@@ -314,3 +335,4 @@
 | <a id="C-CRYPTO-06"></a>C-CRYPTO-06 | 现货加密ETF | 概念 | 份额、流量和基础资产 | P1 | complete／[正文](<../10_concepts/现货加密ETF.md>) |
 | <a id="C-CRYPTO-08"></a>C-CRYPTO-08 | 代币化国债与现实资产RWA | 概念 | 法律权利、托管和流动性 | P1 | complete／[正文](<../10_concepts/代币化国债与现实资产RWA.md>) |
 | <a id="C-CRYPTO-09"></a>C-CRYPTO-09 | 比特币挖矿、区块奖励与矿工 | 概念 | 工作量证明、难度、区块补贴、手续费与算力成本 | P1 | complete／[正文](<../10_concepts/比特币挖矿、区块奖励与矿工.md>) |
+| <a id="C-S3-CRYPTO-DAT"></a>C-S3-CRYPTO-DAT | 企业财库持币 | 子概念／比特币 | DAT溢价融资囤币主体与EV/NAV溢价逆转 | P1 | active／[正文](<../10_concepts/企业财库持币.md>) |

@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>状态化双层金融世界模型 · Warm Parchment Research Showcase</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;500;600;700&display=swap');
+
+  /* =========================================================================
+     DESIGN.md §2 Color Palette & §3 Typography Variables (Zero Raw Hex Below)
+     ========================================================================= */
+  :root {
+    /* Backgrounds — Parchment to Ivory Warm Layers */
+    --bg: #F5F4ED;
+    --bg-rgb: 245, 244, 237;
+    --surface: #FAF9F5;
+    --surface-rgb: 250, 249, 245;
+    --surface-pure: #FFFFFF;
+    --surface-pure-rgb: 255, 255, 255;
+    --surface-alt: #E8E6DC;
+    --surface-alt-rgb: 232, 230, 220;
+    --surface-hover: #EFECE2;
+
+    /* Dark Chapter Alternation — Anthropic Warm Charcoal */
+    --dark-bg: #141413;
+    --dark-bg-rgb: 20, 20, 19;
+    --dark-surface: #22211F;
+    --dark-surface-rgb: 34, 33, 31;
+    --dark-surface-hover: #2C2B28;
+    --dark-border: #363531;
+    --dark-text: #FAF9F5;
+    --dark-text-secondary: #C4C2B9;
+    --dark-text-tertiary: #8E8C84;
+
+    /* Borders & Warm Rings */
+    --border: #E5E2D6;
+    --border-subtle: #EFECE3;
+    --border-hover: #C9C5B8;
+    --ring-warm: #D1CFC5;
+    --ring-deep: #B8B5AA;
+
+    /* Text — Warm Olive-Undertone Hierarchy */
+    --text: #141413;
+    --text-rgb: 20, 20, 19;
+    --text-secondary: #5E5D59;
+    --text-tertiary: #87867F;
+    --text-on-accent: #FAF9F5;
+
+    /* Primary Brand Accent — Terracotta */
+    --accent: #C96442;
+    --accent-rgb: 201, 100, 66;
+    --accent-hover: #B15333;
+    --accent-active: #994529;
+    --accent-soft: #F9EAE4;
+    --accent-light: #DF8263;
+
+    /* Domain Semantic Tokens */
+    --g3: #1B5E63;
+    --g3-rgb: 27, 94, 99;
+    --g3-soft: #E8F2F1;
+    --g3-border: #B8D4D2;
+
+    --g2: #A6611A;
+    --g2-rgb: 166, 97, 26;
+    --g2-soft: #FBF0E2;
+    --g2-border: #E5C8A3;
+
+    --g4: #A6333B;
+    --g4-rgb: 166, 51, 59;
+    --g4-soft: #F9EBEB;
+    --g4-border: #E3BCBF;
+
+    --g5: #2E4D7B;
+    --g5-rgb: 46, 77, 123;
+    --g5-soft: #EBF0F8;
+    --g5-border: #BFCDE2;
+
+    --g1: #6B6962;
+    --g1-soft: #ECEAE1;
+
+    --success: #1F7349;
+    --success-rgb: 31, 115, 73;
+    --success-soft: #E8F4ED;
+    --error: #A6333B;
+    --warning: #A6611A;
+    --focus: #3898EC;
+    --focus-rgb: 56, 152, 236;
+
+    /* Typography */
+    --font-serif: "Noto Serif SC", "Instrument Serif", Georgia, "Source Han Serif SC", "Songti SC", serif;
+    --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei UI", sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--text);
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15.5px;
+    line-height: 1.75;
+    letter-spacing: 0.02em;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  [id] { scroll-margin-top: 84px; }
+
+  /* 顶部 2px 陶土阅读进度发丝条 */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2.5px;
+    background: var(--accent);
+    transform-origin: left;
+    transform: scaleX(0);
+    z-index: 120;
+    pointer-events: none;
+  }
+
+  /* =========================================================================
+     Navigation (§4 Navigation — Transparent -> Frosted Parchment on Scroll)
+     ========================================================================= */
+  .site-nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 90;
+    height: 68px;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+  .site-nav.scrolled {
+    background: rgba(var(--bg-rgb), 0.90);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: var(--border);
+    box-shadow: 0 2px 16px rgba(var(--text-rgb), 0.04);
+  }
+  .nav-inner {
+    max-width: 1220px;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 3vw, 32px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-lockup {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+    min-height: 44px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--text);
+    color: var(--surface);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-text {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 13px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: color 0.2s ease, background-color 0.2s ease;
+  }
+  .nav-link:hover { color: var(--text); background: rgba(var(--surface-alt-rgb), 0.6); }
+  .nav-link.active { color: var(--text); background: var(--surface-alt); }
+  .nav-link:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .nav-num {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-tertiary);
+  }
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* 巧思入口：⌘K 学术速查触发胶囊 */
+  .cmd-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .cmd-pill:hover {
+    color: var(--text);
+    border-color: var(--ring-deep);
+    box-shadow: 0 0 0 1px var(--ring-warm);
+  }
+  .cmd-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* 后台运维收纳：呼吸绿点 Live 胶囊 */
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 0 1px var(--border-subtle);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .live-pill:hover {
+    border-color: var(--success);
+    box-shadow: 0 0 0 1px rgba(var(--success-rgb), 0.28);
+  }
+  .live-pill:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 0 0 rgba(var(--success-rgb), 0.5);
+    animation: pulseRing 2.2s infinite;
+  }
+  @keyframes pulseRing {
+    0% { box-shadow: 0 0 0 0 rgba(var(--success-rgb), 0.45); }
+    70% { box-shadow: 0 0 0 7px rgba(var(--success-rgb), 0); }
+    100% { box-shadow: 0 0 0 0 rgba(var(--success-rgb), 0); }
+  }
+
+  .mobile-menu-btn {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  /* =========================================================================
+     Common Typography, Container, Buttons, Tags (§3 & §4)
+     ========================================================================= */
+  .container {
+    max-width: 1220px;
+    margin: 0 auto;
+    padding: 0 clamp(18px, 3vw, 32px);
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 22px;
+    height: 1.5px;
+    background: var(--accent);
+  }
+  .section-h2 {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 3.1vw, 2.55rem);
+    font-weight: 500;
+    line-height: 1.24;
+    letter-spacing: 0.01em;
+    margin: 0 0 14px;
+  }
+  .section-lead {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    max-width: 720px;
+    margin: 0;
+  }
+  .mono-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border: 1px solid transparent;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+  }
+  .btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
+  .btn-primary {
+    background: var(--accent);
+    color: var(--text-on-accent);
+    box-shadow: 0 0 0 1px var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 0 0 1px var(--accent-hover), 0 8px 20px rgba(var(--accent-rgb), 0.24);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { background: var(--accent-active); transform: scale(0.98); }
+
+  .btn-secondary {
+    background: var(--surface-alt);
+    color: var(--text);
+    box-shadow: 0 0 0 1px var(--ring-warm);
+  }
+  .btn-secondary:hover {
+    background: var(--surface-pure);
+    box-shadow: 0 0 0 1px var(--ring-deep), 0 4px 16px rgba(var(--text-rgb), 0.05);
+    transform: translateY(-1px);
+  }
+  .btn-secondary:active { transform: scale(0.98); }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .tag-g1 { background: var(--g1-soft); color: var(--g1); border-color: var(--border); }
+  .tag-g2 { background: var(--g2-soft); color: var(--g2); border-color: var(--g2-border); }
+  .tag-g3 { background: var(--g3-soft); color: var(--g3); border-color: var(--g3-border); }
+  .tag-g4 { background: var(--g4-soft); color: var(--g4); border-color: var(--g4-border); }
+  .tag-g5 { background: var(--g5-soft); color: var(--g5); border-color: var(--g5-border); }
+  .tag-accent { background: var(--accent-soft); color: var(--accent); border-color: rgba(var(--accent-rgb), 0.28); }
+  .tag-success { background: var(--success-soft); color: var(--success); border-color: rgba(var(--success-rgb), 0.28); }
+
+  /* =========================================================================
+     爆点 1 · Hero Section: Floating Topology Canvas + SplitText + 3D CardSwap
+     ========================================================================= */
+  .hero-section {
+    position: relative;
+    padding: 126px 0 88px;
+    overflow: hidden;
+  }
+  #heroCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.85;
+  }
+  .hero-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1.18fr 0.82fr;
+    gap: 44px;
+    align-items: center;
+  }
+  .hero-h1 {
+    font-family: var(--font-serif);
+    font-size: clamp(2.35rem, 4.4vw, 3.85rem);
+    font-weight: 500;
+    line-height: 1.18;
+    letter-spacing: 0.01em;
+    margin: 0 0 22px;
+    color: var(--text);
+  }
+  .split-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 4px;
+  }
+  .split-line > span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(105%);
+    animation: maskSlideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+  .split-line:nth-child(2) > span { animation-delay: 0.11s; }
+  .split-line:nth-child(3) > span { animation-delay: 0.22s; }
+  @keyframes maskSlideUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* 关键词克制下划线 + Meta 注解浮层巧思 */
+  .term-highlight {
+    position: relative;
+    display: inline-block;
+    color: var(--accent);
+    border-bottom: 2px solid rgba(var(--accent-rgb), 0.42);
+    cursor: help;
+  }
+  .term-tooltip {
+    position: absolute;
+    left: 0;
+    bottom: calc(100% + 10px);
+    width: 280px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    letter-spacing: 0.02em;
+    box-shadow: 0 12px 28px rgba(var(--dark-bg-rgb), 0.22);
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 40;
+  }
+  .term-highlight:hover .term-tooltip,
+  .term-highlight:focus-within .term-tooltip {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-deck {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    max-width: 590px;
+    margin: 0 0 28px;
+  }
+  .hero-cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+  .hero-footnotes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-tertiary);
+  }
+  .hero-footnotes strong { color: var(--text); font-weight: 600; }
+
+  /* CardSwap 3D 记忆切片栈（Hero 右侧爆点构件） */
+  .card-swap-stage {
+    position: relative;
+    height: 390px;
+    perspective: 1100px;
+  }
+  .swap-card {
+    position: absolute;
+    inset: 0;
+    height: 332px;
+    margin-top: 16px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    box-shadow: 0 0 0 1px var(--ring-warm), 0 16px 38px rgba(var(--text-rgb), 0.07);
+    padding: 26px 26px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.45s ease,
+                box-shadow 0.3s ease;
+    transform-origin: center bottom;
+  }
+  .swap-card[data-pos="0"] {
+    z-index: 3;
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    background: var(--surface-pure);
+  }
+  .swap-card[data-pos="1"] {
+    z-index: 2;
+    opacity: 0.88;
+    transform: translate3d(16px, -22px, -50px) scale(0.95);
+    background: var(--surface);
+  }
+  .swap-card[data-pos="2"] {
+    z-index: 1;
+    opacity: 0.68;
+    transform: translate3d(30px, -42px, -100px) scale(0.90);
+    background: var(--surface-alt);
+  }
+  .swap-title {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 500;
+    line-height: 1.34;
+    margin: 10px 0 8px;
+    color: var(--text);
+  }
+  .swap-body {
+    font-size: 0.89rem;
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: 1.7;
+  }
+  .swap-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-subtle);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--text-tertiary);
+  }
+  .swap-controls {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .swap-dots { display: flex; gap: 6px; }
+  .swap-dot {
+    width: 26px;
+    height: 4px;
+    border-radius: 99px;
+    border: none;
+    background: var(--ring-warm);
+    cursor: pointer;
+    transition: background-color 0.25s ease, width 0.25s ease;
+    padding: 0;
+  }
+  .swap-dot.active { width: 44px; background: var(--accent); }
+
+  /* =========================================================================
+     爆点 2 · 首次滑动：全宽宣言横滚带 + Anthropic Near Black 暗色反差章回
+     ========================================================================= */
+  .marquee-band {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--dark-border);
+    background: var(--dark-bg);
+    color: var(--dark-text-secondary);
+    overflow: hidden;
+    padding: 13px 0;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marqueeScroll 34s linear infinite;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .marquee-band:hover .marquee-track { animation-play-state: paused; }
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding-right: 24px;
+  }
+  .marquee-sep { color: var(--accent-light); }
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .dark-chapter {
+    background: var(--dark-bg);
+    color: var(--dark-text);
+    padding: clamp(64px, 7vw, 96px) 0;
+  }
+  .dark-chapter .section-lead { color: var(--dark-text-secondary); }
+  .dark-chapter .eyebrow { color: var(--accent-light); }
+  .dark-chapter .eyebrow::before { background: var(--accent-light); }
+
+  .count-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 36px 0 42px;
+    padding: 24px 0;
+    border-top: 1px solid var(--dark-border);
+    border-bottom: 1px solid var(--dark-border);
+  }
+  .count-cell { display: flex; flex-direction: column; gap: 4px; }
+  .count-num {
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 3.2vw, 2.75rem);
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--dark-text);
+    font-variant-numeric: tabular-nums;
+  }
+  .count-num.accent { color: var(--accent-light); }
+  .count-label { font-size: 0.85rem; color: var(--dark-text-tertiary); }
+
+  /* 交互式 CoreWeave 实弹对决拆解台 */
+  .split-case {
+    display: grid;
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 24px;
+    align-items: stretch;
+  }
+  .dark-panel {
+    background: var(--dark-surface);
+    border: 1px solid var(--dark-border);
+    border-radius: 18px;
+    padding: 26px 28px;
+  }
+  .case-tabs {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .case-tab {
+    width: 100%;
+    text-align: left;
+    min-height: 44px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--dark-border);
+    background: rgba(var(--dark-bg-rgb), 0.45);
+    color: var(--dark-text-secondary);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .case-tab:hover { background: var(--dark-surface-hover); color: var(--dark-text); }
+  .case-tab.active {
+    background: var(--dark-surface-hover);
+    border-color: var(--accent-light);
+    color: var(--dark-text);
+  }
+  .case-tab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .case-outcome-box {
+    border-radius: 14px;
+    border: 1px solid var(--dark-border);
+    background: rgba(var(--dark-bg-rgb), 0.6);
+    padding: 20px 22px;
+    margin-top: 16px;
+  }
+
+  /* =========================================================================
+     爆点 3 · Light Parchment Sections + MagicBento + SpotlightCard
+     ========================================================================= */
+  .light-section {
+    padding: clamp(64px, 7vw, 96px) 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 34px;
+  }
+
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 26px 28px;
+    overflow: hidden;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card:hover {
+    border-color: var(--border-hover);
+    box-shadow: 0 0 0 1px var(--ring-warm), 0 12px 30px rgba(var(--text-rgb), 0.05);
+  }
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--accent-rgb), 0.095), transparent 65%);
+  }
+  .spotlight-card:hover::before { opacity: 1; }
+
+  /* GlareHover 精致高光扫过 */
+  .glare-card::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -130%;
+    width: 65%;
+    height: 100%;
+    pointer-events: none;
+    background: linear-gradient(110deg, transparent 20%, rgba(var(--surface-pure-rgb), 0.45) 50%, transparent 80%);
+    transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .glare-card:hover::after { left: 145%; }
+
+  /* Bento 12 列不对称网格 */
+  .bento-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .span-7 { grid-column: span 7; }
+  .span-5 { grid-column: span 5; }
+  .span-6 { grid-column: span 6; }
+  .span-4 { grid-column: span 4; }
+  .span-8 { grid-column: span 8; }
+
+  /* Act 01：世界模型 SVG 画布 + 双层档案纸 */
+  .seg-group {
+    display: inline-flex;
+    flex-wrap: wrap;
+    background: var(--surface-alt);
+    padding: 4px;
+    border-radius: 11px;
+    gap: 4px;
+  }
+  .seg-btn {
+    border: none;
+    min-height: 36px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .seg-btn:hover { color: var(--text); }
+  .seg-btn.active {
+    background: var(--surface-pure);
+    color: var(--text);
+    box-shadow: 0 0 0 1px var(--ring-warm), 0 2px 6px rgba(var(--text-rgb), 0.05);
+  }
+  .seg-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .graph-svg {
+    width: 100%;
+    height: 440px;
+    display: block;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: radial-gradient(circle at 50% 45%, var(--surface-pure) 0%, var(--bg) 100%);
+  }
+  .subtabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--border);
+    margin: 16px 0 14px;
+  }
+  .subtab {
+    border: none;
+    min-height: 40px;
+    padding: 8px 12px;
+    background: transparent;
+    color: var(--text-tertiary);
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    transition: color 0.2s ease, border-color 0.2s ease;
+  }
+  .subtab:hover { color: var(--text); }
+  .subtab.active { color: var(--g3); border-bottom-color: var(--g3); }
+  .subtab:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .exp-snippet {
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--bg);
+    border-left: 3px solid var(--g3);
+    font-size: 0.89rem;
+    margin-bottom: 10px;
+  }
+  .exp-snippet.superseded {
+    border-left-color: var(--ring-deep);
+    color: var(--text-tertiary);
+    text-decoration: line-through;
+  }
+
+  /* Act 02：Bento 预期卡 + 溯源展开 */
+  .revision-box {
+    margin: 12px 0;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--bg);
+    border: 1px dashed var(--ring-deep);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .revision-box s { color: var(--g4); }
+  .prov-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface-pure);
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+  }
+  .prov-toggle:hover { border-color: var(--g3); color: var(--g3); }
+  .prov-toggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .prov-content {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    background: var(--surface-alt);
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+  }
+  .prov-content.open { display: block; }
+
+  /* Act 03：实时评测竞技场表格 + Gantt + 跨幕跳图 */
+  .table-scroll { width: 100%; overflow-x: auto; }
+  table.eval-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.875rem;
+    min-width: 620px;
+  }
+  table.eval-table th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-tertiary);
+    padding: 10px 12px;
+    border-bottom: 1.5px solid var(--text);
+  }
+  table.eval-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    font-variant-numeric: tabular-nums;
+  }
+  table.eval-table tr.row-g3 { background: var(--g3-soft); font-weight: 500; }
+  .num-pos { color: var(--success); font-weight: 600; }
+  .num-neg { color: var(--error); font-weight: 600; }
+
+  .event-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .event-row {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .event-row:hover { border-color: var(--ring-deep); background: var(--surface-pure); }
+  .event-row.active {
+    background: var(--surface-pure);
+    border-color: var(--g3);
+    box-shadow: 0 0 0 1px var(--g3);
+  }
+  .event-row:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .gantt-item {
+    display: grid;
+    grid-template-columns: 158px 1fr 66px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 0.84rem;
+  }
+  .gantt-track {
+    height: 14px;
+    border-radius: 99px;
+    background: var(--surface-alt);
+    overflow: hidden;
+  }
+  .gantt-fill { height: 100%; border-radius: 99px; transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  .node-jump {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 32px;
+    padding: 3px 10px;
+    margin: 4px 6px 0 0;
+    border-radius: 999px;
+    border: 1px solid var(--g3-border);
+    background: var(--g3-soft);
+    color: var(--g3);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  .node-jump:hover { background: var(--g3); color: var(--text-on-accent); }
+  .node-jump:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* Scroll Reveal & ScrollFloat（L2 签名动效） */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.in-view { opacity: 1; transform: translateY(0); }
+
+  /* =========================================================================
+     Overlays: Live Ops Drawer + Ctrl+K Command Palette + Mobile Nav
+     ========================================================================= */
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(var(--dark-bg-rgb), 0.38);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    display: none;
+  }
+  .backdrop.open { display: block; }
+
+  .ops-drawer {
+    position: fixed;
+    top: 0;
+    right: -430px;
+    width: 410px;
+    max-width: 92vw;
+    height: 100vh;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    z-index: 110;
+    padding: 26px;
+    overflow-y: auto;
+    transition: right 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: -12px 0 36px rgba(var(--dark-bg-rgb), 0.14);
+  }
+  .ops-drawer.open { right: 0; }
+  .ops-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+    gap: 10px;
+  }
+
+  .cmd-modal {
+    position: fixed;
+    top: 14vh;
+    left: 50%;
+    transform: translateX(-50%) scale(0.96);
+    width: 560px;
+    max-width: 92vw;
+    background: var(--surface-pure);
+    border: 1px solid var(--ring-warm);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(var(--dark-bg-rgb), 0.22);
+    z-index: 115;
+    display: none;
+    overflow: hidden;
+  }
+  .cmd-modal.open { display: block; transform: translateX(-50%) scale(1); }
+  .cmd-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .cmd-input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+  }
+  .cmd-results { max-height: 320px; overflow-y: auto; padding: 8px; }
+  .cmd-item {
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: transparent;
+    padding: 10px 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text);
+    font-size: 0.875rem;
+    cursor: pointer;
+    min-height: 44px;
+  }
+  .cmd-item:hover { background: var(--surface-alt); }
+  .cmd-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+
+  .meta-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+    background: var(--bg);
+    display: none;
+  }
+  .meta-swatch-grid.open { display: grid; }
+  .swatch-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-secondary);
+  }
+  .swatch-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 4px;
+    border: 1px solid var(--ring-warm);
+  }
+
+  /* Footer & 滚动到底小巧思 */
+  .site-footer {
+    padding: 48px 0 64px;
+    background: var(--bg);
+    color: var(--text-tertiary);
+    font-size: 0.85rem;
+  }
+  .footer-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-grid, .split-case { grid-template-columns: 1fr; }
+    .span-7, .span-5, .span-8, .span-4, .span-6 { grid-column: span 12; }
+    .count-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card-swap-stage { height: 370px; max-width: 560px; }
+  }
+  @media (max-width: 860px) {
+    .nav-links, .cmd-pill { display: none; }
+    .mobile-menu-btn { display: inline-flex; }
+  }
+  @media (max-width: 600px) {
+    #heroCanvas { display: none; }
+    .hero-section { padding: 98px 0 56px; }
+    .card { padding: 20px; }
+    .gantt-item { grid-template-columns: 120px 1fr 54px; gap: 8px; font-size: 0.78rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    .reveal, .split-line > span { opacity: 1 !important; transform: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="scrollProgress"></div>
+
+<!-- ==================== STICKY EDITORIAL NAV ==================== -->
+<header class="site-nav" id="siteNav">
+  <div class="nav-inner">
+    <a class="brand-lockup" href="#act0">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="6" r="3"></circle>
+          <circle cx="18" cy="18" r="3"></circle>
+          <path d="M8.7 10.7L15.3 7.3M8.7 13.3L15.3 16.7"></path>
+        </svg>
+      </span>
+      <span class="brand-text">状态化双层金融世界模型</span>
+    </a>
+
+    <nav class="nav-links" aria-label="四幕叙事导航">
+      <a class="nav-link active" href="#act0"><span class="nav-num">00</span> 叙事总览</a>
+      <a class="nav-link" href="#act1"><span class="nav-num">01</span> 世界模型</a>
+      <a class="nav-link" href="#act2"><span class="nav-num">02</span> 动态预期与编译</a>
+      <a class="nav-link" href="#act3"><span class="nav-num">03</span> 实时竞技场</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="cmd-pill" id="openCmdBtn" title="打开学术速查与 DESIGN.md 彩蛋 (Ctrl+K)">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <span>速查</span>
+        <kbd style="opacity:0.7;">Ctrl K</kbd>
+      </button>
+
+      <button class="live-pill" id="openOpsBtn" title="查看后台 24/7 运行与 Codex 巡检状态">
+        <span class="pulse-dot"></span>
+        <span>LIVE · 91 场</span>
+      </button>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="展开导航">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M4 7h16M4 12h16M4 17h16"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== ACT 00 · HERO (爆点 1) ==================== -->
+<section class="hero-section" id="act0">
+  <canvas id="heroCanvas" aria-hidden="true"></canvas>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow" id="scrambleEyebrow" data-final="TSINGHUA IIIS · STATEFUL DUAL-LAYER MEMORY">TSINGHUA IIIS · STATEFUL DUAL-LAYER MEMORY</div>
+        <h1 class="hero-h1">
+          <span class="split-line"><span>把昂贵的深度研究</span></span>
+          <span class="split-line"><span>
+            <span class="term-highlight" tabindex="0">「离线编译」
+              <span class="term-tooltip"><strong>Offline Compilation：</strong>管线 B 将 381 篇深度研报离线编译为 305 节点因果拓扑 + 185 条带生命周期的非日历预期，使突发事件到达时 Agent 可在秒级完成结构推理。</span>
+            </span>为状态化
+          </span></span>
+          <span class="split-line"><span>双层金融记忆。</span></span>
+        </h1>
+        <p class="hero-deck">
+          金融市场定价的是 <strong>现实落地 − 事前最新预期</strong>。无状态 RAG 会被过时高相关研报拖入旧预期回流且盲于二阶传导；在线 Deep Research 耗费数分钟搜网才交卷，错失首波事件窗口。我们用慢层因果拓扑叠加快层信念状态，在 24/7 实盘赛跑中正面验证。
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn btn-primary magnetic" href="#act1">
+            <span>探索双层世界模型</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+          </a>
+          <a class="btn btn-secondary magnetic" href="#act3">
+            <span>进入 91 场实盘竞技场</span>
+          </a>
+        </div>
+        <div class="hero-footnotes">
+          <span>慢层底座 <strong>305 节点</strong></span>
+          <span>非日历预期 <strong>185 条</strong></span>
+          <span>24/7 语料流 <strong>2,010 条</strong></span>
+          <span>遵循 <strong>DESIGN.md · L2</strong></span>
+        </div>
+      </div>
+
+      <!-- 3D 交互卡片堆叠 CardSwap -->
+      <div class="card-swap-stage" id="cardSwapStage" aria-label="核心命题三联卡片栈">
+        <article class="swap-card" data-idx="0" data-pos="0" onclick="cycleSwap()">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag tag-accent">01 · 离线编译与防回流</span>
+              <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">CoreWeave · 12-07</span>
+            </div>
+            <h3 class="swap-title">从 90 亿到 &gt;105 亿：显式淘汰过时预期</h3>
+            <p class="swap-body">
+              当实收预付款落到 100 亿美元时，同源 RAG 因召回 11-20 的 90 亿旧研报反向做多；双层图谱将旧锚标记 <code>已上修</code> 退居历史，精准识别「低于最新预期」。
+            </p>
+          </div>
+          <div class="swap-foot">
+            <span>ACTIVE / SUPERSEDED LIFECYCLE</span>
+            <span>点击切下一张 →</span>
+          </div>
+        </article>
+
+        <article class="swap-card" data-idx="1" data-pos="1" onclick="cycleSwap()">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag tag-g3">02 · 慢层二阶传导召回</span>
+              <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">实盘 · 12-16 23:08</span>
+            </div>
+            <h3 class="swap-title">OpenAI 信贷受阻：20.4 秒顺图抓出「软银」</h3>
+            <p class="swap-body">
+              突发快讯全文未提软银。同源 RAG 耗时 42.5 秒仍遗漏关键资本方；G3 沿《AI循环融资逆转》慢层边自主翻图 10 次，秒级锁定 5Y CDS 585bp 的软银与甲骨文。
+            </p>
+          </div>
+          <div class="swap-foot">
+            <span>2-HOP CAUSAL PROJECTION</span>
+            <span>点击切下一张 →</span>
+          </div>
+        </article>
+
+        <article class="swap-card" data-idx="2" data-pos="2" onclick="cycleSwap()">
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="tag tag-g4">03 · 延迟转化为真实收益差</span>
+              <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">91 场实盘汇总</span>
+            </div>
+            <h3 class="swap-title">32.6 秒 vs 167.0 秒：5.1 倍速度红利</h3>
+            <p class="swap-body">
+              按交卷后下一分钟 <code>1m Open</code> 实盘锁价：G3 均值 32.6 秒完赛，30 分钟收益率 <strong>+0.095%</strong>；Deep Research 平均耗时近 3 分钟，30 分钟滑落至 <strong>-0.071%</strong>。
+            </p>
+          </div>
+          <div class="swap-foot">
+            <span>T_DONE + 1M OPEN ENTRY</span>
+            <span>点击切下一张 →</span>
+          </div>
+        </article>
+
+        <div class="swap-controls">
+          <div class="swap-dots">
+            <button class="swap-dot active" onclick="setSwap(0)" aria-label="卡片 1"></button>
+            <button class="swap-dot" onclick="setSwap(1)" aria-label="卡片 2"></button>
+            <button class="swap-dot" onclick="setSwap(2)" aria-label="卡片 3"></button>
+          </div>
+          <span class="mono-num" style="font-size:0.75rem; color:var(--text-tertiary);">3D CARD SWAP · 点击轮换</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== 爆点 2 · 宣言横滚带 + 暖黑反差章回 ==================== -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-item">
+      <span>OFFLINE COMPILATION</span><span class="marquee-sep">/</span>
+      <span>381 VIP RESEARCH REPORTS</span><span class="marquee-sep">/</span>
+      <span>305 SLOW WORLD NODES</span><span class="marquee-sep">/</span>
+      <span>185 NON-CALENDAR EXPECTATIONS</span><span class="marquee-sep">/</span>
+      <span>91 PROSPECTIVE LIVE RACES</span><span class="marquee-sep">/</span>
+      <span>G3 32.6s (+0.095% 30M) VS DEEP RESEARCH 167.0s (-0.071%)</span><span class="marquee-sep">/</span>
+    </div>
+    <div class="marquee-item">
+      <span>OFFLINE COMPILATION</span><span class="marquee-sep">/</span>
+      <span>381 VIP RESEARCH REPORTS</span><span class="marquee-sep">/</span>
+      <span>305 SLOW WORLD NODES</span><span class="marquee-sep">/</span>
+      <span>185 NON-CALENDAR EXPECTATIONS</span><span class="marquee-sep">/</span>
+      <span>91 PROSPECTIVE LIVE RACES</span><span class="marquee-sep">/</span>
+      <span>G3 32.6s (+0.095% 30M) VS DEEP RESEARCH 167.0s (-0.071%)</span><span class="marquee-sep">/</span>
+    </div>
+  </div>
+</div>
+
+<section class="dark-chapter">
+  <div class="container">
+    <div class="reveal">
+      <div class="eyebrow">Empirical Thesis · 首次滑动核心命题</div>
+      <h2 class="section-h2" style="color:var(--dark-text);">为什么同源高质量 RAG 会输，而 Deep Research 太慢？</h2>
+      <p class="section-lead">
+        所有对照组共用同一套底层模型与 100% 同源华尔街见闻语料库。决定胜负的不是数据多寡，而是<strong>「无状态文档切片」与「状态化双层记忆」</strong>的结构性代差。
+      </p>
+    </div>
+
+    <!-- CountUp 爆发数字带 -->
+    <div class="count-strip reveal">
+      <div class="count-cell">
+        <span class="count-num count-up" data-end="305" data-suffix="">0</span>
+        <span class="count-label">慢层世界模型节点（213 概念 + 92 机制）</span>
+      </div>
+      <div class="count-cell">
+        <span class="count-num count-up" data-end="185" data-suffix="">0</span>
+        <span class="count-label">离线编译非日历预期（覆盖 65 节点）</span>
+      </div>
+      <div class="count-cell">
+        <span class="count-num accent count-up" data-end="5.1" data-decimals="1" data-suffix="×">0</span>
+        <span class="count-label">G3 双层图谱相对 Deep Research 平均提速</span>
+      </div>
+      <div class="count-cell">
+        <span class="count-num count-up" data-end="91" data-suffix=" 场">0</span>
+        <span class="count-label">12-14 至今真实前瞻突发事件实盘赛跑</span>
+      </div>
+    </div>
+
+    <!-- 标杆战例交互拆解台 -->
+    <div class="split-case reveal">
+      <div class="dark-panel">
+        <div class="eyebrow" style="margin-bottom:10px;">Signature Stress Test</div>
+        <h3 style="font-family:var(--font-serif); font-weight:500; font-size:1.38rem; margin:0 0 10px; color:var(--dark-text);">
+          CoreWeave「100 亿预付款」同起跑线实弹对决
+        </h3>
+        <p style="font-size:0.9rem; color:var(--dark-text-secondary); margin:0;">
+          <strong>事前演化事实：</strong>11-20 研报预期 90 亿 → <strong>12-07 管理层上修至 &gt;105 亿美元</strong>。<br/>
+          <strong>触发事件：</strong>「CoreWeave 披露三个月客户预付款实际到账 100 亿美元，海外合作方施工延期。」
+        </p>
+
+        <div class="case-tabs">
+          <button class="case-tab active" onclick="pickCase('g3', this)">
+            <span><strong style="color:var(--dark-text);">G3 · 状态化双层图谱</strong> <span style="font-size:0.8rem;">(10.7s – 34.3s)</span></span>
+            <span class="tag tag-success">精准做空</span>
+          </button>
+          <button class="case-tab" onclick="pickCase('g2', this)">
+            <span><strong style="color:var(--dark-text);">G2 · 同源 Hybrid RAG</strong> <span style="font-size:0.8rem;">(32.6s – 42.4s)</span></span>
+            <span class="tag tag-g2">踩旧坑做多</span>
+          </button>
+          <button class="case-tab" onclick="pickCase('g4', this)">
+            <span><strong style="color:var(--dark-text);">G4 · Deep Research</strong> <span style="font-size:0.8rem;">(187.4s – 250.4s)</span></span>
+            <span class="tag tag-g4">慢 5.5–6.0×</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="dark-panel" id="caseDetailPanel">
+        <!-- JS 动态渲染 -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACT 01 · 双层世界模型 (爆点 3 Bento) ==================== -->
+<section class="light-section" id="act1">
+  <div class="container">
+    <div class="section-header-row reveal">
+      <div>
+        <div class="eyebrow">Act 01 · Dual-Layer World Model</div>
+        <h2 class="section-h2">慢层因果拓扑与快层信念状态的同构联动</h2>
+        <p class="section-lead">
+          彻底剥离施工期监理表。点击下方因果网络中的任意节点，右侧「双层档案纸」立即同时呈现其稳定传导机理、最新非日历预期与关联实盘验证。
+        </p>
+      </div>
+      <div class="seg-group" role="tablist" aria-label="切换因果集群">
+        <button class="seg-btn active" onclick="setCluster('ai', this)">AI 算力与信用链</button>
+        <button class="seg-btn" onclick="setCluster('macro', this)">美联储与流动性</button>
+        <button class="seg-btn" onclick="setCluster('cmd', this)">大宗与地缘供给</button>
+      </div>
+    </div>
+
+    <div class="bento-grid reveal">
+      <div class="card spotlight-card span-7">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+          <span style="font-family:var(--font-serif); font-size:1.1rem; font-weight:500;">交互式因果拓扑画布</span>
+          <span class="mono-num" style="font-size:0.75rem; color:var(--text-tertiary);">圆角胶囊 = 概念节点 · 棱形卡 = 传导机制</span>
+        </div>
+        <svg class="graph-svg" id="worldSvg" viewBox="0 0 720 440" aria-label="双层因果图谱"></svg>
+      </div>
+
+      <aside class="card spotlight-card span-5" id="worldInspector">
+        <!-- JS 渲染双层联动档案纸 -->
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACT 02 · 动态预期与离线编译 (Bento 雷达) ==================== -->
+<section class="light-section" id="act2" style="background:var(--surface);">
+  <div class="container">
+    <div class="section-header-row reveal">
+      <div>
+        <div class="eyebrow">Act 02 · Belief State &amp; Offline Compilation</div>
+        <h2 class="section-h2">非日历预期雷达：让「状态演化」与「编译溯源」透明可见</h2>
+        <p class="section-lead">
+          真正左右资产定价的 2026–2027 关键锚点几乎从未登上宏观日历。管线 B 以 3–5 篇小批次将 VIP 深度研报编译为四类正交预期（共识与目标 68 · 情景阈值 47 · 市场隐含 40 · 催化窗口 30）。
+        </p>
+      </div>
+      <span class="tag tag-g3">185 条活跃预期 · 0 错误 / 0 数值矛盾</span>
+    </div>
+
+    <!-- 非等大不对称 Bento 布局（7/5 + 5/7） -->
+    <div class="bento-grid reveal">
+      <article class="card spotlight-card glare-card span-7">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="tag tag-g3">CoreWeave · 共识与目标</span>
+          <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">原判 2026-12-07</span>
+        </div>
+        <h3 style="font-family:var(--font-serif); font-size:1.28rem; font-weight:500; margin:0 0 10px;">
+          三个月客户预付款预期上修至「超过 105 亿美元」
+        </h3>
+        <p style="margin:0; font-size:0.93rem; color:var(--text-secondary);">
+          管理层将三个月预付款与保证金预期上调逾 15 亿美元，称足以覆盖至 2027 年现金需求；同步对照伯恩斯坦与汇丰测算的 330 亿美元宽口径扩建缺口。
+        </p>
+        <div class="revision-box">
+          <strong>防旧预期回流轨迹：</strong><s>[11-20 已上修] 原预计三个月收约 90 亿美元</s> → <strong>[12-07 现行活跃锚] &gt;105 亿美元</strong>
+        </div>
+        <button class="prov-toggle" onclick="toggleProv('p1')">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"></path><path d="M14 2v6h6"></path></svg>
+          <span>展开离线编译溯源</span>
+        </button>
+        <div class="prov-content" id="p1">
+          <strong>来源研报：</strong>华尔街见闻 VIP《新云债市重估与现金流压力测试》（2026-12-07）<br/>
+          <strong>校验逻辑：</strong>入库前强制检索历史 <code>expectations/CoreWeave.jsonl</code>，自动将 11-20 旧卡状态改为 <code>已上修 (superseded)</code> 并保留历史轨迹。
+        </div>
+      </article>
+
+      <article class="card spotlight-card glare-card span-5">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="tag tag-accent">CoreWeave · 情景阈值</span>
+          <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">原判 2026-12-03</span>
+        </div>
+        <h3 style="font-family:var(--font-serif); font-size:1.22rem; font-weight:500; margin:0 0 10px;">
+          10Y 美债利率三档融资闸门（整卡保留阶梯）
+        </h3>
+        <p style="margin:0; font-size:0.91rem; color:var(--text-secondary);">
+          <code>&lt;4.5%</code> 再融资顺畅；<code>&gt;5.0%</code> 新云发债与权益估值承压；<code>&gt;5.5%</code> 触发边际 AI 园区融资停滞。拒绝碎片拆卡，确保 Agent 一眼掌握利率阶梯全貌。
+        </p>
+        <div style="margin-top:14px;">
+          <button class="prov-toggle" onclick="toggleProv('p2')">展开离线编译溯源</button>
+          <div class="prov-content" id="p2">
+            <strong>关联慢层机制：</strong>《AI循环融资反向运转与新兴云信用分化》，同步挂载母公司无担保债（18%）与项目贷（DDTL）分层补丁。
+          </div>
+        </div>
+      </article>
+
+      <article class="card spotlight-card glare-card span-5">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="tag tag-g2">GPU与AI加速器 · 共识与目标</span>
+          <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">原判 2026-12-09</span>
+        </div>
+        <h3 style="font-family:var(--font-serif); font-size:1.22rem; font-weight:500; margin:0 0 10px;">
+          2028 谷歌 TPU 出货双口径严禁拼接
+        </h3>
+        <p style="margin:0; font-size:0.91rem; color:var(--text-secondary);">
+          郭明錤口径 1,400–1,500 万颗；产业调研口径 1,500–2,000 万颗。保真红线强制署名分列，并将独立风险情景拆为编号 <code>OR</code> 触发器。
+        </p>
+        <div style="margin-top:14px;">
+          <button class="prov-toggle" onclick="toggleProv('p3')">展开离线编译溯源</button>
+          <div class="prov-content" id="p3">
+            <strong>来源研报：</strong>VIP《TPU/GPU 算力份额再测算》（2026-12-09）· 经独立保真审校，消除区间拼接与跨年渗透率相减失真。
+          </div>
+        </div>
+      </article>
+
+      <article class="card spotlight-card glare-card span-7">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <span class="tag tag-success">铜冶炼加工费 · 催化窗口（12-14 实盘兑现）</span>
+          <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">自演化闭环验证</span>
+        </div>
+        <h3 style="font-family:var(--font-serif); font-size:1.28rem; font-weight:500; margin:0 0 10px;">
+          前夜审批新立节点，次日 11:02 命中主流铜冶炼厂联合减产 10%
+        </h3>
+        <p style="margin:0; font-size:0.93rem; color:var(--text-secondary);">
+          12 月 VIP 研报揭示铜精矿长协粗炼费跌至 0、现货转负；12-13 晚经「Agent 提案 + 人工拍板」将 <code>铜冶炼加工费</code> 正式写入慢层并编译减产催化窗口，12-14 盘中即迎来真实突发事件验证。
+        </p>
+        <div style="margin-top:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+          <button class="prov-toggle" onclick="toggleProv('p4')">展开自演化记录</button>
+          <button class="node-jump" onclick="jumpToWorldNode('铜冶炼加工费')">在世界模型中检视此节点 →</button>
+        </div>
+        <div class="prov-content" id="p4">
+          <strong>慢层提案 #7：</strong><code>铜冶炼加工费</code> 挂接 <code>铜与工业金属</code>，联动《关税套利下的跨洋库存错配与区域挤仓回流》。
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== ACT 03 · 实时评测竞技场 ==================== -->
+<section class="light-section" id="act3" style="border-bottom:none;">
+  <div class="container">
+    <div class="section-header-row reveal">
+      <div>
+        <div class="eyebrow">Act 03 · Prospective Live Validation Arena</div>
+        <h2 class="section-h2">实时竞技场：91 场同起跑线实盘对决与图谱溯源</h2>
+        <p class="section-lead">
+          所有路线在事件捕获时刻 <code>t₀</code> 并发起跑，并以各自交卷后下一分钟 <code>1m Open</code> 锁定真实入场价，自动追踪 7 档收益率。点击 G3 节点徽章可直接跳回世界模型查验。
+        </p>
+      </div>
+      <div class="seg-group" aria-label="切换评测数据集">
+        <button class="seg-btn active" id="btnDsLive" onclick="switchArenaDataset('live')">实盘 store · 91 场</button>
+        <button class="seg-btn" id="btnDsReplay" onclick="switchArenaDataset('replay')">零泄漏重放 · 7 场</button>
+      </div>
+    </div>
+
+    <!-- 5 路线汇总矩阵 -->
+    <div class="card spotlight-card reveal" style="margin-bottom:22px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h3 style="font-family:var(--font-serif); font-size:1.22rem; font-weight:500; margin:0;">跨路线实盘成绩总表</h3>
+        <span class="mono-num" id="arenaTableNote" style="font-size:0.78rem; color:var(--text-tertiary);">口径：t_done + 1m Open 入场 · 截至 2026-12-16 23:30 BJT</span>
+      </div>
+      <div class="table-scroll">
+        <table class="eval-table" id="arenaTable"></table>
+      </div>
+    </div>
+
+    <!-- 主从单事件深度剖析（与世界模型双向打通） -->
+    <div class="bento-grid reveal">
+      <div class="span-4">
+        <div style="font-family:var(--font-mono); font-size:0.75rem; color:var(--text-tertiary); margin-bottom:10px; letter-spacing:0.08em;">代表性实盘事件 · 点选切换</div>
+        <div class="event-picker" id="arenaEventList"></div>
+      </div>
+
+      <div class="card spotlight-card span-8" id="arenaEventDetail">
+        <!-- JS 渲染 Gantt 时间轴 + 选手过程对比 + 跨幕跳转徽章 -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner" style="border-top:1px solid var(--border); padding-top:28px;">
+      <div>
+        <div style="font-family:var(--font-serif); font-size:1.05rem; color:var(--text); margin-bottom:4px;">
+          状态化双层金融世界模型 · 清华大学交叉信息研究院本科毕业设计展示原型
+        </div>
+        <div>
+          Built following <code>DESIGN.md</code> (Warm Parchment Editorial · L2) · Motion effects inspired by
+          <a href="https://github.com/DavidHDev/vue-bits" target="_blank" rel="noopener" style="color:var(--g3);">vue-bits</a> (MIT).
+        </div>
+      </div>
+      <div class="mono-num" style="font-size:0.76rem;">
+        你已浏览完整四幕叙事 · 按 <kbd style="padding:2px 5px; border:1px solid var(--border); border-radius:4px;">Ctrl+K</kbd> 随时速查
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== LIVE OPS DRAWER (后台运维优雅收敛于此) ==================== -->
+<div class="backdrop" id="backdrop"></div>
+<aside class="ops-drawer" id="opsDrawer" aria-label="24/7 后台运维状态">
+  <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px;">
+    <div>
+      <div class="eyebrow" style="margin-bottom:4px;">WSL Runtime Monitor</div>
+      <h3 style="font-family:var(--font-serif); font-size:1.35rem; font-weight:500; margin:0;">24/7 活体系统状态</h3>
+    </div>
+    <button class="prov-toggle" onclick="closeAllOverlays()">关闭</button>
+  </div>
+  <div class="ops-row"><span>守护进程</span><span class="mono-num" style="color:var(--success); font-weight:600;">RUNNING · PID 70112</span></div>
+  <div class="ops-row"><span>最新心跳</span><span class="mono-num">2026-12-16 22:23:05</span></div>
+  <div class="ops-row"><span>累计实盘赛跑</span><span class="mono-num">91 场 (100% 写入 quotes/)</span></div>
+  <div class="ops-row"><span>实时语料流</span><span class="mono-num">2,010 条 (增量入智谱向量)</span></div>
+  <div class="ops-row"><span>活跃模型矩阵</span><span class="mono-num">DS / 6-Luna / 6.3-Astra</span></div>
+  <div class="ops-row"><span>测试模式</span><span class="mono-num">G1, G2, G3, G4, G5</span></div>
+  <div class="ops-row"><span>3h 健康巡检</span><span class="mono-num">WSL · Codex 自动守望</span></div>
+  <div style="margin-top:16px; padding:14px; border-radius:12px; background:var(--bg); border:1px solid var(--border); font-family:var(--font-mono); font-size:0.74rem; line-height:1.65; color:var(--text-secondary);">
+    [22:22:08] TRIGGER 美光与苹果共同开发5G内存方案<br/>
+    [22:35:05] TRIGGER 鲍曼：不会反对调整或弃用点阵图<br/>
+    [22:56:09] TRIGGER 鲍曼：无法围绕AI债务收集所有数据<br/>
+    [23:09:14] RACE OK 13/13 OpenAI寻求额外信贷遭遇银行阻力
+  </div>
+</aside>
+
+<!-- ==================== 巧思：Ctrl+K 学术命令速查 + DESIGN.md 彩蛋 ==================== -->
+<div class="cmd-modal" id="cmdModal" role="dialog" aria-modal="true" aria-label="快速跳转与设计规范检视">
+  <div class="cmd-input-wrap">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" style="color:var(--text-tertiary);">
+      <circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path>
+    </svg>
+    <input class="cmd-input" id="cmdInput" type="text" placeholder="输入章节、图谱节点（如 软银 / CoreWeave）或输入 design 查看本页规范..." />
+    <span class="mono-num" style="font-size:0.72rem; color:var(--text-tertiary);">ESC</span>
+  </div>
+  <div class="cmd-results" id="cmdResults"></div>
+  <div class="meta-swatch-grid" id="metaSwatchGrid">
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--bg);"></span>--bg Parchment</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--dark-bg);"></span>--dark-bg Charcoal</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--accent);"></span>--accent Terracotta</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--g3);"></span>--g3 Dual-Layer</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--g2);"></span>--g2 Hybrid RAG</div>
+    <div class="swatch-chip"><span class="swatch-dot" style="background:var(--g4);"></span>--g4 Deep Research</div>
+  </div>
+</div>
+
+<!-- 移动端导航抽屉 -->
+<aside class="ops-drawer" id="mobileDrawer" aria-label="移动端导航">
+  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+    <span style="font-family:var(--font-serif); font-size:1.15rem;">四幕叙事导航</span>
+    <button class="prov-toggle" onclick="closeAllOverlays()">关闭</button>
+  </div>
+  <div style="display:flex; flex-direction:column; gap:8px;">
+    <a class="btn btn-secondary" href="#act0" onclick="closeAllOverlays()">00 叙事总览</a>
+    <a class="btn btn-secondary" href="#act1" onclick="closeAllOverlays()">01 双层世界模型</a>
+    <a class="btn btn-secondary" href="#act2" onclick="closeAllOverlays()">02 动态预期与编译</a>
+    <a class="btn btn-secondary" href="#act3" onclick="closeAllOverlays()">03 实时竞技场</a>
+  </div>
+</aside>
+
+<script>
+/* ============================================================================
+   Data Grounded in Real wt-recent State (2026-12-16 23:30 BJT)
+   ============================================================================ */
+const CASE_DETAILS = {
+  g3: {
+    badge: 'tag-success',
+    badgeText: 'G3 状态化双层图谱 · 胜出',
+    title: '准确命中 12-07「>105 亿」现行锚，顺图 1 跳拉出戴尔与甲骨文',
+    latency: '10.7s (DeepSeek) / 34.3s (6-Luna) / 41.7s (Hydrogen)',
+    verdict: '低于最新预期 → CoreWeave 看空，二阶传导看空 戴尔 / 甲骨文',
+    analysis: '因为快层显式维护了预期状态生命周期，11-20 的 90 亿旧卡已被标记为「已上修 (superseded)」退居历史，活跃层仅展示 12-07 的 >105 亿最新锚；同时慢层《AI循环融资逆转》直接指引 Agent 召回事件原文未出现的戴尔与甲骨文。'
+  },
+  g2: {
+    badge: 'tag-g2',
+    badgeText: 'G2 同源 Hybrid RAG · 状态漂移踩坑',
+    title: '语料 100% 同源，但被高相似度旧研报带偏，反向做多',
+    latency: '18.5s (DeepSeek) / 32.6s (Hydrogen) / 42.4s (6-Luna)',
+    verdict: '误判高于预期 → 反向做多 CoreWeave 及债券',
+    analysis: '即使使用与图谱完全一致的 VIP 研报库 + 智谱向量 + FTS5 混合检索，11-20 长文因为详述预付款 90 亿而语义得分极高。无状态文档切片无法识别该数字已在 12-07 被管理层覆盖，直接导致反方向交易。'
+  },
+  g4: {
+    badge: 'tag-g4',
+    badgeText: 'G4 在线 Deep Research · 慢 5.5–6.0×',
+    title: '搜全网络耗时 3–4 分钟，首波事件行情窗口已流失',
+    latency: '187.4s (6-Luna) / 250.4s (Hydrogen · 4分10秒)',
+    verdict: '虽最终趋近正确方向，但入场成本价被迫滞后数分钟',
+    analysis: '在线多轮搜索在事件发生瞬间从零拼凑世界模型，既消耗数倍推理与搜索额度，又在真实盘口按 t_done + 1m Open 锁价时承受严重滑点（91 场实盘均值 167.0s，30m 收益率落至 -0.071%）。'
+  }
+};
+
+const WORLD_CLUSTERS = {
+  ai: {
+    nodes: [
+      { id: 'OpenAI', x: 120, y: 120, kind: 'concept', slow: '前沿大模型核心需求源头，绑定万亿级表外算力承诺，其商业化、烧钱率与信贷可得性直接锚定全球 AI 资本开支周期。', exps: [{ s: 'active', t: '[催化窗口 · 12-12] 计划 2027H1 IPO，近期融资估值与现金消耗率构成信用市场总校验阀。' }, { s: 'active', t: '[市场隐含 · 12-16] 银行对额外循环信贷现阻力，信用压力沿表外账单向合作资本方外溢。' }], races: ['12-16 23:08 · OpenAI 寻求额外信贷遭遇银行阻力（G3 20.4s 命中软银/甲骨文）'] },
+      { id: 'AI循环融资逆转', x: 355, y: 130, kind: 'mech', slow: '12-13 新立核心子机制：高利率叠加大模型亏损令循环融资反向运转，表外承诺 4.89 万亿美元，引发超大规模云与新兴专有云信用利差剧烈分化。', exps: [{ s: 'active', t: '[市场隐含] 母公司无担保债（~18%）与大客户合约支撑项目贷（DDTL）出现显著分层。' }], races: ['12-16 22:56 · 美联储理事鲍曼称无法围绕 AI 债务收集所有数据'] },
+      { id: 'CoreWeave', x: 590, y: 95, kind: 'concept', slow: '新兴专有云（Neocloud）龙头，高杠杆建设 GPU 集群；核心风险在于母公司利率敏感度、客户预付款兑现以及 GPU 残值贬值与债务摊还错配。', exps: [{ s: 'active', t: '[共识与目标 · 12-07 活跃] 管理层上调三个月预付款预期至「超过 105 亿美元」。' }, { s: 'superseded', t: '[共识与目标 · 11-20 已上修] 原预计三个月收约 90 亿美元预付款与保证金。' }, { s: 'active', t: '[情景阈值 · 12-03] 10Y 美债 <4.5% / >5.0% / >5.5% 三档融资闸门。' }], races: ['12-12 受控压测 · 实收 100 亿预付款：G3 精准看空，G2 RAG 反向做多'] },
+      { id: '甲骨文', x: 585, y: 265, kind: 'concept', slow: '激进扩张 AI 云基建的传统巨头，深度绑定大模型长约订单，5Y CDS 是衡量 AI 资本开支举债压力的公开信用晴雨表。', exps: [{ s: 'active', t: '[市场隐含 · 12-11] 5Y CDS 利差显著走阔，定价资本开支举债与现金流压力。' }], races: ['12-16 23:08 · OpenAI 信贷受阻中被 G3/G5 共同列为看空二阶标的'] },
+      { id: '软银', x: 365, y: 340, kind: 'concept', slow: '12-13 自演化补漏新增节点：Stargate 与 OpenAI 核心资本方，5Y CDS 飙至 585bp，是 AI 信用风险向亚洲债市传导的核心枢纽。', exps: [{ s: 'active', t: '[市场隐含 · 12-11] 5Y CDS 维持 585bp 高位，对 OpenAI 融资与信贷进展呈强非线性敏感。' }], races: ['12-16 23:08 · OpenAI 信贷事件中 G2 RAG 漏掉软银，G3 秒级独家召回'] },
+      { id: '戴尔', x: 130, y: 315, kind: 'concept', slow: '12-13 自演化新增节点：AI 服务器核心 OEM，是循环融资逆转与新云集群砍单/延期最直接的上市权益传导口。', exps: [{ s: 'active', t: '[情景阈值] 新云集群延期或融资受阻将直接压制服务器收入确认与毛利率预期。' }], races: ['12-12 受控压测 · CoreWeave 施工延期下被 G3 顺图拉出看空'] }
+    ],
+    edges: [['OpenAI','AI循环融资逆转'],['AI循环融资逆转','CoreWeave'],['AI循环融资逆转','甲骨文'],['AI循环融资逆转','软银'],['OpenAI','软银'],['CoreWeave','戴尔'],['AI循环融资逆转','戴尔']]
+  },
+  macro: {
+    nodes: [
+      { id: '美联储与FOMC', x: 165, y: 195, kind: 'concept', slow: '全球利率与流动性总闸门。12 月慢层修订：点阵图与前瞻指引权重弱化，通胀举证责任取代中性利率锚，放大远期曲线分歧。', exps: [{ s: 'active', t: '[情景阈值 · 12-12] AI CapEx 与企业利润支撑利率迟钝通胀，迫使高利率不设顶。' }], races: ['12-16 22:35 · 鲍曼称不会反对调整或弃用点阵图（命中 12-13 慢层修订 #25）'] },
+      { id: '二元流动性RMP', x: 410, y: 135, kind: 'mech', slow: '子机制《紧缩周期中的准备金管理购债与二元流动性》：加息 48 小时后迅速重启 100 亿短债 RMP，形成“紧利率 + 托准备金”二元格局。', exps: [{ s: 'active', t: '[催化窗口] 重点盯防缴税日与国债拍卖窗口下的 SOFR 跳升。' }], races: ['12-11 21:57 · 纽约联储披露 CPI 当日 SOFR 跳升'] },
+      { id: '美元', x: 590, y: 265, kind: 'concept', slow: '支撑锚由石油固收切换为「芯片美元」AI 权益资金流，科技权益回撤与亚洲结汇对冲放大美元下行弹性。', exps: [{ s: 'active', t: '[市场隐含] AI 科技股回调阶段美元传统避险韧性显著钝化。' }], races: ['12-16 06:39 · 特朗普称英伟达股价下跌损害经济'] }
+    ],
+    edges: [['美联储与FOMC','二元流动性RMP'],['二元流动性RMP','美元'],['美联储与FOMC','美元']]
+  },
+  cmd: {
+    nodes: [
+      { id: '铜冶炼加工费', x: 195, y: 165, kind: 'concept', slow: '12-13 自演化新立节点：铜精矿长协粗炼费跌至 0、现货转负，成为倒逼国内主流冶炼厂联合减产的硬扳机。', exps: [{ s: 'active', t: '[催化窗口 · 已兑现] 12-14 11:02 中国主流铜冶炼企业倡议联合减产 10% 以上。' }], races: ['12-14 11:02 · 主流铜冶炼厂联合减产 10%（智能闸门精准捕获）'] },
+      { id: '铜与工业金属', x: 510, y: 165, kind: 'concept', slow: '关税套利致 100–200 万吨滞留美国，叠加国内冶炼收缩放大沪铜挤仓，高利率持有成本决定滞后回流拐点。', exps: [{ s: 'active', t: '[情景阈值] 密切追踪沪伦比价与美国库存回流 LME 信号。' }], races: ['12-14 11:02 · 铜减产事件核心一阶多头标的'] },
+      { id: '原油与SPR临界', x: 355, y: 330, kind: 'concept', slow: '美战略石油储备跌破 1982 年低点（2.671 亿桶），放油缓冲枯竭反放大地缘袭船向油价/加息的短链传导。', exps: [{ s: 'active', t: '[情景阈值] 霍尔木兹海峡与红海航运冲击的通胀传导斜率显著变陡。' }], races: ['12-14 10:21 · 霍尔木兹海峡油轮遭袭（v4-pro 智能闸门精准补捞）'] }
+    ],
+    edges: [['铜冶炼加工费','铜与工业金属'],['原油与SPR临界','铜与工业金属']]
+  }
+};
+
+const ARENA_DATASETS = {
+  live: {
+    note: '口径：实盘 store (91 场真实前瞻事件 · t_done + 1m Open 入场 · 截至 12-16 23:30)',
+    rows: [
+      { tag: 'tag-g1', name: 'G1 裸 LLM', lat: '16.2s', r30: '+0.039%', hit30: '58.4%', r1h: '-0.039%', r1d: '+0.646%', n: 156 },
+      { tag: 'tag-g2', name: 'G2 同源 RAG', lat: '39.3s', r30: '-0.030%', hit30: '47.5%', r1h: '+0.003%', r1d: '+0.552%', n: 196 },
+      { tag: 'tag-g3', name: 'G3 双层图谱', lat: '32.6s', r30: '+0.095%', hit30: '54.0%', r1h: '+0.027%', r1d: '+0.066%', n: 150, em: true },
+      { tag: 'tag-g4', name: 'G4 Deep Research', lat: '167.0s', r30: '-0.071%', hit30: '51.7%', r1h: '-0.040%', r1d: '+0.877%', n: 247 },
+      { tag: 'tag-g5', name: 'G5 图谱+深联', lat: '182.4s', r30: '+0.272%', hit30: '62.5%', r1h: '+0.223%', r1d: '-0.425%', n: 25 }
+    ]
+  },
+  replay: {
+    note: '口径：store_replay_v2 (7 场严格 Mask Future Info 零泄漏重放 · 63/63 全绿 · 跳过联网防泄漏)',
+    rows: [
+      { tag: 'tag-g1', name: 'G1 裸 LLM', lat: '15.5s', r30: '+0.03%', hit30: '空仓 81%', r1h: '+0.02%', r1d: '-0.49%', n: 12 },
+      { tag: 'tag-g2', name: 'G2 同源 RAG', lat: '56.8s', r30: '-0.04%', hit30: '空仓 67%', r1h: '+0.06%', r1d: '-0.49%', n: 20 },
+      { tag: 'tag-g3', name: 'G3 双层图谱', lat: '32.7s', r30: '-0.04%', hit30: '空仓 57%', r1h: '-0.05%', r1d: '-0.09%', n: 22, em: true }
+    ]
+  }
+};
+
+const ARENA_EVENTS = [
+  {
+    id: 'live-20261216-230914', time: '12-16 23:08 BJT', status: '13/13 全绿完赛',
+    title: '报道：OpenAI 寻求额外信贷遭遇银行阻力',
+    desc: 'OpenAI 计划 IPO 前寻求额外循环信贷遭遇承销阻力。G3 在 20.4 秒内完成 10 次自主翻图，比同源 RAG 快 2.1 倍并独家召回新闻未提及的二阶核心标的「软银」。',
+    bars: [
+      { label: 'DeepSeek · G1', sec: 4.3, max: 140, color: 'var(--g1)' },
+      { label: 'DeepSeek · G3 图谱', sec: 20.4, max: 140, color: 'var(--g3)', bold: true },
+      { label: 'DeepSeek · G2 RAG', sec: 42.5, max: 140, color: 'var(--g2)' },
+      { label: '6.3-Astra · G3 图谱', sec: 48.8, max: 140, color: 'var(--g3)', bold: true },
+      { label: 'DeepSeek · G4 DR', sec: 93.8, max: 140, color: 'var(--g4)' },
+      { label: 'DeepSeek · G5 融合', sec: 124.4, max: 140, color: 'var(--g5)' }
+    ],
+    compare: 'G2 RAG 抓出 10 月高盛拒承销旧文，给出 甲骨文 / CoreWeave 但漏掉软银；G3 顺慢层边直接锁定 软银 (5Y CDS 585bp) + 甲骨文 + CoreWeave；G4 耗时 93.8s（慢 G3 4.6×）。',
+    nodes: ['OpenAI', '软银', '甲骨文', 'CoreWeave']
+  },
+  {
+    id: 'live-20261216-223505', time: '12-16 22:34 BJT', status: '13/13 全绿完赛',
+    title: '美联储理事鲍曼：不会反对调整、或弃用点阵图',
+    desc: '直接印证 12-13 慢层修订条目 #25（《央行公告的政策效应与信息效应》：弱化点阵图锚、放大远期利率分歧）。',
+    bars: [
+      { label: 'DeepSeek · G1', sec: 5.1, max: 165, color: 'var(--g1)' },
+      { label: 'DeepSeek · G3 图谱', sec: 24.8, max: 165, color: 'var(--g3)', bold: true },
+      { label: '6-Luna · G2 RAG', sec: 38.0, max: 165, color: 'var(--g2)' },
+      { label: '6-Luna · G4 DR', sec: 152.0, max: 165, color: 'var(--g4)' }
+    ],
+    compare: 'G1 按新纪律诚实空仓；G3 秒级读出 12-13 写入的「沃什/联储弱化点阵图」慢层范式修订，迅速映射至远期美债期限溢价波动；G4 耗时超 2.5 分钟。',
+    nodes: ['美联储与FOMC', '二元流动性RMP']
+  },
+  {
+    id: 'live-20261214-1102', time: '12-14 11:02 BJT', status: '7 档收益已满回填',
+    title: '中国主流铜冶炼企业倡议联合减产 10% 以上',
+    desc: '12-13 刚经人类审批落盘的「铜冶炼加工费」节点次日即迎来重磅一手催化，验证自演化慢层对现实世界的前瞻捕获能力。',
+    bars: [
+      { label: 'DeepSeek · G3 图谱', sec: 29.4, max: 185, color: 'var(--g3)', bold: true },
+      { label: 'DeepSeek · G2 RAG', sec: 36.2, max: 185, color: 'var(--g2)' },
+      { label: 'Hydrogen · G4 DR', sec: 174.0, max: 185, color: 'var(--g4)' }
+    ],
+    compare: 'G3 秒级联动「铜冶炼加工费 → 铜与工业金属」及跨洋库存错配机制，在 30 分钟内率先锁价并捕获沪铜挤仓逻辑。',
+    nodes: ['铜冶炼加工费', '铜与工业金属']
+  }
+];
+
+/* ============================================================================
+   1. Hero Background: Floating Topology Threads Canvas (Offscreen Paused, 60fps)
+   ============================================================================ */
+(function initHeroCanvas() {
+  const canvas = document.getElementById('heroCanvas');
+  if (!canvas || window.matchMedia('(prefers-reduced-motion: reduce)').matches || window.innerWidth <= 600) return;
+  const ctx = canvas.getContext('2d');
+  const style = getComputedStyle(document.documentElement);
+  const tealRgb = style.getPropertyValue('--g3-rgb').trim() || '27, 94, 99';
+  const accentRgb = style.getPropertyValue('--accent-rgb').trim() || '201, 100, 66';
+
+  let w = 0, h = 0, rafId = null, visible = true;
+  const pts = Array.from({ length: 24 }, (_, i) => ({
+    x: Math.random(), y: Math.random(),
+    vx: (Math.random() - 0.5) * 0.00028,
+    vy: (Math.random() - 0.5) * 0.00028,
+    accent: i % 5 === 0
+  }));
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = rect.width; h = rect.height;
+    canvas.width = w * dpr; canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resize();
+  window.addEventListener('resize', resize, { passive: true });
+
+  function draw() {
+    if (!visible) { rafId = null; return; }
+    ctx.clearRect(0, 0, w, h);
+    for (const p of pts) {
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0 || p.x > 1) p.vx *= -1;
+      if (p.y < 0 || p.y > 1) p.vy *= -1;
+    }
+    for (let i = 0; i < pts.length; i++) {
+      const a = pts[i], ax = a.x * w, ay = a.y * h;
+      for (let j = i + 1; j < pts.length; j++) {
+        const b = pts[j], bx = b.x * w, by = b.y * h;
+        const dist = Math.hypot(ax - bx, ay - by);
+        if (dist < 175) {
+          const alpha = (1 - dist / 175) * 0.14;
+          ctx.strokeStyle = `rgba(${a.accent || b.accent ? accentRgb : tealRgb}, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = `rgba(${a.accent ? accentRgb : tealRgb}, 0.24)`;
+      ctx.beginPath(); ctx.arc(ax, ay, a.accent ? 2.6 : 2, 0, Math.PI * 2); ctx.fill();
+    }
+    rafId = requestAnimationFrame(draw);
+  }
+
+  const io = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    if (visible && !rafId) rafId = requestAnimationFrame(draw);
+  }, { threshold: 0.05 });
+  io.observe(canvas);
+  rafId = requestAnimationFrame(draw);
+})();
+
+/* ============================================================================
+   2. Signature Text Effects: ScrambleText Eyebrow + CountUp + ScrollReveal
+   ============================================================================ */
+(function initScramble() {
+  const el = document.getElementById('scrambleEyebrow');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const target = el.dataset.final;
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789·';
+  let frame = 0;
+  const timer = setInterval(() => {
+    frame += 2;
+    el.textContent = target.split('').map((ch, idx) => {
+      if (ch === ' ') return ' ';
+      if (idx < frame) return ch;
+      return chars[Math.floor(Math.random() * chars.length)];
+    }).join('');
+    if (frame >= target.length) { el.textContent = target; clearInterval(timer); }
+  }, 24);
+})();
+
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in-view'); revealObs.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => revealObs.observe(el));
+
+const countObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    const end = parseFloat(el.dataset.end);
+    const dec = parseInt(el.dataset.decimals || '0', 10);
+    const suffix = el.dataset.suffix || '';
+    const startTs = performance.now();
+    const dur = 1100;
+    function step(now) {
+      const p = Math.min(1, (now - startTs) / dur);
+      const ease = 1 - Math.pow(1 - p, 3);
+      el.textContent = (end * ease).toFixed(dec) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+    countObs.unobserve(el);
+  });
+}, { threshold: 0.4 });
+document.querySelectorAll('.count-up').forEach(el => countObs.observe(el));
+
+/* ============================================================================
+   3. Element & Component Effects: Magnet CTA + SpotlightCard (rAF Throttled)
+   ============================================================================ */
+if (window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.magnetic').forEach(btn => {
+    let raf = 0;
+    btn.addEventListener('pointermove', e => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) * 0.16;
+        const dy = (e.clientY - r.top - r.height / 2) * 0.16;
+        btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+        raf = 0;
+      });
+    });
+    btn.addEventListener('pointerleave', () => { btn.style.transform = ''; });
+  });
+
+  document.querySelectorAll('.spotlight-card').forEach(card => {
+    let raf = 0;
+    card.addEventListener('pointermove', e => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        card.style.setProperty('--my', `${e.clientY - r.top}px`);
+        raf = 0;
+      });
+    });
+  });
+}
+
+/* ============================================================================
+   4. Hero 3D CardSwap + Scroll Progress + Nav Scrolled + Active Section Spy
+   ============================================================================ */
+let swapIndex = 0;
+const swapCards = Array.from(document.querySelectorAll('.swap-card'));
+const swapDots = Array.from(document.querySelectorAll('.swap-dot'));
+function setSwap(idx) {
+  swapIndex = idx % swapCards.length;
+  swapCards.forEach((c, i) => {
+    const pos = (i - swapIndex + swapCards.length) % swapCards.length;
+    c.dataset.pos = String(pos);
+  });
+  swapDots.forEach((d, i) => d.classList.toggle('active', i === swapIndex));
+}
+function cycleSwap() { setSwap(swapIndex + 1); }
+let swapTimer = setInterval(cycleSwap, 6500);
+const swapStage = document.getElementById('cardSwapStage');
+swapStage.addEventListener('mouseenter', () => clearInterval(swapTimer));
+swapStage.addEventListener('mouseleave', () => { swapTimer = setInterval(cycleSwap, 6500); });
+
+const siteNav = document.getElementById('siteNav');
+const progressBar = document.getElementById('scrollProgress');
+const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+const actSections = ['act0', 'act1', 'act2', 'act3'].map(id => document.getElementById(id));
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  siteNav.classList.toggle('scrolled', y > 36);
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  progressBar.style.transform = `scaleX(${Math.min(1, y / maxScroll)})`;
+
+  let activeId = 'act0';
+  for (const sec of actSections) {
+    if (sec && sec.getBoundingClientRect().top <= 160) activeId = sec.id;
+  }
+  navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + activeId));
+}, { passive: true });
+
+/* ============================================================================
+   5. Dark Chapter Case Switcher
+   ============================================================================ */
+function pickCase(key, btn) {
+  document.querySelectorAll('.case-tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  const d = CASE_DETAILS[key];
+  document.getElementById('caseDetailPanel').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+      <span class="tag ${d.badge}">${d.badgeText}</span>
+      <span class="mono-num" style="font-size:0.78rem; color:var(--dark-text-tertiary);">${d.latency}</span>
+    </div>
+    <h3 style="font-family:var(--font-serif); font-size:1.38rem; font-weight:500; margin:0 0 12px; color:var(--dark-text);">${d.title}</h3>
+    <div class="case-outcome-box">
+      <div style="font-family:var(--font-mono); font-size:0.74rem; color:var(--accent-light); margin-bottom:6px; letter-spacing:0.08em;">实弹输出判定</div>
+      <div style="font-size:0.96rem; font-weight:600; color:var(--dark-text); margin-bottom:10px;">${d.verdict}</div>
+      <p style="margin:0; font-size:0.89rem; color:var(--dark-text-secondary); line-height:1.75;">${d.analysis}</p>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   6. Act 01 World Model SVG + Dual-Layer Inspector
+   ============================================================================ */
+let curCluster = 'ai';
+let curNodeId = 'CoreWeave';
+let curInspTab = 'slow';
+
+function setCluster(c, btn) {
+  curCluster = c;
+  curNodeId = WORLD_CLUSTERS[c].nodes[0].id;
+  if (btn) {
+    btn.parentElement.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  renderWorld();
+}
+
+function renderWorld() {
+  const cl = WORLD_CLUSTERS[curCluster];
+  const map = Object.fromEntries(cl.nodes.map(n => [n.id, n]));
+  const svg = document.getElementById('worldSvg');
+
+  const defs = `<defs><marker id="wArrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="var(--ring-deep)"></path></marker></defs>`;
+  const edges = cl.edges.map(([a, b]) => {
+    const na = map[a], nb = map[b];
+    if (!na || !nb) return '';
+    const rel = a === curNodeId || b === curNodeId;
+    return `<line x1="${na.x}" y1="${na.y}" x2="${nb.x}" y2="${nb.y}"
+      stroke="${rel ? 'var(--g3)' : 'var(--ring-warm)'}" stroke-width="${rel ? 2.4 : 1.4}"
+      stroke-dasharray="${rel ? '' : '4 3'}" marker-end="url(#wArrow)" />`;
+  }).join('');
+
+  const nodes = cl.nodes.map(n => {
+    const sel = n.id === curNodeId;
+    const isMech = n.kind === 'mech';
+    const w = Math.max(108, n.id.length * 14 + 30);
+    return `<g style="cursor:pointer" tabindex="0" onclick="selectWorldNode('${n.id}')">
+      <rect x="${n.x - w/2}" y="${n.y - 20}" width="${w}" height="40" rx="${isMech ? 7 : 20}"
+        fill="${sel ? 'var(--g3)' : 'var(--surface-pure)'}"
+        stroke="${sel ? 'var(--accent)' : (isMech ? 'var(--g2)' : 'var(--g3-border)')}"
+        stroke-width="${sel ? 2.4 : 1.5}" />
+      <text x="${n.x}" y="${n.y + 5}" text-anchor="middle" font-size="13" font-weight="500"
+        fill="${sel ? 'var(--text-on-accent)' : 'var(--text)'}">${n.id}</text>
+    </g>`;
+  }).join('');
+
+  svg.innerHTML = defs + edges + nodes;
+  renderWorldInspector(map[curNodeId] || cl.nodes[0]);
+}
+
+function selectWorldNode(id) { curNodeId = id; renderWorld(); }
+function setInspTab(t) { curInspTab = t; renderWorld(); }
+
+function renderWorldInspector(n) {
+  const content = curInspTab === 'slow'
+    ? `<p style="margin:0; font-size:0.93rem; color:var(--text-secondary); line-height:1.8;">${n.slow}</p>`
+    : curInspTab === 'fast'
+    ? n.exps.map(e => `<div class="exp-snippet ${e.s === 'superseded' ? 'superseded' : ''}">${e.t}</div>`).join('')
+    : n.races.map(r => `<div class="exp-snippet" style="cursor:pointer;" onclick="document.getElementById('act3').scrollIntoView({behavior:'smooth'})">${r}<div style="margin-top:6px; font-family:var(--font-mono); font-size:0.75rem; color:var(--g3);">前往 03 实时竞技场检视 →</div></div>`).join('');
+
+  document.getElementById('worldInspector').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+      <span class="tag ${n.kind === 'mech' ? 'tag-g2' : 'tag-g3'}">${n.kind === 'mech' ? '慢层传导机制' : '双层同构节点'}</span>
+      <span class="mono-num" style="font-size:0.76rem; color:var(--text-tertiary);">截点 2026-12-16</span>
+    </div>
+    <h3 style="font-family:var(--font-serif); font-size:1.55rem; font-weight:500; margin:12px 0 0;">${n.id}</h3>
+    <div class="subtabs">
+      <button class="subtab ${curInspTab==='slow'?'active':''}" onclick="setInspTab('slow')">慢层机制</button>
+      <button class="subtab ${curInspTab==='fast'?'active':''}" onclick="setInspTab('fast')">快层预期 (${n.exps.length})</button>
+      <button class="subtab ${curInspTab==='race'?'active':''}" onclick="setInspTab('race')">关联实盘 (${n.races.length})</button>
+    </div>
+    <div>${content}</div>
+  `;
+}
+
+function jumpToWorldNode(name) {
+  for (const [k, v] of Object.entries(WORLD_CLUSTERS)) {
+    if (v.nodes.some(n => n.id === name)) {
+      curCluster = k;
+      curNodeId = name;
+      curInspTab = 'fast';
+      document.querySelectorAll('#act1 .seg-btn').forEach((b, i) => {
+        b.classList.toggle('active', ['ai', 'macro', 'cmd'][i] === k);
+      });
+      renderWorld();
+      document.getElementById('act1').scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+  }
+}
+
+/* ============================================================================
+   7. Act 02 Provenance + Act 03 Live Arena
+   ============================================================================ */
+function toggleProv(id) { document.getElementById(id).classList.toggle('open'); }
+
+function switchArenaDataset(ds) {
+  document.getElementById('btnDsLive').classList.toggle('active', ds === 'live');
+  document.getElementById('btnDsReplay').classList.toggle('active', ds === 'replay');
+  const d = ARENA_DATASETS[ds];
+  document.getElementById('arenaTableNote').textContent = d.note;
+  document.getElementById('arenaTable').innerHTML = `
+    <thead><tr><th>测试路线</th><th>均值耗时</th><th>+30m 收益</th><th>30m 胜率 / 行为</th><th>+1h 收益</th><th>+1d 收益</th><th>样本 n</th></tr></thead>
+    <tbody>
+      ${d.rows.map(r => `<tr class="${r.em ? 'row-g3' : ''}">
+        <td><span class="tag ${r.tag}">${r.name}</span></td>
+        <td class="mono-num">${r.lat}</td>
+        <td class="mono-num ${r.r30.startsWith('+') ? 'num-pos' : 'num-neg'}">${r.r30}</td>
+        <td class="mono-num">${r.hit30}</td>
+        <td class="mono-num">${r.r1h}</td>
+        <td class="mono-num">${r.r1d}</td>
+        <td class="mono-num">${r.n}</td>
+      </tr>`).join('')}
+    </tbody>
+  `;
+}
+
+let curArenaEv = 0;
+function renderArenaEvents() {
+  document.getElementById('arenaEventList').innerHTML = ARENA_EVENTS.map((ev, i) => `
+    <button class="event-row ${i===curArenaEv ? 'active' : ''}" onclick="pickArenaEvent(${i})">
+      <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.73rem; color:var(--text-tertiary); margin-bottom:5px;">
+        <span>${ev.time}</span>
+        <span style="color:var(--g3);">${ev.status}</span>
+      </div>
+      <div style="font-weight:500; font-size:0.9rem; color:var(--text); line-height:1.45;">${ev.title}</div>
+    </button>
+  `).join('');
+
+  const ev = ARENA_EVENTS[curArenaEv];
+  document.getElementById('arenaEventDetail').innerHTML = `
+    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+      <div>
+        <div class="mono-num" style="font-size:0.75rem; color:var(--text-tertiary);">${ev.id} · ${ev.time}</div>
+        <h3 style="font-family:var(--font-serif); font-size:1.3rem; font-weight:500; margin:4px 0 0;">${ev.title}</h3>
+      </div>
+      <span class="tag tag-g3">${ev.status}</span>
+    </div>
+    <p style="margin:0 0 18px; font-size:0.91rem; color:var(--text-secondary);">${ev.desc}</p>
+
+    <div style="margin-bottom:18px;">
+      ${ev.bars.map(b => `
+        <div class="gantt-item">
+          <span style="font-weight:${b.bold ? '600' : '400'}; color:${b.bold ? 'var(--g3)' : 'var(--text-secondary)'};">${b.label}</span>
+          <div class="gantt-track"><div class="gantt-fill" style="width:${Math.min(100, (b.sec/b.max)*100)}%; background:${b.color};"></div></div>
+          <span class="mono-num" style="text-align:right; font-weight:${b.bold ? '600' : '400'};">${b.sec}s</span>
+        </div>
+      `).join('')}
+    </div>
+
+    <div style="padding:14px 16px; border-radius:12px; background:var(--bg); border:1px solid var(--border); font-size:0.88rem; color:var(--text-secondary);">
+      <strong style="color:var(--text);">过程与归因对比：</strong>${ev.compare}
+      <div style="margin-top:10px;">
+        <span class="mono-num" style="font-size:0.75rem; color:var(--text-tertiary);">点击 G3 翻阅节点直达世界模型：</span><br/>
+        ${ev.nodes.map(nd => `<button class="node-jump" onclick="jumpToWorldNode('${nd}')">↗ ${nd}</button>`).join('')}
+      </div>
+    </div>
+  `;
+}
+function pickArenaEvent(i) { curArenaEv = i; renderArenaEvents(); }
+
+/* ============================================================================
+   8. Overlays: Ops Drawer, Mobile Nav, and Ctrl+K Academic Command Palette
+   ============================================================================ */
+const backdrop = document.getElementById('backdrop');
+const opsDrawer = document.getElementById('opsDrawer');
+const mobileDrawer = document.getElementById('mobileDrawer');
+const cmdModal = document.getElementById('cmdModal');
+const cmdInput = document.getElementById('cmdInput');
+const cmdResults = document.getElementById('cmdResults');
+const metaSwatchGrid = document.getElementById('metaSwatchGrid');
+
+function closeAllOverlays() {
+  backdrop.classList.remove('open');
+  opsDrawer.classList.remove('open');
+  mobileDrawer.classList.remove('open');
+  cmdModal.classList.remove('open');
+  metaSwatchGrid.classList.remove('open');
+}
+backdrop.addEventListener('click', closeAllOverlays);
+
+document.getElementById('openOpsBtn').addEventListener('click', () => {
+  closeAllOverlays();
+  backdrop.classList.add('open');
+  opsDrawer.classList.add('open');
+});
+document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+  closeAllOverlays();
+  backdrop.classList.add('open');
+  mobileDrawer.classList.add('open');
+});
+
+const CMD_ENTRIES = [
+  { label: '00 · 叙事总览与 3D 卡片栈', tag: '章节', act: () => document.getElementById('act0').scrollIntoView({ behavior: 'smooth' }) },
+  { label: '01 · 双层世界模型（305 节点）', tag: '章节', act: () => document.getElementById('act1').scrollIntoView({ behavior: 'smooth' }) },
+  { label: '02 · 动态预期与离线编译（185 条）', tag: '章节', act: () => document.getElementById('act2').scrollIntoView({ behavior: 'smooth' }) },
+  { label: '03 · 实时评测竞技场（91 场）', tag: '章节', act: () => document.getElementById('act3').scrollIntoView({ behavior: 'smooth' }) },
+  { label: '节点 · CoreWeave（90亿 → >105亿修订）', tag: '图谱节点', act: () => jumpToWorldNode('CoreWeave') },
+  { label: '节点 · 软银（5Y CDS 585bp · G3 独家召回）', tag: '图谱节点', act: () => jumpToWorldNode('软银') },
+  { label: '节点 · OpenAI（表外算力与信贷阻力）', tag: '图谱节点', act: () => jumpToWorldNode('OpenAI') },
+  { label: '节点 · 铜冶炼加工费（12-14 实盘兑现）', tag: '图谱节点', act: () => jumpToWorldNode('铜冶炼加工费') },
+  { label: '彩蛋 · 检视本页 DESIGN.md 色板与规范 (design)', tag: 'Meta', act: () => { metaSwatchGrid.classList.toggle('open'); return true; } }
+];
+
+function renderCmd(q = '') {
+  const kw = q.trim().toLowerCase();
+  const list = CMD_ENTRIES.filter(it => !kw || it.label.toLowerCase().includes(kw) || it.tag.toLowerCase().includes(kw));
+  cmdResults.innerHTML = list.map((it, idx) => `
+    <button class="cmd-item" data-cidx="${idx}">
+      <span>${it.label}</span>
+      <span class="tag tag-g1">${it.tag}</span>
+    </button>
+  `).join('') || `<div style="padding:16px; color:var(--text-tertiary); text-align:center;">未匹配到条目</div>`;
+  cmdResults.querySelectorAll('.cmd-item').forEach((btn, i) => {
+    btn.addEventListener('click', () => {
+      const keepOpen = list[i].act();
+      if (!keepOpen) closeAllOverlays();
+    });
+  });
+}
+
+function openCmd() {
+  closeAllOverlays();
+  backdrop.classList.add('open');
+  cmdModal.classList.add('open');
+  cmdInput.value = '';
+  renderCmd('');
+  setTimeout(() => cmdInput.focus(), 30);
+}
+document.getElementById('openCmdBtn').addEventListener('click', openCmd);
+cmdInput.addEventListener('input', () => renderCmd(cmdInput.value));
+
+window.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+  if (e.key === 'Escape') closeAllOverlays();
+});
+
+/* Init */
+pickCase('g3', document.querySelector('.case-tab'));
+renderWorld();
+switchArenaDataset('live');
+renderArenaEvents();
+</script>
+</body>
+</html>

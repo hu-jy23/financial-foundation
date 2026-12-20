@@ -4,7 +4,7 @@
 
 | 目录 | 职责 | 入口 |
 | --- | --- | --- |
-| `graph/` | 现行正式图谱，275个节点 | [制作入口](graph/00_start/README.md) |
+| `graph/` | 现行正式图谱，308个节点 | [制作入口](graph/00_start/README.md) |
 | `materials/` | 教材、机构材料及华尔街见闻本地库 | [材料目录](materials/README.md) |
 | `workspaces/` | 独立制作与流程试验，尚未接入的成品 | [工作区目录](workspaces/README.md) |
 | `tests/` | 图谱与目录检查脚本 | [说明](tests/README.md) |

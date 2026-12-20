@@ -1,6 +1,6 @@
 {
   "counts": {
-    "concepts": 213,
+    "concepts": 216,
     "mechanisms": 92,
     "excluded_concepts": {
       "items": 185,
@@ -12,7 +12,7 @@
     "excluded_mechanisms": {
       "items": 106
     },
-    "total": 305
+    "total": 308
   },
   "concepts": [
     {
@@ -3320,6 +3320,42 @@
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
           "planned_path": "../10_concepts/智能配电网.md"
+        },
+        {
+          "id": "C-S3-SERVER-POWER",
+          "name": "服务器供电",
+          "scope": "机柜配电、板级稳压与单位功率器件需求",
+          "priority": "P1",
+          "status": "complete",
+          "path": "../10_concepts/服务器供电.md",
+          "catalog_anchor": "C-S3-SERVER-POWER",
+          "catalog_ref": "CONCEPT_IMPORT_LIST.md#C-S3-SERVER-POWER",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-18",
+          "planned_path": "../10_concepts/服务器供电.md",
+          "parent_ids": [
+            "C-TECH-04"
+          ],
+          "parent_relation": "sub_concept"
+        },
+        {
+          "id": "C-S3-EXPERT-DATA",
+          "name": "高阶数据",
+          "scope": "专家示范、可验证任务、评测环境与授权收入",
+          "priority": "P1",
+          "status": "complete",
+          "path": "../10_concepts/高阶数据.md",
+          "catalog_anchor": "C-S3-EXPERT-DATA",
+          "catalog_ref": "CONCEPT_IMPORT_LIST.md#C-S3-EXPERT-DATA",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-18",
+          "planned_path": "../10_concepts/高阶数据.md",
+          "parent_ids": [
+            "C-S3-FRONTIER-LLM"
+          ],
+          "parent_relation": "sub_concept"
         }
       ],
       "role": "domain_objects"
@@ -3444,6 +3480,20 @@
           "selection_basis": "159_item_baseline_with_user_adjustments",
           "selection_confirmed_on": "2026-10-25",
           "planned_path": "../10_concepts/养老金与退休负债.md"
+        },
+        {
+          "id": "C-SECTOR-LUXURY",
+          "name": "奢侈品",
+          "scope": "高端消费客群、品牌定价权、渠道与转售价格",
+          "priority": "P1",
+          "status": "complete",
+          "path": "../10_concepts/奢侈品.md",
+          "catalog_anchor": "C-SECTOR-LUXURY",
+          "catalog_ref": "CONCEPT_IMPORT_LIST.md#C-SECTOR-LUXURY",
+          "role": "domain_objects",
+          "selection_status": "approved_202612_evolution",
+          "selection_confirmed_on": "2026-12-18",
+          "planned_path": "../10_concepts/奢侈品.md"
         }
       ],
       "role": "domain_objects"
@@ -8367,7 +8417,7 @@
     }
   ],
   "schema_version": 4,
-  "updated": "2026-12-11",
+  "updated": "2026-12-18",
   "notes": [
     "现行图谱194个对象、81个机制，共275节点；Step0、Step1及Step2已采用范围见正文和来源记录。",
     "对象、机制ID及名称以正式目录为准；普通变量保留在正文中解释。",

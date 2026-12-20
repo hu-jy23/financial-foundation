@@ -1,0 +1,288 @@
+{
+ "as_of": "2026-12-16",
+ "count": 28,
+ "updates": [
+  {
+   "update_id": "2026-12-16-原油供给冲击的宏观传导-mine-insurance-chokepoint",
+   "target_node": "原油供给冲击的宏观传导",
+   "node_type": "关系",
+   "section_hint": "地缘航运冲击与溢价放大机制",
+   "patch_summary": "补充海运水雷非对称威慑与陆上绕行管道共振机制：空中护航可压制快艇无人机却无法排雷，只要承保人无法排除水雷存在即否定“无雷保证”并维持高保费与油价溢价，叠加大动脉绕行管道遇袭封堵替代通道。",
+   "source_articles": [
+    "3787991 12月14日会员早报：周末五艘油轮在霍尔木兹海峡触雷起火 英欧日三大央行本周料接力加息"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-日本银行与YCC-wage-vs-energy-anchor",
+   "target_node": "日本银行与YCC",
+   "node_type": "对象",
+   "section_hint": "政策反应函数与通胀结构分化",
+   "patch_summary": "补充日银紧缩粘性来源：美欧整体与核心通胀0.8–1.3个百分点差额主要由能源驱动，油价回落可缓解其加息急迫性；日本加息基础在于近30年最快名义工资增速，油价回落仅放慢加息斜率而不改紧缩方向。",
+   "source_articles": [
+    "3787991 12月14日会员早报：周末五艘油轮在霍尔木兹海峡触雷起火 英欧日三大央行本周料接力加息"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-网络安全-segregated-custody-data-lag",
+   "target_node": "网络安全",
+   "node_type": "对象",
+   "section_hint": "金融机构攻击路径与损失滞后特征",
+   "patch_summary": "补充受隔离托管监管的零售投资平台遭网攻的风险传导规律：因客户资产隔离托管难以直接转走，攻击者目标转向窃取数百万客户财务信息作为次生诈骗原料，导致真实金融损失往往滞后数月爆发。",
+   "source_articles": [
+    "3788087 12月15日会员早报：Anthropic逾3亿股明日解禁 美联储放风“再加几次”"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-甲骨文-ai-zero-floor-valuation",
+   "target_node": "甲骨文",
+   "node_type": "对象",
+   "section_hint": "重资产AI扩产估值压力测试框架",
+   "patch_summary": "沉淀伯恩斯坦“AI归零线”底线估值框架：剥离AI数据中心收入与硬件残值但全额保留举债，测算传统软件与数据库业务每股底线价值（133美元）；股价跌破该线揭示市场定价已从AI业务成败升级为“融资断链→低价增发→评级下调”恶性循环。",
+   "source_articles": [
+    "3788087 12月15日会员早报：Anthropic逾3亿股明日解禁 美联储放风“再加几次”"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-货币政策冲击的期限结构传导-mortgage-lockin-blunting",
+   "target_node": "货币政策冲击的期限结构传导",
+   "node_type": "关系",
+   "section_hint": "存量按揭锁定效应与传导钝化",
+   "patch_summary": "补充高息差存量固定利率按揭对紧缩传导的钝化机理：存量有效利率与新发利率形成约300bp利差时，加息对存量业主现金流冲击微弱却冻结换房供给与增量需求，迫使央行维持更长时间高利率，且温和小额MBS购买或降担保费（降幅<50bp）难以击穿利差壁垒。",
+   "source_articles": [
+    "3788126 7%利率冰封美国楼市：美地产市场是否已摇摇欲坠？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-关税的跨境成本分担-lightweight-onshore-exemption-hedge",
+   "target_node": "关税的跨境成本分担",
+   "node_type": "关系",
+   "section_hint": "企业关税应对与行政豁免对冲",
+   "patch_summary": "补充跨国硬件商“轻量单品在岸总装换核心品豁免保费”机制：当潜在扩围关税（如232二阶段）挂钩在美投资抵扣时，企业即便受制于海外元器件瓶颈不增加总供应，亦会迁移低权重、易总装单品至本土，以最小代价为高营收核心产品购买豁免资格。",
+   "source_articles": [
+    "3788202 12月16日会员早报：美国11月PPI核心价格仍未降温 美联储继续“放风”明年继续加息"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-前沿大模型-automation-vs-stepwise-control",
+   "target_node": "前沿大模型",
+   "node_type": "对象",
+   "section_hint": "产品范式分化与人机接管边界",
+   "patch_summary": "补充前沿大模型交互形态向“高频微判断全接管与电脑自动操控（如每分钟300次点击）”与“长流程大纲式分步可控修改”两极分化；高频自动执行使形式上的“人类随时接管”因认知审查带宽不足而实质失灵。",
+   "source_articles": [
+    "3788087 12月15日会员早报：Anthropic逾3亿股明日解禁 美联储放风“再加几次”",
+    "3788202 12月16日会员早报：美国11月PPI核心价格仍未降温 美联储继续“放风”明年继续加息"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-HBM与存储芯片-ssd-tiering",
+   "target_node": "HBM与存储芯片",
+   "node_type": "对象",
+   "section_hint": "## 概念详解 / ### DRAM、NAND与HBM分别承担什么任务",
+   "patch_summary": "补充AI长上下文Agent推理中的HBM-NVMe SSD异构分层机制（模型预测异步预取以计算时间掩盖读取延迟），界定HBM与企业级SSD的互补边界，并纳入HBM每bit 3–4倍晶圆面积消耗、12层堆叠良率乘数及企业级SSD向低尾延迟、PCIe 5.0主控与CXL 3.2内存扩展的价值迁移。",
+   "source_articles": [
+    "3787786 HBM不够，SSD来凑？国产AI算力正在改变游戏规则"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-国产算力-storage-relay",
+   "target_node": "国产算力",
+   "node_type": "对象",
+   "section_hint": "## 核心传导与观察维度",
+   "patch_summary": "沉淀国产AI算力应对HBM供给约束的“三路接力”框架：国产HBM晶圆与单片产出爬坡、芯片端按Prefill/Decode阶段配置差异化内存（高/低带宽分工及LPDDR补充）与模型端KV Cache向SSD下沉，并列示ABF载板、先进封装及超节点交换芯片配套瓶颈。",
+   "source_articles": [
+    "3787786 HBM不够，SSD来凑？国产AI算力正在改变游戏规则"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-芯片美元的权益资金流汇率传导-hedge-breakdown",
+   "target_node": "芯片美元的权益资金流汇率传导",
+   "node_type": "关系",
+   "section_hint": "## 生效边界与钝化/逆转条件",
+   "patch_summary": "补充“政策美元+AI权益美元+避险美元”三轮驱动及其在负增长冲击下的对冲失灵边界：当美元与半导体指数负相关性归零、股跌债涨交易日占比显著抬升时，短期现金回流虽托举美元，但海外机构上调外汇对冲比例与周度权益流入跌破盈亏平衡线将放大汇率下行弹性。",
+   "source_articles": [
+    "3788184 美元冲破106：政策鹰与避险盾下，强弩之末还是跨年狂欢？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-AI资本开支与企业利润驱动的利率迟钝通胀-lockin",
+   "target_node": "AI资本开支与企业利润驱动的利率迟钝通胀",
+   "node_type": "关系",
+   "section_hint": "## 核心传导链条",
+   "patch_summary": "细化AI投资热潮的“近端推涨硬件与中间品价格、远端才释放生产率通缩”时滞错配，并补充“股市与信用利差替央行提前收紧金融条件→反过来锁定央行延续加息以维系预期锚”的双向锁定传导。",
+   "source_articles": [
+    "3788210 明年连续加息只是基线，剩下的美联储只能祈祷"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-GPU与AI加速器-rack-pcb-relay",
+   "target_node": "GPU与AI加速器",
+   "node_type": "对象",
+   "section_hint": "## 概念详解 / ### 供给链交付的单位正从芯片扩展到系统",
+   "patch_summary": "补充机柜级互联演进向PCB/CCL产业链的价值传导：供给约束型涨价沿链向上游递增呈现衰减曲线，机柜内以44层Midplane与78层正交背板替代铜缆互联推动单柜价值量跳升，板块定价则沿“缺料→长协能见度→单柜价值量”三阶段接力。",
+   "source_articles": [
+    "3787243 PCB 领跑 AI 硬件：为什么这条产业链格外坚挺？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-数据中心项目融资的租户信用传递-guarantee-deferral",
+   "target_node": "数据中心项目融资的租户信用传递",
+   "node_type": "关系",
+   "section_hint": "## 核心逻辑1：交付形成计租条件，租户支付支撑项目偿债",
+   "patch_summary": "补充超大规模云与芯片龙头将AI独角兽信用担保由“直接担保”收紧为“先融资建成、接近运营才担保”的边界条件：融资受阻在硬件端主要体现为订单推迟与估值杀跌而非订单永久取消。",
+   "source_articles": [
+    "3787243 PCB 领跑 AI 硬件：为什么这条产业链格外坚挺？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-OpenAI-robotics-rd-asset-and-agent-matrix",
+   "target_node": "OpenAI",
+   "node_type": "对象",
+   "section_hint": "核心传导与观察维度",
+   "patch_summary": "沉淀OpenAI造机器人的研发资本开支（数据生产设备）定性及在华关务壳合规风险，并补充Codex/Dots/Skydive矩阵向工作流要人力预算的商业模式及实时推理分级定价约束。",
+   "source_articles": [
+    "3788016 OpenAI入局：在华供应链剑指机器人！产业还有哪些催化？",
+    "3788114 从AI上夜班到Skydive，OpenAI为何急于给AI找活干？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-Tesla-optimus-bom-and-leading-indicators",
+   "target_node": "Tesla",
+   "node_type": "对象",
+   "section_hint": "核心传导与观察维度",
+   "patch_summary": "补充Optimus Gen3量产BOM物理分配规律（关节占80%而结构组装仅8%）及在华60%–70%份额下的丝杠/六维力传感器国产化短板，并确立无本体数采订单、灵巧手收敛与周产爬坡三项先行/同步指标。",
+   "source_articles": [
+    "3788016 OpenAI入局：在华供应链剑指机器人！产业还有哪些催化？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-甲骨文-ai-zero-floor-and-funding-mismatch",
+   "target_node": "甲骨文",
+   "node_type": "对象",
+   "section_hint": "子概念归属与观察用途",
+   "patch_summary": "沉淀甲骨文先花钱后收钱的交付现金流加速失血规律、不含旧债再融资的长期资金承诺边界，以及股价跌破传统业务AI归零线（133美元）时市场定价恶性融资螺旋的框架。",
+   "source_articles": [
+    "3788092 成绩单越漂亮市场越害怕：甲骨文这份财报里藏着什么？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-供应商融资的信用风险传递-three-channel-customer-funding",
+   "target_node": "供应商融资的信用风险传递",
+   "node_type": "关系",
+   "section_hint": "核心传导机制",
+   "patch_summary": "细化合同嵌套融资三通道（客户预付、客户自带硬件、供应商融资）下的风险反转路径：集中大客户融资放缓如何同步触发建设方的收入风险与融资风险并压制信用评级。",
+   "source_articles": [
+    "3788092 成绩单越漂亮市场越害怕：甲骨文这份财报里藏着什么？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-Anthropic-901b-commitments-and-own-app-mix",
+   "target_node": "Anthropic",
+   "node_type": "对象",
+   "section_hint": "2026年12月结构锚点",
+   "patch_summary": "将远期算力承诺锚点由5180亿美元更新至9010亿美元，并沉淀高增速营收与低毛利率（2027年13%）及自有应用占比提升（23%升至40%）对冲算力账单的研究框架。",
+   "source_articles": [
+    "3788114 从AI上夜班到Skydive，OpenAI为何急于给AI找活干？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-前沿大模型-workflow-embedding-for-labor-budget",
+   "target_node": "前沿大模型",
+   "node_type": "对象",
+   "section_hint": "核心传导与观察维度",
+   "patch_summary": "补充模型同质化压力下头部厂商从卖Token转向嵌入日常工作流（异步后台Agent与实时桌面操作）以争夺约10亿知识工作者人力成本预算及价值分配权的战略演进。",
+   "source_articles": [
+    "3788114 从AI上夜班到Skydive，OpenAI为何急于给AI找活干？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-模型效率、推理成本与总算力需求-task-cost-roi-and-spend-optimization",
+   "target_node": "模型效率、推理成本与总算力需求",
+   "node_type": "关系",
+   "section_hint": "核心逻辑与需求弹性边界",
+   "patch_summary": "补充企业采购看重最低有效任务总成本而非最便宜Token的ROI测算基准，以及初步部署后参照2022–2023年云计算周期启动AI账单优化（模型分层路由、缓存与API替代实时Agent）的反向压缩通道。",
+   "source_articles": [
+    "3788114 从AI上夜班到Skydive，OpenAI为何急于给AI找活干？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-原油供给冲击的宏观传导-tactical-pause-vs-nuclear-deadlock",
+   "target_node": "原油供给冲击的宏观传导",
+   "node_type": "关系",
+   "section_hint": "地缘风险溢价重估边界",
+   "patch_summary": "区分短期政府更迭与联合执政约束（阻止单干抢跑）和长期核心博弈死结（核威慑vs安全底线），解释库存偏松时市场易把战术停顿定价为终局并放大远期联合行动的尾部重估弹性。",
+   "source_articles": [
+    "3787992 油价暴跌6% 交易员们是不是太急了？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-原油供给冲击的宏观传导-bypass-and-credit-split",
+   "target_node": "原油供给冲击的宏观传导",
+   "node_type": "关系",
+   "section_hint": "核心逻辑1：可达的库存与闲置产能决定剩余缺口",
+   "patch_summary": "补充旁路管线、富查伊拉/苏哈尔船对船转运与关闭AIS出口提升供给韧性，使原油地缘溢价更快回吐甚至转负，同时金融盘低波抢跑正常化与海湾主权CDS高位及炼厂受限支撑成品油裂解价差形成结构背离。",
+   "source_articles": [
+    "3788040 地缘溢价归零：原油熊市交易是否已经充分？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-产业政策与政府引导基金-preemptive-coding-vs-payer-gap",
+   "target_node": "产业政策与政府引导基金",
+   "node_type": "对象",
+   "section_hint": "概念详解 / 政策目标怎样对应不同资金工具",
+   "patch_summary": "以脑机接口为例补充创新医疗器械“先立医保价格项目→注册审批→48小时赋码”的前瞻性政策次序，揭示“允许收费与阳光挂网”到“基本医保实付”之间仍存在省级定价落地与卫生经济学证据断层，过渡期由城市定制商保承担部分给付。",
+   "source_articles": [
+    "3787567 脑机接口临门一脚？ 产业和政策推进到什么程度了"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-散热与液冷-embodied-robot-thermal-curve",
+   "target_node": "散热与液冷",
+   "node_type": "对象",
+   "section_hint": "概念详解 / 本对象的历史与预期",
+   "patch_summary": "补充边缘物理AI（人形机器人）热管理第二曲线机理：主要热源由计算芯片转为关节电机绕组电阻热（电流平方相关），约束由机房PUE转为紧凑体积、末端重量与管路耐弯折寿命，增量集中于微泵、压电微射流风扇与柔性微通道冷板而非算力舱。",
+   "source_articles": [
+    "3788015 AI散热的第二条成长曲线，为什么指向人形机器人？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-AI生产率替代与人口收缩下的无就业增长-historical-distribution",
+   "target_node": "AI生产率替代与人口收缩下的无就业增长",
+   "node_type": "关系",
+   "section_hint": "机制定义与生效边界",
+   "patch_summary": "补充“恩格斯停顿”与1973年后美劳资分配背离的历史参照、阿西莫格鲁“替代效应与新任务效应”框架，以及AI挤压初级岗位学徒通道对中国“就业友好型发展方式”监测及社会流动的跨周期约束。",
+   "source_articles": [
+    "3787871 从蒸汽机到AI，机器改变了世界，谁改变了命运？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-主动权益公募基金-rebalance-vs-macro-baton",
+   "target_node": "主动权益公募基金",
+   "node_type": "对象",
+   "section_hint": "存量调仓与风格轮动分析框架",
+   "patch_summary": "沉淀“筹码结构决定轮动起点、宏观需求变量决定行情长度”的双阶段轮动框架，明确区分重仓低配理论缺口与受基金净赎回约束的实际可用边际买盘（对照2016年熔断后棚改货币化接棒机制）。",
+   "source_articles": [
+    "3788042 消费股的反攻：2016年的剧本，还差一个关键变量"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-房地产开发的现金流循环-bond-114-and-irr-repricing",
+   "target_node": "房地产开发的现金流循环",
+   "node_type": "关系",
+   "section_hint": "2026年销售与融资新规下的资本回报率重定价",
+   "patch_summary": "补全114号文“存续期净收益覆盖本息+募资不超资金缺口”的项目信用下沉机制，及现房制将项目IRR由17.0%压至6.6%、回正周期由17个月拉至34个月后淘汰高成本资金的算术出清模型。",
+   "source_articles": [
+    "3788032 地产融资新政：“紧箍咒”松绑时刻，行业将迈向怎么样的新周期？"
+   ]
+  },
+  {
+   "update_id": "2026-12-16-房地产开发与物业-asset-anchor-and-2028-steady-state",
+   "target_node": "房地产开发与物业",
+   "node_type": "对象",
+   "section_hint": "信用定价锚迁移与行业稳态观测指标",
+   "patch_summary": "沉淀房企融资定价锚由所有制标签向“一二线存货占比+现金短债比+可证券化资产”迁移的分化规律，及“分母塌陷驱动集中度上行→2027巩固期→2028新房6.5亿㎡/二手60%/TOP10超55%稳态盈利”周期框架。",
+   "source_articles": [
+    "3788032 地产融资新政：“紧箍咒”松绑时刻，行业将迈向怎么样的新周期？"
+   ]
+  }
+ ]
+}

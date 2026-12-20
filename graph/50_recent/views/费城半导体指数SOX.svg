@@ -1,23 +1,24 @@
 <svg class="rx" viewBox="0 0 960 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="费城半导体指数SOX：锚定指标与事件">
 <style>.rx{--bg:#fbfaf7;--fg:#222;--mut:#888;--grid:#e6e3dc;--l0:#2a6fdb;--l1:#c4631a;--win:#f3efe4;--hi:#c0392b;--mid:#d98a1c;--lo:#8a8f98;font:12px -apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}@media (prefers-color-scheme:dark){.rx{--bg:#1e1f24;--fg:#e6e3dc;--mut:#9a9a9a;--grid:#33343a;--l0:#6ea8ff;--l1:#ffb066;--win:#202127;--hi:#ff8a80;--mid:#ffc766;--lo:#9aa0aa}}</style>
 <rect width="960" height="340" fill="var(--bg)"/>
-<rect x="463.2" y="22" width="478.8" height="284" fill="var(--win)"/>
+<rect x="432.0" y="22" width="510.0" height="284" fill="var(--win)"/>
 <line x1="58" x2="942" y1="306.0" y2="306.0" stroke="var(--grid)"/><text x="52" y="310.0" text-anchor="end" fill="var(--mut)">7831.5</text>
 <line x1="58" x2="942" y1="242.1" y2="242.1" stroke="var(--grid)"/><text x="52" y="246.1" text-anchor="end" fill="var(--mut)">9251.2</text>
 <line x1="58" x2="942" y1="178.2" y2="178.2" stroke="var(--grid)"/><text x="52" y="182.2" text-anchor="end" fill="var(--mut)">10670.9</text>
 <line x1="58" x2="942" y1="114.3" y2="114.3" stroke="var(--grid)"/><text x="52" y="118.3" text-anchor="end" fill="var(--mut)">12090.5</text>
 <line x1="58" x2="942" y1="50.4" y2="50.4" stroke="var(--grid)"/><text x="52" y="54.4" text-anchor="end" fill="var(--mut)">13510.2</text>
 <text x="58.0" y="328" text-anchor="middle" fill="var(--mut)">10-01</text>
-<text x="143.9" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
-<text x="229.9" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
-<text x="315.8" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
-<text x="401.8" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
-<text x="438.6" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
-<text x="524.6" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
-<text x="610.5" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
-<text x="696.4" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
-<text x="782.4" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
-<text x="892.9" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
-<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,81.1 70.3,67.2 107.1,65.6 119.4,63.6 131.7,70.4 143.9,90.3 156.2,92.6 193.1,107.7 205.3,109.0 217.6,132.6 229.9,137.2 242.2,157.2 279.0,149.1 291.3,150.6 303.6,140.6 315.8,175.4 328.1,173.3 364.9,159.6 377.2,141.7 389.5,132.6 401.8,140.1 414.1,177.4 450.9,193.6 463.2,181.4 475.4,196.3 487.7,252.9 500.0,235.8 536.8,206.9 549.1,208.5 561.4,183.0 573.7,185.6 585.9,201.8 622.8,225.9 635.1,224.5 647.3,224.0 659.6,234.5 671.9,280.0 708.7,226.9 721.0,260.9 733.3,263.5 757.8,245.0 794.7,233.7 806.9,213.7 819.2,225.2 831.5,208.3 843.8,237.1 880.6,253.8 892.9,256.4 905.2,243.1 917.4,262.6 929.7,245.9"/>
-<text x="925.7" y="237.9" text-anchor="end" fill="var(--l0)" font-weight="600">费城半导体SOX</text>
-<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-12，浅色底为近一月）。图上不标事件。</text></svg>
+<text x="137.3" y="328" text-anchor="middle" fill="var(--mut)">10-08</text>
+<text x="216.7" y="328" text-anchor="middle" fill="var(--mut)">10-15</text>
+<text x="296.0" y="328" text-anchor="middle" fill="var(--mut)">10-22</text>
+<text x="375.3" y="328" text-anchor="middle" fill="var(--mut)">10-29</text>
+<text x="409.3" y="328" text-anchor="middle" fill="var(--mut)">11-01</text>
+<text x="488.7" y="328" text-anchor="middle" fill="var(--mut)">11-08</text>
+<text x="568.0" y="328" text-anchor="middle" fill="var(--mut)">11-15</text>
+<text x="647.3" y="328" text-anchor="middle" fill="var(--mut)">11-22</text>
+<text x="726.7" y="328" text-anchor="middle" fill="var(--mut)">11-29</text>
+<text x="828.7" y="328" text-anchor="middle" fill="var(--mut)">12-08</text>
+<text x="908.0" y="328" text-anchor="middle" fill="var(--mut)">12-15</text>
+<polyline fill="none" stroke="var(--l0)" stroke-width="1.8" points="58.0,81.1 69.3,67.2 103.3,65.6 114.7,63.6 126.0,70.4 137.3,90.3 148.7,92.6 182.7,107.7 194.0,109.0 205.3,132.6 216.7,137.2 228.0,157.2 262.0,149.1 273.3,150.6 284.7,140.6 296.0,175.4 307.3,173.3 341.3,159.6 352.7,141.7 364.0,132.6 375.3,140.1 386.7,177.4 420.7,193.6 432.0,181.4 443.3,196.3 454.7,252.9 466.0,235.8 500.0,206.9 511.3,208.5 522.7,183.0 534.0,185.6 545.3,201.8 579.3,225.9 590.7,224.5 602.0,224.0 613.3,234.5 624.7,280.0 658.7,226.9 670.0,260.9 681.3,263.5 704.0,245.0 738.0,233.7 749.3,213.7 760.7,225.2 772.0,208.3 783.3,237.1 817.3,253.8 828.7,256.4 840.0,243.1 851.3,262.6 862.7,245.9"/>
+<text x="858.7" y="237.9" text-anchor="end" fill="var(--l0)" font-weight="600">费城半导体SOX</text>
+<text x="58" y="12" fill="var(--mut)">参考：锚定指标日线（截至 2026-12-18，浅色底为近一月）。图上不标事件。</text></svg>

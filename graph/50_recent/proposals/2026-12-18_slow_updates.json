@@ -1,0 +1,328 @@
+{
+ "as_of": "2026-12-18",
+ "count": 23,
+ "updates": [
+  {
+   "update_id": "2026-12-18-外汇干预-8315-1",
+   "target_node": "外汇干预",
+   "node_type": "对象",
+   "section_hint": "干预后的空头回补",
+   "patch_summary": "当投机盘已净做多本币、汇率走弱主要源于美元普涨时，官方买入本币能引发的空头回补较少，卖出美债筹资还可能推高美元收益率。",
+   "source_articles": [
+    "3788315 162关口再响警报：日本央行加息难阻日元失控？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-FX-18"
+  },
+  {
+   "update_id": "2026-12-18-美国劳动力市场与非农就业-8376-2",
+   "target_node": "美国劳动力市场与非农就业",
+   "node_type": "对象",
+   "section_hint": "低初请与岗位流动",
+   "patch_summary": "初请失业金人数下降时，可用实际工资与招聘速度区分用工短缺和岗位流动放缓，后者常伴随企业少裁员、劳动者加薪乏力。",
+   "source_articles": [
+    "3788376 12月18日会员早报：伊朗袭船数量创开战以来单日之最 美联储继续“放风”明年还需加息数次"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-EVOL-SUB-US-LABOR"
+  },
+  {
+   "update_id": "2026-12-18-原油供给冲击的宏观传导-8376-3",
+   "target_node": "原油供给冲击的宏观传导",
+   "node_type": "关系",
+   "section_hint": "海运封锁下的袭船动机",
+   "patch_summary": "当邻国恢复出口带动油价下跌、受封锁一方的出口仍受阻时，后者有更强动机干扰其他产油国的航运，油价回落也可能伴随袭船风险上升。",
+   "source_articles": [
+    "3788376 12月18日会员早报：伊朗袭船数量创开战以来单日之最 美联储继续“放风”明年还需加息数次"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "R-OIL-SHOCK"
+  },
+  {
+   "update_id": "2026-12-18-OpenAI-8288-4",
+   "target_node": "OpenAI",
+   "node_type": "对象",
+   "section_hint": "备用融资的可得性",
+   "patch_summary": "以OpenAI未动用的52亿美元授信为例，按年耗资450亿美元可维持约六周，银行评估承销收益时还要考虑客户在其他融资渠道关闭时集中提款的风险。",
+   "source_articles": [
+    "3788288 12月17日会员早报：美国11月核心消费超预期 苹果与美光携手在美造内存芯片"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-S3-OPENAI"
+  },
+  {
+   "update_id": "2026-12-18-网络安全-8288-5",
+   "target_node": "网络安全",
+   "node_type": "对象",
+   "section_hint": "漏洞处置能力",
+   "patch_summary": "模型缩短漏洞发现时间后，修复积压取决于厂商确认、补丁测试和用户安装的速度，可同时跟踪新增报告量和从报告到部署的中位天数。",
+   "source_articles": [
+    "3788288 12月17日会员早报：美国11月核心消费超预期 苹果与美光携手在美造内存芯片"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-S3-CYBERSECURITY"
+  },
+  {
+   "update_id": "2026-12-18-数据中心-8222-6",
+   "target_node": "数据中心",
+   "node_type": "对象",
+   "section_hint": "按瓦核算器件需求",
+   "patch_summary": "安森美估算单柜半导体价值从1.5万美元升至11.5万美元，按120千瓦和600至1000千瓦折算，每瓦由0.125美元变为0.115至0.192美元，功率与器件单价应分开计算。",
+   "source_articles": [
+    "3788222 AI服务器电源变革：“高压化”与“近芯化”，驱动功率半导体和模拟芯片加速？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-TECH-04"
+  },
+  {
+   "update_id": "2026-12-18-国产算力-8222-7",
+   "target_node": "国产算力",
+   "node_type": "对象",
+   "section_hint": "多相供电平台验证",
+   "patch_summary": "服务器多相功率级须与控制器一同通过GPU平台验证，通常耗时12至18个月，单颗器件送样与整机放量之间存在明显时差。",
+   "source_articles": [
+    "3788222 AI服务器电源变革：“高压化”与“近芯化”，驱动功率半导体和模拟芯片加速？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-S3-CN-COMPUTE"
+  },
+  {
+   "update_id": "2026-12-18-央行购金与黄金需求结构-8239-1",
+   "target_node": "央行购金与黄金需求结构",
+   "node_type": "关系",
+   "section_hint": "区分主动买卖与价格重估",
+   "patch_summary": "先用黄金吨数和金价拆分权重变动，再看储备承担汇市干预还是长期投资职能，固定权重的央行可能在金价上涨后卖金补充外币流动性。",
+   "source_articles": [
+    "3788239 澳储行腰斩黄金储备：是否重演布朗底部历史魔咒？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "R-GOLD-03"
+  },
+  {
+   "update_id": "2026-12-18-黄金-8239-2",
+   "target_node": "黄金",
+   "node_type": "对象",
+   "section_hint": "官方售金的披露时点",
+   "patch_summary": "预告拍卖会给交易者提前卖出的机会，事后披露则应回查成交均价与交割期，公告日价格可能已反映早先的实物供给。",
+   "source_articles": [
+    "3788239 澳储行腰斩黄金储备：是否重演布朗底部历史魔咒？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-ASSET-GOLD"
+  },
+  {
+   "update_id": "2026-12-18-原油供给冲击的宏观传导-5727-3",
+   "target_node": "原油供给冲击的宏观传导",
+   "node_type": "关系",
+   "section_hint": "运费与库存的滞后传递",
+   "patch_summary": "柴油涨价先抬高运费，旧库存出清、运输合同续签和零售商调价各有时差，油价回落后前期成本仍可推高核心商品价格。",
+   "source_articles": [
+    "3785727 通胀就业双重暴击！12月到底加25还是50bp？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "R-OIL-SHOCK"
+  },
+  {
+   "update_id": "2026-12-18-AI资本开支与企业利润驱动的利率迟钝通胀-5727-4",
+   "target_node": "AI资本开支与企业利润驱动的利率迟钝通胀",
+   "node_type": "关系",
+   "section_hint": "存储成本外溢",
+   "patch_summary": "数据中心采购挤占芯片供应，手机与个人电脑厂商在更新采购合同时承担更高内存成本，终端涨价可把算力投资传到核心商品通胀。",
+   "source_articles": [
+    "3785727 通胀就业双重暴击！12月到底加25还是50bp？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "R-S3-AI-PROFIT-INFLATION"
+  },
+  {
+   "update_id": "2026-12-18-股权风险溢价ERP-8293-5",
+   "target_node": "股权风险溢价ERP",
+   "node_type": "对象",
+   "section_hint": "区分增长下修与风险补偿",
+   "patch_summary": "LVMH市盈率从惯常的20至25倍降至约17倍，同期奢侈品行业至2030年的年增长预期从5%至7%降至约3.5%，估算风险补偿前要先剥离长期增长预期下修的影响。",
+   "source_articles": [
+    "3788293 昔日人人排队如今人人喊卖：奢侈品板块已经到了拐点时刻！？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-EQ-ERP"
+  },
+  {
+   "update_id": "2026-12-18-出口管制与技术限制-8312-6",
+   "target_node": "出口管制与技术限制",
+   "node_type": "对象",
+   "section_hint": "立法和执行的时间差",
+   "patch_summary": "程序表决决定条款能否随法案推进，清单发布、盟友认证、细则制定和维保审批分别决定企业何时停止发货、换件或维修。",
+   "source_articles": [
+    "3788312 MATCH法案二否： 对半导体产业意味着什么？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-GLOBAL-09"
+  },
+  {
+   "update_id": "2026-12-18-半导体设备与材料-8312-7",
+   "target_node": "半导体设备与材料",
+   "node_type": "对象",
+   "section_hint": "国产替代收入测算",
+   "patch_summary": "按工序采购额乘国产份额增量估算新增订单，再核对进口核心部件库存能支持多少交付，管制收紧可能同时推高订单和延迟收入确认。",
+   "source_articles": [
+    "3788312 MATCH法案二否： 对半导体产业意味着什么？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-TECH-09"
+  },
+  {
+   "update_id": "2026-12-18-土地财政的基建融资机制-8023-1",
+   "target_node": "土地财政的基建融资机制",
+   "node_type": "关系",
+   "section_hint": "基建对冲地产下行的口径",
+   "patch_summary": "用年度新增投资对照地产及土地出让减收造成的需求缺口，分开跟踪专项债支持的市政开工与云厂商驱动的算力采购，两者拉动的建材、设备需求各异。",
+   "source_articles": [
+    "3788023 房地产退潮之后，近30万亿元的“六张网”能否提振投资缺口？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "R-CHINA-05"
+  },
+  {
+   "update_id": "2026-12-18-智能配电网-8023-2",
+   "target_node": "智能配电网",
+   "node_type": "对象",
+   "section_hint": "局部峰值与设备需求",
+   "patch_summary": "午间屋顶光伏反送电、傍晚充电负荷集中都可能触发局部增容，设备商利润取决于变压器和自动化终端的采购量及中标价格。",
+   "source_articles": [
+    "3788023 房地产退潮之后，近30万亿元的“六张网”能否提振投资缺口？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-S3-SMART-GRID"
+  },
+  {
+   "update_id": "2026-12-18-数据中心项目融资的租户信用传递-8381-3",
+   "target_node": "数据中心项目融资的租户信用传递",
+   "node_type": "关系",
+   "section_hint": "租户分担利息",
+   "patch_summary": "业主融资利率设有承担上限时，以发行本金乘以实际发行利率超出上限的部分，可估算租户为保住机房交付进度承担的年度额外支出。",
+   "source_articles": [
+    "3788381 利率冲向5%美股却在暴涨：这场反弹靠什么撑着？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "R-WS-3783754-TENANTCREDIT"
+  },
+  {
+   "update_id": "2026-12-18-前沿大模型-8017-4",
+   "target_node": "前沿大模型",
+   "node_type": "对象",
+   "section_hint": "专家数据与合成数据",
+   "patch_summary": "合成数据扩张会增加对专家校准和独立评测的需求，成熟强化学习环境可减少实验失败造成的算力与时间损失。",
+   "source_articles": [
+    "3788017 高阶数据红利期：谷歌暂停 Mercor，倒逼国产高阶数据加速崛起？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-S3-FRONTIER-LLM"
+  },
+  {
+   "update_id": "2026-12-18-电力与公用事业-8122-5",
+   "target_node": "电力与公用事业",
+   "node_type": "对象",
+   "section_hint": "供水与污水处理回款",
+   "patch_summary": "供水调价收入取决于适用售水量和企业分成，污水处理服务费则取决于政府结算，分析分红能力还要扣除维护资本开支并剔除一次性清欠。",
+   "source_articles": [
+    "3788122 中央经济工作会议罕见提及价格改革，水电气资产迎来重估契机？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-SECTOR-04"
+  },
+  {
+   "update_id": "2026-12-18-电力与公用事业-8122-6",
+   "target_node": "电力与公用事业",
+   "node_type": "对象",
+   "section_hint": "火电容量价值",
+   "patch_summary": "可靠容量补偿按认定容量与考核结果支付，机组可在利用小时减少时回收部分固定成本，调峰时的现货电价决定额外发电收益。",
+   "source_articles": [
+    "3788122 中央经济工作会议罕见提及价格改革，水电气资产迎来重估契机？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-SECTOR-04"
+  },
+  {
+   "update_id": "2026-12-18-天然气与LNG-8122-7",
+   "target_node": "天然气与LNG",
+   "node_type": "对象",
+   "section_hint": "城燃接驳转向存量经营",
+   "patch_summary": "新房接驳减少会压低一次性收入，也会减少管网支出，若居民气价及时跟随采购成本调整，单位售气毛差趋稳，自由现金流可先于利润改善。",
+   "source_articles": [
+    "3788122 中央经济工作会议罕见提及价格改革，水电气资产迎来重估契机？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-COMMOD-04"
+  },
+  {
+   "update_id": "2026-12-18-中国国债与政策性金融债-8374-1",
+   "target_node": "中国国债与政策性金融债",
+   "node_type": "对象",
+   "section_hint": "区分资金宽松与机构配置",
+   "patch_summary": "把互换隐含降息、国债与同业存单利差和理财分期限净买入并列，长债走强而互换变动有限时，可从信用债转仓和供给缩量寻找原因。",
+   "source_articles": [
+    "3788374 跌破1.5%之后：中国债牛空间还有多少？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-BOND-03"
+  },
+  {
+   "update_id": "2026-12-18-收益率曲线-8374-2",
+   "target_node": "收益率曲线",
+   "node_type": "对象",
+   "section_hint": "跨年配置与止盈",
+   "patch_summary": "下半年长债涨幅较大的年份，年末机构提前配置会透支部分年初需求，考核结束后的资金流出和获利了结容易推高长端收益率。",
+   "source_articles": [
+    "3788374 跌破1.5%之后：中国债牛空间还有多少？"
+   ],
+   "status": "applied",
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-IR-CURVE"
+  }
+ ]
+}

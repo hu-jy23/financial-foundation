@@ -1,0 +1,60 @@
+{
+ "as_of": "2026-12-18",
+ "source": "pipeline_b_deep_read",
+ "proposals": [
+  {
+   "proposal_id": "2026-12-18-deep-服务器供电",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "applied",
+   "importance": "中",
+   "target_name": "服务器供电",
+   "parent_name": "数据中心",
+   "reason": "升高配电电压减少铜排用量，芯片低压大电流又推动稳压器贴近封装，设备商和功率器件厂商的每瓦收入可能反向变动。",
+   "source_articles": [
+    "3788222 AI服务器电源变革：“高压化”与“近芯化”，驱动功率半导体和模拟芯片加速？"
+   ],
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-S3-SERVER-POWER",
+   "applied_as": "sub_concept",
+   "group_code": "TECH"
+  },
+  {
+   "proposal_id": "2026-12-18-deep-奢侈品",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "applied",
+   "importance": "中",
+   "target_name": "奢侈品",
+   "parent_name": "",
+   "reason": "乐鸣预计全球个人奢侈品顾客从2022年约4亿降至2026年约3.15亿，珠宝销售料增8%至10%、皮具持平，新增顾客和二手转售溢价能帮助判断品牌增长溢价能否维持。",
+   "source_articles": [
+    "3788293 昔日人人排队如今人人喊卖：奢侈品板块已经到了拐点时刻！？"
+   ],
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-SECTOR-LUXURY",
+   "applied_as": "concept",
+   "group_code": "SECTOR"
+  },
+  {
+   "proposal_id": "2026-12-18-deep-高阶数据",
+   "action": "add_sub_concept",
+   "gate": "human_approve",
+   "status": "applied",
+   "importance": "中",
+   "target_name": "高阶数据",
+   "parent_name": "前沿大模型",
+   "reason": "专家按小时分成与训练环境按次授权具有不同的成本结构，供应商合规、实验室预算和标准复用率共同决定采购迁移与估值。",
+   "source_articles": [
+    "3788017 高阶数据红利期：谷歌暂停 Mercor，倒逼国产高阶数据加速崛起？"
+   ],
+   "approved_on": "2026-12-18",
+   "applied_on": "2026-12-18",
+   "node_id": "C-S3-EXPERT-DATA",
+   "applied_as": "sub_concept",
+   "group_code": "TECH"
+  }
+ ]
+}
