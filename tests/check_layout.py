@@ -29,12 +29,30 @@ def main():
     for child in [token]+(token.children or []):
      url=child.attrGet('href') or child.attrGet('src')
      if url:urls.add(url)
-  urls.update(m[2] for m in re.finditer(r'\b(?:href|src|poster)\s*=\s*(["\'])(.*?)\1',s,re.S|re.I))
+  # Parse attributes on opening tags, not JS strings or onerror assignments.
+  s=re.sub(r'(?is)(<script\b[^>]*>).*?</script\s*>',r'\1',s)
+  for tag in re.findall(r'<[a-zA-Z][^>]*>',s):
+   for attr in re.finditer(r"""\s([\w:-]+)\s*=\s*(["'])(.*?)\2""",tag,re.S):
+    if attr[1].lower() in {'href','src','poster'}:urls.add(attr[3])
   for url in urls:
    try:u=urlsplit(url)
    except ValueError:continue
    if u.scheme or u.netloc or not u.path:continue
-   checked+=1;target=os.path.abspath(p.parent/unquote(u.path))
+   checked+=1
+   path=unquote(u.path)
+   base=p.parent
+   if path.startswith('/'):
+    if rel.parts[:3]==('workspaces','showcase','static') and path.startswith('/vendor/'):
+     base=p.parent.parent
+    elif rel.parts[:2]==('workspaces','website'):
+     base=ROOT/'workspaces/website/public'
+    elif rel.parts[:4] not in {('workspaces','live_eval_20261214','monitor_ui','static')} and rel.parts[:3]!=('workspaces','showcase','static'):
+     base=ROOT
+    path=path.lstrip('/')
+   target=os.path.abspath(base/path)
+   if rel.parts[:2]==('workspaces','website') and target not in known:
+    asset=os.path.abspath(ROOT/'workspaces/website/public'/path)
+    if os.path.isfile(asset):continue
    if target in known:continue
    if target not in external_cache:
     try:external_cache[target]=Path(target).exists()

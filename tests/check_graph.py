@@ -29,16 +29,22 @@ for kind in ['concepts','mechanisms']:
  if len(items)!=len(bykind[kind]):issues.append({'duplicate_index_id':kind})
  counts=idx['counts'][kind]
  actual={'items':len(items),'groups':len(idx[kind]),'p0':sum(x.get('priority')=='P0' for x in items),'complete':sum(x.get('status')=='complete' for x in items),'pending':sum(x.get('status')=='pending' for x in items)}
- if any(counts.get(k)!=v for k,v in actual.items()):issues.append({'counts_mismatch':kind,'actual':actual})
+ if (counts!=len(items) if type(counts) is int else not isinstance(counts,dict) or any(counts.get(k)!=v for k,v in actual.items())):issues.append({'counts_mismatch':kind,'actual':actual})
  nodes.update(bykind[kind])
+if 'total' in idx['counts'] and idx['counts']['total']!=len(nodes):issues.append({'total_mismatch':len(nodes)})
 all_md=list(G.rglob('*.md'));ids={};node_meta={}
 for p in all_md:
  s=content(p)
  if not s.startswith('---\n'):continue
  m=meta(p)
  if not m.get('id'):continue
- if m['id'] in ids:issues.append({'duplicate_document_id':m['id']})
- ids[m['id']]=p
+ # Each snapshot and each compact/full view has its own generated ID namespace.
+ doc_key=m['id']
+ if (m.get('type')=='recent_expectations_view' and m.get('generated') is True
+     and (p.parent==G/'50_recent/views' or p.parent.parent==G/'50_recent/snapshots')):
+  doc_key=(p.parent,p.name.endswith('.full.md'),m['id'])
+ if doc_key in ids:issues.append({'duplicate_document_id':m['id']})
+ ids[doc_key]=p
  if m.get('type') in ['concept','mechanism'] and p.parent.name in ['10_concepts','20_mechanisms']:node_meta[m['id']]=m
 for ident,x in nodes.items():
  p=Path(os.path.abspath(G/'00_start'/x['path']))

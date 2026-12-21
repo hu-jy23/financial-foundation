@@ -10,12 +10,12 @@ current: ../CoreWeave.md
 
 # CoreWeave：近期预期变化序列
 
-节点页：[CoreWeave](../../10_concepts/CoreWeave.md)（证据截点2026-10-31）。本序列起于2026-11-06，早于该日的价格和债务背景见节点页及[CDS事件页](../../30_events/AI融资扩张中的CDS价格分化：2026年10月.md)。
+节点页：[CoreWeave](../../../graph/10_concepts/CoreWeave.md)（证据截点2026-10-31）。本序列起于2026-11-06，早于该日的价格和债务背景见节点页及[CDS事件页](../../../graph/30_events/AI融资扩张中的CDS价格分化：2026年10月.md)。
 
 | 日期 | 变化 | 谁 | 预期 | 期限 | 说明 | 级别 | 来源 |
 |---|---|---|---|---|---|---|---|
 | 2026-11-06 | 新增 | 市场定价（5年期CDS，Deutsche Bank数据，CNBC转述） | 5年期CDS 11-05一度高于1,289bp，11-06回落至约1,155bp | 5年 | 报价口径为bp，节点页10-31的15.5点upfront是另一种报价形式，两者不能直接相减；未见CNBC原文 | 聚合 | [TechJack：CoreWeave 2032 bonds 16% yield](https://techjacksolutions.com/ai-brief/coreweave-2032-bonds-16-percent-yield-q3-earnings/)，2026-11-07，转述CNBC与24/7 Wall St. |
-| 2026-11-06 | 新增 | 市场定价（9.625% 2032年到期无担保债） | 收益率高于16% | 至2032年到期 | 该券10-15为14.54%（见[走访事件页](../../30_events/AI投资的资金、电力与存储周期担忧：2026年10月走访.md)），较前高约1.5个百分点 | 聚合 | 同上，转述24/7 Wall St. |
+| 2026-11-06 | 新增 | 市场定价（9.625% 2032年到期无担保债） | 收益率高于16% | 至2032年到期 | 该券10-15为14.54%（见[走访事件页](../../../graph/30_events/AI投资的资金、电力与存储周期担忧：2026年10月走访.md)），较前高约1.5个百分点 | 聚合 | 同上，转述24/7 Wall St. |
 | 2026-11-10 | 改判 | CoreWeave管理层（Q3财报） | 2026年全年：收入130–133亿美元，调整后营业利润12.75–13.75亿美元（中点较原指引高26%），资本开支370–390亿美元，年末年化收入200–210亿美元，年末活跃电力超1.85GW；Q4利息支出10.5–11.5亿美元 | 2026年底 | 资本开支下限由350亿上调至370亿；收入原区间约124–132亿、年化收入原约185–195亿，仅见二手转述 | 一手 | [CoreWeave Q3 2026 Earnings Press Release（8-K）](https://www.sec.gov/Archives/edgar/data/0001769628/000176962826000461/coreweave3q26earningspress.htm)，CoreWeave/SEC，2026-11-10；原区间据[FourWeekMBA](https://fourweekmba.com/ai-coreweave-tops-its-q3-guide-backlog-jumps-27-to-132-5b/)转述 |
 | 2026-11-10 | 新增 | CoreWeave管理层（Intrator、Agrawal） | 按当前收益率不再发行母公司层面无担保债，2027年前母公司层面增量融资低于50亿美元 | 2027年底 | 管理层把收益率作为条件，未设单独的终止日；机器转写稿，措辞待对照录音 | 转述 | [Q3 2026财报电话会实录](https://www.fool.com/earnings/call-transcripts/2026/11/10/coreweave-crwv-q3-2026-earnings-call-transcript/)，Motley Fool，2026-11-10 |
 | 2026-11-10 | 新增 | CoreWeave管理层（Agrawal） | 仅按已承诺积压，2027年资本开支与2026年持平；扣除利息后的EBITDA（不含预付款）2027年超过翻倍；调整后净亏损明显收窄 | 2027年 | 无具体数字；积压约1,325亿美元（9-30） | 转述 | 同上 |

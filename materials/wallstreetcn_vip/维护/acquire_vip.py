@@ -417,10 +417,9 @@ def build_indexes(locked_list=None):
             "|---|---|---|---|---:|---:|",
         ])
         for m in group:
-            enc = urllib.parse.quote(m["folder"])
             t_esc = m["title"].replace("|", "｜")
             cat_lines.append(
-                f"| {m['display_date']} | {m['kind']} | [{t_esc}](SourcePost/{enc}/article.html) · [MD](SourcePost/{enc}/article.md) | {m['author'] or '—'} | {m['body_chars']} | {m['images_ok']}/{m['images_total']} |"
+                f"| {m['display_date']} | {m['kind']} | [{t_esc}]({m['url']}) | {m['author'] or '—'} | {m['body_chars']} | {m['images_ok']}/{m['images_total']} |"
             )
         cat_lines.append("")
     (LIB_ROOT / "CATALOG.md").write_text("\n".join(cat_lines), encoding="utf-8")

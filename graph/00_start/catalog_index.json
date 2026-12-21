@@ -641,7 +641,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/法国主权债.md"
+          "planned_path": "../10_concepts/法国主权债.md",
+          "parent_ids": [
+            "C-FISCAL-14"
+          ],
+          "parent_relation": "sub_concept"
         }
       ],
       "role": "domain_objects"
@@ -822,7 +826,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/软银.md"
+          "planned_path": "../10_concepts/软银.md",
+          "parent_ids": [
+            "C-S2-AI-CDS"
+          ],
+          "parent_relation": "concrete_subject"
         }
       ],
       "role": "domain_objects"
@@ -1898,7 +1906,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/铜冶炼加工费.md"
+          "planned_path": "../10_concepts/铜冶炼加工费.md",
+          "parent_ids": [
+            "C-COMMOD-06"
+          ],
+          "parent_relation": "sub_concept"
         }
       ],
       "role": "domain_objects"
@@ -2613,7 +2625,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/欧洲经济安全.md"
+          "planned_path": "../10_concepts/欧洲经济安全.md",
+          "parent_ids": [
+            "C-GLOBAL-09"
+          ],
+          "parent_relation": "sub_concept"
         }
       ],
       "role": "domain_objects"
@@ -3223,7 +3239,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/前沿大模型.md"
+          "planned_path": "../10_concepts/前沿大模型.md",
+          "parent_ids": [
+            "C-TECH-01"
+          ],
+          "parent_relation": "sub_concept"
         },
         {
           "id": "C-S3-OPENAI",
@@ -3235,7 +3255,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/OpenAI.md"
+          "planned_path": "../10_concepts/OpenAI.md",
+          "parent_ids": [
+            "C-S3-FRONTIER-LLM"
+          ],
+          "parent_relation": "concrete_subject"
         },
         {
           "id": "C-S3-ANTHROPIC",
@@ -3247,7 +3271,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/Anthropic.md"
+          "planned_path": "../10_concepts/Anthropic.md",
+          "parent_ids": [
+            "C-S3-FRONTIER-LLM"
+          ],
+          "parent_relation": "concrete_subject"
         },
         {
           "id": "C-S3-DELL",
@@ -3259,7 +3287,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/戴尔.md"
+          "planned_path": "../10_concepts/戴尔.md",
+          "parent_ids": [
+            "C-TECH-02"
+          ],
+          "parent_relation": "concrete_subject"
         },
         {
           "id": "C-S3-PQC",
@@ -3271,7 +3303,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/后量子加密.md"
+          "planned_path": "../10_concepts/后量子加密.md",
+          "parent_ids": [
+            "C-TECH-01"
+          ],
+          "parent_relation": "sub_concept"
         },
         {
           "id": "C-S3-CN-COMPUTE",
@@ -3283,7 +3319,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/国产算力.md"
+          "planned_path": "../10_concepts/国产算力.md",
+          "parent_ids": [
+            "C-TECH-02"
+          ],
+          "parent_relation": "sub_concept"
         },
         {
           "id": "C-S3-CYBERSECURITY",
@@ -3295,7 +3335,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/网络安全.md"
+          "planned_path": "../10_concepts/网络安全.md",
+          "parent_ids": [
+            "C-TECH-01"
+          ],
+          "parent_relation": "sub_concept"
         },
         {
           "id": "C-S3-CHIP-TESTING",
@@ -3307,7 +3351,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/芯片测试.md"
+          "planned_path": "../10_concepts/芯片测试.md",
+          "parent_ids": [
+            "C-TECH-09"
+          ],
+          "parent_relation": "sub_concept"
         },
         {
           "id": "C-S3-SMART-GRID",
@@ -3319,7 +3367,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/智能配电网.md"
+          "planned_path": "../10_concepts/智能配电网.md",
+          "parent_ids": [
+            "C-TECH-05"
+          ],
+          "parent_relation": "sub_concept"
         },
         {
           "id": "C-S3-SERVER-POWER",
@@ -3634,7 +3686,11 @@
           "role": "domain_objects",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../10_concepts/企业财库持币.md"
+          "planned_path": "../10_concepts/企业财库持币.md",
+          "parent_ids": [
+            "C-CRYPTO-01"
+          ],
+          "parent_relation": "sub_concept"
         }
       ],
       "role": "domain_objects"
@@ -3728,7 +3784,21 @@
           "path": "../20_mechanisms/紧缩周期中的准备金管理购债与二元流动性.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/紧缩周期中的准备金管理购债与二元流动性.md"
+          "planned_path": "../20_mechanisms/紧缩周期中的准备金管理购债与二元流动性.md",
+          "node_ids": [
+            "C-GLOBAL-01",
+            "C-MONEY-RESERVES",
+            "C-MONEY-CBBS",
+            "C-RATE-06",
+            "C-MONEY-11",
+            "C-IR-POLICY",
+            "C-LIQ-FUND"
+          ],
+          "related_mechanism_ids": [
+            "R-MONETARY-07",
+            "R-TGA-RESERVES",
+            "R-BANKING-10"
+          ]
         }
       ]
     },
@@ -4388,7 +4458,21 @@
           "path": "../20_mechanisms/AI资本开支与企业利润驱动的利率迟钝通胀.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/AI资本开支与企业利润驱动的利率迟钝通胀.md"
+          "planned_path": "../20_mechanisms/AI资本开支与企业利润驱动的利率迟钝通胀.md",
+          "node_ids": [
+            "C-INF-INFLATION",
+            "C-TECH-01",
+            "C-TECH-03",
+            "C-IR-POLICY",
+            "C-GLOBAL-01",
+            "C-POL-CREDIBILITY",
+            "C-WS-3783332-SP500"
+          ],
+          "related_mechanism_ids": [
+            "R-POL-INFORMATION",
+            "R-GROWTH-04",
+            "R-ASSET-STOCKBOND"
+          ]
         },
         {
           "id": "R-S3-AI-JOBLESS-GROWTH",
@@ -4399,7 +4483,20 @@
           "path": "../20_mechanisms/AI生产率替代与人口收缩下的无就业增长.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/AI生产率替代与人口收缩下的无就业增长.md"
+          "planned_path": "../20_mechanisms/AI生产率替代与人口收缩下的无就业增长.md",
+          "node_ids": [
+            "C-EVOL-SUB-US-LABOR",
+            "C-LABOR-WAGE-POWER",
+            "C-INF-INFLATION",
+            "C-MACRO-11",
+            "C-TECH-01",
+            "C-GLOBAL-01"
+          ],
+          "related_mechanism_ids": [
+            "R-GROWTH-HYSTERESIS",
+            "R-WS-3784433-CROWDOUT",
+            "R-GEOPOLITICS-07"
+          ]
         }
       ]
     },
@@ -6032,7 +6129,21 @@
           "path": "../20_mechanisms/芯片美元的权益资金流汇率传导.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/芯片美元的权益资金流汇率传导.md"
+          "planned_path": "../20_mechanisms/芯片美元的权益资金流汇率传导.md",
+          "node_ids": [
+            "C-FX-USD",
+            "C-FX-07",
+            "C-FX-13",
+            "C-WS-3784306-NDX",
+            "C-S2-SOX",
+            "C-ASSET-UST",
+            "C-TECH-01"
+          ],
+          "related_mechanism_ids": [
+            "R-USD-GLOBAL",
+            "R-INTERNATIONAL-07",
+            "R-INTERNATIONAL-13"
+          ]
         }
       ]
     },
@@ -6608,7 +6719,19 @@
           "path": "../20_mechanisms/企业持币飞轮逆转与指数剔除抛压.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/企业持币飞轮逆转与指数剔除抛压.md"
+          "planned_path": "../20_mechanisms/企业持币飞轮逆转与指数剔除抛压.md",
+          "node_ids": [
+            "C-CRYPTO-01",
+            "C-CRYPTO-06",
+            "C-FLOW-05",
+            "C-LIQ-MARKET",
+            "C-BOND-09"
+          ],
+          "related_mechanism_ids": [
+            "R-LIQ-SPIRAL",
+            "R-CRYPTO-04",
+            "R-EVOL-MECH-BTC-SECURITY"
+          ]
         }
       ]
     },
@@ -7481,7 +7604,19 @@
           "path": "../20_mechanisms/关税套利下的跨洋库存错配与区域挤仓回流.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/关税套利下的跨洋库存错配与区域挤仓回流.md"
+          "planned_path": "../20_mechanisms/关税套利下的跨洋库存错配与区域挤仓回流.md",
+          "node_ids": [
+            "C-COMMOD-06",
+            "C-DERIV-15",
+            "C-IR-REAL",
+            "C-EVOL-SUB-CN-MACRO",
+            "C-GLOBAL-03"
+          ],
+          "related_mechanism_ids": [
+            "R-DERIV-CARRY",
+            "R-GEOPOLITICS-02",
+            "R-COMMODITY-08"
+          ]
         }
       ]
     },
@@ -8097,7 +8232,21 @@
           "path": "../20_mechanisms/AI循环融资反向运转与新兴云信用分化.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/AI循环融资反向运转与新兴云信用分化.md"
+          "planned_path": "../20_mechanisms/AI循环融资反向运转与新兴云信用分化.md",
+          "node_ids": [
+            "C-TECH-03",
+            "C-S2-COREWEAVE",
+            "C-TECH-02",
+            "C-TECH-04",
+            "C-CREDIT-SPREAD",
+            "C-S2-AI-CDS",
+            "C-EVOL-SUB-BROADCOM"
+          ],
+          "related_mechanism_ids": [
+            "R-WS-3783754-TENANTCREDIT",
+            "R-EVOL-MECH-HW-CONTROL",
+            "R-CREDIT-COLLATERAL"
+          ]
         },
         {
           "id": "R-S3-AI-DURATION-ROTATION",
@@ -8108,7 +8257,21 @@
           "path": "../20_mechanisms/利率上行与推理通缩驱动AI软硬久期换轨.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/利率上行与推理通缩驱动AI软硬久期换轨.md"
+          "planned_path": "../20_mechanisms/利率上行与推理通缩驱动AI软硬久期换轨.md",
+          "node_ids": [
+            "C-IR-REAL",
+            "C-IR-POLICY",
+            "C-TECH-01",
+            "C-TECH-02",
+            "C-TECH-03",
+            "C-EQ-ERP",
+            "C-WS-3784306-NDX"
+          ],
+          "related_mechanism_ids": [
+            "R-POL-CURVE",
+            "R-TECH-12",
+            "R-S2-VENDOR-CREDIT"
+          ]
         },
         {
           "id": "R-S3-AI-REG-BACKLASH",
@@ -8119,7 +8282,19 @@
           "path": "../20_mechanisms/AI能力跃迁引发的制度反向约束.md",
           "selection_status": "approved_202612_evolution",
           "selection_confirmed_on": "2026-12-13",
-          "planned_path": "../20_mechanisms/AI能力跃迁引发的制度反向约束.md"
+          "planned_path": "../20_mechanisms/AI能力跃迁引发的制度反向约束.md",
+          "node_ids": [
+            "C-TECH-01",
+            "C-TECH-04",
+            "C-TECH-05",
+            "C-GLOBAL-03",
+            "C-GLOBAL-09"
+          ],
+          "related_mechanism_ids": [
+            "R-EVOL-MECH-HW-CONTROL",
+            "R-EVOL-MECH-BTC-SECURITY",
+            "R-S2-VENDOR-CREDIT"
+          ]
         }
       ]
     },
