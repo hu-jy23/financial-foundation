@@ -2,7 +2,11 @@
 
 面向财经新闻分析的双层知识图谱与智能体评测框架。MacroGraph 将经济传导机制与带时间戳的市场预期分层维护，供智能体在快讯到达时核对预期差、追踪受影响的资产，并与其他检索和研究方法进行对照评测。
 
-**[01　双层知识图谱](https://financial-map-eval.zheyuanmengnai.chatgpt.site/#act1)　·　[02　模拟收益与事件回放](https://financial-map-eval.zheyuanmengnai.chatgpt.site/eval/#returns)　·　[03　评测运行监控](https://financial-map-eval.zheyuanmengnai.chatgpt.site/monitor/#feed)**
+| 在线演示 | 界面预览 |
+| --- | --- |
+| **[01　双层知识图谱](https://financial-map-eval.zheyuanmengnai.chatgpt.site/#act1)**<br><br>选中一个节点，沿连线查看传导机制和近期预期。 | [<img src="docs/graph.png" width="550" alt="政策利率节点、关联网络与预期记录">](https://financial-map-eval.zheyuanmengnai.chatgpt.site/#act1) |
+| **[02　模拟收益与事件回放](https://financial-map-eval.zheyuanmengnai.chatgpt.site/eval/#returns)**<br><br>切换持有期和模型，比较模拟收益与胜率，回看单条新闻下的决策。 | [<img src="docs/returns.png" width="550" alt="不同研究方法的交易统计与模拟收益">](https://financial-map-eval.zheyuanmengnai.chatgpt.site/eval/#returns) |
+| **[03　评测运行监控](https://financial-map-eval.zheyuanmengnai.chatgpt.site/monitor/#feed)**<br><br>查看快讯接收与分流，再追踪模型作答和行情回填。 | [<img src="docs/monitor.png" width="550" alt="Watcher 消息分流统计和快讯列表">](https://financial-map-eval.zheyuanmengnai.chatgpt.site/monitor/#feed) |
 
 评测与监控页面为历史快照，数据截至北京时间 2026 年 12 月 24 日 00:50。
 
