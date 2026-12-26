@@ -1,6 +1,6 @@
 # 金融认知 Map
 
-[双层金融知识图谱 · 刊物版](https://financial-map-eval.zheyuanmengnai.chatgpt.site/#act1)　·　[实时评测 · 模拟收益](https://financial-map-eval.zheyuanmengnai.chatgpt.site/eval/#returns)
+[双层金融知识图谱 · 刊物版](https://financial-map-eval.zheyuanmengnai.chatgpt.site/#act1)　·　[实时评测 · 模拟收益](https://financial-map-eval.zheyuanmengnai.chatgpt.site/eval/#returns)　·　[评测运行监控 · 快照](https://financial-map-eval.zheyuanmengnai.chatgpt.site/monitor/#feed)
 
 本目录是唯一工作仓库。所有开发、资料维护和Git操作都在这里进行。
 
