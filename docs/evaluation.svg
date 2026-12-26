@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 388" width="1120" height="388" role="img" aria-labelledby="title desc">
+<title id="title">平均响应时间与各持有期平均模拟收益</title>
+<desc id="desc">答辩第十一页。MacroGraph 平均作答最快，短期模拟收益与 RAG 交替领先。各方法独立取样，按事件等权。</desc>
+<rect width="1120" height="388" rx="14" fill="#f8f5eb"/>
+<path d="M480 30V358" stroke="#cfcabb"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" fill="#192f2a">
+<g font-size="25" font-weight="bold"><text x="30" y="49">平均响应时间</text><text x="510" y="49">平均模拟收益</text></g>
+<text x="30" y="111" font-weight="bold">MacroGraph</text><text x="450" y="111" text-anchor="end">30.9 s</text>
+<rect x="30" y="125" width="420" height="20" rx="4" fill="#e6e2d6"/><rect x="30" y="125" width="86.12" height="20" rx="4" fill="#B74421"/>
+<text x="30" y="208" font-weight="bold">RAG</text><text x="450" y="208" text-anchor="end">47.5 s</text>
+<rect x="30" y="222" width="420" height="20" rx="4" fill="#e6e2d6"/><rect x="30" y="222" width="132.38" height="20" rx="4" fill="#2A6FA8"/>
+<text x="30" y="305" font-weight="bold">Deep Research</text><text x="450" y="305" text-anchor="end">150.7 s</text>
+<rect x="30" y="319" width="420" height="20" rx="4" fill="#e6e2d6"/><rect x="30" y="319" width="420.00" height="20" rx="4" fill="#3F8A73"/>
+<path d="M586 292.0H936" stroke="#d6d1c2"/><text x="575" y="298.0" text-anchor="end">-0.2%</text>
+<path d="M586 240H936" stroke="#192f2a"/><text x="575" y="246" text-anchor="end">0.0%</text>
+<path d="M586 188.0H936" stroke="#d6d1c2"/><text x="575" y="194.0" text-anchor="end">0.2%</text>
+<path d="M586 136.0H936" stroke="#d6d1c2"/><text x="575" y="142.0" text-anchor="end">0.4%</text>
+<path d="M586 84.0H936" stroke="#d6d1c2"/><text x="575" y="90.0" text-anchor="end">0.6%</text>
+<text x="586" y="364" text-anchor="middle">30 分钟</text>
+<text x="700" y="364" text-anchor="middle">1 小时</text>
+<text x="814" y="364" text-anchor="middle">2 小时</text>
+<text x="928" y="364" text-anchor="middle">4 小时</text>
+<polyline fill="none" stroke="#2A6FA8" stroke-width="3" points="586,232.2 700,189.56 814,168.24 928,94.92"/>
+<circle cx="586" cy="232.2" r="5" fill="#2A6FA8" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="700" cy="189.56" r="5" fill="#2A6FA8" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="814" cy="168.24" r="5" fill="#2A6FA8" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="928" cy="94.92" r="5" fill="#2A6FA8" stroke="#f8f5eb" stroke-width="1.5"/>
+<text x="942" y="95.92" fill="#2A6FA8" font-weight="bold">RAG</text>
+<polyline fill="none" stroke="#B74421" stroke-width="4" points="586,227.26 700,169.54 814,186.7 928,113.64"/>
+<circle cx="586" cy="227.26" r="6" fill="#B74421" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="700" cy="169.54" r="6" fill="#B74421" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="814" cy="186.7" r="6" fill="#B74421" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="928" cy="113.64" r="6" fill="#B74421" stroke="#f8f5eb" stroke-width="1.5"/>
+<text x="942" y="123.64" fill="#B74421" font-weight="bold">MacroGraph</text>
+<polyline fill="none" stroke="#3F8A73" stroke-width="3" points="586,254.04 700,223.62 814,252.22 928,153.16"/>
+<circle cx="586" cy="254.04" r="5" fill="#3F8A73" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="700" cy="223.62" r="5" fill="#3F8A73" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="814" cy="252.22" r="5" fill="#3F8A73" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="928" cy="153.16" r="5" fill="#3F8A73" stroke="#f8f5eb" stroke-width="1.5"/>
+<text x="942" y="160.16" fill="#3F8A73" font-weight="bold">Deep Research</text>
+<polyline fill="none" stroke="#8C918A" stroke-width="3" stroke-dasharray="7 5" points="586,271.72 700,299.8 814,317.22 928,234.02"/>
+<circle cx="586" cy="271.72" r="5" fill="#8C918A" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="700" cy="299.8" r="5" fill="#8C918A" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="814" cy="317.22" r="5" fill="#8C918A" stroke="#f8f5eb" stroke-width="1.5"/>
+<circle cx="928" cy="234.02" r="5" fill="#8C918A" stroke="#f8f5eb" stroke-width="1.5"/>
+<text x="942" y="240.02" fill="#636960" font-weight="bold">Prior</text>
+</g></svg>
